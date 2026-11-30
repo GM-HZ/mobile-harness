@@ -1,0 +1,77 @@
+{
+  "observedAt": "2026-11-30T22:18:14+08:00",
+  "device": {
+    "product": "HUAWEI Mate 60",
+    "model": "BRA-AL00",
+    "software": "7.0.0.111(SP10C00E111R5P3)",
+    "apiVersion": 26,
+    "connection": "USB"
+  },
+  "probe": {
+    "type": "signed debug HAP",
+    "bundle": "org.mobileharness.phoneuseprobe",
+    "versionCode": 2,
+    "hapSha256": "8e88fbab74069eb223af1923e1f6db6f8b3a1508917e014cba9f92480110fe97",
+    "nativeSourceSha256": "6d3753a2a8b017e88514822f2e7f4369225df356e7ec45e10743e6f6371da300"
+  },
+  "systemCapabilities": {
+    "AI.HiAIFoundation": true,
+    "AI.CANN.LLMEngine": false
+  },
+  "runtime": {
+    "hiAIVersion": "106.636.120.010",
+    "enumerateStatus": 0,
+    "devices": [
+      {
+        "name": "HIAI_F",
+        "type": 3,
+        "typeName": "OH_NN_ACCELERATOR"
+      }
+    ]
+  },
+  "model": {
+    "name": "Huawei CANN Kit sample SqueezeNet",
+    "file": "hiai.om",
+    "bytes": 2496459,
+    "sha256": "533b84458d7694174a220d3aa8b984b1f0021fb7d3997a1cc2732aa3b51c7ad3",
+    "source": "https://gitcode.com/HarmonyOS_Samples/cannkit-samplecode-clientdemo-cpp/blob/a574ed3c2a8b5eca81eadb7a2e8f66e5d2bbd257/entry/src/main/resources/rawfile/hiai.om"
+  },
+  "compilation": {
+    "compatibility": 0,
+    "setDeviceStatus": 0,
+    "order": [
+      "NPU"
+    ],
+    "setOrderStatus": 0,
+    "disableFallbackStatus": 0,
+    "fallbackDisabledReadback": true,
+    "buildStatus": 0,
+    "inputCount": 1,
+    "outputCount": 1
+  },
+  "runs": [
+    {
+      "input": "zeros",
+      "status": 0,
+      "durationMicros": 2727,
+      "outputBytes": 4000,
+      "outputFnv1a32": 2369713683
+    },
+    {
+      "input": "deterministic float ramp",
+      "status": 0,
+      "durationMicros": 1706,
+      "outputBytes": 4000,
+      "outputFnv1a32": 1098169901
+    }
+  ],
+  "restore": {
+    "originalProbeHapSha256": "a8821f699b521e99270ffc693b262988ccb47c76228042ccf9b78872f3b24b8e",
+    "sameVersionReinstall": "success"
+  },
+  "deviceLog": [
+    "syscap hiai=true llm=false",
+    "HiAI=106.636.120.010 enumerate=0 count=1 device=HIAI_F:3 compatibility=0 setDevice=0 npuOrder=0 setFallback=0 fallbackDisabled=1 build=0 inputCount=1 outputCount=1 run0=0 us0=2727 outputBytes=4000 outputHash0=2369713683 run1=0 us1=1706 outputBytes=4000 outputHash1=1098169901"
+  ],
+  "result": "PASS for a native HiAI/NNRt graph on Mate 60 with NPU-only device order and CPU fallback disabled. LLM execution was not run."
+}
