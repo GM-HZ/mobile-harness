@@ -53,3 +53,12 @@ try {
 } finally {
   rmSync(root, { recursive:true, force:true });
 }
+
+// File Manager advertises typed documents under general.object. A general.file
+// declaration alone loses TXT/PDF before the receiving ability is even started.
+const profile = JSON.parse(readFileSync(new URL('../../apps/harmonyos/entry/src/main/module.json5', import.meta.url)));
+const entry = profile.module.abilities.find(ability => ability.name === 'EntryAbility');
+const receiver = entry.skills.find(skill => skill.actions.includes('ohos.want.action.sendData'));
+for (const utd of ['general.file', 'general.object']) {
+  assert.ok(receiver?.uris.some(uri => uri.scheme === 'file' && uri.utd === utd && uri.maxFileSupported === 9));
+}

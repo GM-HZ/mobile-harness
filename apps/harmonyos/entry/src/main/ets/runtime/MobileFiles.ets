@@ -24,7 +24,7 @@ function providerFile(uri: string): boolean {
 }
 
 export async function receiveFiles(context: common.UIAbilityContext, want: Want): Promise<void> {
-  if (want.action !== 'ohos.want.action.sendData' && want.action !== 'ohos.want.action.sendMultipleData') return;
+  if (want.action !== 'ohos.want.action.sendData') return;
   if (isAppGalleryBuild(context) && !hasPrivacyConsent(context, readAppGalleryLink(context, 'appgallery-privacy-url'))) return;
   const current = ++generation;
   pending = [];
