@@ -70,6 +70,9 @@ AppGallery builds. Select the actual AppGallery simulator using
 python3 gates/run.py --tier G2 --only appgallery-images,appgallery-search
 ```
 
+`store_build_check.py` 默认检查当前 AppScope 版本的 unsigned HAP，缺失时失败。
+检查另存的产物时用 `--hap` 显式传入文件。切换 Store 和 self 会复用版本文件名，先分开保存产物。
+
 ## Plugin recovery (bad plugin)
 
 After a normal Host boot, the app saves the `web` profile (`cordis.patch.yml`,

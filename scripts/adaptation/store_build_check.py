@@ -9,7 +9,6 @@ Checks the packaged HAP zip for:
     python3 scripts/adaptation/store_build_check.py [--hap path]
 """
 import argparse
-import glob
 import json
 import sys
 import zipfile
@@ -21,11 +20,13 @@ FORBIDDEN = ("mh-exec", "mh-install", "libguest_mh_exec_shim", "libguest_lib_", 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hap", type=Path,
-                        default=next(iter(sorted(ROOT.glob(".build/artifacts/harmonyos/*-unsigned.hap"))), None))
+    parser.add_argument("--hap", type=Path, help="default: the unsigned HAP for the current app version")
     args = parser.parse_args()
-    if not args.hap or not args.hap.is_file():
-        print("FAIL no HAP found; build the default variant first", file=sys.stderr)
+    if args.hap is None:
+        version = json.loads((ROOT / "apps/harmonyos/AppScope/app.json5").read_text())["app"]["versionName"]
+        args.hap = ROOT / f".build/artifacts/harmonyos/dsh-mh-harmonyos-arm64-v{version}-unsigned.hap"
+    if not args.hap.is_file():
+        print(f"FAIL no HAP found at {args.hap}", file=sys.stderr)
         return 1
     failures = []
     with zipfile.ZipFile(args.hap) as hap:

@@ -131,6 +131,7 @@ def test(emulator, output):
         forward = emulator.hdc("fport", f"tcp:{emulator.url.rsplit(':', 1)[1]}", "tcp:19592")
         assert "Forwardport result:OK" in forward, forward
         forwarded = True
+        emulator.start()
         result["normalReadyMs"] = emulator.ready("normal")
         result["anonymousHttp"] = emulator.web_status(False)
         assert result["anonymousHttp"] == 401
