@@ -68,6 +68,9 @@ def verify(device, stack, evidence):
     before = settings(device)["user"]
     assert not before.get("servers"), "Requires a dedicated profile without configured MCP servers"
     servers = {name + "http": {"transport": "streamable-http", "url": "http://127.0.0.1:19749/mcp"}}
+    global_marker = "alpine/native-benchmark-home/" + name
+    assert device.app(f"test ! -e {global_marker} && printf MCP_HOME > {global_marker} && printf OK") == "OK"
+    stack.callback(device.app, f"rm -f {global_marker}")
     files = []
     for cmd, filename in [("node", "mcp-stdio.cjs"), ("python3", "mcp-stdio.py")]:
         script = name + "/" + filename
@@ -79,7 +82,7 @@ def verify(device, stack, evidence):
         files.append("alpine/workspace-native/" + script + ".ready")
         servers[name + cmd] = {
             "transport": "stdio", "command": cmd, "args": [script, "literal '$(); \" argument"],
-            "env": {"MH_FIXTURE": "space 'quote'\nnext", "MH_LIVE": "1"},
+            "env": {"MH_FIXTURE": "space 'quote'\nnext", "MH_LIVE": "1", "MH_HOME_PROBE": name},
         }
 
     package = f"{folder}/node_modules/@mh/echo"
@@ -154,6 +157,7 @@ def verify(device, stack, evidence):
     configure({**before, "servers": servers})
     evidence["retiringToolCounts"] = session.withdrawn(*tools, timeout=12)
     evidence["disabled"] = True
+    evidence["mcpHomeAlias"] = True
 
 
 def main():

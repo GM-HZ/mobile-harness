@@ -9,3 +9,4 @@
 - 普通包的主 Host 单独设置 V8 新生代半空间。调整时同时测同机启动和连续任务 RSS，保持工作区 Node、Worker 和 AppGallery 参数独立。
 - 流式命令的标准输入、输出、错误各用一条单向管道。父进程写 stdin，子进程读 stdin，退出状态独立。改动后用 Mate 60 的 G3 LSP 做双向通信验收。
 - `MH_OFFICE_ARKWEB` 仅用于按需版。保持 Host 与该版 Office 进程无 JIT，保留 broker 配额与回收。
+- 受管 Shell 的用户目录与工作目录分离。PRoot 占位目录要重复绑定，不覆盖可用目录，见[移动文件合同](../../../docs/architecture/seams/mobile-files.md)。

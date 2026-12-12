@@ -1,0 +1,55 @@
+// Exercise the actual patched npm classes with an isolated Harmony profile.
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+if (!process.argv[2]) {
+  console.error('SKIP mobile-files needs the extracted DSH layer');
+  process.exit(2);
+}
+const base = resolve(process.argv[2], 'node_modules/@deepseek-ai');
+const load = name => import(pathToFileURL(join(base, 'dsh-' + name, 'lib/index.js')));
+const root = mkdtempSync(join(tmpdir(), 'mh-mobile-'));
+try {
+  const home = join(root, 'native-benchmark-home');
+  const cwd = join(root, 'workspace-native');
+  mkdirSync(home);
+  mkdirSync(cwd);
+  Object.assign(process.env, { HOME: home, DSH_HOME: home, HARMONY_NATIVE_WEB_ROOT: root });
+  const { resolveDshHome } = await load('home-paths');
+  const { LocalFileSystem } = await load('fs-local');
+  const { LocalAttachmentStore } = await load('attachment-local');
+  const fs = Object.create(LocalFileSystem.prototype);
+  const absolute = async path => (await fs.resolve(path, { cwd })).displayPath;
+  assert.equal(resolveDshHome(), home);
+  assert.equal(resolveDshHome('~/.dsh'), home);
+  assert.equal(await absolute('~/.dsh/skills'), join(home, 'skills'));
+  assert.equal(await absolute('~/.dsh-other'), join(home, '.dsh-other'));
+  assert.equal(await absolute('.dsh/skills'), join(cwd, '.dsh/skills'));
+  assert.equal(await absolute('~/notes.md'), join(home, 'notes.md'));
+  delete process.env.HARMONY_NATIVE_WEB_ROOT;
+  assert.equal(await absolute('~/.dsh/skills'), join(home, '.dsh/skills'));
+  const store = Object.create(LocalAttachmentStore.prototype);
+  store.root = join(home, 'attachments/v1');
+  const name = '报表 12月.pdf';
+  const one = await store.saveFile({ name:'file:///storage/Downloads/' + name, data:Buffer.from('a') });
+  const two = await store.saveFile({ name, data:Buffer.from('b') });
+  const path = store.fileHostPath(one);
+  assert.equal(one.name, name);
+  assert.notEqual(path, store.fileHostPath(two));
+  assert.equal(readFileSync(path, 'utf8'), 'a');
+  assert.equal(store.fileHostPath(JSON.parse(JSON.stringify(one))), path);
+  assert.equal(store.fileHostPath({ ...one, bytes:7 }), undefined);
+  assert.equal(store.fileHostPath({ ...one, attachmentId:'sha256:' + '0'.repeat(64) }), undefined);
+  assert.equal(store.imageHostPath({ attachmentId:one.attachmentId }), undefined);
+  unlinkSync(path);
+  assert.equal(store.fileHostPath(one), undefined);
+  symlinkSync(store.fileHostPath(two), path);
+  assert.equal(store.fileHostPath(one), undefined);
+  assert.throws(() => store.fileHostPath({ ...one, name:'../x' }));
+  console.log('Verified mobile home, workspace isolation, file identity, missing and substituted objects');
+} finally {
+  rmSync(root, { recursive:true, force:true });
+}

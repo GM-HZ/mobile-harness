@@ -24,6 +24,10 @@ build can use it.
 | `installation-plugin-meta.patch` | `@deepseek-ai/dsh-app-boot` · `lib/index.js` | `const mobileModules =` | Reuse shipped display metadata after resolving the exact package directory | stale profile overrides or missing translations | G1 patch-rehearsal, G2 entry-performance |
 | `plugin-list-lookup.patch` | `@deepseek-ai/dsh-plugin-manager` · `lib/index.js` | `const uniqueRows = new Map();` | One live ID lookup per request, duplicate IDs remain unaddressable | protected or ambiguous actions become writable | G1 patch-rehearsal, G2 entry-performance, extensions-market |
 | `drawer-motion.patch` | `@deepseek-ai/dsh-client-ui-layout` · `lib/client.js` | `visibility 0s linear 140ms` | Synchronize mobile drawer, mask and visibility | delayed taps, clipped sidebar, missing reduced motion | G1 patch-rehearsal, G2 entry-performance |
+| `mobile-home-paths.patch` | `@deepseek-ai/dsh-home-paths` · `lib/index.js` | `const mobileHome = process.env.DSH_HOME` | Map the desktop ~/.dsh spelling to the existing native profile only. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
+| `mobile-fs-local.patch` | `@deepseek-ai/dsh-fs-local` · `lib/index.js` | `const mobileHome = process.env.DSH_HOME` | Map the desktop ~/.dsh spelling to the existing native profile only. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
+| `mobile-file-handles.patch` | `@deepseek-ai/dsh-attachment-local` · `lib/index.js` | `function mobileExistingObject(` | Only expose existing regular attachment objects to tools. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
+| `mobile-composer.patch` | `@deepseek-ai/dsh-client-ui-conversation` · `lib/client.js` | `function MobileDraftRecovery(` | Recover unsubmitted local files by session and normalize mobile picker photos. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
 
 Each row corresponds to a section in `docs/architecture/seams/` or a compat
 decision; if upstream changes the anchor, `scripts/adaptation/bump.py` and the

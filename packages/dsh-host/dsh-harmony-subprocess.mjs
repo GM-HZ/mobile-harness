@@ -19,6 +19,7 @@ export default class HarmonySubprocessRuntime extends LocalSubprocessRuntime {
   spawn(spec) {
     return super.spawn({ ...spec, env: {
       PATH: ['home/dsh/.local/bin', 'opt/tools/bin', 'usr/local/bin', 'usr/bin', 'bin'].map(p => path.join(root, p)).join(':'),
+      DSH_HOME: path.join(root, 'native-benchmark-home'),
       HOME: path.join(root, 'home/dsh'), TMPDIR: path.join(root, 'tmp'),
       NODE_OPTIONS: '--jitless --require=/fetch-shim-boot.cjs',
       // These describe the native launcher, not the child execution world.

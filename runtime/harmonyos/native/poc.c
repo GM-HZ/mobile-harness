@@ -303,7 +303,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
      * themselves cannot execute under HarmonyOS code-signing policy. */
     int host_paths = shell && strncmp(shell->cwd, root, strlen(root)) == 0 &&
         (shell->cwd[strlen(root)] == '/' || shell->cwd[strlen(root)] == '\0');
-    char root_binding[1850];
+    char root_binding[1850], home_binding[2200];
     enum { max_top_bindings = 128 };
     char top_bindings[max_top_bindings][2200];
     char host_root[1024];
@@ -314,7 +314,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
     char bind_options[packaged_count][1150];
     char host_bind_options[packaged_count][4096];
     char dsh_binding[1150];
-    char *bound_guest[packaged_count * 4 + max_top_bindings * 2 + sizeof(guest) / sizeof(*guest) + 14];
+    char *bound_guest[packaged_count * 4 + max_top_bindings * 2 + sizeof(guest) / sizeof(*guest) + 16];
     int bound_count = 0;
     if (strstr(stage, "packaged")) {
         for (int n = 0; n < 8; ++n) bound_guest[bound_count++] = guest[n];
@@ -351,6 +351,24 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
                 bound_guest[bound_count++] = top_bindings[count++];
             }
             closedir(contents);
+        }
+        /* Global desktop ~/.dsh, never a project's .dsh. Preserve any pre-existing
+         * guest directory. The native sandbox does not permit symlink creation. */
+        if (shell) {
+            char existing[1150];
+            struct stat st;
+            int length = snprintf(existing, sizeof(existing), "%s/home/dsh/.dsh", root);
+            /* PRoot leaves a mode-000 directory at a new bind target. It
+             * needs the same mapping again on every subsequent launch. */
+            if (length > 0 && (size_t)length < sizeof(existing) &&
+                (lstat(existing, &st) < 0 ? errno == ENOENT : S_ISDIR(st.st_mode) && !(st.st_mode & 0777))) {
+                length = snprintf(home_binding, sizeof(home_binding), "%s/native-benchmark-home:%s/home/dsh/.dsh",
+                                  root, host_paths ? root : "");
+                if (length > 0 && (size_t)length < sizeof(home_binding)) {
+                    bound_guest[bound_count++] = "-b";
+                    bound_guest[bound_count++] = home_binding;
+                }
+            }
         }
         if (dsh_test) {
             snprintf(dsh_binding, sizeof(dsh_binding), "%s/.dsh-0.2.2-rc.5/dsh:/dsh", root);
@@ -464,7 +482,8 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
             clearenv();
             setenv("HARMONY_PROOT_MANAGED_SHELL", "1", 1);
             setenv("HARMONY_GUEST_LIB_DIR", native, 1);
-            setenv("HOME", "/workspace-native", 1);
+            setenv("HOME", "/home/dsh", 1);
+            setenv("DSH_HOME", "/native-benchmark-home", 1);
             setenv("LANG", "C.UTF-8", 1);
             setenv("NO_COLOR", "1", 1);
             setenv("PAGER", "cat", 1);
@@ -514,7 +533,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
             setenv("UV_USE_IO_URING", "0", 1);
             if (!host_paths) {
                 setenv("TMPDIR", "/tmp", 1);
-                setenv("DSH_HOME", "/tmp/dsh-poc-home", 1);
+                if (!shell) setenv("DSH_HOME", "/tmp/dsh-poc-home", 1);
             }
             if (accelerated || strstr(stage, "default")) unsetenv("PROOT_NO_SECCOMP");
             else setenv("PROOT_NO_SECCOMP", "1", 1);

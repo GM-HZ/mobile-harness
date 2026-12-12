@@ -275,7 +275,7 @@ function installProotSpawn(workspace) {
     const environment = Object.entries(options.env ?? {}).map(([key, value]) => {
       if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) ||
           /^(?:HARMONY_|PROOT_|LD_)/.test(key) ||
-          ['BASH_ENV', 'ENV', 'NODE_OPTIONS', 'PATH', 'HOME', 'TMPDIR'].includes(key) ||
+          ['BASH_ENV', 'ENV', 'NODE_OPTIONS', 'PATH', 'HOME', 'DSH_HOME', 'TMPDIR'].includes(key) ||
           typeof value !== 'string' || value.includes('\0')) {
         throw new TypeError('Invalid or reserved MCP environment variable');
       }
@@ -447,6 +447,7 @@ async function main() {
   fs.writeFileSync(timeline, '', { mode: 0o600 });
   mark('node-js', { platform: process.platform, node: process.version, safeMode, appGallery });
   fs.mkdirSync(home, { recursive: true });
+  if (!appGallery) fs.mkdirSync(path.join(root, 'home/dsh'), { recursive: true, mode: 0o700 });
   fs.mkdirSync(workspace, { recursive: true });
   const passwd = path.join(root, 'etc/passwd');
   fs.writeFileSync(passwd + '.new', `mobile-harness:x:${process.getuid()}:${process.getgid()}:Mobile Harness:/workspace-native:/bin/bash

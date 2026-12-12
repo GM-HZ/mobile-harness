@@ -1,0 +1,7 @@
+--- a/@deepseek-ai/dsh-home-paths/lib/index.js
++++ b/@deepseek-ai/dsh-home-paths/lib/index.js
+@@ -70,0 +71,4 @@
++	// On Harmony the existing profile root is also the native OS home.
++	const mobileHome = process.env.DSH_HOME;
++	if (process.env.HARMONY_NATIVE_WEB_ROOT && mobileHome && mobileHome === homedir() &&
++		(path === "~/.dsh" || path.startsWith("~/.dsh/"))) return mobileHome + path.slice(6);

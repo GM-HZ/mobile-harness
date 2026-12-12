@@ -1,3 +1,4 @@
+import { attachExports, pickComposerFiles } from '../runtime/MobileFiles';
 import { abilityAccessCtrl, common } from '@kit.AbilityKit';
 import { url, util } from '@kit.ArkTS';
 import { webview } from '@kit.ArkWeb';
@@ -526,6 +527,10 @@ struct Index {
         .javaScriptAccess(true)
         .domStorageAccess(true)
         .fileAccess(false)
+        .onShowFileSelector((event) => {
+          event?.result.handleFileList([]);
+          return true;
+        })
         .onLoadIntercept((event) => {
           if (!event || !event.data.isMainFrame()) return false;
           const url = event.data.getRequestUrl();
@@ -752,6 +757,12 @@ struct Index {
       .alignItems(HorizontalAlign.Center).opacity(this.splashOpacity)
   }
 
+  private filesAllowed(view: webview.WebviewController): boolean {
+    return this.controller === view && !this.consentRequired && !this.safe && !this.loginVisible &&
+      !this.recoveryOpen && !this.forgeAccountOpen && !this.privacyDetails && !this.noticesOpen &&
+      !this.remoteHostsOpen && !this.webFailed && !this.splashVisible && view.getUrl().startsWith(LOCAL_ORIGIN + '/');
+  }
+
   @Builder
   private hostPage(view: webview.WebviewController) {
     // Create only a blank renderer in parallel with the Host. AppGallery keeps its consent-first path.
@@ -765,6 +776,16 @@ struct Index {
       .fileAccess(false)
       .multiWindowAccess(true)
       .allowWindowOpenMethod(true)
+      .onShowFileSelector((event) => {
+        if (!event) return false;
+        if (!this.filesAllowed(view)) {
+          event.result.handleFileList([]);
+          return true;
+        }
+        if (!event.fileSelector.getAcceptType().includes('.mh-composer')) return false;
+        void pickComposerFiles(this.getUIContext(), event.result, () => this.filesAllowed(view));
+        return true;
+      })
       .onWindowNew((event) => this.openLogin(event))
       .onPermissionRequest((event: OnPermissionRequestEvent) => {
         void this.requestMicrophone(event.request);
@@ -799,6 +820,9 @@ struct Index {
             this.loadPreparedPage(view);
           }
           return;
+        }
+        if (this.controller === view && event?.url.startsWith(LOCAL_ORIGIN + '/')) {
+          attachExports(view, this.getUIContext(), LOCAL_ORIGIN, () => this.filesAllowed(view));
         }
         this.checkPageReady(view);
       })

@@ -107,6 +107,18 @@
           "timeout": 120
         },
         {
+          "id": "mobile-files",
+          "command": "\"${HARMONY_BUILD_NODE:-node}\" --jitless --expose-internals tests/contract/mobile-files.mjs \"$MH_DSH_ROOT\"",
+          "covers": "Harmony desktop home spellings and real, absent or invalid immutable file handles",
+          "requires": [
+            "MH_DSH_ROOT env",
+            "unpacked self or Store DSH tree",
+            "build Node"
+          ],
+          "optional": true,
+          "timeout": 120
+        },
+        {
           "id": "installation-meta",
           "command": "\"${HARMONY_BUILD_NODE:-node}\" --jitless --expose-internals tests/contract/installation-meta.mjs \"$MH_DSH_ROOT\"",
           "covers": "packed plugin metadata parity, copy isolation, profile overrides and live edits",
@@ -168,6 +180,16 @@
             "MH_EMULATOR env"
           ],
           "timeout": 900
+        },
+        {
+          "id": "mobile-files-session",
+          "command": "python3 tests/smoke/emulator-mobile-files.py \"$MH_EMULATOR\" .build/gate-evidence/mobile-files-session.json",
+          "covers": "same global DSH home, isolated project and real attachment read by Bash",
+          "requires": [
+            "MH_EMULATOR env",
+            "dedicated loopback profile"
+          ],
+          "timeout": 1200
         },
         {
           "id": "entry-performance",
@@ -563,6 +585,13 @@
         {
           "id": "emulator-mcp-stdio",
           "command": "python3 tests/smoke/emulator-mcp-stdio.py <target> <output> [scenario flags]",
+          "covers": "smoke acceptance",
+          "requires": [],
+          "timeout": 1800
+        },
+        {
+          "id": "emulator-mobile-files",
+          "command": "python3 tests/smoke/emulator-mobile-files.py <target> <output> [scenario flags]",
           "covers": "smoke acceptance",
           "requires": [],
           "timeout": 1800

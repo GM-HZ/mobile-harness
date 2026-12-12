@@ -107,3 +107,7 @@ python3 gates/run.py --tier G2 --only entry-performance --record --fail-on-skip
 ```
 
 按客户端顺序，先读取插件清单，再并发读取包和条目。并发阶段开始 80 ms 后请求自动化目录。五轮取中位数，插件两阶段合计不超过 300 ms，期间的自动化读取不超过 160 ms。检查实时条目、展示内容一致性和只读保护。首次安装解包、实际画面及真机时间单独报告。
+
+## 移动文件
+
+在已解出的普通包 DSH 层设置 `MH_DSH_ROOT`，用构建 Node 运行 G1 `mobile-files,patch-rehearsal`。将 `MH_EMULATOR` 指向专用回环模拟器，运行 G2 `mobile-files-session,extensions-session,history-zip-offline`。临时回环服务和单次审批只在模拟器使用。原生选择、分享和草稿恢复另按[移动文件合同](../docs/architecture/seams/mobile-files.md)实测。

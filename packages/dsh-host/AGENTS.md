@@ -10,3 +10,4 @@
 - [启动索引](../../docs/architecture/seams/host-startup-lsp.md)只覆盖锁定核心模块。新增导入必须保留未命中、用户插件和安全模式的原始解析。绝对路径 Node 只认随包签名清单，裸命令继续走 PATH。
 - Office Worker 先验证 WASM 实例化（self 按需版要求独立 ArkWeb 返回 42 及共享内存），再按当前 carrier 清单准备资源。不能凭旧安装器文件判断变体。能力失败与下载失败要分开报告，真机验收以实际生成的 PDF 为准。见[Office 合同](../../docs/architecture/seams/host-startup-lsp.md#office)。
 - MCP 的命令适配在工作目录和环境校验后执行，保留逐参数引用与恢复模式限制。只解析选定目录中已安装的 Node 包，不能隐式安装或向父项目查找。见[扩展合同](../../docs/architecture/seams/extensions.md)。
+- 保留现有配置与会话目录。Host 与子进程的 DSH_HOME 必须指向同一份数据，项目目录独立，见[移动文件合同](../../docs/architecture/seams/mobile-files.md)。

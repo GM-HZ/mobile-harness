@@ -20,3 +20,7 @@
 1. 按[补丁索引](../../../patches/TARGETS.md)跑 `python3 scripts/adaptation/patch_rehearsal.py`。
 2. 在已装候选且初始未启用导入器的专用回环模拟器运行 `MH_EMULATOR=127.0.0.1:5555 python3 gates/run.py --tier G2 --only history-zip-offline --record --fail-on-skip`，按实际端口替换。夹具创建临时工作区，结束时归档测试会话并恢复配置。验证原始事件、跳过损坏项、重启后复用和匿名拒绝。
 3. 同一专用模拟器在未登录、未配置模型、空白会话且导入器未启用时，用 `--only history-zip-onboarding` 验证账号页在前、全屏引导、跳过后重启、设置激活与侧栏无入口。另验系统选文件、手动切换和关闭。在线续聊按原 `tests/smoke/emulator-chat-import.py` 带专用测试账号验证，不能用离线测试推断。
+
+## 旧配置和缺失原件
+
+0.5.8 在本机确实没有已登记默认工作区时提供「记住此导入工作区」。用户选中并成功导入后才记录工作区 ID。默认项存在时优先使用它，已删除的 ID 不可提交，不改全局工作区登记。导出中缺原件的附件需重新添加。见[移动文件合同](mobile-files.md)。

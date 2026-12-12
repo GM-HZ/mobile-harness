@@ -1,0 +1,17 @@
+--- a/@deepseek-ai/dsh-attachment-local/lib/index.js
++++ b/@deepseek-ai/dsh-attachment-local/lib/index.js
+@@ -0,0 +1,8 @@
++import { lstatSync as mobileObjectStat } from "node:fs";
++// History exports may contain only the display metadata of a missing object.
++function mobileExistingObject(file, bytes) {
++	try {
++		const info = mobileObjectStat(file);
++		if (info.isFile() && (bytes === undefined || info.size === bytes)) return file;
++	} catch { /* Keep upstream's no-readable-path fallback. */ }
++}
+@@ -1043 +1051 @@
+-		return normalizedImagePath(this.root, ref);
++		return mobileExistingObject(normalizedImagePath(this.root, ref));
+@@ -1055 +1063 @@
+-		return storedFilePath(this.root, ref);
++		return mobileExistingObject(storedFilePath(this.root, ref), ref.bytes);

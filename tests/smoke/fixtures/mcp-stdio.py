@@ -8,6 +8,11 @@ assert sys.argv[1] == "literal '$(); \" argument"
 assert os.environ.get("MH_FIXTURE") == "space 'quote'\nnext"
 assert "DEEPSEEK_API_KEY" not in os.environ
 
+if marker := os.environ.get("MH_HOME_PROBE"):
+    assert marker.startswith("mhx") and marker.isalnum()
+    assert (Path.home() / ".dsh" / marker).read_text() == "MCP_HOME"
+    assert (Path(os.environ["DSH_HOME"]) / marker).read_text() == "MCP_HOME"
+
 for line in sys.stdin:
     request = json.loads(line)
     if "id" not in request:

@@ -6,6 +6,12 @@ if (!cwd().endsWith(expectedCwd) || argv[2] !== "literal '$(); \" argument" ||
     env.MH_FIXTURE !== "space 'quote'\nnext" || env.DEEPSEEK_API_KEY !== undefined) {
   process.exit(3);
 }
+if (env.MH_HOME_PROBE) {
+  const { readFileSync } = require('node:fs');
+  if (!/^mhx[a-f0-9]{8}$/.test(env.MH_HOME_PROBE) ||
+      readFileSync(env.HOME + '/.dsh/' + env.MH_HOME_PROBE, 'utf8') !== 'MCP_HOME' ||
+      readFileSync(env.DSH_HOME + '/' + env.MH_HOME_PROBE, 'utf8') !== 'MCP_HOME') process.exit(4);
+}
 const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 input.on('line', line => {
   const request = JSON.parse(line);

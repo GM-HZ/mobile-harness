@@ -217,6 +217,54 @@
       "gates": [
         "G1 patch-rehearsal"
       ]
+    },
+    {
+      "file": "mobile-home-paths.patch",
+      "package": "@deepseek-ai/dsh-home-paths",
+      "path": "lib/index.js",
+      "marker": "const mobileHome = process.env.DSH_HOME",
+      "removed": null,
+      "reason": "Map the desktop ~/.dsh spelling to the existing native profile only.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "mobile-fs-local.patch",
+      "package": "@deepseek-ai/dsh-fs-local",
+      "path": "lib/index.js",
+      "marker": "const mobileHome = process.env.DSH_HOME",
+      "removed": null,
+      "reason": "Map the desktop ~/.dsh spelling to the existing native profile only.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "mobile-file-handles.patch",
+      "package": "@deepseek-ai/dsh-attachment-local",
+      "path": "lib/index.js",
+      "marker": "function mobileExistingObject(",
+      "removed": null,
+      "reason": "Only expose existing regular attachment objects to tools.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "mobile-composer.patch",
+      "package": "@deepseek-ai/dsh-client-ui-conversation",
+      "path": "lib/client.js",
+      "marker": "function MobileDraftRecovery(",
+      "removed": null,
+      "reason": "Recover unsubmitted local files by session and normalize mobile picker photos.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
     }
   ]
 }
