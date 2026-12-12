@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "483916a686212106bd8945aa0c7f520ea8247a60",
+  "generatedFrom": "c22d07216f35f74176af5edf408f6c0a82f26e00",
   "layers": [
     "host",
     "web",
@@ -919,8 +919,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/tools/mh-exec.py",
       "role": "guest tools shipped inside the HAP",
-      "sha256": "3dc25b5519d05e7f74c26a137979fb7a14b4fc394968551e227b1c8ab2292287",
-      "bytes": 9820,
+      "sha256": "6b04333f190a01e3c56bbcdf3cfc5d82998895448d6ef4d9974588a6f7532d6b",
+      "bytes": 11037,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [

@@ -22,6 +22,7 @@ bytes instead of execve.
 """
 import ctypes
 import os
+import stat
 import struct
 import sys
 
@@ -171,6 +172,36 @@ def load_interpreter(path):
     return i_entry + base, base
 
 
+# Canonical signed bindings only. Never use a workspace filename or PATH to
+# choose what to execute. BusyBox selects the applet from the original argv[0].
+PACKAGED_COMMANDS = ("/bin/busybox", "/bin/bash", "/bin/node", "/usr/bin/git", "/usr/bin/python3")
+
+
+def matches_packaged_file(program, data):
+    try:
+        info = os.lstat(program)
+        if not data or not stat.S_ISREG(info.st_mode) or info.st_size != len(data):
+            return False
+        with open(program, "rb") as original:
+            block = 1024 * 1024
+            for pos in range(0, len(data), block):
+                if original.read(block) != data[pos:pos + block]:
+                    return False
+            return not original.read(1)
+    except OSError:
+        return False
+
+
+def exec_packaged_copy(data, argv, programs=PACKAGED_COMMANDS):
+    """Execute the installed signed original when all bytes match a copy."""
+    for program in programs:
+        if matches_packaged_file(program, data):
+            env = os.environ.copy()
+            env.pop("MH_ELF_ARGV0", None)
+            env.pop("MH_EXEC_REDIRECT", None)
+            return os.execve(program, argv, env)
+
+
 def main():
     argv = sys.argv[1:]
     if not argv:
@@ -193,6 +224,7 @@ def main():
         # Map and start inside the child only: MAP_FIXED segments (0x400000 for a
         # non-PIE static binary) would otherwise clobber the parent interpreter.
         try:
+            exec_packaged_copy(data, loaded_argv)
             base, mapped = map_segments(data, e_type, segments)
             main_phdr = phdr_address(e_phoff, segments) + base
             main_entry = e_entry + base

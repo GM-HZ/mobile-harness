@@ -17,6 +17,7 @@ rediscover on hardware:
 6. Archive extraction publishes a reusable identity only for a completed layer.
 7. A G3 model selection must not invent an unsupported reasoning effort.
 8. A failed model turn must be reported before the polling deadline.
+9. Only a byte-identical copy may select a packaged command in a self build.
 """
 import json
 from pathlib import Path
@@ -25,6 +26,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 HOST = ROOT / "packages/dsh-host/dsh-native-web.cjs"
@@ -104,6 +106,28 @@ def probe_reports_failed_turn():
     return False
 
 
+def signed_command_copy_contract():
+    tool = runpy.run_path(str(ROOT / "runtime/harmonyos/tools/mh-exec.py"))
+    dispatch = tool.get("exec_packaged_copy")
+    if not dispatch:
+        return False
+    with TemporaryDirectory() as directory:
+        original = Path(directory) / "trusted"
+        alias = Path(directory) / "alias"
+        alias.symlink_to(original)
+        data = b"a" * (1024 * 1024) + b"z"
+        original.write_bytes(data)
+        args = ["./renamed", "arg with space"]
+        with patch("os.execve") as execute:
+            for different in (b"", data[:-1], data[:-1] + b"x", data + b"x"):
+                dispatch(different, args, (str(original),))
+            dispatch(data, args, (str(alias),))
+            if execute.called:
+                return False
+            dispatch(data, args, (str(original),))
+            return execute.call_count == 1 and execute.call_args.args[:2] == (str(original), args)
+
+
 def main():
     host = HOST.read_text()
     probe = PROBE.read_text()
@@ -145,6 +169,8 @@ def main():
         failures.append("G3 probe overrides the default model's reasoning effort")
     if not probe_reports_failed_turn():
         failures.append("G3 probe masks a terminal model failure or discloses private diagnostics")
+    if not signed_command_copy_contract():
+        failures.append("self command copy did not select only an identical packaged original with unchanged argv")
     if 'probe.get("ok") is True' not in device_lab:
         failures.append("device_lab no longer requires the probe's ok:true")
     if not verify_rejects_unhealthy_host():
