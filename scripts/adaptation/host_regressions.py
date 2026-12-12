@@ -16,6 +16,7 @@ rediscover on hardware:
    descriptors while avoiding an unsupported bulk-close syscall.
 6. Archive extraction publishes a reusable identity only for a completed layer.
 7. A G3 model selection must not invent an unsupported reasoning effort.
+8. A failed model turn must be reported before the polling deadline.
 """
 import json
 from pathlib import Path
@@ -88,6 +89,21 @@ def probe_preserves_model_defaults():
     return True
 
 
+def probe_reports_failed_turn():
+    prompt = runpy.run_path(str(PROBE))["prompt"]
+    failure = {"kind": "error", "error": {"code": "TRANSPORT", "message": "private diagnostics"}}
+    end = {"seq": 1, "type": "turn/end", "data": {"turn": 1, "reason": failure}}
+    responses = iter([{"records": []}, {}, {"records": [{"event": end}]}])
+    device = SimpleNamespace(rpc=lambda *args, **kwargs: next(responses))
+    try:
+        prompt(device, "fixture", "probe", timeout=1)
+    except AssertionError as error:
+        return "TRANSPORT" in str(error) and "private diagnostics" not in str(error)
+    except StopIteration:
+        return False  # Polled again after the terminal event.
+    return False
+
+
 def main():
     host = HOST.read_text()
     probe = PROBE.read_text()
@@ -127,6 +143,8 @@ def main():
         failures.append("exec probe accepts a failed or incomplete Bash result")
     if not probe_preserves_model_defaults():
         failures.append("G3 probe overrides the default model's reasoning effort")
+    if not probe_reports_failed_turn():
+        failures.append("G3 probe masks a terminal model failure or discloses private diagnostics")
     if 'probe.get("ok") is True' not in device_lab:
         failures.append("device_lab no longer requires the probe's ok:true")
     if not verify_rejects_unhealthy_host():

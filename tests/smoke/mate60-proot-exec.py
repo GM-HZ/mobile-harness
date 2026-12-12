@@ -401,6 +401,21 @@ def events(device, session_id):
     return [row["event"] for row in response["records"] if row.get("event")]
 
 
+class ProbeTurnError(AssertionError):
+    """Only expose bounded status fields, never provider messages or URLs."""
+
+    def __init__(self, reason, calls):
+        kind = reason.get("kind")
+        code = (reason.get("error") or {}).get("code")
+        self.details = {
+            "kind": kind if kind in ("aborted", "blocked", "error", "max-tokens", "timeout") else "other",
+            "toolCallCount": len(calls),
+        }
+        if code in ("TRANSPORT", "TIMEOUT", "CONTEXT_OVERFLOW", "TOOL_ACTIVATION_FAILED"):
+            self.details["code"] = code
+        super().__init__(f"Probe turn failed: {self.details}")
+
+
 def prompt(device, session_id, instruction, timeout=240):
     text = "ACCEPTANCE" + uuid.uuid4().hex.upper() + ": " + instruction
     before = max((row["seq"] for row in events(device, session_id)), default=0)
@@ -409,18 +424,22 @@ def prompt(device, session_id, instruction, timeout=240):
         "content": [{"type": "text", "text": text}],
     }})
     deadline = time.monotonic() + timeout
+    rows = []
     while time.monotonic() < deadline:
         rows = [row for row in events(device, session_id) if row["seq"] > before]
         ends = [row for row in rows if row["type"] == "turn/end"]
-        if ends and ends[-1]["data"]["reason"]["kind"] == "completed":
+        if ends:
             calls = [row["data"] for row in rows
                      if row["type"] == "tool/call" and row["data"]["turn"] == ends[-1]["data"]["turn"]]
+            reason = ends[-1]["data"]["reason"]
+            if reason["kind"] != "completed":
+                raise ProbeTurnError(reason, calls)
             ids = {call["callId"] for call in calls}
             results = [row["data"]["message"] for row in rows
                        if row["type"] == "tool/result" and row["data"]["message"].get("toolCallId") in ids]
             return calls, results, rows
         time.sleep(0.2)
-    raise AssertionError("The probe turn did not finish")
+    raise ProbeTurnError({"kind": "timeout"}, [row for row in rows if row["type"] == "tool/call"])
 
 
 def texts(results):
@@ -603,6 +622,8 @@ def run(device, port, output, probe=None, loader_file=None, payload_file=None, e
                        + ". Use no other tools. Report the result and stop.")
         calls, results, _ = prompt(device, session, instruction)
         record_probe_result(evidence, command, calls, results)
+    except ProbeTurnError as error:
+        evidence.update(ok=False, turnFailure=error.details)
     finally:
         cleanup_stage = "session"
         try:
@@ -638,7 +659,7 @@ def run(device, port, output, probe=None, loader_file=None, payload_file=None, e
             finally:
                 Path(output).write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({key: evidence.get(key) for key in
-                      ("ok", "selfBuild", "commandMatched", "bashCallCount", "bashResultOk", "bashCompletionErrors", "markers", "exits", "expectedExits",
+                      ("ok", "selfBuild", "turnFailure", "commandMatched", "bashCallCount", "bashResultOk", "bashCompletionErrors", "markers", "exits", "expectedExits",
                        "fixtureCleanupOk")},
                      ensure_ascii=False, indent=1))
     return evidence
