@@ -49,6 +49,12 @@ G3 `exec` and `overlay` read the installed entry HAP's signed `selfBuild`
 metadata. Self and lab packages run the original execution and overlay checks.
 Store packages verify the packaged tools and the absence of self-build tools
 and overlay fixtures. A missing or ambiguous flag is a setup failure.
+For self and lab, a workspace copy identical to a core packaged command
+(BusyBox, Bash, Node, Git or Python 3) runs the signed original with the
+caller's argument vector. Matching compares the complete file contents
+against fixed package bindings. The workspace filename does not select the
+command. G3 checks the renamed Node and BusyBox copies with their original
+exit expectations. These checks do not certify unrelated native binaries.
 G3 execution checks require a complete Bash result along with the expected
 output markers and per-command exits. A nonzero outer exit fails the gate.
 G3 `verify` checks normal mode and authenticated HTTP 200 again after collecting
