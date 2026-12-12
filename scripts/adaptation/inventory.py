@@ -137,6 +137,8 @@ def switches():
     patterns = {
         "HARMONY_SELF_BUILD": "self-built variant: exec shim, mh-exec, native overlay, self signed-exec bypass",
         "HARMONY_GUEST_LIB_GROUPS": "signed native library/extension groups (common,media,extensions)",
+        "HARMONY_LSP_DELIVERY": "self language servers: bundled or on-demand",
+        "HARMONY_OFFICE_DELIVERY": "self Office conversion assets: bundled or on-demand",
         "HARMONY_UNSIGNED": "unsigned emulator build",
         "HARMONY_SIGNING_PROFILE": "real-device signing profile",
         "HARMONY_EXPERIMENTAL_HOST_PROCESS": "experimental host-process build",

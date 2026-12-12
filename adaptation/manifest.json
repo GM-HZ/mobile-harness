@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "fedb35a40286ded49ee3c1b3c6f72dc2be33815f",
+  "generatedFrom": "66304d029eed934449055c12a36d5712db935f84",
   "layers": [
     "host",
     "web",
@@ -1048,6 +1048,34 @@
       ]
     },
     {
+      "id": "bundles:packages/bundles/mobile-office/assets.json",
+      "layer": "bundles",
+      "kind": "file",
+      "source": "packages/bundles/mobile-office/assets.json",
+      "role": "profile/bundle overlays",
+      "sha256": "f376f0203e68fcebe34cd2bf9b49e9adfec94c8846529357ae19520209a2cf0f",
+      "bytes": 531,
+      "fragility": "low",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "bundles:packages/bundles/mobile-office/prepare.cjs",
+      "layer": "bundles",
+      "kind": "file",
+      "source": "packages/bundles/mobile-office/prepare.cjs",
+      "role": "profile/bundle overlays",
+      "sha256": "4cfba689dc71ba5735151c3a6691b169688432fbb4191cb63c837ff5dbabad79",
+      "bytes": 4372,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "variants:variants/README.md",
       "layer": "variants",
       "kind": "file",
@@ -1329,6 +1357,23 @@
       ]
     },
     {
+      "id": "patches:patches/settings-notifications.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/settings-notifications.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "88d348b2271f872009e2e07ac0c8f69377fc9487e662ae3ef572ae256e0ac346",
+      "bytes": 2160,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-settings",
+        "dsh-settings/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "patches:patches/targets.json",
       "layer": "patches",
       "kind": "file",
@@ -1348,6 +1393,43 @@
         "@deepseek-ai/dsh-settings",
         "@deepseek-ai/dsh-tool-web",
         "@deepseek-ai/dsh-typert-loader"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/typert-initial.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/typert-initial.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "cf66bf86195f0fc4367ff7401b0ad36ed07ab5145092ee55e6e07ad0f3bd0779",
+      "bytes": 2425,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-typert-loader",
+        "dsh-typert-loader/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/web-html-lazy.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/web-html-lazy.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "cf3699b7a4977ce75238b399a9d5936e9f4fc67db9ca8034e01ebed9076a852f",
+      "bytes": 1749,
+      "fragility": "medium",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-output-retention",
+        "@deepseek-ai/dsh-tool-web",
+        "@deepseek-ai/dsh-tools",
+        "@deepseek-ai/dsh-util-values",
+        "dsh-tool-web/lib/index.js"
       ],
       "gates": [
         "G0"
@@ -1401,6 +1483,37 @@
         "runtime/harmonyos/packaging/AGENTS.md",
         "scripts/adaptation/inventory.py",
         "scripts/build/harmonyos_guest_extras.py",
+        "scripts/build/stage-harmonyos.py"
+      ],
+      "gates": [
+        "G0",
+        "G4"
+      ]
+    },
+    {
+      "id": "switch:HARMONY_LSP_DELIVERY",
+      "layer": "variant",
+      "kind": "switch",
+      "source": "HARMONY_LSP_DELIVERY",
+      "role": "self language servers: bundled or on-demand",
+      "places": [
+        "scripts/adaptation/inventory.py",
+        "scripts/build/stage-harmonyos.py"
+      ],
+      "gates": [
+        "G0",
+        "G4"
+      ]
+    },
+    {
+      "id": "switch:HARMONY_OFFICE_DELIVERY",
+      "layer": "variant",
+      "kind": "switch",
+      "source": "HARMONY_OFFICE_DELIVERY",
+      "role": "self Office conversion assets: bundled or on-demand",
+      "places": [
+        "runtime/harmonyos/packaging/AGENTS.md",
+        "scripts/adaptation/inventory.py",
         "scripts/build/stage-harmonyos.py"
       ],
       "gates": [
