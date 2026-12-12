@@ -1,0 +1,1094 @@
+{
+  "commit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+  "device": "Mate 60 BRA-AL00 USB",
+  "versionName": "0.5.5",
+  "versionCode": 110,
+  "variant": "self",
+  "localInference": false,
+  "release": "docs/evidence/release/0.5.5-27061f9cf495602e8bb278b2f292bfca5e1d11c3.json",
+  "install": {
+    "build": 110,
+    "previous": 109,
+    "sha256": "712161f10bf57007d3bb74043b604ee2ad46255bcb8996daaed67b228b68f154",
+    "sizeBytes": 510183412,
+    "sameWorkspaces": 86,
+    "hostOverlayMatches": true,
+    "selfBuild": true,
+    "localInference": false,
+    "boot": {
+      "mode": "normal",
+      "pending": false
+    },
+    "timeline": [
+      {
+        "event": "node-js",
+        "ms": 2,
+        "safeMode": false,
+        "appGallery": false
+      },
+      {
+        "event": "cli-imported",
+        "ms": 201
+      },
+      {
+        "event": "web-announced",
+        "ms": 3045,
+        "loadCount": 986,
+        "loadMs": 168
+      },
+      {
+        "event": "profile-mounted",
+        "ms": 3103
+      },
+      {
+        "event": "loopback-ready",
+        "ms": 3235,
+        "exchange": 303,
+        "page": 200
+      }
+    ],
+    "checkedAt": "2026-12-12T17:07:04+0800"
+  },
+  "nativeLibraryAudit": {
+    "libpoc": {
+      "self-108": {
+        "sha256": "67a09e10683342a91865e44fd76f8317d35d96a5beb7d891a66b44f01a930928",
+        "lite": false,
+        "semi4": true
+      },
+      "self-109": {
+        "sha256": "922f998351ae10f123ec4b595a069350ff128c5653627b72192e07ca2bbcd9fa",
+        "lite": true,
+        "semi4": true
+      },
+      "rejected-110": {
+        "sha256": "922f998351ae10f123ec4b595a069350ff128c5653627b72192e07ca2bbcd9fa",
+        "lite": true,
+        "semi4": true
+      },
+      "self-110": {
+        "sha256": "67a09e10683342a91865e44fd76f8317d35d96a5beb7d891a66b44f01a930928",
+        "lite": false,
+        "semi4": true
+      },
+      "store-110": {
+        "sha256": "83bc8ad102f73b3cb8e223b943685d581d617749b30b265a92131a072a76d2be",
+        "lite": false,
+        "semi4": true
+      }
+    },
+    "discarded": "rejected-110 was caught before install. Diagnostic 109 used a temporary staged V8 flag. Rebuilding after restoring an older source timestamp initially reused the 109 object. Added native staging test and changed timestamp handling. Retested the rebuilt signed binary."
+  },
+  "benchmarkArtifacts": {
+    "self-108.hap": "e22d24aa51471f01d26997c3a8d0100e93e5804855adf64e0b2bb765ab8e466c",
+    "self-109.hap": "8fcb95e3303c43a700a22171cb7918c059cec1a8d7df0c36703b8525e637f705",
+    "rejected-110.hap": "d7dd570c739dcc0fdd6669fe85fb38b55984368f9c9d63e1378f029c8edc496f",
+    "store-signed-110.hap": "bf505155fda1806caa8d44c7b77f56400ef73afb72afb6a07579a3320c30680b",
+    "self-110.hap": "712161f10bf57007d3bb74043b604ee2ad46255bcb8996daaed67b228b68f154",
+    "store-110.hap": "6c43444f30e32b58f13d1b73659a11de91673e04d0c461998c6aff3eb0dbc2ee"
+  },
+  "startup": {
+    "measurement": "Retained application data. Each sample started a new process without unpacking, verified normal mode, HTTP 303 then 200 and visible document text. Kept all runs, including the slowest. 108 and 109 are separate three-run trials. Cover removal logged only on 110. No first-interaction claim.",
+    "builds": {
+      "107": {
+        "samples": [
+          {
+            "foregroundToHostMs": 286,
+            "hostToReadyMs": 4833,
+            "readyToBodyMs": 1485,
+            "foregroundToBodyMs": 6604,
+            "rss20sKiB": 375788
+          },
+          {
+            "foregroundToHostMs": 263,
+            "hostToReadyMs": 3341,
+            "readyToBodyMs": 1328,
+            "foregroundToBodyMs": 4932,
+            "rss20sKiB": 341388
+          },
+          {
+            "foregroundToHostMs": 231,
+            "hostToReadyMs": 3323,
+            "readyToBodyMs": 1300,
+            "foregroundToBodyMs": 4854,
+            "rss20sKiB": 341076
+          },
+          {
+            "foregroundToHostMs": 224,
+            "hostToReadyMs": 3361,
+            "readyToBodyMs": 1331,
+            "foregroundToBodyMs": 4916,
+            "rss20sKiB": 339472
+          },
+          {
+            "foregroundToHostMs": 224,
+            "hostToReadyMs": 3263,
+            "readyToBodyMs": 1300,
+            "foregroundToBodyMs": 4787,
+            "rss20sKiB": 341936
+          }
+        ],
+        "median": {
+          "foregroundToHostMs": 231,
+          "hostToReadyMs": 3341,
+          "readyToBodyMs": 1328,
+          "foregroundToBodyMs": 4916,
+          "rss20sKiB": 341388
+        },
+        "allAuthenticated": true,
+        "allZeroChunks": true
+      },
+      "108": {
+        "samples": [
+          {
+            "foregroundToHostMs": 265,
+            "hostToReadyMs": 3441,
+            "readyToBodyMs": 1060,
+            "foregroundToBodyMs": 4766,
+            "rss20sKiB": 343164
+          },
+          {
+            "foregroundToHostMs": 250,
+            "hostToReadyMs": 3345,
+            "readyToBodyMs": 1071,
+            "foregroundToBodyMs": 4666,
+            "rss20sKiB": 344156
+          },
+          {
+            "foregroundToHostMs": 245,
+            "hostToReadyMs": 3377,
+            "readyToBodyMs": 1083,
+            "foregroundToBodyMs": 4705,
+            "rss20sKiB": 344312
+          }
+        ],
+        "median": {
+          "foregroundToHostMs": 250,
+          "hostToReadyMs": 3377,
+          "readyToBodyMs": 1071,
+          "foregroundToBodyMs": 4705,
+          "rss20sKiB": 344156
+        },
+        "allAuthenticated": true,
+        "allZeroChunks": true
+      },
+      "109": {
+        "samples": [
+          {
+            "foregroundToHostMs": 241,
+            "hostToReadyMs": 3577,
+            "readyToBodyMs": 1074,
+            "foregroundToBodyMs": 4892,
+            "rss20sKiB": 341980
+          },
+          {
+            "foregroundToHostMs": 232,
+            "hostToReadyMs": 3581,
+            "readyToBodyMs": 1206,
+            "foregroundToBodyMs": 5019,
+            "rss20sKiB": 342892
+          },
+          {
+            "foregroundToHostMs": 403,
+            "hostToReadyMs": 3486,
+            "readyToBodyMs": 1112,
+            "foregroundToBodyMs": 5001,
+            "rss20sKiB": 352664
+          }
+        ],
+        "median": {
+          "foregroundToHostMs": 241,
+          "hostToReadyMs": 3577,
+          "readyToBodyMs": 1112,
+          "foregroundToBodyMs": 5001,
+          "rss20sKiB": 342892
+        },
+        "allAuthenticated": true,
+        "allZeroChunks": true
+      },
+      "110": {
+        "samples": [
+          {
+            "foregroundToHostMs": 234,
+            "hostToReadyMs": 3441,
+            "readyToBodyMs": 1087,
+            "foregroundToBodyMs": 4762,
+            "rss20sKiB": 342352,
+            "coverDismissMs": 4948
+          },
+          {
+            "foregroundToHostMs": 243,
+            "hostToReadyMs": 3336,
+            "readyToBodyMs": 1073,
+            "foregroundToBodyMs": 4652,
+            "rss20sKiB": 343476,
+            "coverDismissMs": 4836
+          },
+          {
+            "foregroundToHostMs": 239,
+            "hostToReadyMs": 3370,
+            "readyToBodyMs": 1081,
+            "foregroundToBodyMs": 4690,
+            "rss20sKiB": 343036,
+            "coverDismissMs": 4873
+          },
+          {
+            "foregroundToHostMs": 237,
+            "hostToReadyMs": 3393,
+            "readyToBodyMs": 1096,
+            "foregroundToBodyMs": 4726,
+            "rss20sKiB": 344052,
+            "coverDismissMs": 4911
+          },
+          {
+            "foregroundToHostMs": 226,
+            "hostToReadyMs": 3376,
+            "readyToBodyMs": 1088,
+            "foregroundToBodyMs": 4690,
+            "rss20sKiB": 342276,
+            "coverDismissMs": 4874
+          }
+        ],
+        "median": {
+          "foregroundToHostMs": 237,
+          "hostToReadyMs": 3376,
+          "readyToBodyMs": 1087,
+          "foregroundToBodyMs": 4690,
+          "rss20sKiB": 343036,
+          "coverDismissMs": 4874
+        },
+        "allAuthenticated": true,
+        "allZeroChunks": true
+      }
+    }
+  },
+  "resume": {
+    "memory": {
+      "initial": [
+        {
+          "role": "host",
+          "rssKiB": 364672,
+          "pssKiB": 321705
+        },
+        {
+          "role": "child",
+          "rssKiB": 57964,
+          "pssKiB": 29013
+        },
+        {
+          "role": "render",
+          "rssKiB": 215408,
+          "pssKiB": 141991
+        }
+      ],
+      "return1": [
+        {
+          "role": "host",
+          "rssKiB": 369864,
+          "pssKiB": 320182
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31164
+        },
+        {
+          "role": "render",
+          "rssKiB": 183848,
+          "pssKiB": 139383
+        }
+      ],
+      "return2": [
+        {
+          "role": "host",
+          "rssKiB": 369748,
+          "pssKiB": 322313
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31168
+        },
+        {
+          "role": "render",
+          "rssKiB": 173624,
+          "pssKiB": 133455
+        }
+      ],
+      "return3": [
+        {
+          "role": "host",
+          "rssKiB": 369992,
+          "pssKiB": 321644
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31118
+        },
+        {
+          "role": "render",
+          "rssKiB": 173300,
+          "pssKiB": 133007
+        }
+      ],
+      "return4": [
+        {
+          "role": "host",
+          "rssKiB": 372612,
+          "pssKiB": 307536
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31224
+        },
+        {
+          "role": "render",
+          "rssKiB": 173368,
+          "pssKiB": 132974
+        }
+      ],
+      "return5": [
+        {
+          "role": "host",
+          "rssKiB": 372304,
+          "pssKiB": 323987
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31314
+        },
+        {
+          "role": "render",
+          "rssKiB": 173452,
+          "pssKiB": 133098
+        }
+      ]
+    },
+    "samples": [
+      {
+        "abilityForegroundMs": 243,
+        "hostRetained": true,
+        "http": 200
+      },
+      {
+        "abilityForegroundMs": 236,
+        "hostRetained": true,
+        "http": 200
+      },
+      {
+        "abilityForegroundMs": 248,
+        "hostRetained": true,
+        "http": 200
+      },
+      {
+        "abilityForegroundMs": 234,
+        "hostRetained": true,
+        "http": 200
+      },
+      {
+        "abilityForegroundMs": 238,
+        "hostRetained": true,
+        "http": 200
+      }
+    ],
+    "method": "Home for three seconds, then device clock immediately before aa start to ability foreground log for the same PID. Check foreground mission and authenticated HTTP. Not first paint.",
+    "medianMs": 238
+  },
+  "memoryMethod": "ps RSS and hidumper --mem Total PSS in KiB by PID. Host is the main app process, including its embedded runtime. Sequential samples, not simultaneous peaks. Do not sum RSS.",
+  "baselineDaily": {
+    "code": 107,
+    "duration": 30,
+    "memory": {
+      "idle": [
+        {
+          "role": "host",
+          "pssKiB": 292163,
+          "rssKiB": 287540
+        },
+        {
+          "role": "child",
+          "pssKiB": 32604,
+          "rssKiB": 18236
+        },
+        {
+          "role": "render",
+          "pssKiB": 127739,
+          "rssKiB": 138008
+        }
+      ],
+      "chat": [
+        {
+          "role": "host",
+          "pssKiB": 291957,
+          "rssKiB": 287992
+        },
+        {
+          "role": "child",
+          "pssKiB": 32606,
+          "rssKiB": 18236
+        },
+        {
+          "role": "render",
+          "pssKiB": 200591,
+          "rssKiB": 211860
+        }
+      ],
+      "background": [
+        {
+          "role": "host",
+          "pssKiB": 275411,
+          "rssKiB": 259476
+        },
+        {
+          "role": "child",
+          "pssKiB": 32614,
+          "rssKiB": 18216
+        },
+        {
+          "role": "render",
+          "pssKiB": 252631,
+          "rssKiB": 199904
+        }
+      ],
+      "return": [
+        {
+          "role": "host",
+          "pssKiB": 315122,
+          "rssKiB": 278112
+        },
+        {
+          "role": "child",
+          "pssKiB": 32614,
+          "rssKiB": 18216
+        },
+        {
+          "role": "render",
+          "pssKiB": 175012,
+          "rssKiB": 186040
+        }
+      ],
+      "finished": [
+        {
+          "role": "host",
+          "pssKiB": 344086,
+          "rssKiB": 385964
+        },
+        {
+          "role": "child",
+          "pssKiB": 28860,
+          "rssKiB": 57620
+        },
+        {
+          "role": "render",
+          "pssKiB": 233297,
+          "rssKiB": 272996
+        }
+      ]
+    },
+    "stages": [
+      "ready",
+      "chat",
+      "background",
+      "foreground",
+      "once",
+      "recall",
+      "restart",
+      "restartRecall",
+      "pass"
+    ],
+    "optIn": false,
+    "fixtureCleanupOk": true,
+    "states": [
+      [
+        3,
+        "BACKGROUND"
+      ],
+      [
+        10,
+        "BACKGROUND"
+      ],
+      [
+        18,
+        "BACKGROUND"
+      ],
+      [
+        28,
+        "BACKGROUND"
+      ],
+      [
+        30,
+        "BACKGROUND"
+      ]
+    ],
+    "ranBeforeResume": true,
+    "resumeWithBridgeMs": 589,
+    "hostRetained": true,
+    "fileFixed": true,
+    "marked": true,
+    "toolCalls": [
+      "read",
+      "edit"
+    ],
+    "turnEnds": 1,
+    "runCount": 1,
+    "priorPreserved": true,
+    "newHost": true,
+    "journalRetained": true,
+    "ok": true
+  },
+  "directDaily": {
+    "ok": true,
+    "stage": "complete",
+    "backgroundSamplesSec": [
+      3.3,
+      10.3,
+      18.3,
+      28.1,
+      30.3
+    ],
+    "memory": {
+      "idle": [
+        {
+          "role": "host",
+          "rssKiB": 373228,
+          "pssKiB": 290455
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31316
+        },
+        {
+          "role": "render",
+          "rssKiB": 173404,
+          "pssKiB": 133094
+        }
+      ],
+      "chat": [
+        {
+          "role": "host",
+          "rssKiB": 376608,
+          "pssKiB": 293824
+        },
+        {
+          "role": "child",
+          "rssKiB": 55772,
+          "pssKiB": 31318
+        },
+        {
+          "role": "render",
+          "rssKiB": 224916,
+          "pssKiB": 184018
+        }
+      ],
+      "background": [
+        {
+          "role": "host",
+          "rssKiB": 256820,
+          "pssKiB": 273076
+        },
+        {
+          "role": "child",
+          "rssKiB": 40624,
+          "pssKiB": 31512
+        },
+        {
+          "role": "render",
+          "rssKiB": 194444,
+          "pssKiB": 212774
+        }
+      ],
+      "return": [
+        {
+          "role": "host",
+          "rssKiB": 292472,
+          "pssKiB": 322181
+        },
+        {
+          "role": "child",
+          "rssKiB": 40624,
+          "pssKiB": 31624
+        },
+        {
+          "role": "render",
+          "rssKiB": 203424,
+          "pssKiB": 188830
+        }
+      ]
+    },
+    "commit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+    "versionCode": 110,
+    "versionName": "0.5.5",
+    "selfBuild": true,
+    "optIn": false,
+    "fixtureCleanupOk": true,
+    "chat": true,
+    "ranBeforeResume": true,
+    "resumeWithBridgeMs": 557,
+    "hostRetained": true,
+    "toolCalls": [
+      "read",
+      "edit"
+    ],
+    "turnEnds": 1,
+    "resultText": "DAILY_DONE",
+    "diffVerified": true,
+    "recall": true,
+    "journalRetained": true,
+    "restartRecall": true
+  },
+  "diagnostics": [
+    "107: discarded two early samples. Concurrent device status launched the app from Home. Lab locking now precedes the launch. An unapproved Bash write was denied in workspace-write. The daily scenario uses read and edit within its isolated workspace.",
+    "107: exploratory 45s run included two extra glob calls before read/edit. Retained the exact read/edit assertion. The 30s control passed.",
+    "109: diagnostic run with temporary V8 configuration had an extra tool call before read and edit and failed the exact sequence. Its workspace was removed. The final prompt specifies the known filename, one read, one edit, no search.",
+    "Store G2: the first install of a signed package on the emulator had a signature mismatch. Used the matching unsigned Store package on that emulator, retained data. All phone tests used signed self."
+  ],
+  "passedGateIds": {
+    "G0-G1": [
+      "adaptation-verify",
+      "manifest-fresh",
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets"
+    ],
+    "G1": [
+      "patch-rehearsal",
+      "host-contracts"
+    ],
+    "G2": [
+      "startup-warm-budget",
+      "nightly-plugin-git-update",
+      "nightly-lsp-bundle",
+      "nightly-recovery"
+    ],
+    "G3": [
+      "device-lab-coding",
+      "device-lab-daily"
+    ]
+  },
+  "G3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 5,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T17:11:37+0800",
+      "build": {
+        "versionName": "0.5.5",
+        "versionCode": 110,
+        "selfBuild": true,
+        "updated": "2026-12-12T17:07:02+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 144,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 23,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T17:11:44+0800",
+      "build": {
+        "versionName": "0.5.5",
+        "versionCode": 110,
+        "selfBuild": true,
+        "updated": "2026-12-12T17:07:02+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "df4f56e4854276ce711591dc6ba0e2a49fcc077becaf89c19934c2c0af8fdb09"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 23,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T17:12:09+0800",
+      "build": {
+        "versionName": "0.5.5",
+        "versionCode": 110,
+        "selfBuild": true,
+        "updated": "2026-12-12T17:07:02+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "91a86fb5b5747969725da968ceff451ff8957e4a51a6aae629c3eb3cf1c72a0b"
+      }
+    },
+    "daily": {
+      "ok": true,
+      "stage": "complete",
+      "backgroundSamplesSec": [
+        3.3,
+        10.5,
+        18.3,
+        28.2,
+        30.3
+      ],
+      "memory": {
+        "idle": [
+          {
+            "role": "host",
+            "rssKiB": 379340,
+            "pssKiB": 297575
+          },
+          {
+            "role": "child",
+            "rssKiB": 57808,
+            "pssKiB": 33473
+          },
+          {
+            "role": "render",
+            "rssKiB": 250736,
+            "pssKiB": 211289
+          }
+        ],
+        "chat": [
+          {
+            "role": "host",
+            "rssKiB": 381220,
+            "pssKiB": 299463
+          },
+          {
+            "role": "child",
+            "rssKiB": 57808,
+            "pssKiB": 33481
+          },
+          {
+            "role": "render",
+            "rssKiB": 254572,
+            "pssKiB": 214161
+          }
+        ],
+        "background": [
+          {
+            "role": "host",
+            "rssKiB": 261812,
+            "pssKiB": 277106
+          },
+          {
+            "role": "child",
+            "rssKiB": 40472,
+            "pssKiB": 31436
+          },
+          {
+            "role": "render",
+            "rssKiB": 190484,
+            "pssKiB": 219875
+          }
+        ],
+        "return": [
+          {
+            "role": "host",
+            "rssKiB": 298476,
+            "pssKiB": 332258
+          },
+          {
+            "role": "child",
+            "rssKiB": 40472,
+            "pssKiB": 31494
+          },
+          {
+            "role": "render",
+            "rssKiB": 202036,
+            "pssKiB": 187739
+          }
+        ]
+      },
+      "commit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+      "versionCode": 110,
+      "versionName": "0.5.5",
+      "selfBuild": true,
+      "optIn": false,
+      "fixtureCleanupOk": true,
+      "chat": true,
+      "ranBeforeResume": true,
+      "resumeWithBridgeMs": 549,
+      "hostRetained": true,
+      "toolCalls": [
+        "read",
+        "edit"
+      ],
+      "turnEnds": 1,
+      "resultText": "DAILY_DONE",
+      "diffVerified": true,
+      "recall": true,
+      "journalRetained": true,
+      "restartRecall": true
+    },
+    "coding": {
+      "ok": true,
+      "stage": "complete",
+      "toolCalls": {
+        "edit": [
+          "read",
+          "edit"
+        ],
+        "default": [
+          "bash"
+        ],
+        "reject": [
+          "bash"
+        ],
+        "approve": [
+          "bash"
+        ],
+        "after": [
+          "bash"
+        ],
+        "undo": [
+          "read",
+          "edit"
+        ]
+      },
+      "tokens": {
+        "inputTokens": 3500,
+        "outputTokens": 1465
+      },
+      "durationMs": {
+        "edit": 4196,
+        "default": 2665,
+        "reject": 3806,
+        "approve": 9533,
+        "after": 2472,
+        "undo": 4153
+      },
+      "commit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+      "checkedAt": "2026-12-12T17:12:33+0800",
+      "versionCode": 110,
+      "versionName": "0.5.5",
+      "selfBuild": true,
+      "model": "deepseek-flash",
+      "fixtureCleanupOk": true,
+      "reconnected": true,
+      "rssKiB": {
+        "edit": 383684,
+        "default": 378912,
+        "reject": 378968,
+        "approve": 377388,
+        "after": 378288,
+        "undo": 378420
+      },
+      "diffVerified": true,
+      "defaultVerified": true,
+      "rejectVerified": true,
+      "exits": {},
+      "approveVerified": true,
+      "afterVerified": true,
+      "reverseEditVerified": true,
+      "elapsedSec": 33.62
+    }
+  },
+  "extended": {
+    "screenOffTest": false,
+    "ok": true,
+    "seconds": 300,
+    "samples": [
+      {
+        "elapsedSec": 5.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 393268
+      },
+      {
+        "elapsedSec": 30.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 240560
+      },
+      {
+        "elapsedSec": 60.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 240560
+      },
+      {
+        "elapsedSec": 120.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 240560
+      },
+      {
+        "elapsedSec": 180.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 240560
+      },
+      {
+        "elapsedSec": 240.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 240560
+      },
+      {
+        "elapsedSec": 300.2,
+        "page": "BACKGROUND",
+        "originalPid": true,
+        "rssKiB": 240560
+      }
+    ],
+    "stages": [
+      "normal",
+      "background",
+      "returned",
+      "recall",
+      "pass"
+    ],
+    "versionCode": 110,
+    "optIn": false,
+    "fixtureCleanupOk": true,
+    "lockedAtReturn": false,
+    "sameHost": true,
+    "firstEnds": 1,
+    "firstSingle": true,
+    "recall": true,
+    "history": true,
+    "method": "Send a cloud prompt in a temporary session and go Home during the turn. Remove client port forwarding and keep the device awake. Check the system mission and main process RSS until 300s. Reconnect and check a single answer, history and recall. Does not measure the answer timestamp or imply five minutes of continuous execution."
+  },
+  "storeEmulator": {
+    "plugin-git-update": {
+      "retainedUpgrade": true,
+      "configRestored": true
+    },
+    "lsp-bundle": {
+      "defaultMigrationDidNotReenable": true,
+      "officialProviderActive": true
+    },
+    "recovery": {
+      "ok": true,
+      "pluginInstalledDisabled": true,
+      "actualPluginCrash": true,
+      "pluginNotLoadedAgain": true,
+      "sameSessionInSafeMode": true,
+      "normalSnapshotPreservedInSafeMode": true,
+      "rollbackRestoredManifest": true,
+      "sameSessionAfterRollback": true,
+      "normalProfileRestored": true
+    },
+    "startup-warm": {
+      "ready": true
+    }
+  },
+  "finalState": {
+    "mode": "normal",
+    "pending": false,
+    "workspaceDirs": 86,
+    "routableProviders": [
+      "deepseek-account"
+    ],
+    "backgroundPreference": false,
+    "testPortsReleased": true
+  }
+}
