@@ -1,0 +1,128 @@
+{
+  "baseline": "483916a686212106bd8945aa0c7f520ea8247a60",
+  "source": "84c545a5147b54ddfed86b4d0b1eb4448a9da47f",
+  "modelCalls": 0,
+  "tokenizer": {
+    "name": "o200k_base",
+    "tiktoken": "0.14.0",
+    "unit": "estimated tokens per UTF-8 file, no prompt framing"
+  },
+  "files": {
+    "docs/architecture/framework.md": [
+      2128,
+      2159
+    ],
+    "apps/harmonyos/AGENTS.md": [
+      633,
+      406
+    ],
+    "docs/AGENTS.md": [
+      837,
+      267
+    ],
+    "packages/dsh-host/AGENTS.md": [
+      584,
+      298
+    ],
+    "docs/architecture/README.md": [
+      523,
+      436
+    ],
+    "gates/AGENTS.md": [
+      432,
+      261
+    ],
+    "patches/AGENTS.md": [
+      301,
+      224
+    ],
+    "tests/smoke/AGENTS.md": [
+      447,
+      247
+    ],
+    "runtime/harmonyos/native/AGENTS.md": [
+      533,
+      301
+    ],
+    "docs/architecture/release-runbook.md": [
+      848,
+      848
+    ],
+    "docs/architecture/feature-roadmap.md": [
+      2674,
+      2455
+    ],
+    "gates/README.md": [
+      357,
+      698
+    ],
+    "runtime/harmonyos/packaging/AGENTS.md": [
+      502,
+      317
+    ],
+    "runtime/harmonyos/compat/AGENTS.md": [
+      396,
+      254
+    ],
+    "AGENTS.md": [
+      1304,
+      663
+    ]
+  },
+  "replay": {
+    "before": {
+      "index_reaches_both_rules": false,
+      "verify_arguments_parse": false,
+      "accept_valid_selection": true,
+      "reject_unknown_id_among_valid": false,
+      "reject_missing_module_heading": true,
+      "reject_body_as_heading": false,
+      "reject_misdirected_index": false,
+      "reject_dead_link": false,
+      "reject_missing_ledger_flag": false
+    },
+    "after": {
+      "index_reaches_both_rules": true,
+      "verify_arguments_parse": true,
+      "accept_valid_selection": true,
+      "reject_unknown_id_among_valid": true,
+      "reject_missing_module_heading": true,
+      "reject_body_as_heading": true,
+      "reject_misdirected_index": true,
+      "reject_dead_link": true,
+      "reject_missing_ledger_flag": true
+    }
+  },
+  "hostValidation": {
+    "unit": "seconds",
+    "recordLedgerInTimedSample": false,
+    "before": [
+      3.403,
+      3.24,
+      3.409
+    ],
+    "after": [
+      1.857,
+      1.773,
+      1.694
+    ]
+  },
+  "G0_G1_passed_both": [
+    "adaptation-verify",
+    "manifest-fresh",
+    "host-syntax",
+    "upstream-anchors",
+    "compat-inventory",
+    "compat-contracts",
+    "guidance-docs",
+    "remote-hosts-contract",
+    "workflow-check",
+    "anchor-coverage",
+    "host-regressions",
+    "patch-targets"
+  ],
+  "additionalG1_passed_source": [
+    "patch-rehearsal",
+    "host-contracts"
+  ]
+}
