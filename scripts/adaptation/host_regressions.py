@@ -15,6 +15,7 @@ rediscover on hardware:
 5. Embedded Host startup uses jitless, and children keep their intended
    descriptors while avoiding an unsupported bulk-close syscall.
 6. Archive extraction publishes a reusable identity only for a completed layer.
+7. A G3 model selection must not invent an unsupported reasoning effort.
 """
 import json
 from pathlib import Path
@@ -74,6 +75,19 @@ def exec_requires_clean_bash_completion():
     return True
 
 
+def probe_preserves_model_defaults():
+    select = runpy.run_path(str(PROBE))["select_default_model"]
+    model = {"provider": "fixture", "model": "test"}
+    for effort in ({}, {"reasoningEffort": "off"}, {"reasoningEffort": "high"}):
+        calls = []
+        device = SimpleNamespace(rpc=lambda method, args: calls.append((method, args)))
+        select(device, "fixture-session", {**model, **effort})
+        expected = {"sessionId": "fixture-session", **model, **effort}
+        if calls != [("session/selectModel", {"request": expected})]:
+            return False
+    return True
+
+
 def main():
     host = HOST.read_text()
     probe = PROBE.read_text()
@@ -111,6 +125,8 @@ def main():
         failures.append("probe success no longer uses its own *_DONE marker")
     if not exec_requires_clean_bash_completion():
         failures.append("exec probe accepts a failed or incomplete Bash result")
+    if not probe_preserves_model_defaults():
+        failures.append("G3 probe overrides the default model's reasoning effort")
     if 'probe.get("ok") is True' not in device_lab:
         failures.append("device_lab no longer requires the probe's ok:true")
     if not verify_rejects_unhealthy_host():

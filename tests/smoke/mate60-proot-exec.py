@@ -493,6 +493,16 @@ def record_probe_result(evidence, command, calls, results):
                       and all(exits.get(key) == value for key, value in expected_exits.items()))
 
 
+def select_default_model(device, session, default):
+    if not default.get("provider") or not default.get("model"):
+        return
+    request = {"sessionId": session, "provider": default["provider"], "model": default["model"]}
+    # Even "off" is invalid for models without reasoning controls.
+    if default.get("reasoningEffort") is not None:
+        request["reasoningEffort"] = default["reasoningEffort"]
+    device.rpc("session/selectModel", {"request": request})
+
+
 def run(device, port, output, probe=None, loader_file=None, payload_file=None, elf_args="", elf_argv0=None):
     name = "proot-exec-" + uuid.uuid4().hex[:8]
     directory = "alpine/workspace-native/" + name
@@ -554,10 +564,7 @@ def run(device, port, output, probe=None, loader_file=None, payload_file=None, e
         catalog = device.rpc("session/modelCatalog", {})
         default = catalog.get("default") or {}
         evidence["model"] = {"default": default}
-        if default.get("provider") and default.get("model"):
-            device.rpc("session/selectModel", {"request": {
-                "sessionId": session, "provider": default["provider"], "model": default["model"],
-                "reasoningEffort": default.get("reasoningEffort") or "off"}})
+        select_default_model(device, session, default)
         device.rpc("commands/execute", {"agentId": session, "line": "/permission danger-full-access",
                                        "submittedAttachments": []})
         modes = [row["data"]["mode"] for row in events(device, session) if row["type"] == "sandbox/mode"]
