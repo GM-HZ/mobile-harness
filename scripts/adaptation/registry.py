@@ -127,6 +127,13 @@ def main():
     for name in sorted(device):
         command = f"python3 {name} --target <usb-serial> --output <output>"
         requires = ["USB device", "screen unlocked"]
+        if Path(name).stem == "mate60-coding":
+            g3.append({"id": "device-lab-coding",
+                       "command": "python3 scripts/adaptation/device_lab.py run --suite coding",
+                       "covers": "default file edit and diff, background reconnect, rejected and one-shot Bash",
+                       "requires": requires + ["DeepSeek Flash cloud account", "pinned ws", "six model turns"],
+                       "optional": True, "timeout": 1300})
+            continue
         if Path(name).stem == "mate60-proot-exec":
             requires.append("installed HAP self-build metadata")
         g3.append({"id": Path(name).stem, "command": command,

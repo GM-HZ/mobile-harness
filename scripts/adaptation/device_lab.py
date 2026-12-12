@@ -2,6 +2,7 @@
 """G3 device lab protocol: detect a connected phone, serialize lab access and
 run a device suite with evidence.
 
+    python3 scripts/adaptation/device_lab.py run --suite coding    # real cloud account, six model turns
     python3 scripts/adaptation/device_lab.py status
     python3 scripts/adaptation/device_lab.py run --suite verify
     python3 scripts/adaptation/device_lab.py run --suite exec      # needs a model turn
@@ -24,6 +25,7 @@ LOCK = ROOT / ".build/device-lab.lock"
 BUNDLE = "org.sayact.nodepoc"
 SUITES = {
     "verify": ["tests/smoke/mate60-verify.py"],
+    "coding": ["tests/smoke/mate60-coding.py"],
     "exec": ["tests/smoke/mate60-proot-exec.py", "--probe", "exec"],
     "overlay": ["tests/smoke/mate60-proot-exec.py", "--probe", "native-overlay"],
 }
@@ -78,12 +80,8 @@ def status(serial):
 
 def run_suite(serial, suite):
     command = ["python3", str(ROOT / SUITES[suite][0]), "--target", serial]
-    if suite == "verify":
-        output = EVIDENCE / "verify.json"
-        command += ["--output", str(output)]
-    else:
-        output = EVIDENCE / (suite + ".json")
-        command += ["--output", str(output)] + SUITES[suite][1:]
+    output = EVIDENCE / (suite + ".json")
+    command += ["--output", str(output)] + SUITES[suite][1:]
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     output.unlink(missing_ok=True)
     started = time.monotonic()
@@ -102,7 +100,7 @@ def run_suite(serial, suite):
     return {"suite": suite, "exit": result.returncode, "passed": passed, "probeOk": probe.get("ok"),
             "durationSeconds": elapsed, "outputTail": (result.stdout + result.stderr)[-1500:],
             "evidence": str(output.relative_to(ROOT)) if output.is_file() else None,
-            "requiresModel": suite in ("exec", "overlay")}
+            "requiresModel": suite in ("exec", "overlay", "coding")}
 
 
 def main():
@@ -149,6 +147,8 @@ def main():
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
+    if args.suite == "coding":
+        device.pop("serial", None)
     evidence = {"device": device, "run": run, "ok": run["passed"]}
     output = EVIDENCE / (time.strftime("%Y%m%dT%H%M%S") + "-" + args.suite + ".json")
     output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n")

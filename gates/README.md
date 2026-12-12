@@ -29,3 +29,18 @@ python3 scripts/adaptation/device_lab.py --target "${MH_DEVICE:?}" run --suite v
 - `gates/run.py` 把含未填占位符的命令、工具退出码 2 记为 SKIP。用 `--fail-on-skip` 让所选项的跳过导致失败。直接运行设备脚本时另看锁占用和锁屏状态。
 - 默认结果在 `docs/evidence/gates/<层或层组合>/<commit>.json`，含退出码、用时和输出尾部。相同提交与层组合重跑会覆盖文件，分批验证用不同的 `--evidence-dir`。CI 单独上传产物。
 - `--record` 追加 `docs/evidence/rsi/ledger.jsonl`。核对记录与证据的提交和结果。周报按层聚合，单项以 JSON 为准。发布记录在 `docs/evidence/release/`。
+
+## G3 默认权限编程回归
+
+在已解锁的 USB 手机上使用已有的 DeepSeek Flash 云端账号。需要装配缓存中的 `ws`，
+每轮会发起六次模型对话。请在手机空闲时单独运行。
+
+```sh
+python3 gates/run.py --tier G3 --only device-lab-coding --record --fail-on-skip
+```
+
+探针在专属工作区修复分页函数，短暂切到桌面并断开本次 HDC 转发，返回后核对会话、
+文件内容和客户端 Diff。默认执行、明确拒绝、单次允许、再次默认执行四次尝试中，
+仅允许已核实参数及项目内容的 Node 测试执行一次。最后用文件编辑工具还原代码并检查反向 Diff。
+它通过审批协议回应请求，不模拟点击，也不切换会话权限。结束时归档会话，删除本轮工作区和临时目录。
+与原有 `exec`、`overlay` 分开记分。证据见 `docs/evidence/device-lab/coding.json`。

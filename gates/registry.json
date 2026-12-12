@@ -722,6 +722,20 @@
           "timeout": 900
         },
         {
+          "id": "device-lab-coding",
+          "command": "python3 scripts/adaptation/device_lab.py run --suite coding",
+          "covers": "default file edit and diff, background reconnect, rejected and one-shot Bash",
+          "requires": [
+            "USB device",
+            "screen unlocked",
+            "DeepSeek Flash cloud account",
+            "pinned ws",
+            "six model turns"
+          ],
+          "optional": true,
+          "timeout": 1300
+        },
+        {
           "id": "mate60-proot-exec",
           "command": "python3 tests/smoke/mate60-proot-exec.py --target <usb-serial> --output <output>",
           "covers": "real-device acceptance",

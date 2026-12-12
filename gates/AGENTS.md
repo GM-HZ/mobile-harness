@@ -6,3 +6,4 @@
 - 命令须可重复执行。用 `requires` 记录环境前提，工具缺环境返回 2。新增门禁在本机单跑并通过注册入口留证，用 `python3 scripts/adaptation/gate_report.py` 确认周报包含该层的条目数与首过、重试通过、失败统计。
 - 只对已识别的偶发失败重试，最多 2 次，单独记录 flake。回归用例与隔离期限见 [RSI](../docs/architecture/rsi-loop.md)。验收未运行或跳过的项目不得计作通过。
 - 选设备、留证和发行范围见[门禁手册](README.md)。发布须由 `release_gate.py` 核对当前提交与发行范围。
+- `device-lab-coding` 为显式选择的真机门禁，会使用手机当前的云端账号。运行范围与清理见[门禁手册](README.md)。

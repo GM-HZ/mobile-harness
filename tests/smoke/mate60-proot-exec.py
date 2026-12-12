@@ -416,7 +416,7 @@ class ProbeTurnError(AssertionError):
         super().__init__(f"Probe turn failed: {self.details}")
 
 
-def prompt(device, session_id, instruction, timeout=240):
+def prompt(device, session_id, instruction, timeout=240, on_poll=None):
     text = "ACCEPTANCE" + uuid.uuid4().hex.upper() + ": " + instruction
     before = max((row["seq"] for row in events(device, session_id)), default=0)
     device.rpc("session/prompt", {"request": {
@@ -427,6 +427,8 @@ def prompt(device, session_id, instruction, timeout=240):
     rows = []
     while time.monotonic() < deadline:
         rows = [row for row in events(device, session_id) if row["seq"] > before]
+        if on_poll:
+            on_poll(rows)
         ends = [row for row in rows if row["type"] == "turn/end"]
         if ends:
             calls = [row["data"] for row in rows

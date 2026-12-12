@@ -106,6 +106,23 @@ def probe_reports_failed_turn():
     return False
 
 
+def coding_approval_contract():
+    coding = runpy.run_path(str(ROOT / "tests/smoke/mate60-coding.py"))
+    matches = coding["matching_request"]
+    frame = {"event": "approval/request", "agentId": "ours",
+             "request": {"toolName": "bash", "callId": "one"}}
+    call = {"name": "bash", "callId": "one", "arguments": json.dumps(coding["REQUEST"])}
+    rows = [{"type": "tool/call", "data": call}]
+    if not matches(frame, "ours", rows) or matches(frame, "other", rows) or matches(frame, "ours", rows * 2):
+        return False
+    for changes in ({"callId": "other"}, {"name": "edit"},
+                    {"arguments": json.dumps({**coding["REQUEST"], "workdir": ".."})},
+                    {"arguments": json.dumps({**coding["REQUEST"], "command": "node another.cjs"})}):
+        if matches(frame, "ours", [{"type": "tool/call", "data": {**call, **changes}}]):
+            return False
+    return True
+
+
 def signed_command_copy_contract():
     tool = runpy.run_path(str(ROOT / "runtime/harmonyos/tools/mh-exec.py"))
     dispatch = tool.get("exec_packaged_copy")
@@ -169,6 +186,8 @@ def main():
         failures.append("G3 probe overrides the default model's reasoning effort")
     if not probe_reports_failed_turn():
         failures.append("G3 probe masks a terminal model failure or discloses private diagnostics")
+    if not coding_approval_contract():
+        failures.append("coding probe approval must match a single exact test call in its own session")
     if not signed_command_copy_contract():
         failures.append("self command copy did not select only an identical packaged original with unchanged argv")
     if 'probe.get("ok") is True' not in device_lab:
