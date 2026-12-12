@@ -46,3 +46,61 @@ page.clearPageDeadline();
 assert.equal(deadlines.size, 0);
 page.pageFailed(fresh);
 assert.ok(page.webFailed);
+
+// Run the actual page readiness expression. No page data may cross the bridge.
+const check = source.match(/^  private checkPageReady\b[^{]*\{([\s\S]*?)^  }$/m);
+assert.ok(check);
+const timers = [];
+const messages = [];
+let reveals = 0;
+let extractions = 0;
+Object.assign(context, {
+  setTimeout(fn, ms) { timers.push({ fn, ms }); },
+  hilog: { info(...args) { messages.push(args); } },
+  dshEngine: { extractOptional() { extractions++; } },
+});
+Object.assign(page, {
+  webFailed: false, pageDeadline: 42, detachEngine() {},
+  finishSplash() { reveals++; },
+  getUIContext() { return { getHostContext() { return {}; } }; },
+  checkPageReady: vm.runInContext('(function(view) {' + check[1]
+    .replace('(value: string)', '(value)').replace(' as common.UIAbilityContext', '') + '})', context),
+});
+const document = { readyState: 'complete', body: { innerText: 'private' }, title: 'private' };
+const location = { origin: 'https://example.invalid' };
+fresh.runJavaScript = async code => String(vm.runInNewContext(code, { document, location }));
+const tick = () => new Promise(resolve => setImmediate(resolve));
+async function next(ms) {
+  const timer = timers.shift();
+  assert.equal(timer.ms, ms);
+  timer.fn();
+  await tick();
+}
+async function verifyReadiness() {
+  page.checkPageReady(fresh);
+  await tick();
+  location.origin = origin;
+  document.readyState = 'loading';
+  await next(100);
+  document.readyState = 'complete';
+  document.body.innerText = '  ';
+  await next(100);
+  assert.equal(reveals, 0);
+  document.body.innerText = 'private';
+  await next(100);
+  assert.equal(reveals, 1);
+  assert.equal(page.pageDeadline, -1);
+  assert.equal(messages.length, 1);
+  assert.ok(!JSON.stringify(messages).includes('private'));
+  page.checkPageReady(fresh);
+  await next(8000);
+  assert.equal(extractions, 1);
+  page.pageDeadline = 43;
+  page.checkPageReady(fresh);
+  page.pageFailed(fresh);
+  await tick();
+  assert.equal(reveals, 1);
+  assert.ok(page.webFailed);
+  assert.equal(timers.length, 0);
+}
+verifyReadiness().catch(error => { console.error(error); process.exitCode = 1; });

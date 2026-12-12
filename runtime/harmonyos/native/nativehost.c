@@ -47,8 +47,13 @@ static int RunHost(void) {
         return -2;
     }
     // HarmonyOS can deny V8's executable page permissions even in signed self builds.
-    char *argv[] = {"node", "--jitless", "--expose-internals", entry, safe_mode ? "safe" : "normal", NULL};
-    int code = start(5, argv);
+    char *argv[] = {"node", "--jitless", "--expose-internals",
+#ifndef MOBILE_HARNESS_APPGALLERY
+        // Bound young-generation copying space, leaving the old-space limit adaptive.
+        "--max-semi-space-size=4",
+#endif
+        entry, safe_mode ? "safe" : "normal", NULL};
+    int code = start((int)(sizeof(argv) / sizeof(argv[0])) - 1, argv);
     CloseWorkflow();
     return code == 0 ? -3 : -4;
 }

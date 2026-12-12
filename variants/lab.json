@@ -8,6 +8,8 @@
   },
   "hap": {
     "present": [
+      "resources/rawfile/ptc-runtime-v1.zip",
+      "resources/rawfile/ptc-runtime-id.txt",
       "resources/rawfile/mh-exec.py",
       "resources/rawfile/jq-upgrade.json",
       "libs/arm64-v8a/libguest_mh_exec_shim.so",

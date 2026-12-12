@@ -13,3 +13,5 @@ python3 scripts/adaptation/variant_check.py --variant self  --hap <self-unsigned
 ```
 
 The same assertions run in G4 after each variant build.
+
+Store、self 和 lab 共用 `ptc-runtime-v1.zip`。G4 会核对 SHA-256、归档完整性、四个成员和旧散件是否已移除。AppGallery 沿用原生包的独立清单。

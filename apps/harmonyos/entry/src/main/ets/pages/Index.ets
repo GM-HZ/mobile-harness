@@ -185,6 +185,33 @@ struct Index {
     this.webFailed = false;
   }
 
+  private checkPageReady(view: webview.WebviewController): void {
+    const deadline = this.pageDeadline;
+    if (deadline === -1 || this.controller !== view || !this.detachEngine || this.webFailed) return;
+    // PageEnd can precede the first UI render. Only return a bit across the bridge.
+    view.runJavaScript(
+      `Number(location.origin === "${LOCAL_ORIGIN}" && document.readyState !== "loading" &&
+        !!document.body?.innerText.trim())`
+    ).then((value: string) => {
+      if (this.controller !== view || this.pageDeadline !== deadline || !this.detachEngine) return;
+      if (value !== '1') {
+        setTimeout(() => {
+          if (this.pageDeadline === deadline) this.checkPageReady(view);
+        }, 100);
+        return;
+      }
+      this.clearPageDeadline();
+      hilog.info(0xD005, 'DSHClient', 'ArkWeb loaded');
+      this.finishSplash();
+      const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      setTimeout(() => {
+        if (this.controller === view && this.detachEngine && !this.webFailed) dshEngine.extractOptional(host);
+      }, 8000);
+    }).catch(() => {
+      if (this.pageDeadline === deadline) this.pageFailed(view);
+    });
+  }
+
   private finishSplash(): void {
     if (!this.splashVisible) return;
     this.progressPhase = '就绪';
@@ -733,25 +760,7 @@ struct Index {
         }
         return !url.startsWith(LOCAL_ORIGIN + '/') && url !== 'about:blank';
       })
-      .onPageEnd(() => {
-        setTimeout(() => {
-          if (this.controller !== view || !this.detachEngine || this.webFailed) return;
-          view.runJavaScript(
-            'JSON.stringify({ title: document.title, ready: document.readyState, atLoopback: location.hostname === "127.0.0.1", body: document.body?.innerText.length || 0 })'
-          ).then((value: string) => {
-            if (this.controller !== view || !this.detachEngine || this.webFailed) return;
-            this.clearPageDeadline();
-            hilog.info(0xD005, 'DSHClient', 'ArkWeb loaded %{public}s', value);
-            this.finishSplash();
-            const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
-            // Optional feature payloads are large; keep the first seconds
-            // after reveal free of extraction I/O so the client is responsive.
-            setTimeout(() => {
-              if (this.controller === view && this.detachEngine && !this.webFailed) dshEngine.extractOptional(host);
-            }, 8000);
-          }).catch(() => { this.pageFailed(view); });
-        }, 1500);
-      })
+      .onPageEnd(() => { this.checkPageReady(view); })
       .onErrorReceive((event) => {
         if (event?.request.isMainFrame() && event.error.getErrorCode() !== -3 &&
             ![RECOVERY_URL, GITHUB_URL, PRIVACY_URL, NOTICES_URL].includes(event.request.getRequestUrl())) {

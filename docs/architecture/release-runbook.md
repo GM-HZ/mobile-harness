@@ -83,3 +83,9 @@ recovery page ("运行时恢复") in safe mode and preserves the snapshot.
 Select **回滚插件配置并正常重开** to restore the profile and restart in normal mode.
 If the snapshot is unavailable, use safe mode to remove the plugin manually.
 The recovery UI test requires an unlocked screen.
+
+## 0.5.2 性能复验
+
+普通包保留双 Node。主 Host 使用 4 MiB 的 V8 新生代半空间，老生代继续由 V8 管理。DSH 分块和可选层使用 DEFLATE 9，PTC 运行时使用独立的解包标记。压缩变化会触发一次重新解包。检查升级后工作区、四个 PTC 文件及其标记，再单独评估已解包的进程重启。
+
+同一台 Mate 60 上比较同签名 self 的 HAP 字节数。无活跃会话时停止应用并重启，按新主进程区分日志，取五次从 `ability foreground` 到 `ArkWeb loaded` 的中位数，同时报告回环就绪耗时和启动后第 20 秒的主进程 RSS。0.5.2 用回环页首次检测到正文替代固定等待，两个版本的页面日志不代表同一帧。连续编码任务另外记录每轮 RSS、退出码、清理结果与闲置 60 秒后的 RSS。

@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from urllib.parse import quote
 
 import harmonyos_appgallery as appgallery
@@ -102,8 +102,6 @@ def stage_ptc_worker():
     assets = portable_assets()
     (RAW / "dsh-harmony-ptc-enabled").write_text("1")
     worker = RAW / "dsh-harmony-ptc-worker.mjs"
-    for name in PORTABLE_ASSETS:
-        copy(assets / name, RAW / name)
     copy(ROOT / "vendor/repos/node/deps/amaro/LICENSE.md", RAW / "LICENSE.amaro.txt")
     path = "dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js"
     bundled = layer_member(path)
@@ -116,6 +114,17 @@ def stage_ptc_worker():
     worker.write_text(bundled.decode("utf8").replace(entry, overlay, 1))
     node = Path(os.environ.get("DEVECO_HOME", "/Applications/DevEco-Studio.app/Contents")) / "tools/node/bin/node"
     subprocess.run([str(node), "--check", str(worker)], check=True)
+
+    # Keep the portable compiler out of rawfile reads on each warm launch.
+    # Pin timestamps and member order so an unchanged payload reuses its marker.
+    archive = RAW / "ptc-runtime-v1.zip"
+    members = [assets / name for name in PORTABLE_ASSETS] + [RAW / "dsh-harmony-ptc.cjs", worker]
+    with ZipFile(archive, "w") as layer:
+        for member in members:
+            layer.writestr(ZipInfo(member.name), member.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+    (RAW / "ptc-runtime-id.txt").write_text(sha256(archive))
+    for member in members:
+        (RAW / member.name).unlink(missing_ok=True)
 
 
 def stage_signing_profile():

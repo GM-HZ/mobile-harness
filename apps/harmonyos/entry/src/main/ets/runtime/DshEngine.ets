@@ -167,13 +167,6 @@ class DshEngine {
       for (const name of ['dsh-harmony-office.cjs', 'dsh-harmony-office-launch.cjs', 'dsh-harmony-office-entry.mjs', 'dsh-harmony-office-worker.mjs']) {
         this.copyGuest(context, name, root + '/' + name);
       }
-      const ptc = context.resourceManager.getRawFileContentSync('dsh-harmony-ptc-enabled');
-      this.copyGuest(context, 'dsh-harmony-ptc-enabled', root + '/dsh-harmony-ptc-enabled');
-      if (ptc[0] === 49) {
-        for (const name of ['amaro.cjs', 'instantiate.cjs', 'dsh-harmony-ptc.cjs', 'dsh-harmony-ptc-worker.mjs']) {
-          this.copyGuest(context, name, root + '/' + name);
-        }
-      }
     }
     const recovery = new BootRecovery(context.filesDir);
     recovery.write(mode, true);
@@ -182,15 +175,6 @@ class DshEngine {
     if (poc.usesHostProcess()) {
       hilog.info(0xD005, 'DSHClient', 'system child-process support native=%{public}s ark=%{public}s',
         String(childProcessManager.isNativeChildProcessSupported()), String(childProcessManager.isArkChildProcessSupported()));
-    }
-    const dshRelease = root + '/.dsh-0.2.2-rc.5';
-    let optionalId = '';
-    try {
-      for (const byte of context.resourceManager.getRawFileContentSync('dsh-optional-runtime-id.txt')) {
-        optionalId += String.fromCharCode(byte);
-      }
-    } catch (error) {
-      optionalId = '';
     }
     this.publish('正在启动本机 Harness…', undefined, { phase: '启动服务', percent: 72 });
     const nativeStarted = Date.now();
@@ -443,6 +427,11 @@ class DshEngine {
       }
       this.prepareSelfBuildTools(context, root, mode !== 'safe');
       if (mode === 'safe' || !fileIo.accessSync(context.filesDir + '/legacy-proot.enabled')) {
+        const ptc = context.resourceManager.getRawFileContentSync('dsh-harmony-ptc-enabled');
+        this.copyGuest(context, 'dsh-harmony-ptc-enabled', root + '/dsh-harmony-ptc-enabled');
+        if (ptc[0] === 49) {
+          await this.unpack(context, 'ptc-runtime-v1.zip', root, this.layerIdentity(context, 'ptc-runtime-id.txt'));
+        }
         await this.prepareResolver(root);
         this.runNative(context, root, started, mode);
         nativeStarted = true;

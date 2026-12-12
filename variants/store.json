@@ -8,6 +8,8 @@
   },
   "hap": {
     "present": [
+      "resources/rawfile/ptc-runtime-v1.zip",
+      "resources/rawfile/ptc-runtime-id.txt",
       "resources/rawfile/dsh-self-build.json",
       "resources/rawfile/LICENSE.dsh.txt",
       "resources/rawfile/LICENSE.node.txt"

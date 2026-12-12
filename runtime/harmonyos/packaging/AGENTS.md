@@ -7,3 +7,4 @@
 - `HARMONY_SELF_BUILD`、`HARMONY_GUEST_LIB_GROUPS`、签名配置和体积预算受 `variants/*.json` 约束。新增开关先定义变体与断言。新增库同步 NOTICE/LICENSE，普通版和 AppGallery 共用锁定的 DSH、dshm 和 Node.js 许可证。
 - `docs/guest-tools-lock.json` 的 `installAs` 生成校验清单，CLI 和动态依赖随同组 HAP 签名。更新附加层要验证覆盖安装重新解包。
 - 打包行为变化须验证 unsigned Store 与 self 构建，跑 `store_build_check.py`、`variant_check.py`。涉及 AppGallery 时另验原生包。发行范围见[发布手册](../../../docs/architecture/release-runbook.md)。
+- 普通包将 Amaro 和 PTC 入口同装进带 SHA-256 身份的独立层。构建目录复用时清掉散件，首次安装和升级验证四个文件均可用。

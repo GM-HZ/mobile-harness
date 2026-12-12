@@ -174,7 +174,7 @@ def stage_dsh(root, raw, baseline):
                         target = optional_output
                     else:
                         target = outputs[chunk_index(name)]
-                    target.writestr(ZipInfo(name), payload, compress_type=ZIP_DEFLATED, compresslevel=3)
+                    target.writestr(ZipInfo(name), payload, compress_type=ZIP_DEFLATED, compresslevel=9)
 
                 write("dsh/package.json", (json.dumps(application, indent=2) + '\n').encode())
                 for file in bundle_files:

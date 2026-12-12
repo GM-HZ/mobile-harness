@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """G4: assert a built HAP matches a variant definition (variants/*.json)."""
 import argparse
-import glob
+import hashlib
+import io
 import json
 import sys
 import zipfile
@@ -16,6 +17,22 @@ def load(name):
     if not path.is_file():
         path = VARIANTS / (name + ".json")
     return json.loads(path.read_text())
+
+
+def check_ptc(archive):
+    prefix = "resources/rawfile/"
+    members = {"amaro.cjs", "instantiate.cjs", "dsh-harmony-ptc.cjs", "dsh-harmony-ptc-worker.mjs"}
+    if any(prefix + name in archive.namelist() for name in members):
+        return "duplicate loose PTC runtime asset"
+    try:
+        payload = archive.read(prefix + "ptc-runtime-v1.zip")
+        if hashlib.sha256(payload).hexdigest().encode() != archive.read(prefix + "ptc-runtime-id.txt"):
+            return "PTC layer identity mismatch"
+        with zipfile.ZipFile(io.BytesIO(payload)) as layer:
+            if sorted(layer.namelist()) != sorted(members) or layer.testzip():
+                return "unexpected or corrupt PTC layer contents"
+    except (KeyError, zipfile.BadZipFile):
+        return "missing or unreadable PTC layer"
 
 
 def main():
@@ -52,6 +69,10 @@ def main():
             hits = [name for name in names if token in name]
             if hits:
                 failures.append(f"forbidden asset {token}: {hits[:3]}")
+        if "resources/rawfile/ptc-runtime-v1.zip" in variant["hap"].get("present", []):
+            problem = check_ptc(archive)
+            if problem:
+                failures.append(problem)
         maximum = variant["hap"].get("maxBytes")
         if maximum and hap.stat().st_size > maximum:
             failures.append(f"HAP too large: {hap.stat().st_size} > {maximum}")

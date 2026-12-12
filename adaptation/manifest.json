@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "7784f8c98e9c062be1d0725e839ea6e130c2025f",
+  "generatedFrom": "ea63594e8e981820fc01adb41824534278f75cd2",
   "layers": [
     "host",
     "web",
@@ -527,8 +527,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/AGENTS.md",
       "role": "native runtime / adapter",
-      "sha256": "506a9f5ad9c2b15993e6d59acbdf096790e205630ac68b5093ac433f68d21db2",
-      "bytes": 1000,
+      "sha256": "03d332ac21e8a27d27366b94e1a0042069aa965a57328915ab8f73a4b28c5305",
+      "bytes": 1173,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -681,8 +681,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/nativehost.c",
       "role": "native runtime / adapter",
-      "sha256": "5a77fc8cfaadf66ea36ed9ce0b3a5a52f626cfbfc215e15da99849d9845fb244",
-      "bytes": 5157,
+      "sha256": "7bfc16d760cffa0835e61116e213869aab8f126cc2ae129a43989154c69c8396",
+      "bytes": 5368,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -793,8 +793,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "7b042f6003bcf9b73176a07ddc35d2cfbc405d1c495c6721dd7d6c69eb094709",
-      "bytes": 1134,
+      "sha256": "b5192ceb7480be417e53f6f0af129a5b1df5a85c34f06f9d56cfadb8d863def6",
+      "bytes": 1299,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1011,8 +1011,8 @@
       "kind": "file",
       "source": "variants/README.md",
       "role": "store/self/lab build variant definitions",
-      "sha256": "a82fb73a39e7d1bdbceb09f8df3113b345a243a9bb7bec961933a185015ad2fc",
-      "bytes": 609,
+      "sha256": "cba95fba1c03b314807cf064fbe3f070670925fa165b60c50b14960b324f4ca6",
+      "bytes": 789,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1039,8 +1039,8 @@
       "kind": "file",
       "source": "variants/lab.json",
       "role": "store/self/lab build variant definitions",
-      "sha256": "675757996efa8e0ec7a3db3e17ee910bac8d34db388854bc9f1a99125855bdd2",
-      "bytes": 783,
+      "sha256": "4b0c43187b1d040a7463cff282a55204e64534496d834d33bd8216539e917f90",
+      "bytes": 875,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1053,8 +1053,8 @@
       "kind": "file",
       "source": "variants/self.json",
       "role": "store/self/lab build variant definitions",
-      "sha256": "81aa4861806b7b6a1c98905d3228b522965db5d098126dd6c58114e105bc7655",
-      "bytes": 850,
+      "sha256": "9eb172b32ba63a64ce622f3a2b81a91d9b726543458ad0113a1684ed93364e1d",
+      "bytes": 942,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1067,8 +1067,8 @@
       "kind": "file",
       "source": "variants/store.json",
       "role": "store/self/lab build variant definitions",
-      "sha256": "f2db877238452d3fb7473560b47e5f6dc17f3ddcf53a50834a5661446463a814",
-      "bytes": 777,
+      "sha256": "63539ca2f5721fcad3c79a607f556178d0f28847be793f8a8ebd1bb8ccc8e0b4",
+      "bytes": 869,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1254,7 +1254,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "3da818509974f6f3cc2ff00f133b59738d6d2ef366cafeffe26cdb9d56bfab14",
+      "sha256": "2c674a08c4801f3bd025a3fb054a2e62f81e0a6d1633aa9adc20b75eae500115",
       "files": 32,
       "fragility": "medium",
       "upstreamTouchpoints": [],
