@@ -1,14 +1,14 @@
 # Gate scoreboard
 
-Generated 2026-12-12 21:38 from 200 ledger runs (of 293 recorded).
+Generated 2026-12-12 22:48 from 200 ledger runs (of 309 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 55 | 54 | 0 | 1 | 3baed93f0565 PASS 2026-12-12T21:38:41+0800 |
-| G1 | 15 | 79 | 78 | 0 | 1 | 3baed93f0565 PASS 2026-12-12T21:38:41+0800 |
-| G2 | 81 | 38 | 32 | 1 | 5 | 3baed93f0565 PASS 2026-12-12T21:37:05+0800 |
-| G3 | 7 | 59 | 48 | 2 | 9 | 3baed93f0565 PASS 2026-12-12T21:37:00+0800 |
-| G4 | 8 | 24 | 24 | 0 | 0 | 02cc59c28ed3 PASS 2026-12-12T21:00:02+0800 |
+| G0 | 3 | 51 | 50 | 0 | 1 | f9cd99ab3e08 PASS 2026-12-12T22:33:53+0800 |
+| G1 | 16 | 77 | 76 | 0 | 1 | f9cd99ab3e08 PASS 2026-12-12T22:34:13+0800 |
+| G2 | 83 | 37 | 31 | 1 | 5 | f9cd99ab3e08 PASS 2026-12-12T22:36:44+0800 |
+| G3 | 7 | 65 | 56 | 2 | 7 | f9cd99ab3e08 PASS 2026-12-12T22:40:56+0800 |
+| G4 | 8 | 21 | 21 | 0 | 0 | f9cd99ab3e08 PASS 2026-12-12T22:34:58+0800 |
 
 ## Recent failures
 
@@ -26,7 +26,7 @@ Generated 2026-12-12 21:38 from 200 ledger runs (of 293 recorded).
 ## Gate registry snapshot
 
 - G0 (static/consistency): 3 entries
-- G1 (host contracts): 15 entries
-- G2 (emulator capability): 81 entries
+- G1 (host contracts): 16 entries
+- G2 (emulator capability): 83 entries
 - G3 (real-device lab): 7 entries
 - G4 (build/release): 8 entries
