@@ -90,6 +90,27 @@
       "marker": "await bridge.run(workerData, document",
       "reason": "Keep Kit input validation and font resolution in the jitless Office process. Run WASM only in an isolated ArkWeb worker.",
       "onDemandOffice": true
+    },
+    {
+      "file": "history-zip-reuse.patch",
+      "package": "@deepseek-ai/dsh-deepseek-chat-import",
+      "path": "lib/index.js",
+      "marker": "function mobileImportId(",
+      "reason": "Reuse attached sessions for the same export in one workspace without replacing follow-ups."
+    },
+    {
+      "file": "history-zip-client.patch",
+      "package": "@deepseek-ai/dsh-deepseek-chat-import",
+      "path": "lib/client.js",
+      "marker": "function MobileHistoryEntry(",
+      "reason": "Offer owner ZIP import on the blank home and select the registered default workspace by identity."
+    },
+    {
+      "file": "history-zip-entry.patch",
+      "package": "@deepseek-ai/dsh-client-ui-brand-official",
+      "path": "lib/client.js",
+      "marker": "function MobileHistorySetup(",
+      "reason": "Offer explicit activation of the bundled importer on the owner home without changing profiles on startup."
     }
   ]
 }

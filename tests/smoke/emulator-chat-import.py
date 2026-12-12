@@ -195,7 +195,7 @@ def validate_import(emulator, sessions, marker, png, evidence):
     return text_events
 
 
-def verify(emulator, path, workspace, evidence, sessions):
+def verify(emulator, path, workspace, evidence, sessions, *, offline=False):
     marker = 'IMPORT_' + uuid.uuid4().hex.upper()
     png = SOURCE_PNG.read_bytes()
     archive = archive_bytes(marker, png)
@@ -230,11 +230,27 @@ def verify(emulator, path, workspace, evidence, sessions):
     first = validate_import(emulator, sessions, marker, png, evidence)
     print('Verified restored history, pinned titles and original PNG bytes', flush=True)
 
+    assert value['reused'] == 0
+    emulator.stop()
+    emulator.start()
+    evidence['reopenMs'] = emulator.ready('normal')
+    status, repeated = upload(emulator, workspace, archive)
+    assert status == 200 and repeated[-1]['outcome']['ok']
+    again = repeated[-1]['outcome']['value']
+    assert again['reused'] == len(sessions) and again['sessionIds'] == sessions
+    assert len(again['skipped']) == 1
+    assert support['events'](emulator, sessions[0]) == first
+    evidence['reusedAfterRestart'] = again['reused']
+    print('Verified repeat ZIP reuse and unchanged events after restart', flush=True)
+
     evidence['disabledReadyMs'] = switch(emulator, False)
     evidence['disabledCatalog'] = bundle(emulator, False)
     assert upload(emulator, workspace, archive)[0] == 404
     evidence['uploadRouteRemoved'] = True
     assert support['events'](emulator, sessions[0]) == first
+    if offline:
+        evidence['modelInvoked'] = False
+        return
     with support['model_key'](emulator):
         emulator.rpc('session/selectModel', {'request': {'sessionId': sessions[0], **MODEL}})
         calls, _, events = agent['prompt'](emulator, sessions[0],
@@ -246,7 +262,7 @@ def verify(emulator, path, workspace, evidence, sessions):
     evidence['testCredentialRemoved'] = True
 
 
-def run(emulator, output):
+def run(emulator, output, *, offline=False):
     name = 'mh-chat-import-' + uuid.uuid4().hex[:10]
     path = support['WORKSPACE'] + '/' + name
     folder = 'alpine/workspace-native/' + name
@@ -265,7 +281,7 @@ def run(emulator, output):
         registration = emulator.rpc('workspace/create', {'request': {'path': path}})
         workspace = registration['workspace']['workspaceId']
         assert registration['created'], registration
-        verify(emulator, path, workspace, evidence, sessions)
+        verify(emulator, path, workspace, evidence, sessions, offline=offline)
         assert agent['read_bytes'](emulator, PROFILE+'/pnpm-lock.yaml') == originals[PROFILE+'/pnpm-lock.yaml']
     finally:
         try:
@@ -295,13 +311,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--offline', action='store_true', help='Verify ZIP persistence only, without a model or credentials')
     options = parser.parse_args()
-    if not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
+    if not options.offline and not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
         parser.error('MH_TEST_DEEPSEEK_API_KEY is required')
     emulator = support['Emulator'](options.target, 19643)
     forward = ('tcp:19643', 'tcp:19592')
     emulator.hdc('fport', *forward)
     try:
-        run(emulator, options.output)
+        run(emulator, options.output, offline=options.offline)
     finally:
         emulator.hdc('fport', 'rm', *forward)

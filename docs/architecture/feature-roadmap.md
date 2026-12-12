@@ -20,6 +20,7 @@
 | Forge（真实账号/GitHub） | ✅ | 真实私有 PR 验收；launcher 走 packaged spawn |
 | LiveShare（relay/浏览器） | 🔶 | 本地/中继 fixture 通过；真机与公网 Relay 未验 |
 | LSP（代码智能） | 🔶 | 默认关闭。PluginManager 启用，self 首次启用下载锁定的 JS 语言服务，Store / lab 在可选层离线提供。见 [交付合同](seams/host-startup-lsp.md) |
+| DeepSeek 官网历史 | 🔶 | [v3 ZIP 导入](seams/history-zip.md)优先默认工作区，精确重导复用会话。授权 API 自动同步待接入。 |
 | 语音输入（SenseVoice） | 🔶 | 设备路径适配中；`emulator-voice-input` |
 | Office 预览/转换 | 🔶 | self 按需获取转换资源，Store/lab 随包。Mate 60 self 按需版已通过 ArkWeb 的 DOCX → PDF 真机验证，其他格式和随包版仍需分别验收。见[交付合同](seams/host-startup-lsp.md#office)、`device-lab-office` 和 `emulator-office*` |
 | 包管理（pnpm/插件） | 🔶 | pnpm 桥 + fetch shim；`emulator-plugin-*` |

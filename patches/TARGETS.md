@@ -18,6 +18,9 @@ build can use it.
 | `installation-scope.patch` | `@deepseek-ai/dsh-app-boot` · `lib/index.js` | `mh-installation.json` | reuse immutable package resolution and per-pass real paths, retain profile and missing-layer scan | missing dependencies during first launch | G1 patch-rehearsal, G2 recovery |
 | `self-lsp-enable.patch` | `@deepseek-ai/dsh-plugin-manager` · `lib/index.js` | `await prepare(this.abort.signal);` | self only, prepare language servers before bundle selection | enabled provider with no server | G1 patch-rehearsal, G3 LSP |
 | `self-ts-worker.patch` | `typescript-language-server` · `lib/cli.mjs` | `return new IpcChildServerProcess(worker);` | self tsserver over Worker messages | TS queries return no results after fork failure | G1 patch-rehearsal, G3 LSP |
+| `history-zip-reuse.patch` | `@deepseek-ai/dsh-deepseek-chat-import` · `lib/index.js` | `function mobileImportId(` | Reuse attached sessions for the same export in one workspace without replacing follow-ups. | History import unavailable or incorrect target | G1 patch-rehearsal · G2 emulator-chat-import-ui / emulator-chat-import |
+| `history-zip-client.patch` | `@deepseek-ai/dsh-deepseek-chat-import` · `lib/client.js` | `function MobileHistoryEntry(` | Offer owner ZIP import on the blank home and select the registered default workspace by identity. | History import unavailable or incorrect target | G1 patch-rehearsal · G2 emulator-chat-import-ui / emulator-chat-import |
+| `history-zip-entry.patch` | `@deepseek-ai/dsh-client-ui-brand-official` · `lib/client.js` | `function MobileHistorySetup(` | Offer explicit activation of the bundled importer on the owner home without changing profiles on startup. | History import unavailable or incorrect target | G1 patch-rehearsal · G2 emulator-chat-import-ui / emulator-chat-import |
 
 Each row corresponds to a section in `docs/architecture/seams/` or a compat
 decision; if upstream changes the anchor, `scripts/adaptation/bump.py` and the

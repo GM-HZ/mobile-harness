@@ -1,0 +1,32 @@
+--- a/@deepseek-ai/dsh-deepseek-chat-import/lib/index.js
++++ b/@deepseek-ai/dsh-deepseek-chat-import/lib/index.js
+@@ -974,0 +975,6 @@
++// An exact replay has the same source archive, workspace and conversation.
++// Keep no export copies or account identifiers. Never rewrite a matched session.
++function mobileImportId(digest, workspaceId, conversationId) {
++	const hex = createHash("sha256").update(JSON.stringify(["mh-zip-v1", digest, workspaceId, conversationId])).digest("hex");
++	return SessionId(hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-8" + hex.slice(13, 16) + "-a" + hex.slice(17, 20) + "-" + hex.slice(20, 32));
++}
+@@ -1000,0 +1007,3 @@
++	const digest = createHash("sha256").update(request.archive).digest("hex");
++	const existing = new Set(workspace.sessionIds);
++	let reused = 0;
+@@ -1016 +1025 @@
+-		let id;
++		const id = mobileImportId(digest, workspace.id, conversationId);
+@@ -1018,2 +1027,7 @@
+-			id = await writeSession(deps, conversion, workspace.path, signal);
+-			await attachSession(workspace, id);
++			if (existing.has(id)) {
++				reused++;
++			} else {
++				await writeSession(deps, conversion, workspace.path, signal, id);
++				await attachSession(workspace, id);
++				existing.add(id);
++			}
+@@ -1097,0 +1112 @@
++		reused,
+@@ -1355,2 +1370 @@
+-async function writeSession(deps, conversion, cwd, signal) {
+-	const id = SessionId(deps.createId());
++async function writeSession(deps, conversion, cwd, signal, id) {
