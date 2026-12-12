@@ -17,3 +17,4 @@
 - `installation-meta` 在普通版解包目录上跑。G2 `entry-performance` 在专用回环模拟器完成解包后单独跑，读清单时并发读取自动化任务，保留首次安装和稳态的区别。
 - 移动文件合同需同时核对装配类和工具回传字节，见[专项验收](README.md#移动文件)。
 - `mobile-images` 在专用回环模拟器的普通包运行，与 AppGallery 共用图片验收，但分别记录变体结果。
+- G1 host-regressions 验证 daily 的正文提取，含额外文字、仅推理块或调用工具均不能通过精确复述。

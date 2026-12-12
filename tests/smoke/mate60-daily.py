@@ -49,6 +49,17 @@ def attach(device):
     require("Forwardport result:OK" in device.hdc("fport", *PORT), "forward-failed")
 
 
+def reply_text(rows):
+    # A reasoning block also has a text field, but is not the visible reply.
+    return "\n".join(item["text"] for row in rows if row["type"] == "assistant/message"
+                     for item in row["data"]["message"]["content"] if item.get("type") == "text").strip()
+
+
+def check_recall(calls, rows, marker):
+    answer = reply_text(rows)
+    require(not calls and answer == marker, "recall")
+
+
 def exercise(device, folder, sid, evidence):
     initial = host(device)
     marker = "MH" + uuid.uuid4().hex[:10].upper()
@@ -56,9 +67,7 @@ def exercise(device, folder, sid, evidence):
     def chat(stage, instruction):
         evidence["stage"] = stage
         calls, _, rows = probe["prompt"](device, sid, instruction, timeout=140)
-        answer = "\n".join(i.get("text", "") for row in rows if row["type"] == "assistant/message"
-                           for i in row["data"]["message"]["content"]).strip()
-        require(not calls and answer == marker, "recall")
+        check_recall(calls, rows, marker)
         evidence[stage] = True
 
     chat("chat", f"Remember the exact code {marker}. Reply only with that code. Do not call any tools.")
@@ -105,8 +114,7 @@ def exercise(device, folder, sid, evidence):
     require(evidence.get("hostRetained") and evidence["turnEnds"] == 1 and evidence["toolCalls"] == ["read", "edit"]
             and [r["toolCallId"] for r in results] == [c["callId"] for c in calls]
             and all(r["isError"] is False for r in results), "edit-once")
-    require(any("DAILY_DONE" in item.get("text", "") for r in rows if r["type"] == "assistant/message"
-                for item in r["data"]["message"]["content"]), "missing-completion")
+    require("DAILY_DONE" in reply_text(rows), "missing-completion")
     evidence["resultText"] = "DAILY_DONE"
     require(probe["events"](device, sid)[:len(prior)] == prior, "lost-history")
     coding["check_project"](device, folder, coding["FIXED"], 0)

@@ -163,11 +163,33 @@ def signed_command_copy_contract():
             return execute.call_count == 1 and execute.call_args.args[:2] == (str(original), args)
 
 
+def daily_checks_visible_text():
+    daily = runpy.run_path(str(PROBE.with_name("mate60-daily.py")))
+    marker = "MH0123456789"
+
+    def accepted(*parts, calls=()):
+        rows = [{"type": "assistant/message", "data": {"message": {"content": list(parts)}}}]
+        try:
+            daily["check_recall"](calls, rows, marker)
+        except daily["coding"]["CodingFailure"]:
+            return False
+        return True
+
+    exact = {"type": "text", "text": marker}
+    note = {"type": "reasoning", "text": "fixture"}
+    return (accepted(note, exact) and not accepted({**exact, "type": "reasoning"})
+            and not accepted(note, {**exact, "text": marker + "!"})
+            and not accepted(exact, {"type": "text", "text": "extra"})
+            and not accepted(exact, calls=[{}]))
+
+
 def main():
     host = HOST.read_text()
     probe = PROBE.read_text()
     device_lab = DEVICE_LAB.read_text()
     failures = []
+    if not daily_checks_visible_text():
+        failures.append("daily recall must compare only visible text exactly and reject tool calls")
     if "program === 'bash' || program === '/bin/bash'" not in host:
         failures.append("host spawn no longer routes /bin/bash through the packaged path")
     if "program !== 'bash' && program !== '/bin/bash'" not in host:
