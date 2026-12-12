@@ -1,0 +1,68 @@
+{
+  "commit": "0cd06fe394479a00c11a071ed714715137d11055",
+  "file": "docs/work/2026-12-12-056-mobile-flow.html",
+  "sha256": "2006cdee543c45fa139ae2b6bbc6db2a9deebe2e31d0df3c05057afe9417bc8e",
+  "scope": "Offline simulated flow only, Playwright CLI against loopback. This does not test the installed app, IME, gestures, remote generation or OS lifecycle.",
+  "method": "DOM snapshots after actions, clientWidth vs scrollWidth and visible button heights in CSS px. Samples during entry and approval at 360, both wrap states at 320, reset at 1200.",
+  "layout": [
+    {
+      "width": 360,
+      "documentWidth": 360,
+      "buttonsAtLeast44pxTall": true
+    },
+    {
+      "width": 360,
+      "documentWidth": 360,
+      "buttonsAtLeast44pxTall": true
+    },
+    {
+      "width": 320,
+      "documentWidth": 320,
+      "buttonsAtLeast44pxTall": true
+    },
+    {
+      "width": 320,
+      "documentWidth": 320,
+      "buttonsAtLeast44pxTall": true
+    },
+    {
+      "width": 1200,
+      "documentWidth": 1200,
+      "buttonsAtLeast44pxTall": true
+    }
+  ],
+  "events": [
+    "click 模拟空白会话",
+    "verified 新会话",
+    "click 切到桌面",
+    "click 返回 DSH MH",
+    "verified 再测试末页",
+    "click 发送",
+    "click 切到桌面",
+    "click 收到审批请求",
+    "click 返回 DSH MH",
+    "verified 等待审批",
+    "click 允许一次",
+    "verified 测试命令执行 1 次",
+    "click src/pages.cjs +1 −1 ›",
+    "click 关闭自动换行",
+    "click 开启自动换行",
+    "click 返回会话",
+    "verified 分页测试通过",
+    "click 03 核对权限",
+    "click 拒绝",
+    "verified 已拒绝，测试未执行",
+    "verified 测试命令执行 0 次",
+    "click 03 核对权限",
+    "click 页面失效",
+    "click 重连超时",
+    "verified 未重发任务",
+    "click 请求已失效",
+    "click 重新连接会话",
+    "verified 请求已失效，测试未执行",
+    "verified 本例提交 1 次 · 测试命令执行 0 次",
+    "click 重置演示",
+    "verified 本例提交 0 次"
+  ],
+  "ok": true
+}
