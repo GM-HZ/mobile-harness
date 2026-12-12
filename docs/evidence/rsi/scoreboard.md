@@ -1,14 +1,14 @@
 # Gate scoreboard
 
-Generated 2026-12-12 21:22 from 200 ledger runs (of 285 recorded).
+Generated 2026-12-12 21:38 from 200 ledger runs (of 293 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 59 | 56 | 0 | 3 | a7c98ad2dfce PASS 2026-12-12T21:22:42+0800 |
-| G1 | 15 | 82 | 79 | 0 | 3 | a7c98ad2dfce PASS 2026-12-12T21:22:42+0800 |
-| G2 | 81 | 37 | 31 | 1 | 5 | 02cc59c28ed3 PASS 2026-12-12T21:05:39+0800 |
-| G3 | 7 | 55 | 44 | 2 | 9 | 1465e5d7e4b8 PASS 2026-12-12T21:18:14+0800 |
-| G4 | 8 | 26 | 26 | 0 | 0 | 02cc59c28ed3 PASS 2026-12-12T21:00:02+0800 |
+| G0 | 3 | 55 | 54 | 0 | 1 | 3baed93f0565 PASS 2026-12-12T21:38:41+0800 |
+| G1 | 15 | 79 | 78 | 0 | 1 | 3baed93f0565 PASS 2026-12-12T21:38:41+0800 |
+| G2 | 81 | 38 | 32 | 1 | 5 | 3baed93f0565 PASS 2026-12-12T21:37:05+0800 |
+| G3 | 7 | 59 | 48 | 2 | 9 | 3baed93f0565 PASS 2026-12-12T21:37:00+0800 |
+| G4 | 8 | 24 | 24 | 0 | 0 | 02cc59c28ed3 PASS 2026-12-12T21:00:02+0800 |
 
 ## Recent failures
 
