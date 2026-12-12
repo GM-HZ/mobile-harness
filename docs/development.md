@@ -85,6 +85,8 @@ GitHub Actions 夜间任务使用仓库变量 `MH_EMULATOR` 和 `MH_SECOND_EMULA
 
 ## MCP 模拟器回归
 
+用 `extensions-session` 在专用回环模拟器验证 Skill、Node、已安装包的 npx、Python 3、Streamable HTTP 和重启后的会话调用。插件提供的服务由 `extensions-market` 验证，页面用 `extensions-discover`。三项均无需云端凭据。详见[门禁手册](../gates/README.md)和[配置示例](architecture/seams/extensions.md)。
+
 普通 HAP 启动后可在隔离的 Phone 模拟器运行 MCP 冒烟测试。测试脚本在退出时清理临时配置。提供 `MH_TEST_DEEPSEEK_API_KEY` 后，脚本会暂存测试凭据，验证模型调用工具并清理凭据。没有配置该变量时，仅验证协议连接、工具列表和探针关闭。
 
 ```sh

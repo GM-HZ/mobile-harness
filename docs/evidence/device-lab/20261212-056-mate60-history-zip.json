@@ -1,0 +1,55 @@
+{
+  "subject": "DeepSeek history import after account onboarding",
+  "device": "HUAWEI Mate 60 (BRA-AL00), USB",
+  "bundle": "org.sayact.nodepoc",
+  "variant": "self",
+  "versionName": "0.5.5",
+  "versionCode": 110,
+  "installedAt": "2026-12-12T19:35:26+08:00",
+  "sourceCommit": "1c73762beede2aa1f00bb6b98ec8f9a9ad537f01",
+  "signedHapSHA256": "383a3d6945525ea7aa3d9ea78f4fbb60af3240e0331aca06b4321e8cd7f27602",
+  "localInference": false,
+  "installation": {
+    "method": "in-place update",
+    "originalSessions": 267,
+    "originalWorkspaceDirectories": 86,
+    "unchangedBeforeInteraction": {
+      "sameSessionIDs": true,
+      "sameWorkspaces": true,
+      "matchingFiles": {
+        "onboarding": true,
+        "client": true,
+        "importer": true
+      }
+    },
+    "runtimeRoot": "alpine/.dsh-0.2.2-rc.5/dsh"
+  },
+  "observations": {
+    "account": "Existing DeepSeek account credential retained. Preview was already acknowledged. No sign-out or model request.",
+    "restoredSession": "Previous nonblank conversation resumed without an inline history prompt.",
+    "newChat": "The full-screen history step appeared on entering a new blank conversation. Its dialog bounds matched the Web viewport.",
+    "openedImport": "Importer enabled, historyImportSeen true. The import dialog and file picker were observed. No private file selected by the test.",
+    "defaultWorkspace": {
+      "result": "not auto-selected",
+      "profile": "existing records without a registered default",
+      "observation": "workspace/initializeDefault returned no workspace. No localized default in the importer.",
+      "source": "vendor/repos/dsh/packages/workspace/workspace/src/index.ts#L274-L285",
+      "condition": "An existing non-empty registry without defaultWorkspaceId cannot use the upstream first-use initializer."
+    },
+    "sidebarAbsentBeforeActivation": true,
+    "afterOpeningImport": {
+      "historyImportSeen": true,
+      "cleanChatObserved": true,
+      "sessionCount": 268,
+      "blankCountChange": 1,
+      "nonBlankCountUnchanged": true
+    }
+  },
+  "limitations": [
+    "The signed-out account step and explicit Skip path were tested on the emulator only. No real credentials or onboarding flags were reset.",
+    "No user ZIP was imported by this check. Duplicate handling and session continuation were not exercised with private data.",
+    "DSH left the foreground before the General settings and cold restart checks completed. No successful G3 verify claimed."
+  ],
+  "emulatorEvidence": "../ux/20261212-056-history-zip.json",
+  "result": "partial"
+}

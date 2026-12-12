@@ -1,0 +1,294 @@
+{
+  "version": "0.5.6",
+  "versionCode": 111,
+  "sourceCommit": "e76662995af8c215fd7a5dd98738c6561d4ae973",
+  "hapSha256": {
+    "self": "7e7acd7c9d8bba6dcc0d7697b6c390b583c6ffbcab82f445507a8fa2e177fb9e",
+    "store": "fc669a77311d7562591378b9b5de3bab61d6caccd3468050d52a9f88ed0e55e0"
+  },
+  "target": "Dedicated loopback ARM64 HarmonyOS Phone emulator",
+  "method": "Real DSH sessions with a deterministic Chat Completions peer, local registry and MCP servers. No live account or third-party plugin installation. Public search tested separately.",
+  "self": {
+    "gates": {
+      "commit": "e76662995af8c215fd7a5dd98738c6561d4ae973",
+      "at": "2026-12-12T20:12:10+0800",
+      "passedSeconds": {
+        "history-zip-offline": 28.7,
+        "extensions-session": 34.5,
+        "extensions-discover": 31.9
+      }
+    },
+    "session": {
+      "ok": true,
+      "model": "loopback",
+      "skill": [
+        "bundled",
+        "project priority",
+        "workspace isolation",
+        "hot edit",
+        "fallback",
+        "restart"
+      ],
+      "missingLaunchersDiagnosed": true,
+      "closedProbes": 4,
+      "enabled": [
+        "node",
+        "python3",
+        "local npx",
+        "streamable-http"
+      ],
+      "restarted": [
+        "node",
+        "python3",
+        "local npx",
+        "streamable-http"
+      ],
+      "retiringToolCounts": [
+        2,
+        0
+      ],
+      "disabled": true,
+      "mcpRestored": true
+    },
+    "market": {
+      "marketInitiallyOff": true,
+      "cancelledDuringDownload": true,
+      "incompatibleRejected": true,
+      "versions": [
+        "1.0.0",
+        "1.1.0",
+        "rollback to 1.1.0",
+        "withdrawn"
+      ],
+      "first": "1.0.0",
+      "upgraded": "1.1.0",
+      "afterFailedActivation": "1.1.0",
+      "restarts": [
+        {
+          "1.1.0": {
+            "reason": "module-comparison",
+            "readyMs": 2753
+          }
+        },
+        {
+          "1.1.0": {
+            "reason": "module-comparison",
+            "readyMs": 2452
+          }
+        }
+      ],
+      "dependencyLoaded": true,
+      "lifecycleScriptsSuppressed": true,
+      "removed": true,
+      "profileRestored": true,
+      "testCredentialRemoved": true
+    },
+    "directDisabledToolCounts": [
+      1,
+      0
+    ],
+    "discover": {
+      "discoverTab": {
+        "type": "tab",
+        "text": "发现",
+        "description": "",
+        "bounds": "[426,555][786,645]"
+      },
+      "listedEntry": {
+        "type": "button",
+        "text": "查看 Harmony market fixture",
+        "description": "",
+        "bounds": "[248,1038][713,1098]"
+      },
+      "installConfirmation": {
+        "type": "dialog",
+        "text": "安装「Harmony market fixture」？",
+        "description": "",
+        "bounds": "[72,542][1248,1723]"
+      },
+      "displayedRegistry": {
+        "type": "code",
+        "text": "http://127.0.0.1:19742/",
+        "description": "",
+        "bounds": "[756,1215][1170,1269]"
+      },
+      "cancelledBeforeDownloadOrInstall": true,
+      "credentialUsed": false,
+      "restoredReadyMs": 2207
+    },
+    "history": {
+      "anonymousUploadDenied": true,
+      "wrongTypeDenied": true,
+      "reopenMs": 2092,
+      "reusedAfterRestart": 2,
+      "uploadRouteRemoved": true,
+      "modelInvoked": false,
+      "fixtureWorkspaceRemoved": true
+    }
+  },
+  "store": {
+    "gates": {
+      "commit": "e76662995af8c215fd7a5dd98738c6561d4ae973",
+      "at": "2026-12-12T20:18:00+0800",
+      "passedSeconds": {
+        "extensions-market": 231.6,
+        "nightly-plugin-git-update": 62.6,
+        "nightly-lsp-bundle": 15.6,
+        "nightly-recovery": 30.3
+      }
+    },
+    "market": {
+      "marketInitiallyOff": true,
+      "cancelledDuringDownload": true,
+      "incompatibleRejected": true,
+      "versions": [
+        "1.0.0",
+        "1.1.0",
+        "rollback to 1.1.0",
+        "withdrawn"
+      ],
+      "first": "1.0.0",
+      "upgraded": "1.1.0",
+      "afterFailedActivation": "1.1.0",
+      "restarts": [
+        {
+          "1.1.0": {
+            "reason": "module-comparison",
+            "readyMs": 2493
+          }
+        },
+        {
+          "1.1.0": {
+            "reason": "module-comparison",
+            "readyMs": 2835
+          }
+        }
+      ],
+      "dependencyLoaded": true,
+      "lifecycleScriptsSuppressed": true,
+      "removed": true,
+      "profileRestored": true,
+      "testCredentialRemoved": true
+    },
+    "runtimeChecks": {
+      "plugin-git-update": {
+        "retainedUpgrade": true,
+        "configRestored": true
+      },
+      "lsp-bundle": {
+        "defaultMigrationDidNotReenable": true,
+        "officialProviderActive": true
+      },
+      "recovery": {
+        "ok": true,
+        "pluginInstalledDisabled": true,
+        "actualPluginCrash": true,
+        "pluginNotLoadedAgain": true,
+        "sameSessionInSafeMode": true,
+        "normalSnapshotPreservedInSafeMode": true,
+        "rollbackRestoredManifest": true,
+        "sameSessionAfterRollback": true,
+        "normalProfileRestored": true
+      }
+    },
+    "userSkills": {
+      "userDshSkill": true,
+      "userAgentsFallback": true
+    },
+    "publicCatalog": {
+      "source": "https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json",
+      "fetchMs": 19560,
+      "restartReadyMs": 2482,
+      "title": {
+        "en": "Awesome DSH Plugin",
+        "zh": "Awesome DSH Plugin 插件精选"
+      },
+      "total": 8154,
+      "firstPage": [
+        "dsh-plan-note",
+        "@yolk_vat-y/dsh-project-memory",
+        "dsh-status-rotator"
+      ],
+      "secondPage": [
+        "dsh-timekeeper",
+        "dsh-telemetry-redactor",
+        "dsh-verification-receipt"
+      ],
+      "searchName": "dsh-plan-note",
+      "searchMatches": 21,
+      "persistedAfterRestart": true,
+      "sourceRemoved": true,
+      "connects": [
+        {
+          "authority": "cdn.jsdelivr.net:443",
+          "connectStatus": 200
+        },
+        {
+          "authority": "cdn.jsdelivr.net:443",
+          "connectStatus": 200
+        }
+      ],
+      "configRestored": true
+    },
+    "queryCounts": {
+      "场景市场": 0,
+      "场景": 78,
+      "scenario": 15,
+      "skill market": 26,
+      "mcp": 397
+    }
+  },
+  "baseline": {
+    "version": "0.5.5 build 110 with ZIP candidate",
+    "publicCatalog": {
+      "source": "https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json",
+      "fetchMs": 21914,
+      "restartReadyMs": 2871,
+      "title": {
+        "en": "Awesome DSH Plugin",
+        "zh": "Awesome DSH Plugin 插件精选"
+      },
+      "total": 8154,
+      "firstPage": [
+        "dsh-plan-note",
+        "@yolk_vat-y/dsh-project-memory",
+        "dsh-status-rotator"
+      ],
+      "secondPage": [
+        "dsh-timekeeper",
+        "dsh-telemetry-redactor",
+        "dsh-verification-receipt"
+      ],
+      "searchName": "dsh-plan-note",
+      "searchMatches": 21,
+      "persistedAfterRestart": true,
+      "sourceRemoved": true,
+      "connects": [
+        {
+          "authority": "cdn.jsdelivr.net:443",
+          "connectStatus": 200
+        },
+        {
+          "authority": "cdn.jsdelivr.net:443",
+          "connectStatus": 200
+        }
+      ],
+      "configRestored": true
+    },
+    "queryCounts": {
+      "场景市场": 0,
+      "场景": 78,
+      "scenario": 15,
+      "skill market": 26,
+      "mcp": 397
+    },
+    "npx": "No executable, probe returned SdkError: Connection closed",
+    "uvx": "No executable, same error"
+  },
+  "initialFindings": [
+    "First market run missed the in-flight download. Private pnpm metadata from the interrupted run caused a 404 on the next attempt. Verified test ownership and removed only that fixture state. Probe now restores internal metadata and still requires cancellation during a live download.",
+    "A newly activated MCP service had not yet advertised tools when Host became ready on upgrade. Wait for a fresh tools/list before making the next call.",
+    "Shell transfer stripped quotation marks in the local test package. Transferred exact bytes and checked the contents before probing.",
+    "Settings returns before serialized MCP disposal finishes. An immediate tool list retained one name on self. Following request observed zero. This check does not execute a retiring service."
+  ]
+}

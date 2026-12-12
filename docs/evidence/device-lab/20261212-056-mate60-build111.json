@@ -1,0 +1,240 @@
+{
+  "sourceCommit": "e76662995af8c215fd7a5dd98738c6561d4ae973",
+  "device": "Mate 60 (BRA-AL00), USB",
+  "install": {
+    "signedHapSHA256": "462bcd11dfc8f4553e5864fec14e1539596dcc3bb246451f403d2d43191c955e",
+    "updated": "2026-12-12T20:05:17+0800",
+    "variant": "self",
+    "version": "0.5.6",
+    "build": 111,
+    "previousSessions": 268,
+    "allPreserved": true,
+    "unchangedWorkspaceDirectories": 87,
+    "onboardingUnchanged": true,
+    "matchedOverlays": [
+      "dsh-native-web.cjs",
+      "dsh-harmony-package.cjs"
+    ],
+    "boot": {
+      "mode": "normal",
+      "pending": false
+    },
+    "defaultCloud": "deepseek-flash"
+  },
+  "scope": "The device ran the signed candidate while the branch still pointed at the history-only parent. The two changed Host files in the signed HAP match the committed source byte for byte. No extension fixtures or account reset on USB.",
+  "gates": [
+    {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 5,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T20:05:31+0800",
+      "build": {
+        "versionName": "0.5.6",
+        "versionCode": 111,
+        "selfBuild": true,
+        "updated": "2026-12-12T20:05:14+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 123,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 23,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T20:05:40+0800",
+      "build": {
+        "versionName": "0.5.6",
+        "versionCode": 111,
+        "selfBuild": true,
+        "updated": "2026-12-12T20:05:14+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "2dde2d184f655468da0ca812084ad902cc873917b9669ed0db4483a973dee8d4"
+      }
+    },
+    {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 24,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T20:06:07+0800",
+      "build": {
+        "versionName": "0.5.6",
+        "versionCode": 111,
+        "selfBuild": true,
+        "updated": "2026-12-12T20:05:14+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "271dfc745d127b239875d144217c221fedb001e316ffe9998f58eacd2dd00cb2"
+      }
+    }
+  ],
+  "registered": {
+    "commit": "b0bc0f73df1158410df42cf485aa4d90b37f09da",
+    "at": "2026-12-12T20:09:25+0800",
+    "passedSeconds": {
+      "device-lab-lsp": 107.8,
+      "device-lab-office": 63.5
+    }
+  },
+  "lsp": {
+    "stage": "complete",
+    "ok": true,
+    "definitions": {
+      "py": "shapes.py:1:5",
+      "ts": "shapes.ts:1:17"
+    },
+    "toolCalls": {
+      "py": [
+        "lsp"
+      ],
+      "ts": [
+        "lsp"
+      ]
+    },
+    "commit": "b0bc0f73df1158410df42cf485aa4d90b37f09da",
+    "versionCode": 111,
+    "initialEnabled": false,
+    "initialCache": true,
+    "delivery": "lsp-abb8c8f96952c10c8209",
+    "enableMs": 1550,
+    "versions": {
+      "typescript": "6.0.3",
+      "typescript-language-server": "5.0.0",
+      "pyright": "1.1.414"
+    },
+    "fixtureCleanupOk": true,
+    "reuseMs": 1095,
+    "sameInstallReused": true,
+    "restored": true
+  },
+  "office": {
+    "stage": "complete",
+    "ok": true,
+    "toolCalls": {
+      "skill": [
+        "skill"
+      ],
+      "office_convert": [
+        "office_convert"
+      ]
+    },
+    "commit": "b0bc0f73df1158410df42cf485aa4d90b37f09da",
+    "versionCode": 111,
+    "pdfBytes": 11616,
+    "pages": 1,
+    "engine": "arkweb",
+    "probeValue": 42,
+    "delivery": "cached",
+    "conversionMs": 50504,
+    "ticketsReleased": true,
+    "fixtureRemoved": true
+  }
+}
