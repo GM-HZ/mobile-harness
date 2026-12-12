@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+  "hapSha256": "712161f10bf57007d3bb74043b604ee2ad46255bcb8996daaed67b228b68f154",
+  "variant": "self",
+  "versionCode": 110,
+  "layer": "resources/rawfile/dsh-layer-5.zip",
+  "bundle": "@deepseek-ai/dsh-deepseek-chat-import",
+  "version": "0.2.2-rc.5",
+  "verifiedFilesSha256": {
+    "src/archive.ts": "4eb938d353f38bb0ca1778666ecc5dd69ee135911a7da5d2177643abfd97ac16",
+    "src/conversation.ts": "8df5c791d2c318a799cdcdd2a6c735f45793db2055b9b5a06d6b744b14a336fb",
+    "src/format.ts": "6d0ecf458adb3ae599bcd5306b5d5aca79396a22490cf095e31976ea1838c69f",
+    "src/importer.ts": "d7e028112ba2109a31af12cda7e57db878c9bc0e472faa03c3e18d46327dd7f0",
+    "src/types.ts": "477b0d8cce14e346e00b0628974324a1cf98e023fae8170af4f77f3bf2f2fe02",
+    "lib/index.js": "513fb52c908ffcf1d2e035eae440eab1e5bbcfd7f12ab6a2023ea8fb6ae762c8",
+    "lib/client.js": "1f9f51b8d9899d6fbec3229dd1aa4f2536e134603d977c7d5bb95da1998fe1bb"
+  },
+  "method": "Desktop Node, two processes. Used the importer TS sources from self HAP with matching cached DSH dependencies. Ran against actual WorkspaceRegistry, JSON storage and JSONL persistence in a temporary tree. Explicitly created the proposed directory and registered it alongside another workspace. No app or UI changes.",
+  "node": "v22.23.2",
+  "nativeDependency": "The embedded runtime cache initially lacked the macOS flock addon. Used the local desktop node-addon-system-darwin-arm64 0.1.2 matching the lockfile.",
+  "sample": "Synthetic v3 ZIP, one titled Chinese conversation, one finished user and assistant pair. Recreated in memory on process restart with matching digest. No original archive needed for reading.",
+  "checks": "Before reimport, verify workspace and session IDs, header cwd, original title, both messages and Session.create replay. Repeat same ZIP once without any deduplication. Verify other workspace unchanged and no raw files in the working folder.",
+  "observations": [
+    {
+      "run": "import",
+      "events": 8,
+      "workspaceCount": 2,
+      "historySessions": 1,
+      "otherProjectSessions": 0,
+      "rawFilesInTarget": 0
+    },
+    {
+      "run": "reopen",
+      "sessionIdRetained": true,
+      "workspaceIdRetained": true,
+      "sameInputDigest": true,
+      "events": 8,
+      "historySessions": 1
+    },
+    {
+      "run": "repeat",
+      "events": 8,
+      "workspaceCount": 2,
+      "historySessions": 2,
+      "otherProjectSessions": 0,
+      "rawFilesInTarget": 0
+    }
+  ],
+  "limitations": "No Mate 60, ArkWeb picker, cloud turn, real archive, automatic creation, partial failure or deduplication logic exercised."
+}
