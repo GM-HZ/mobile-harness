@@ -736,6 +736,20 @@
           "timeout": 1300
         },
         {
+          "id": "device-lab-lsp",
+          "command": "python3 scripts/adaptation/device_lab.py run --suite lsp",
+          "covers": "self LSP activation, real TS/Python definition queries, restart and reuse",
+          "requires": [
+            "USB device",
+            "screen unlocked",
+            "Mate 60 self",
+            "npm access on first enable",
+            "DeepSeek cloud account"
+          ],
+          "optional": true,
+          "timeout": 1300
+        },
+        {
           "id": "mate60-proot-exec",
           "command": "python3 tests/smoke/mate60-proot-exec.py --target <usb-serial> --output <output>",
           "covers": "real-device acceptance",

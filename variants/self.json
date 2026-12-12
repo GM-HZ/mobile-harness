@@ -2,11 +2,13 @@
   "name": "self",
   "description": "Self-built variant: exec shim, mh-exec/mh-install and the default native overlay groups (common,media,extensions).",
   "env": {
+    "HARMONY_LSP_DELIVERY": "on-demand",
     "HARMONY_UNSIGNED": "1",
     "HARMONY_SELF_BUILD": "1",
     "HARMONY_GUEST_LIB_GROUPS": "common,media,extensions"
   },
   "hap": {
+    "lspDelivery": "on-demand",
     "present": [
       "resources/rawfile/ptc-runtime-v1.zip",
       "resources/rawfile/ptc-runtime-id.txt",

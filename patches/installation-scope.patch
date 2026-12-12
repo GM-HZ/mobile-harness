@@ -1,0 +1,42 @@
+--- a/@deepseek-ai/dsh-app-boot/lib/index.js
++++ b/@deepseek-ai/dsh-app-boot/lib/index.js
+@@ -1499,4 +1499,24 @@
+-/** Resolve the installation packages that the runtime resolver supplies to every profile. */
+-function collectInstallationScopePackages(installAnchor, skippedBundles) {
+-	const canonicalAnchor = join(realModuleDirectory(dirname(installAnchor)), basename(installAnchor));
+-	const appManifest = readPackageManifest(canonicalAnchor);
++/** Resolve the installation packages that the runtime resolver supplies to every profile. */
++function collectInstallationScopePackages(installAnchor, skippedBundles) {
++	// The mobile installation is immutable. Profiles and linked packages are always live.
++	if (!skippedBundles.size && installAnchor === fileURLToPath(new URL("../../../../package.json", import.meta.url))) {
++		const root = dirname(installAnchor);
++		const index = join(root, "mh-installation.json");
++		if (existsSync(index)) {
++			const dirs = new Map(), declarers = new Map(), versions = new Map();
++			for (const [name, dir, declarer, version] of JSON.parse(readFileSync(index, "utf8"))) {
++				const location = dir ? root + "/" + dir : root;
++				// The optional layer may still be extracting on first launch.
++				if (!existsSync(location + "/package.json")) return scanInstallation(installAnchor, skippedBundles);
++				dirs.set(name, location);
++				if (declarer) declarers.set(name, root + "/" + declarer);
++				versions.set(name, version ?? undefined);
++			}
++			return { packageNames: new Set(dirs.keys()), packageDirs: dirs, declarers, versions };
++		}
++	}
++	return scanInstallation(installAnchor, skippedBundles);
++}
++function scanInstallation(installAnchor, skippedBundles) {
++	const canonicalAnchor = join(realModuleDirectory(dirname(installAnchor)), basename(installAnchor));
++	const appManifest = readPackageManifest(canonicalAnchor);
+@@ -2084,5 +2104,5 @@
+-function canonicalPath(path) {
+-	try {
+-		return realpathSync(path);
+-	} catch {
+-		return resolve(path);
++function canonicalPath(path) {
++	try {
++		return isPackagedExecutable() ? realpathSync(path) : realpathSync.native(path);
++	} catch {
++		return resolve(path);

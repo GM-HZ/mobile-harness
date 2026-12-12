@@ -2,11 +2,13 @@
   "name": "store",
   "description": "Distribution build: no signed-exec bypass, no runtime loader, no native overlay.",
   "env": {
+    "HARMONY_LSP_DELIVERY": "bundled",
     "HARMONY_UNSIGNED": "1",
     "HARMONY_SELF_BUILD": "0",
     "HARMONY_GUEST_LIB_GROUPS": ""
   },
   "hap": {
+    "lspDelivery": "bundled",
     "present": [
       "resources/rawfile/ptc-runtime-v1.zip",
       "resources/rawfile/ptc-runtime-id.txt",

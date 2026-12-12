@@ -7,3 +7,4 @@
 - 嵌入式 Node 在普通、安全、冷、热启动均使用 `--jitless`。fd 和映射成对释放。Mate 60 沙箱拦截 `close_range`，Workflow、PTC 和 shell 子进程分配 IPC 描述符后用 `child-descriptors.h` 清理继承项。
 - 原生改动保留可诊断且脱敏的错误，提交前移除临时探针、日志和调试符号。验证 self 打包、Store/self 形状及对应 G3，记录到 `docs/evidence/device-lab/`。改自建宏同跑 `store_build_check.py` 与 `variant_check.py`。shim/loader 改动必须有签名真机证据。
 - 普通包的主 Host 单独设置 V8 新生代半空间。调整时同时测同机启动和连续任务 RSS，保持工作区 Node、Worker 和 AppGallery 参数独立。
+- 流式命令的标准输入、输出、错误各用一条单向管道。父进程写 stdin，子进程读 stdin，退出状态独立。改动后用 Mate 60 的 G3 LSP 做双向通信验收。

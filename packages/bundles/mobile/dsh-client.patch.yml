@@ -15,3 +15,6 @@
     fontDirectories:
       - /system/fonts
     timeoutMs: 180000
+# Both mobile exporters above are off. Do not mount their unused SDK.
+- id: otel
+  disabled: true

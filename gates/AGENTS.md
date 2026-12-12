@@ -7,3 +7,4 @@
 - 只对已识别的偶发失败重试，最多 2 次，单独记录 flake。回归用例与隔离期限见 [RSI](../docs/architecture/rsi-loop.md)。验收未运行或跳过的项目不得计作通过。
 - 选设备、留证和发行范围见[门禁手册](README.md)。发布须由 `release_gate.py` 核对当前提交与发行范围。
 - `device-lab-coding` 为显式选择的真机门禁，会使用手机当前的云端账号。运行范围与清理见[门禁手册](README.md)。
+- `device-lab-lsp` 只在显式选择时运行。区分首次下载和缓存复用，真机前提与副作用见[门禁手册](README.md)。

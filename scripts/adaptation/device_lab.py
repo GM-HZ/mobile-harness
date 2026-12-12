@@ -26,6 +26,7 @@ BUNDLE = "org.sayact.nodepoc"
 SUITES = {
     "verify": ["tests/smoke/mate60-verify.py"],
     "coding": ["tests/smoke/mate60-coding.py"],
+    "lsp": ["tests/smoke/mate60-lsp.py"],
     "exec": ["tests/smoke/mate60-proot-exec.py", "--probe", "exec"],
     "overlay": ["tests/smoke/mate60-proot-exec.py", "--probe", "native-overlay"],
 }
@@ -100,7 +101,7 @@ def run_suite(serial, suite):
     return {"suite": suite, "exit": result.returncode, "passed": passed, "probeOk": probe.get("ok"),
             "durationSeconds": elapsed, "outputTail": (result.stdout + result.stderr)[-1500:],
             "evidence": str(output.relative_to(ROOT)) if output.is_file() else None,
-            "requiresModel": suite in ("exec", "overlay", "coding")}
+            "requiresModel": suite in ("exec", "overlay", "coding", "lsp")}
 
 
 def main():
@@ -147,7 +148,7 @@ def main():
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
-    if args.suite == "coding":
+    if args.suite in ("coding", "lsp"):
         device.pop("serial", None)
     evidence = {"device": device, "run": run, "ok": run["passed"]}
     output = EVIDENCE / (time.strftime("%Y%m%dT%H%M%S") + "-" + args.suite + ".json")

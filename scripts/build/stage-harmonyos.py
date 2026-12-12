@@ -246,7 +246,11 @@ def main():
     if not {'/bin/node', '/bin/bash', '/usr/bin/git'} <= set(programs):
         raise SystemExit("Missing signed subprocess executable overlays")
     (RAW / "dsh-harmony-signed-programs.json").write_text(json.dumps(programs) + "\n")
-    stage_dsh(ROOT, RAW, inputs / "entry/src/main/resources/rawfile/dsh-layer.zip")
+    delivery = os.environ.get("HARMONY_LSP_DELIVERY", "on-demand" if SELF_BUILD else "bundled")
+    if delivery not in ("on-demand", "bundled") or (delivery == "on-demand" and not SELF_BUILD):
+        raise ValueError("On-demand LSP is restricted to self")
+    stage_dsh(ROOT, RAW, inputs / "entry/src/main/resources/rawfile/dsh-layer.zip",
+              on_demand=delivery == "on-demand")
     stage_ptc_worker()
     stage_http(ROOT, RAW)
     subprocess.run(

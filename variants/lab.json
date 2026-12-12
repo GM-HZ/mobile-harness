@@ -2,11 +2,13 @@
   "name": "lab",
   "description": "Lab variant: same as self but pins every overlay group and is used for G2/G3 experiments.",
   "env": {
+    "HARMONY_LSP_DELIVERY": "bundled",
     "HARMONY_UNSIGNED": "1",
     "HARMONY_SELF_BUILD": "1",
     "HARMONY_GUEST_LIB_GROUPS": "common,media,extensions"
   },
   "hap": {
+    "lspDelivery": "bundled",
     "present": [
       "resources/rawfile/ptc-runtime-v1.zip",
       "resources/rawfile/ptc-runtime-id.txt",

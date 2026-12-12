@@ -3,14 +3,14 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const engine = fs.readFileSync(process.argv[2], 'utf8');
-const body = engine.match(/poc\.startNative\(root, mode === 'safe'\);([\s\S]*?\}, 200\);)/);
+const body = engine.match(/poc\.startNative\(root, mode === 'safe'\);([\s\S]*?setInterval\(checkNative, 50\);)/);
 assert.ok(body);
 
 function boot() {
-  const state = { status: 2, now: 0, writes: [], updates: [], snapshots: 0 };
-  vm.runInNewContext(body[1].replace(' as BrowserSession', ''), {
+  const state = { status: 2, now: 0, periods: [], writes: [], updates: [], snapshots: 0 };
+  vm.runInNewContext(body[1].replace(' as BrowserSession', '').replace('(): void =>', '() =>'), {
     nativeStarted: 0, started: 0, root: 'root', launchFile: 'launch', mode: 'normal', context: {}, appGallery: false,
-    Date: { now: () => state.now }, setInterval(fn) { state.tick = fn; return 1; },
+    Date: { now: () => state.now }, setInterval(fn, ms) { state.periods.push(ms); state.stopped = false; state.tick = fn; return 1; },
     stopPolling() { state.stopped = true; }, poc: { nativeStatus: () => state.status },
     hilog: { info() {}, warn() {}, error() {} },
     fileIo: { accessSync: () => !!state.session, readTextSync: () => JSON.stringify(state.session) },
@@ -18,6 +18,7 @@ function boot() {
     savePluginSnapshot() { state.snapshots++; },
     publish(message, session, progress, failed = false) { state.updates.push({ session, failed }); },
   });
+  assert.deepEqual(state.periods, [50]);
   return state;
 }
 
@@ -38,6 +39,7 @@ for (const delay of [60100, 120100]) {
   assert.equal(state.updates[1].session.url, session.url);
   assert.deepEqual(state.writes, [{ mode: 'normal', pending: false }]);
   assert.equal(state.snapshots, 1);
+  assert.deepEqual(state.periods, [50, 200]);
 }
 for (const failure of [{ status: -2, session }, { session: { ...session, url: 'https://example.invalid' } },
                        { session: { url: session.url } }]) {

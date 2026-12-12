@@ -35,6 +35,52 @@ def check_ptc(archive):
         return "missing or unreadable PTC layer"
 
 
+def check_lsp(archive, delivery):
+    """Check the actual split across every core chunk and the optional ZIP."""
+    raw = "resources/rawfile/"
+    scope = "dsh/node_modules/@mobile-harness/lsp/"
+    server = ("dsh/node_modules/pyright/", "dsh/node_modules/typescript-language-server/",
+              "toolchains/lsp/node_modules/typescript/")
+    members = set()
+    files = {}
+    try:
+        chunks = json.loads(archive.read(raw + "dsh-chunks.json"))["chunks"]
+        for name in [x["file"] for x in chunks] + ["dsh-layer-optional.zip"]:
+            with zipfile.ZipFile(io.BytesIO(archive.read(raw + name))) as layer:
+                members.update(layer.namelist())
+                for key in ("delivery.json", "cordis.patch.yml", "prepare.mjs", "ts-worker.cjs"):
+                    if scope + key in layer.namelist():
+                        files[key] = layer.read(scope + key)
+        patch = files["cordis.patch.yml"].decode()
+        if "dsh/node_modules/typescript/lib/typescript.js" not in members:
+            return "missing carrier TypeScript"
+        if delivery == "bundled":
+            if set(files) != {"cordis.patch.yml"}:
+                return "on-demand installer in bundled variant"
+            for prefix, entry in zip(server, ("langserver.index.js", "lib/cli.mjs", "lib/tsserver.js")):
+                if prefix + entry not in members or prefix + entry not in patch:
+                    return "missing bundled LSP entry " + entry
+        elif delivery == "on-demand":
+            if any(key.startswith(server) for key in members) or not files.get("prepare.mjs"):
+                return "self LSP payload or installer mismatch"
+            config = json.loads(files["delivery.json"])
+            if files.get("ts-worker.cjs") != (ROOT / "packages/bundles/mobile-lsp/ts-worker.cjs").read_bytes():
+                return "missing or stale self tsserver worker"
+            edits = {p["name"]: p["cliEdit"] for p in config["packages"] if "cliEdit" in p}
+            if set(edits) != {"typescript-language-server"} or "new IpcChildServerProcess(worker)" not in edits["typescript-language-server"]["after"]:
+                return "missing self tsserver adaptation"
+            pins = json.loads((ROOT / "runtime/harmonyos/dsh/lsp-sources.json").read_text())
+            if {p["name"]: (p["version"], p["integrity"]) for p in config["packages"]} != {
+                    name: (p["version"], p["integrity"]) for name, p in pins.items()}:
+                return "self LSP lock mismatch"
+            if patch.count("/toolchains/" + config["directory"] + "/node_modules/") != 3:
+                return "self LSP entry does not use the installed release"
+        else:
+            return "unknown LSP delivery mode"
+    except (KeyError, ValueError, zipfile.BadZipFile):
+        return "invalid or missing LSP carrier assets"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant")
@@ -71,6 +117,10 @@ def main():
                 failures.append(f"forbidden asset {token}: {hits[:3]}")
         if "resources/rawfile/ptc-runtime-v1.zip" in variant["hap"].get("present", []):
             problem = check_ptc(archive)
+            if problem:
+                failures.append(problem)
+        if "lspDelivery" in variant["hap"]:
+            problem = check_lsp(archive, variant["hap"]["lspDelivery"])
             if problem:
                 failures.append(problem)
         maximum = variant["hap"].get("maxBytes")

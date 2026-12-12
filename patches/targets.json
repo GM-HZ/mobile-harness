@@ -61,6 +61,42 @@
       "gates": [
         "G1 patch-rehearsal"
       ]
+    },
+    {
+      "file": "installation-scope.patch",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "path": "lib/index.js",
+      "marker": "\"mh-installation.json\"",
+      "removed": null,
+      "reason": "Use the packaged installation closure when complete and keep live profile resolution.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "self-lsp-enable.patch",
+      "package": "@deepseek-ai/dsh-plugin-manager",
+      "path": "lib/index.js",
+      "marker": "await prepare(this.abort.signal);",
+      "removed": null,
+      "reason": "Prepare pinned language servers before persisting self LSP activation.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "self-ts-worker.patch",
+      "package": "typescript-language-server",
+      "path": "lib/cli.mjs",
+      "marker": "return new IpcChildServerProcess(worker);",
+      "removed": "require$$1.fork(tsServerPath",
+      "reason": "Run self tsserver in an isolated Node Worker with the pinned IPC protocol.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
     }
   ]
 }

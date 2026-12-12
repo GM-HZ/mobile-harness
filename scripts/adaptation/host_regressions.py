@@ -165,6 +165,10 @@ def main():
                             capture_output=True, text=True, timeout=30)
     if layout.returncode:
         failures.append("DSH dependency layout: " + layout.stderr.strip())
+    lsp = subprocess.run(["node", str(ROOT / "tests/contract/lsp-delivery.mjs")],
+                         capture_output=True, text=True, timeout=30)
+    if lsp.returncode:
+        failures.append("self LSP delivery: " + lsp.stderr.strip())
     engine = engine_path.read_text()
     index = (ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets").read_text()
     if "plugin-snapshot" not in engine or "restartWithPluginRollback" not in engine:
@@ -212,6 +216,10 @@ def main():
         source = (NATIVE / name).read_text()
         if "SYS_close_range" in source or any(f"close_child_descriptors({args})" not in source for args in arguments):
             failures.append(f"{name} no longer closes child descriptors with the expected IPC exceptions")
+    shell = (NATIVE / "poc.c").read_text()
+    if not all(f"pipe2(shell_{stream}, O_CLOEXEC)" in shell for stream in ("stdin", "stdout", "stderr")) or \
+            "streaming ? shell_stdin[0]" not in shell or "shell->stdin_fd = shell_stdin[1]" not in shell:
+        failures.append("guest stdio must preserve separate pipes and the parent write end for LSP")
     descriptors = (NATIVE / "child-descriptors.h").read_text()
     if not all(check in descriptors for check in ('opendir("/proc/self/fd")', "fd == own", "fd == keep")):
         failures.append("child descriptor cleanup must preserve its directory and IPC descriptors")

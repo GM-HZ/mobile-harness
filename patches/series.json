@@ -37,6 +37,30 @@
       "path": "lib/index.js",
       "marker": "globalThis.__harmonyGhRunner ?? ghRunner(resolved)",
       "reason": "Inject the guest gh runner at the provider registration site instead of rewriting the execa import at boot."
+    },
+    {
+      "file": "installation-scope.patch",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "path": "lib/index.js",
+      "marker": "\"mh-installation.json\"",
+      "reason": "Use the packaged installation closure when complete and keep live profile resolution."
+    },
+    {
+      "file": "self-lsp-enable.patch",
+      "package": "@deepseek-ai/dsh-plugin-manager",
+      "path": "lib/index.js",
+      "marker": "await prepare(this.abort.signal);",
+      "reason": "Prepare pinned language servers before persisting self LSP activation.",
+      "onDemandLsp": true
+    },
+    {
+      "file": "self-ts-worker.patch",
+      "package": "typescript-language-server",
+      "path": "lib/cli.mjs",
+      "marker": "return new IpcChildServerProcess(worker);",
+      "removed": "require$$1.fork(tsServerPath",
+      "reason": "Run self tsserver in an isolated Node Worker with the pinned IPC protocol.",
+      "onDemandLsp": true
     }
   ]
 }

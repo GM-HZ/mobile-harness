@@ -183,13 +183,15 @@ class DshEngine {
     let ready = false;
     let slow = false;
     let recoveryShown = false;
-    this.nativePoll = setInterval(() => {
+    let fastPoll = true;
+    const checkNative = (): void => {
       try {
         const status = poc.nativeStatus();
         if (status < 0) {
           this.stopPolling();
           this.publish('本机 DSH 未运行。可在恢复选项中选择安全模式。', undefined, undefined, true);
           hilog.error(0xD005, 'DSHClient', 'native Host unavailable status=%{public}d', status);
+          return;
         } else if (!ready && fileIo.accessSync(launchFile)) {
           const session = JSON.parse(fileIo.readTextSync(launchFile)) as BrowserSession;
           if (session.url !== 'http://127.0.0.1:19592/' || !session.cookie) {
@@ -213,12 +215,19 @@ class DshEngine {
           slow = true;
           this.publish('本机服务启动较慢，仍在等待连接。可打开恢复选项。');
         }
+        // Use a short readiness interval only during foreground startup.
+        if (fastPoll && (ready || Date.now() - nativeStarted > 8000)) {
+          fastPoll = false;
+          this.stopPolling();
+          this.nativePoll = setInterval(checkNative, 200);
+        }
       } catch (e) {
         this.stopPolling();
         this.publish('本机 DSH 页面初始化失败。可从恢复选项重试。', undefined, undefined, true);
         hilog.error(0xD005, 'DSHClient', 'native launch descriptor invalid');
       }
-    }, 200);
+    };
+    this.nativePoll = setInterval(checkNative, 50);
   }
 
   private pluginProfileFiles(context: common.UIAbilityContext, root: string): string[] {

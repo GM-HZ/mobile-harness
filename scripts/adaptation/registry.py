@@ -127,6 +127,13 @@ def main():
     for name in sorted(device):
         command = f"python3 {name} --target <usb-serial> --output <output>"
         requires = ["USB device", "screen unlocked"]
+        if Path(name).stem == "mate60-lsp":
+            g3.append({"id": "device-lab-lsp",
+                       "command": "python3 scripts/adaptation/device_lab.py run --suite lsp",
+                       "covers": "self LSP activation, real TS/Python definition queries, restart and reuse",
+                       "requires": requires + ["Mate 60 self", "npm access on first enable", "DeepSeek cloud account"],
+                       "optional": True, "timeout": 1300})
+            continue
         if Path(name).stem == "mate60-coding":
             g3.append({"id": "device-lab-coding",
                        "command": "python3 scripts/adaptation/device_lab.py run --suite coding",

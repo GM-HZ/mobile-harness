@@ -17,7 +17,6 @@
 #include <poll.h>
 #include <time.h>
 #include <sys/stat.h>
-#include <sys/socket.h>
 #include <sys/wait.h>
 #include <sys/uio.h>
 #include <sys/syscall.h>
@@ -117,10 +116,6 @@ struct ShellLaunch {
 static void close_pair(int pair[2]) {
     if (pair[0] >= 0) close(pair[0]);
     if (pair[1] >= 0) close(pair[1]);
-}
-
-static int shell_channel(int pair[2], int streaming) {
-    return streaming ? socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) : pipe2(pair, O_CLOEXEC);
 }
 
 static void run_proot(const char *stage, const char *directory, char *out, size_t size, struct ShellLaunch *shell) {
@@ -433,11 +428,13 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
             return;
         }
     }
+    /* Use a unidirectional pipe for each stdio channel, including interactive
+     * input. Socket pairs fail during shell startup on signed Mate 60 builds. */
     int streaming = shell && shell->environment != NULL;
     int shell_stdin[2] = {-1, -1}, shell_stdout[2] = {-1, -1}, shell_stderr[2] = {-1, -1};
     int shell_status[2];
-    if (shell && ((streaming && shell_channel(shell_stdin, 1) < 0) ||
-                  shell_channel(shell_stdout, streaming) < 0 || shell_channel(shell_stderr, streaming) < 0 ||
+    if (shell && ((streaming && pipe2(shell_stdin, O_CLOEXEC) < 0) ||
+                  pipe2(shell_stdout, O_CLOEXEC) < 0 || pipe2(shell_stderr, O_CLOEXEC) < 0 ||
                   pipe2(shell_status, O_CLOEXEC | O_NONBLOCK) < 0)) {
         snprintf(out, size, "open shell channels errno=%d", errno);
         close_pair(shell_stdin);
@@ -459,7 +456,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
         if (shell) {
             if (prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0) < 0 || getppid() != owner) _exit(46);
             const int status_channel = STDERR_FILENO + 1;
-            if (setpgid(0, 0) < 0 || dup2(streaming ? shell_stdin[1] : fd, STDIN_FILENO) < 0 ||
+            if (setpgid(0, 0) < 0 || dup2(streaming ? shell_stdin[0] : fd, STDIN_FILENO) < 0 ||
                 dup2(shell_stdout[1], STDOUT_FILENO) < 0 ||
                 dup2(shell_stderr[1], STDERR_FILENO) < 0 ||
                 dup2(shell_status[1], status_channel) < 0 || fcntl(status_channel, F_SETFD, 0) < 0) _exit(47);
@@ -530,12 +527,12 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
     }
     if (shell) {
         close(fd);
-        if (streaming) close(shell_stdin[1]);
+        if (streaming) close(shell_stdin[0]);
         close(shell_stdout[1]);
         close(shell_stderr[1]);
         close(shell_status[1]);
         if (child < 0) {
-            if (streaming) close(shell_stdin[0]);
+            if (streaming) close(shell_stdin[1]);
             close(shell_stdout[0]);
             close(shell_stderr[0]);
             close(shell_status[0]);
@@ -543,7 +540,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
         } else {
             setpgid(child, child);
             shell->pid = child;
-            shell->stdin_fd = shell_stdin[0];
+            shell->stdin_fd = shell_stdin[1];
             shell->stdout_fd = shell_stdout[0];
             shell->stderr_fd = shell_stderr[0];
             shell->status_fd = shell_status[0];

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "fcbadb66db21588a6670c42c854af70f405e3952",
+  "generatedFrom": "3a9df74e577d9842d400270b2c7fe17005030eed",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "03889de3194b9919c037138567de7acde7794106e4dffc5779d8e6c35b8884ab",
-      "bytes": 1054,
+      "sha256": "e432ef35421a1993e52b25fd911a410033382115b6b5ce195951bdd78b7f47f3",
+      "bytes": 1304,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -162,8 +162,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-subprocess.mjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "60d2daf76636cd63d7e8cf049b7703cacb22d534e1a6896d8e0d3c1fe836c9bb",
-      "bytes": 3672,
+      "sha256": "6565aab792fb052923c98b434f813d4657aafa9a56e1f38af8dfbbbb5d2d5c12",
+      "bytes": 3916,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "dsh-subprocess-local/lib/index.js",
@@ -255,8 +255,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "d52aa3b70798d0c8efb6729250abaf21d2535ef4e29386f370b9766a51da2961",
-      "bytes": 51628,
+      "sha256": "b4ad2b0b19edcc525c31b14a0ff294ffeef450d947dd85aa47086194ecbc6a2e",
+      "bytes": 52469,
       "fragility": "high",
       "upstreamTouchpoints": [
         "\"darwin-arm64\",",
@@ -270,7 +270,7 @@
         "This does not change PATH or package-manager settings.",
         "case \"context-overflow\": {\\n\\t\\t\\t\\tthis.ctx.get(\"toolResultPruner\")?.pruneSession(agent.session);\\n\\t\\t\\t\\tconst measurement = this.ctx.tokenMeter.measure(agent.session);\\n\\t\\t\\t\\tconst range = selectCompactableRange(agent.session, measurement, 0);",
         "console.log(`dsh inspector: ${handle.endpoint.devtoolsFrontendUrl}`);",
-        "const token = randomBytes(32).toString(\"hex\");"
+        "dsh-agent-preset/lib/index.js"
       ],
       "gates": [
         "G0",
@@ -527,8 +527,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/AGENTS.md",
       "role": "native runtime / adapter",
-      "sha256": "03d332ac21e8a27d27366b94e1a0042069aa965a57328915ab8f73a4b28c5305",
-      "bytes": 1173,
+      "sha256": "22348ef06f08fc61d3fd0469b321c2675517f81b6646ce53653d218867a4fa38",
+      "bytes": 1367,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -695,8 +695,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/poc.c",
       "role": "native runtime / adapter",
-      "sha256": "a2817c05b9d42d1bf5738d7d8f4e4639564b38fb49db1e92eaaee9f6ee2bdd80",
-      "bytes": 35344,
+      "sha256": "80f2e95183dd68e847a89885e2d8b914076b7523d04c4335277b9010d9feea82",
+      "bytes": 35301,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -793,8 +793,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "7f5990f62c222559ac8546257ee40b79be6cd608b406898f87cae182d426b4f9",
-      "bytes": 1487,
+      "sha256": "98e7a269825bf1518906cc52b11a823b554245d5fe11a98a40751b3cd78b1a2f",
+      "bytes": 1767,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -838,6 +838,20 @@
       "sha256": "86e6ae68c77b546d5ec118ccd47ff1e07f71fd0b6e910454b4a3164d4c978d1e",
       "bytes": 1971,
       "fragility": "low",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "packaging:runtime/harmonyos/packaging/index-host.mjs",
+      "layer": "packaging",
+      "kind": "file",
+      "source": "runtime/harmonyos/packaging/index-host.mjs",
+      "role": "build and packaging scripts",
+      "sha256": "6f00aee50ee38a1c1550d1701545c6f8dae2c9e41460f8a65f56d3ae079d44ba",
+      "bytes": 2292,
+      "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
         "G0"
@@ -961,8 +975,8 @@
       "kind": "file",
       "source": "packages/bundles/mobile/dsh-client.patch.yml",
       "role": "profile/bundle overlays",
-      "sha256": "6ce49112e8467025fe31301a31347ced24e824d5cc6d25ced2bfdf514b422b08",
-      "bytes": 355,
+      "sha256": "888199f461db29799e6b1ce0b3767eb40fa93c04f330b84823566fbef562b1b3",
+      "bytes": 453,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -975,8 +989,8 @@
       "kind": "file",
       "source": "packages/bundles/mobile-lsp/cordis.patch.yml",
       "role": "profile/bundle overlays",
-      "sha256": "dfb0202e7f0b56c539ebc846f656ba338fda95e611c2f63f2def5d935783da06",
-      "bytes": 1567,
+      "sha256": "39882243e54526ddd60f09c54ddac24cd8aecad1bd3bcbc6cd3b47fd3cb062b4",
+      "bytes": 1577,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-lsp",
@@ -1001,6 +1015,34 @@
         "@deepseek-ai/dsh-lsp-stdio",
         "@deepseek-ai/dsh-tool-lsp"
       ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "bundles:packages/bundles/mobile-lsp/prepare.mjs",
+      "layer": "bundles",
+      "kind": "file",
+      "source": "packages/bundles/mobile-lsp/prepare.mjs",
+      "role": "profile/bundle overlays",
+      "sha256": "4a5dc1b3ce811646d8b398779361ec09b3d16e25f990460f99ba6624ec2dbf44",
+      "bytes": 5772,
+      "fragility": "low",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "bundles:packages/bundles/mobile-lsp/ts-worker.cjs",
+      "layer": "bundles",
+      "kind": "file",
+      "source": "packages/bundles/mobile-lsp/ts-worker.cjs",
+      "role": "profile/bundle overlays",
+      "sha256": "bd225c065eadbcaa6561262bd5d2c35469d1083448ec7e87612f0653099e91f7",
+      "bytes": 519,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
       "gates": [
         "G0"
       ]
@@ -1039,8 +1081,8 @@
       "kind": "file",
       "source": "variants/lab.json",
       "role": "store/self/lab build variant definitions",
-      "sha256": "4b0c43187b1d040a7463cff282a55204e64534496d834d33bd8216539e917f90",
-      "bytes": 875,
+      "sha256": "c0f1c39e1c33be773781dd03cd6d97c40f8981822e45fea67b0939c8bbef2781",
+      "bytes": 944,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1053,8 +1095,8 @@
       "kind": "file",
       "source": "variants/self.json",
       "role": "store/self/lab build variant definitions",
-      "sha256": "9eb172b32ba63a64ce622f3a2b81a91d9b726543458ad0113a1684ed93364e1d",
-      "bytes": 942,
+      "sha256": "2e9188839472a0ccd5d11b7fb3d451b467ccd25b176ef651d45a3c2c5dfe1425",
+      "bytes": 1015,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1067,8 +1109,8 @@
       "kind": "file",
       "source": "variants/store.json",
       "role": "store/self/lab build variant definitions",
-      "sha256": "63539ca2f5721fcad3c79a607f556178d0f28847be793f8a8ebd1bb8ccc8e0b4",
-      "bytes": 869,
+      "sha256": "7fb8f68dd25fbfdab9c3b003cb47cd370cb409583fc127add81fb1d25850afd4",
+      "bytes": 938,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1081,8 +1123,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "989d290134c466e009c76113f8644a8dcc1954c31a3e6ff05d404028fa723417",
-      "bytes": 943,
+      "sha256": "40bc2ed3452af1d5160ced3f8015eeba015ac3c7f775b41795d16b112bd1c875",
+      "bytes": 1259,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1109,14 +1151,16 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "29f1ffdd1ff923f93da26ad6eabc7d33d59a1c44cc80f5a31175bb10215901fe",
-      "bytes": 2309,
+      "sha256": "a000cfc30b6805985a52f524d4cb82aea5bfc8a2945b67d6c18e6ddcb2e19b8d",
+      "bytes": 3048,
       "fragility": "low",
       "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-bash-local",
         "@deepseek-ai/dsh-bash-sandbox",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-experimental-forge-github",
+        "@deepseek-ai/dsh-plugin-manager",
         "@deepseek-ai/dsh-session-persistence-jsonl"
       ],
       "gates": [
@@ -1175,19 +1219,69 @@
       ]
     },
     {
+      "id": "patches:patches/installation-scope.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/installation-scope.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "b565acb1d6e75406f3b6c7ea35fbc1ed555ea27366fb4148dcebddca8761507a",
+      "bytes": 2157,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-app-boot",
+        "dsh-app-boot/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/self-lsp-enable.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/self-lsp-enable.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "caa68a04b8f214a2271b0e60b152a7c82f520056189de2a4b5937c06a650512c",
+      "bytes": 867,
+      "fragility": "medium",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-plugin-manager",
+        "dsh-plugin-manager/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/self-ts-worker.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/self-ts-worker.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "020f3ab5bb225bce3030318e7ddabd5f855fe48830d2f5709cd689d7abff7a8a",
+      "bytes": 1261,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "patches:patches/series.json",
       "layer": "patches",
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "f0be6c71591631c84fb76e2f849950fe8b6a173fdcb26a28a3e3c674fad99d81",
-      "bytes": 1888,
+      "sha256": "adc0850209ad080bcd4ae40586c2a74ca8358ca39e2e3c9b0ef706a976da04fe",
+      "bytes": 2827,
       "fragility": "high",
       "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-bash-local",
         "@deepseek-ai/dsh-bash-sandbox",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-experimental-forge-github",
+        "@deepseek-ai/dsh-plugin-manager",
         "@deepseek-ai/dsh-session-persistence-jsonl"
       ],
       "gates": [
@@ -1234,14 +1328,16 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "52ef03fa61a762f5e88d000bb45366a52ac0bbc5e1b3b53e19ed6375ba70da15",
-      "bytes": 2437,
+      "sha256": "012769895a6dc3ed7579307d17f81d2456dc843c9d5b78eff08070a6f1389620",
+      "bytes": 3611,
       "fragility": "high",
       "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-bash-local",
         "@deepseek-ai/dsh-bash-sandbox",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-experimental-forge-github",
+        "@deepseek-ai/dsh-plugin-manager",
         "@deepseek-ai/dsh-session-persistence-jsonl"
       ],
       "gates": [
@@ -1254,7 +1350,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "f38ba6e40355305a7eeb326897fee14deddd0300b6e5d011afcf443bc47e1811",
+      "sha256": "ee8cc46026f39359508abbed70895f3254366cb968ad2793be30795492ab80c3",
       "files": 32,
       "fragility": "medium",
       "upstreamTouchpoints": [],

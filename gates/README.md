@@ -44,3 +44,7 @@ python3 gates/run.py --tier G3 --only device-lab-coding --record --fail-on-skip
 仅允许已核实参数及项目内容的 Node 测试执行一次。最后用文件编辑工具还原代码并检查反向 Diff。
 它通过审批协议回应请求，不模拟点击，也不切换会话权限。结束时归档会话，删除本轮工作区和临时目录。
 与原有 `exec`、`overlay` 分开记分。证据见 `docs/evidence/device-lab/coding.json`。
+
+## G3 self 代码导航
+
+在已解锁、无运行中会话的 Mate 60 self 上执行 `python3 gates/run.py --tier G3 --only device-lab-lsp --record --fail-on-skip`。使用手机当前云账号和实际网络，首次启用需访问 npm。探针会重启应用、切换内置 LSP，结束时恢复原启用状态，保留下载缓存。证据的 `initialCache` 区分首次安装和已有安装，后者不能作为首次下载证据。

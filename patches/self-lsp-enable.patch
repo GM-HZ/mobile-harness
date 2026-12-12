@@ -1,0 +1,15 @@
+--- a/@deepseek-ai/dsh-plugin-manager/lib/index.js
++++ b/@deepseek-ai/dsh-plugin-manager/lib/index.js
+@@ -2873,4 +2873,8 @@
+-		setBundleEnabled(name, enabled) {
+-			return this.change((result) => this.configure(async () => {
+-				await this.selectBundle(name, enabled);
+-				Object.assign(result, enabled ? await this.publishAndReload(this.bundleRows(name).map((row) => row.id)) : await this.reload());
++		setBundleEnabled(name, enabled) {
++			return this.change((result) => this.configure(async () => {
++				if (enabled && name === "@mobile-harness/lsp") {
++					const { prepare } = await import("../../../@mobile-harness/lsp/prepare.mjs");
++					await prepare(this.abort.signal);
++				}
++				await this.selectBundle(name, enabled);
++				Object.assign(result, enabled ? await this.publishAndReload(this.bundleRows(name).map((row) => row.id)) : await this.reload());

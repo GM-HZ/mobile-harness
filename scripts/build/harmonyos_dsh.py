@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 NATIVE_MODULES = (
@@ -125,7 +126,81 @@ OPTIONAL_BUNDLES = (
 )
 
 
-def stage_dsh(root, raw, baseline):
+# Only prelink static imports between pinned ESM files that ship together in the core.
+BOOT_MODULE = re.compile(
+    r"dsh/node_modules/(?:@deepseek-ai/[^/]+/lib/[^/]+|@earendil-works/pi-ai/dist/.+|"
+    r"(?:@deepseek-ai/node_modules/)?zod/.+)\.js$")
+
+
+def startup_indexes(node, modules, indexer, inputs):
+    """Use Node and the pinned DSH resolver over the final carrier layout."""
+    with TemporaryDirectory(prefix="mh-graph-") as tmp:
+        tree = Path(tmp).resolve()
+        for name, data in inputs.items():
+            target = tree / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        subprocess.run([str(node), "--experimental-vm-modules", "--experimental-import-meta-resolve",
+                        str(indexer), str(modules / "@deepseek-ai/dsh-app-boot/lib/index.js")],
+                       cwd=tree, check=True)
+        return {name: (tree / name).read_bytes() for name in ("mh-installation.json", "mh-esm.json")}
+
+
+def ts_worker_edit(patch, target):
+    """Compile the rehearsed one-hunk patch into a signed install-time edit."""
+    lines = patch.read_text().splitlines(keepends=True)
+    if not lines[2].startswith("@@ ") or any(line[0] not in " +-" for line in lines[3:]):
+        raise ValueError("Review self TS worker patch")
+    before, after = ("".join(line[1:] for line in lines[3:] if line[0] in group) for group in (" -", " +"))
+    if target.read_text().count(after) != 1:
+        raise ValueError("Unexpected patched language server")
+    return dict(before=before, after=after)
+
+
+def lsp_payload(modules, pinned, patch):
+    """Publish only the exact registry inputs used by this carrier, with offline entry checks."""
+    packages = []
+    for name in ("typescript-language-server", "typescript", "pyright"):
+        record = pinned["node_modules/" + name]
+        version = record["version"]
+        if (record.get("resolved") != f"https://registry.npmjs.org/{name}/-/{name}-{version}.tgz" or
+                not record["integrity"].startswith("sha512-") or record.get("dependencies")):
+            raise ValueError(f"Review self LSP package: {name}")
+        directory = modules / name
+        runtime = {path.relative_to(directory).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                   for path in sorted(directory.rglob("*"))
+                   if path.is_file() and (path.suffix in (".js", ".mjs") or path.name == "package.json")}
+        packages.append(dict(name=name, version=version, integrity=record["integrity"], runtime=runtime))
+        if name == "typescript-language-server":
+            packages[-1]["cliEdit"] = ts_worker_edit(patch, directory / "lib/cli.mjs")
+    # Keep the install format and archive pins in the versioned directory identity.
+    key = hashlib.sha256(json.dumps([1, packages], sort_keys=True).encode()).hexdigest()[:20]
+    return dict(directory="lsp-" + key, packages=packages)
+
+
+def mobile_bundle(bundle, modules, pinned, on_demand):
+    files = {name: (bundle / name).read_bytes() for name in ("package.json", "cordis.patch.yml")}
+    if on_demand:
+        lock = lsp_payload(modules, pinned, bundle.parents[2] / "patches/self-ts-worker.patch")
+        files["ts-worker.cjs"] = (bundle / "ts-worker.cjs").read_bytes()
+        metadata = json.loads(files["package.json"])
+        metadata["description"] = "启用时从 npm 下载并校验约 9 MiB 的 TypeScript 和 Python 语言服务。插件使用应用权限。"
+        patch = files["cordis.patch.yml"].decode()
+        for pkg in lock["packages"]:
+            name = pkg["name"]
+            del metadata["dependencies"][name]
+            before = ("toolchains/lsp" if name == "typescript" else "dsh") + "/node_modules/" + name + "/"
+            if patch.count(before) != 1:
+                raise ValueError(f"Review LSP entry: {name}")
+            patch = patch.replace(before, "toolchains/" + lock["directory"] + "/node_modules/" + name + "/")
+        files["package.json"] = json.dumps(metadata, ensure_ascii=False).encode()
+        files["cordis.patch.yml"] = patch.encode()
+        files["prepare.mjs"] = (bundle / "prepare.mjs").read_bytes()
+        files["delivery.json"] = json.dumps(lock).encode()
+    return files
+
+
+def stage_dsh(root, raw, baseline, *, on_demand=False):
     manifest = root / "runtime/harmonyos/dsh"
     lock = manifest / "package-lock.json"
     # This layer also carries our application manifest. Cache the complete
@@ -140,10 +215,15 @@ def stage_dsh(root, raw, baseline):
     # it in the final carrier so PluginManager recognizes shipped ownership.
     bundle_manifest = json.loads(bundle_files[0].read_text())
     application["dependencies"][bundle_manifest["name"]] = bundle_manifest["version"]
+    if on_demand:
+        bundle_files.extend([bundle / "prepare.mjs", bundle / "ts-worker.cjs"])
+        for name in ("pyright", "typescript-language-server"):
+            del application["dependencies"][name]
     patch_dir = root / "patches"
     patch_bytes = b''.join(path.name.encode() + path.read_bytes()
                            for path in sorted(patch_dir.glob("*.patch")) if path.is_file())
-    key = hashlib.sha256(lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
+    indexer = root / "runtime/harmonyos/packaging/index-host.mjs"
+    key = hashlib.sha256(bytes([on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
     pinned = json.loads(lock.read_text())["packages"]
     owners = scoped_zod_owners(pinned)
     for package, source in json.loads((manifest / "lsp-sources.json").read_text()).items():
@@ -192,6 +272,8 @@ def stage_dsh(root, raw, baseline):
         series_path = patch_dir / "series.json"
         if series_path.is_file():
             for entry in json.loads(series_path.read_text())["patches"]:
+                if entry.get("onDemandLsp") and not on_demand:
+                    continue
                 subprocess.run(["patch", "-p1", "--forward", "--batch", "-s",
                                 "-i", str(patch_dir / entry["file"])], cwd=modules, check=True)
                 target = modules / entry["package"] / entry["path"]
@@ -207,33 +289,44 @@ def stage_dsh(root, raw, baseline):
             outputs = [ZipFile(path, "w") for path in chunk_pending]
             optional_output = ZipFile(optional_pending, "w")
             try:
+                inputs = {}
+
                 def write(name: str, payload: bytes) -> None:
-                    if any(pattern.search(name) for pattern in OPTIONAL_PATTERNS):
+                    optional_file = any(pattern.search(name) for pattern in OPTIONAL_PATTERNS)
+                    if ((name.startswith("dsh/") and name.endswith("/package.json")) or
+                            (not optional_file and BOOT_MODULE.fullmatch(name) and not name.endswith("/client.js"))):
+                        inputs[name[4:]] = payload
+                    if optional_file:
                         target = optional_output
                     else:
                         target = outputs[chunk_index(name)]
                     target.writestr(ZipInfo(name), payload, compress_type=ZIP_DEFLATED, compresslevel=9)
 
                 write("dsh/package.json", (json.dumps(application, indent=2) + '\n').encode())
-                for file in bundle_files:
-                    write("dsh/node_modules/@mobile-harness/lsp/" + file.name, file.read_bytes())
+                for file, content in mobile_bundle(bundle, modules, pinned, on_demand).items():
+                    write("dsh/node_modules/@mobile-harness/lsp/" + file, content)
                 for path in sorted(modules.rglob("*")):
                     if path.is_symlink():
                         raise ValueError(f"Unexpected npm symlink: {path}")
                     if path.is_file():
                         name = "dsh/" + path.relative_to(cache).as_posix()
+                        if on_demand and name.startswith(("dsh/node_modules/pyright/",
+                                                          "dsh/node_modules/typescript-language-server/")):
+                            continue
                         if pruned(name):
                             continue
                         target = layer_path(name, owners)
                         if target is not None:
                             write(target, path.read_bytes())
                 compiler = modules / "typescript"
-                for path in sorted(compiler.rglob("*")):
+                for path in ([] if on_demand else sorted(compiler.rglob("*"))):
                     if path.is_file():
                         name = "toolchains/lsp/node_modules/typescript/" + path.relative_to(compiler).as_posix()
                         if pruned(name):
                             continue
                         write(name, path.read_bytes())
+                for file, content in startup_indexes(node, modules, indexer, inputs).items():
+                    write("dsh/" + file, content)
             finally:
                 for output in outputs:
                     output.close()

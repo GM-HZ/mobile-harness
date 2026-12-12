@@ -7,3 +7,4 @@
 - 用 `quoteShellArgument` 转义参数，凭据不落盘。改 `__harmonyGh` 或账号桥先核对 [Forge 合同](../../docs/architecture/seams/forge-upstream-seam.md)。签名包固定走 `__harmonyPackagedShell` / `__harmonyProotSpawn`，不可回退到 streaming guest-shell。
 - AppGallery 凭 `appgallery.patch.yml` 隔离 profile，仅装配该变体的组件，图片和工作区搜索走原生实现。
 - G1 的 `host-syntax` 已批量执行 `node --check`。涉及设备行为再补对应 G2/G3 用例与证据。
+- [启动索引](../../docs/architecture/seams/host-startup-lsp.md)只覆盖锁定核心模块。新增导入必须保留未命中、用户插件和安全模式的原始解析。绝对路径 Node 只认随包签名清单，裸命令继续走 PATH。

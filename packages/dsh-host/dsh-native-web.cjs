@@ -597,6 +597,11 @@ async function main() {
       await fs.promises.rm(temporary, { force: true });
     }
   };
+  // Build-time Node resolution of static imports between immutable shipped modules.
+  // The normal DSH resolver owns profile plugins, runtime imports and recovery mode.
+  const prefix = pathToFileURL(dsh + '/').href;
+  const index = path.join(dsh, '../mh-esm.json');
+  let edges = !restrictedMode && fs.existsSync(index) ? JSON.parse(fs.readFileSync(index, 'utf8')) : null;
   let loadCount = 0;
   let loadMs = 0;
   let booting = true;
@@ -604,6 +609,13 @@ async function main() {
     resolve(specifier, context, nextResolve) {
       if (!appGallery && context.parentURL === officeUrl && specifier === '@deepseek-ai/libreoffice-kit') {
         return { url: officeAdapter, shortCircuit: true };
+      }
+      if (edges && context.parentURL?.startsWith(prefix) && context.conditions.includes('import')) {
+        const target = edges[context.parentURL.slice(prefix.length)]?.[specifier];
+        if (typeof target === 'string' && !target.includes('..') && !target.startsWith('/') &&
+            !Object.keys(context.importAttributes ?? {}).length) {
+          return { url: prefix + target, format: 'module', shortCircuit: true };
+        }
       }
       return nextResolve(specifier, context);
     },
@@ -805,6 +817,7 @@ async function main() {
   console.log = (...args) => {
     const text = args[0];
     if (typeof text === 'string' && text.startsWith('dsh web: ' + base + '?token=')) {
+      edges = null;
       booting = false;
       mark('web-announced', { loadCount, loadMs: Math.round(loadMs) });
       publish(text.slice('dsh web: '.length)).catch(fail);

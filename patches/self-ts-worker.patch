@@ -1,0 +1,27 @@
+--- a/typescript-language-server/lib/cli.mjs
++++ b/typescript-language-server/lib/cli.mjs
+@@ -18467,12 +18467,18 @@
+       runtimeArgs.push('--useNodeIpc');
+     }
+-    const childProcess = require$$1.fork(tsServerPath, runtimeArgs, {
+-      silent: true,
+-      cwd: undefined,
++    if (!useIpc) throw new Error('Mobile tsserver requires the IPC protocol');
++    const { Worker } = process.getBuiltinModule('node:worker_threads');
++    const entry = new URL('../../../../../dsh/node_modules/@mobile-harness/lsp/ts-worker.cjs', import.meta.url);
++    const worker = new Worker(entry, {
++      workerData: { tsServerPath },
++      argv: runtimeArgs,
+       env: generatePatchedEnv(process.env, tsServerPath),
+-      execArgv: getExecArgv(kind, configuration),
+-      stdio: useIpc ? [ 'pipe', 'pipe', 'pipe', 'ipc' ] : undefined
++      stdout: true, stderr: true,
++      resourceLimits: { maxOldGenerationSizeMb: configuration.maxTsServerMemory || 384 }
+     });
+-    return useIpc ? new IpcChildServerProcess(childProcess) : new StdioChildServerProcess(childProcess);
++    worker.stdout.resume();
++    worker.send = message => worker.postMessage(message);
++    worker.kill = () => void worker.terminate();
++    return new IpcChildServerProcess(worker);
+   }
+ }

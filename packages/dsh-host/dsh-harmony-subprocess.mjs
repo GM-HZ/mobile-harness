@@ -32,6 +32,9 @@ export default class HarmonySubprocessRuntime extends LocalSubprocessRuntime {
     signal?.throwIfAborted();
     if (typeof command !== 'string' || !command || command.includes('\0')) throw new TypeError('Expected a non-empty executable');
     if (!path.isAbsolute(command) && command.includes('/')) throw new Error('Use an absolute executable path or a bare PATH name');
+    // A pinned absolute Node does not depend on a PATH probe or executable bits
+    // on the empty bind target. Bare names still follow the caller's PATH.
+    if (command === '/bin/node' && signedPrograms.has(command)) return root + command;
     // Resolve inside the actual execution world, including signed executable
     // overlays which are intentionally zero-byte/non-executable in the Host fs.
     const child = this.spawn({
