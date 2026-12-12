@@ -1,0 +1,183 @@
+{
+  "sourceCommit": "bd7984cbaae426613a9c9ba09fc7bb3b3e469b8e",
+  "dsh": "9c2670d3bce5275e0d1610272958121af87787bb",
+  "browser": "Google Chrome 158.0.8127.110 headless",
+  "scope": "Isolated CSS measurement only. Not ArkWeb, not a phone regression. Width in CSS px, Chinese labels, 30 lines. cap is a hypothetical budget, not a product change.",
+  "sourceFilesSha256": {
+    "ui-approval/src/client/ApprovalPanel.module.css": "1df467d7118bc5c630641e7ae4810698b9f2dd96b93b25366853edca1160216c",
+    "ui-approval/src/client/ApprovalCard.tsx": "8195c1da052bed082880cb08ae442b34fcc8c127f1423098f97d7e7b18b007eb",
+    "ui-approval/src/client/locales.ts": "2418e63457cf23628b8601b0fe9622953a3de49bd98dd6d71cff96547bf4952e",
+    "ui-primitives/src/Button.module.css": "90183bb1a427e52cecbf08981e51177f12b3a97d61bb5f50446be49c1975ed3d",
+    "ui-conversation/src/client/skeleton/ConversationRoot.module.css": "61b52c8daf686e98e379cb4f671ccee063ebace923cdbc15e88b6304078377e2"
+  },
+  "items": [
+    {
+      "width": 320,
+      "choices": 2,
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "rowWidth": 254,
+      "targets": [
+        [
+          58.5625,
+          36
+        ],
+        [
+          85.125,
+          36
+        ]
+      ],
+      "labelLines": [
+        1,
+        1
+      ],
+      "offCard": false
+    },
+    {
+      "width": 360,
+      "choices": 2,
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "rowWidth": 294,
+      "targets": [
+        [
+          58.5625,
+          36
+        ],
+        [
+          85.125,
+          36
+        ]
+      ],
+      "labelLines": [
+        1,
+        1
+      ],
+      "offCard": false
+    },
+    {
+      "width": 390,
+      "choices": 2,
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "rowWidth": 324,
+      "targets": [
+        [
+          58.5625,
+          36
+        ],
+        [
+          85.125,
+          36
+        ]
+      ],
+      "labelLines": [
+        1,
+        1
+      ],
+      "offCard": false
+    },
+    {
+      "width": 430,
+      "choices": 2,
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "rowWidth": 364,
+      "targets": [
+        [
+          58.5625,
+          36
+        ],
+        [
+          85.125,
+          36
+        ]
+      ],
+      "labelLines": [
+        1,
+        1
+      ],
+      "offCard": false
+    },
+    {
+      "width": 900,
+      "choices": 2,
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "rowWidth": 678,
+      "targets": [
+        [
+          58.5625,
+          36
+        ],
+        [
+          85.125,
+          36
+        ]
+      ],
+      "labelLines": [
+        1,
+        1
+      ],
+      "offCard": false
+    }
+  ],
+  "check": [
+    {
+      "heightBudget": 320,
+      "mode": "baseline",
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 320,
+      "mode": "cap",
+      "totalHeight": 320,
+      "bodyHeight": 196,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 400,
+      "mode": "baseline",
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 400,
+      "mode": "cap",
+      "totalHeight": 400,
+      "bodyHeight": 276,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 460,
+      "mode": "baseline",
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 460,
+      "mode": "cap",
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 700,
+      "mode": "baseline",
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "scrolls": true
+    },
+    {
+      "heightBudget": 700,
+      "mode": "cap",
+      "totalHeight": 460,
+      "bodyHeight": 336,
+      "scrolls": true
+    }
+  ]
+}

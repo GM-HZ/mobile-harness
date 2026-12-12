@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DSH MH · 离开后继续工作</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:#182d35;font:15px/1.6 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:36px 28px}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #cdd9dc;padding-bottom:16px}
+small,header,aside label{font-size:13px;color:#48616b}
+h1{font-size:clamp(26px,4vw,38px);margin:18px 0 0;letter-spacing:-1px}
+h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 14px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;padding:8px 14px;background:white;border:1px solid #c3d1d5;font-weight:560}
+button:hover{border-color:#06716a}
+button:focus-visible,textarea:focus-visible{outline:3px solid #209488;outline-offset:2px}
+button.primary,button[aria-current=true]{color:white;background:#006c64;border-color:#006c64}
+button:disabled{opacity:.55;cursor:default}
+nav{gap:6px;margin:20px 0 26px}
+nav button{font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(310px,390px) 1fr;align-items:start;gap:7%}
+article{min-width:0;border:5px solid #223b46;border-radius:28px;background:white;box-shadow:0 14px 26px #14313f0d;overflow:hidden}
+.bar{border-bottom:1px solid #dde5e8;background:#f8fafb;padding:17px 18px}
+#screen{padding:18px;min-height:370px;overflow-wrap:anywhere}
+#screen button{flex:1}
+#screen .wide{display:block;width:100%;margin-top:14px}
+.bubble{background:#e5f4f0;padding:14px;border-radius:14px 14px 2px 14px;margin:0 0 20px 18px;white-space:pre-wrap;max-height:125px;overflow:auto}
+textarea{width:100%;resize:vertical;min-height:110px;display:block;border-radius:12px;padding:12px;border:1px solid #a9bfc4;margin-top:10px}
+code,pre{font:14px/1.65 ui-monospace,monospace}
+pre{background:#f3f5f7;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
+pre.flat{white-space:pre;overflow-x:auto}
+del,ins{display:block;text-decoration:none;padding:5px 0;color:#983831}ins{color:#076059}
+aside{padding-top:12px}
+aside label{letter-spacing:2px;font-weight:650}
+#hint{padding:16px 0;border-bottom:1px solid #cdd9dc;margin-bottom:18px}
+#events{margin:10px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.stats{font-size:13px;color:#41616a;font-variant-numeric:tabular-nums}
+footer{font-size:13px;line-height:1.8;color:#48616b;margin-top:24px}
+@media(max-width:720px){main{padding:14px}.layout{grid-template-columns:minmax(0,1fr);gap:10px}nav{display:grid;grid-template-columns:1fr 1fr;margin:12px 0}nav button{padding:6px 8px}#screen{min-height:240px;padding:14px}header{padding-bottom:10px}aside{padding:6px 2px}}
+</style>
+<main>
+<header><strong>DSH MH　/　0.5.6 交互评审</strong><button id="reset">重置演示</button></header>
+<h1>离开后，接着做刚才的事</h1>
+<p>本地流程草图 · 所有任务与结果均为模拟，不联网、不执行命令、不保存输入。</p>
+<nav aria-label="从示例步骤开始"></nav>
+<div class="layout">
+<article aria-label="手机界面草图">
+<div class="bar"><strong>分页修复</strong><br><small>demo-shop　/　工作区</small></div>
+<div id="screen" aria-live="polite"></div>
+</article>
+<aside>
+<label>走查重点</label><div id="hint"></div>
+<label>模拟外部事件</label>
+<div id="events"></div>
+<p class="stats" id="stats" aria-live="polite"></p>
+<small>上方步骤会载入对应的示例。手机框内为用户操作，框外可模拟系统或任务状态变化。示例结果固定为分页修复，只输入虚构内容。</small>
+</aside>
+</div>
+<footer>01 写草稿 → 发送 → 02 等结果 → 收到请求 → 03 核对权限 → 允许一次或拒绝 → 04 看差异 → 返回会话。<br>中断路径　切到桌面 → 返回原会话　·　页面失效 → 重新连接会话 → 核对最新状态。</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const example = '修正最后一页不足一页时的页数计算，并运行分页测试。'
+const names = ['01 写草稿','02 等结果','03 核对权限','04 看差异']
+let state, draft, sent, calls, result, resume, wrapped, empty
+function action(label, fn, classes='') {
+  const b = document.createElement('button')
+  b.textContent = label
+  b.className = classes
+  b.onclick = fn
+  return b
+}
+function start(n) {
+  draft = n === 0 ? example : ''
+  sent = n === 0 ? '' : example
+  result = n === 3 ? 'passed' : ''
+  calls = n === 3 ? 1 : 0
+  wrapped = true
+  empty = false
+  const phase = n === 0 ? 'write' : n === 1 ? 'run' : n === 2 ? 'ask' : 'diff'
+  show(phase)
+}
+const tabs = names.map((name,i)=>action(name,()=>start(i)))
+document.querySelector('nav').append(...tabs)
+$('reset').onclick=()=>start(0)
+function show(id) {
+  state=id
+  const s=$('screen'), events=$('events')
+  s.replaceChildren()
+  events.replaceChildren()
+  const page = (title,note)=> {
+    $('hint').replaceChildren()
+    const h=document.createElement('h2')
+    h.textContent=title
+    $('hint').append(h,note)
+  }
+  const event=(title,fn)=>events.append(action(title,fn))
+  const next=show
+  const add=(title,fn,cl='wide')=>s.append(action(title,fn,cl))
+  const stop=state==='away'||state==='lost'
+  const step=stop?resume:state
+  tabs.forEach((b,i)=>b.setAttribute('aria-current',String(i===({write:0,run:1,ask:2,done:3,diff:3})[step])))
+  const quote=()=>{
+    const p=document.createElement('p')
+    p.className='bubble'
+    p.textContent=sent
+    s.append(p)
+  }
+  const block=html=>s.insertAdjacentHTML('beforeend',html)
+  if(id==='write'){
+    page('草稿跟着当前会话','试着改写两行文字，再切到桌面。回来后仍能编辑，选择中文候选词或换行都不应产生任务。')
+    block('<h2>继续上次的讨论</h2><p>上次检查了分页逻辑。还需要处理不足一页的情况。</p><label>你的需求<textarea rows="4" aria-label="你的需求"></textarea></label>')
+    const input=s.querySelector('textarea')
+    if(empty){
+      s.querySelector('h2').textContent='新会话'
+      s.querySelector('p').textContent='输入第一条需求。'
+    }
+    input.value=draft
+    const send=action('发送',()=>{if(!draft.trim())return;sent=draft;draft='';next('run')},'wide primary')
+    send.disabled=!draft.trim()
+    input.oninput=()=>{draft=input.value;send.disabled=!draft.trim()}
+    s.append(send)
+    if(!empty)event('模拟空白会话',()=>{draft='';empty=true;show('write')})
+  } else if(id==='run'){
+    page('等待期间可以离开','用模拟事件让任务进入待审批。页面失效时，先确认原请求有没有被接收。')
+    quote()
+    block('<h2>正在处理</h2><p>已更新 pages.cjs，准备核对结果。</p>')
+    event('收到审批请求',()=>next('ask'))
+  } else if(id==='ask'){
+    page('看清对象，再给一次权限','切到桌面后，可模拟请求失效。返回后旧按钮必须消失。拒绝执行仍应能查看已写入的文件。')
+    quote()
+    block('<h2>等待审批</h2><p>在 demo-shop 运行分页测试</p><pre>node tests/pagination.cjs</pre><p>只针对本次命令。</p><div class="row"></div>')
+    function decide(yes) {
+      if(state!=='ask'||result)return
+      calls=Number(yes)
+      result=yes?'passed':'denied'
+      next('done')
+    }
+    s.querySelector('.row').append(action('拒绝',()=>decide(false)),action('允许一次',()=>decide(true),'primary'))
+  } else if(id==='done'){
+    page('先核对执行结果','拒绝或过期都不应显示测试通过。点文件名检查修改，再从差异页回到这里。')
+    quote()
+    const status={passed:'分页测试通过',denied:'已拒绝，测试未执行',expired:'请求已失效，测试未执行'}
+    block('<h2>'+status[result]+'</h2><p>本轮已修改 1 个文件</p>')
+    add('src/pages.cjs　+1 −1　›',()=>next('diff'))
+  } else if(id==='diff'){
+    page('不靠悬停看完整变化','在窄屏收放自动换行，确认看得清路径、旧值和新值。返回后应仍在刚才的会话。')
+    block('<h2>src/pages.cjs</h2><pre><del>− return Math.floor(totalItems / itemsPerPage)</del><ins>+ return Math.ceil(totalItems / itemsPerPage)</ins></pre>')
+    s.querySelector('pre').classList.toggle('flat',!wrapped)
+    add(wrapped?'关闭自动换行':'开启自动换行',()=>{wrapped=!wrapped;show('diff')})
+    add('返回会话',()=>next('done'),'wide primary')
+  } else {
+    const away=id==='away'
+    page(away?'回到同一项工作':'先核实，别重发','重新显示页面时向原会话获取状态。演示预设 Host 仍可达，不模拟系统回收后的任务续跑。')
+    block(away?'<h2>手机桌面</h2><p>应用已退到后台。</p>':'<h2>运行时恢复</h2><p>页面连接中断，暂时无法确认任务状态。</p>')
+    add(away?'返回 DSH MH':'重新连接会话',()=>next(resume),'wide primary')
+    if(resume==='ask')event('请求已失效',()=>{resume='done';result='expired';show(id)})
+    if(resume==='run')event('收到审批请求',()=>{resume='ask';show(id)})
+    if(!away)event('重连超时',()=>{s.querySelector('p').textContent='等待超时，未重发任务。可再次连接。'})
+  }
+  if(!stop){
+    event('切到桌面',()=>{resume=id;show('away')})
+    if(id!=='write')event('页面失效',()=>{resume=id;show('lost')})
+  }
+  $('stats').textContent='本例提交 '+Number(Boolean(sent))+' 次　·　测试命令执行 '+calls+' 次'
+}
+start(0)
+</script>
+</html>
