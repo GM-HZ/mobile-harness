@@ -1,18 +1,17 @@
 # Gate scoreboard
 
-Generated 2026-12-12 13:42 from 200 ledger runs (of 212 recorded).
+Generated 2026-12-12 15:47 from 200 ledger runs (of 224 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 64 | 58 | 0 | 6 | e8577182a44d PASS 2026-12-12T13:34:40+0800 |
-| G1 | 14 | 76 | 70 | 0 | 6 | e8577182a44d PASS 2026-12-12T13:34:40+0800 |
-| G2 | 73 | 33 | 28 | 1 | 4 | e8577182a44d PASS 2026-12-12T13:38:24+0800 |
-| G3 | 5 | 45 | 35 | 1 | 9 | e8577182a44d PASS 2026-12-12T13:42:47+0800 |
-| G4 | 8 | 27 | 27 | 0 | 0 | e8577182a44d PASS 2026-12-12T13:36:18+0800 |
+| G0 | 3 | 64 | 57 | 0 | 7 | d263bb05aac9 PASS 2026-12-12T15:43:56+0800 |
+| G1 | 14 | 77 | 70 | 0 | 7 | d263bb05aac9 PASS 2026-12-12T15:43:57+0800 |
+| G2 | 73 | 33 | 28 | 1 | 4 | d263bb05aac9 PASS 2026-12-12T15:46:51+0800 |
+| G3 | 5 | 49 | 39 | 1 | 9 | d263bb05aac9 PASS 2026-12-12T15:47:47+0800 |
+| G4 | 8 | 25 | 25 | 0 | 0 | d263bb05aac9 PASS 2026-12-12T15:44:17+0800 |
 
 ## Recent failures
 
-- `3e695423e334` G2 2026-11-25T21:53:47+0800 — failures=1
 - `542c510bb452` G3 2026-11-25T22:06:44+0800 — Exact signed build on Mate 60. Both starts plus actual Workflow passed. Copied Node and installed jq outputs were absent in the strict exec and overlay probes.
 - `58b9751cba1a` G3 2026-11-25T22:38:51+0800 — Mate 60: verify and overlay pass on the signed candidate. Copied Node exec remains unresolved.
 - `3737f3af3746` G3 2026-11-25T23:10:45+0800 — Mate 60 verify, signed overlay, inert jq upgrade and controlled exit-status tests pass. Original copied Node exec requirement remains unresolved.
@@ -22,6 +21,7 @@ Generated 2026-12-12 13:42 from 200 ledger runs (of 212 recorded).
 - `40ae16d628f7` G3 2026-12-12T10:45:51+0800 — Mate 60 self 80: verify passed before fix. Model selection isolated and corrected. Screen locked before full rerun, exec and overlay pending.
 - `7f7dd5ebddd9` G3 2026-12-12T11:04:12+0800 — Mate 60 self 80, DeepSeek Flash: verify and native overlay passed. Exec failed on both copied commands with exit 126, including after a cold restart.
 - `f547b6381015` G2 2026-12-12T11:48:43+0800 — failures=1
+- `66304d029eed` G0,G1 2026-12-12T15:43:37+0800 — failures=1
 
 ## Gate registry snapshot
 
