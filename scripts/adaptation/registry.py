@@ -88,6 +88,10 @@ def main():
         g2.append({"id": gate,
                    "command": f'python3 tests/smoke/emulator-{script}.py "$MH_EMULATOR" .build/gate-evidence/{gate}.json{flags}',
                    "covers": covers, "requires": ["MH_EMULATOR env", "dedicated loopback profile"], "timeout": 1200})
+    g2.append({"id": "mobile-images",
+               "command": 'python3 tests/smoke/emulator-appgallery-images.py "$MH_EMULATOR" --bundle org.sayact.nodepoc',
+               "covers": "normal Host image receipts, native rescale, malformed and truncated inputs",
+               "requires": ["MH_EMULATOR env", "dedicated loopback profile"], "timeout": 240})
     g2.append({"id": "history-zip-onboarding",
                "command": 'python3 tests/smoke/emulator-chat-import-ui.py "$MH_EMULATOR" .build/gate-evidence/history-onboarding.json --first-run',
                "covers": "preview, account, skippable full-screen history, restart and General Settings without a chat action",

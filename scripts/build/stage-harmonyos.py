@@ -187,7 +187,7 @@ def stage_appgallery(inputs):
             copy(full_layer / name, RAW / name)
         appgallery.stage_layer(ROOT, full_layer, RAW)
     libraries = STAGE / "entry/libs/arm64-v8a"
-    appgallery.stage_appgallery_image(ROOT, libraries)
+    appgallery.stage_native_image(ROOT, libraries)
     appgallery.stage_appgallery_search(ROOT, libraries, RAW)
     stage_signing_profile()
 
@@ -234,6 +234,7 @@ def main():
     if SELF_BUILD:
         os.environ.setdefault("HARMONY_GUEST_LIB_GROUPS", "common,media,extensions")
     stage_assets(inputs)
+    appgallery.stage_native_image(ROOT, STAGE / "entry/libs/arm64-v8a")
 
     stage_speech(ROOT, STAGE, RAW)
     subprocess.run(

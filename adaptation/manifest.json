@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "f9cd99ab3e08fb668a40dbcd7b42c7dbe86cbc8a",
+  "generatedFrom": "712e2156b77a6b2ec838ca9ec4e4f3b64d8bc20d",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "ea6867e4ce0b528bf4b01c6bd04f1bc594af072b9b648d03ee4f1b56ddf66a39",
-      "bytes": 2122,
+      "sha256": "ed7ae076306b327e5cbc5eaa4b2257048c5314827db48c6c25c3981fed559a80",
+      "bytes": 2324,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -255,14 +255,13 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "37565433209ef9637d821c1c4a9c5ece05712fd0f30591c9a647449e642cb3c8",
-      "bytes": 53881,
+      "sha256": "0f461fa01b60a71c79b41e5ede441ce9dbd94b4f702c740931d214e1f3b26521",
+      "bytes": 54537,
       "fragility": "high",
       "upstreamTouchpoints": [
         "...exec.agent === void 0 || policy?.mode !== standingPolicy?.mode ? {} : { stateOwner: exec.agent },",
         "...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],",
         "...loadOptionalPatches(binName, join(context.home, \"cordis.patch.yml\")) ?? [],",
-        "@deepseek-ai/dsh-experimental-liveshare",
         "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
         "@deepseek-ai/dsh-terminal-bash",
         "@deepseek-ai/dsh-tool-bash-persistent",
@@ -270,7 +269,8 @@
         "case \"context-overflow\": {\\n\\t\\t\\t\\tthis.ctx.get(\"toolResultPruner\")?.pruneSession(agent.session);\\n\\t\\t\\t\\tconst measurement = this.ctx.tokenMeter.measure(agent.session);\\n\\t\\t\\t\\tconst range = selectCompactableRange(agent.session, measurement, 0);",
         "console.log(`dsh inspector: ${handle.endpoint.devtoolsFrontendUrl}`);",
         "dsh-agent-preset/lib/index.js",
-        "dsh-app-boot/lib/index.js"
+        "dsh-app-boot/lib/index.js",
+        "dsh-attachment-local/lib/index.js"
       ],
       "gates": [
         "G0",
@@ -793,8 +793,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "791a38b3158f0cdefddd91d0a8f1b70c0339bfa472a0010c1edcdd9044b8016c",
-      "bytes": 2621,
+      "sha256": "eb241de865662223b51480a2ffb69529a94440e2e0d69e094c1dcdf2cc754f7a",
+      "bytes": 2787,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1182,8 +1182,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "1e736763adae47fec4111694c8c0bfd52eebcfde72456b09658331b00c5b362e",
-      "bytes": 2521,
+      "sha256": "780bcebedb4fa2265c2e96e59778893fea05539903d72fcfcc5470257fde065f",
+      "bytes": 2737,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1210,8 +1210,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "1f0e6d641329dc9581af3fa07c31a370786ddb56213fc8678f3e9c274bc3db6e",
-      "bytes": 7177,
+      "sha256": "c61fd84238e257269a359395b832c57a537f3b86bd3177b4b120b18632f4b8fc",
+      "bytes": 7841,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1220,12 +1220,12 @@
         "@deepseek-ai/dsh-bash-sandbox",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-deepseek-chat-import",
         "@deepseek-ai/dsh-experimental-forge-github",
         "@deepseek-ai/dsh-fs-local",
-        "@deepseek-ai/dsh-home-paths",
-        "@deepseek-ai/dsh-plugin-manager"
+        "@deepseek-ai/dsh-home-paths"
       ],
       "gates": [
         "G0"
@@ -1393,8 +1393,8 @@
       "kind": "file",
       "source": "patches/mobile-composer.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "9ff02adf39a78d1f5fd3bcb299aebe033aad67297880fe9808da3a118dd02527",
-      "bytes": 349982,
+      "sha256": "949eff73c416e2291d80a1203cd9045dad1153db2091c284478ec80e86316616",
+      "bytes": 350645,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-conversation",
@@ -1487,6 +1487,50 @@
       ]
     },
     {
+      "id": "patches:patches/plugin-lookup-timeout.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/plugin-lookup-timeout.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "e0709a574967f023a661d30307502be23dfcd3d9f71088aa82180fec641af3de",
+      "bytes": 250,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-plugin-manager",
+        "dsh-plugin-manager/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/plugin-timeout-message.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/plugin-timeout-message.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "e204fb3172318d365029cf9e465c014473a887328731993f044e7f0fbf8aaa5d",
+      "bytes": 714650,
+      "fragility": "medium",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-acp-app",
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-client-store",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-cua-bundle",
+        "@deepseek-ai/dsh-deepseek-chat-import",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+        "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+        "@deepseek-ai/dsh-experimental-forge-bundle"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "patches:patches/self-lsp-enable.patch",
       "layer": "patches",
       "kind": "file",
@@ -1523,8 +1567,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "53b1b3fe6cdb7eaf40832aa92a802649b878d2710477ac26fdc29fec2b572b8e",
-      "bytes": 7072,
+      "sha256": "84fdf68b15cfca0d1f2428c74a44e600fd0cfbce1a6d472b8be62643539ad166",
+      "bytes": 7706,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1533,12 +1577,12 @@
         "@deepseek-ai/dsh-bash-sandbox",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-deepseek-chat-import",
         "@deepseek-ai/dsh-experimental-forge-github",
         "@deepseek-ai/dsh-fs-local",
-        "@deepseek-ai/dsh-home-paths",
-        "@deepseek-ai/dsh-plugin-manager"
+        "@deepseek-ai/dsh-home-paths"
       ],
       "gates": [
         "G0"
@@ -1602,8 +1646,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "c9c669f0937e9058fd2a0486a02555c4a50b5cc2d9c83f264c1dc4ddd6386ba1",
-      "bytes": 9282,
+      "sha256": "b205c9d3b9a1c7c5fe35960d365f49a9f396abba2af1f6da8409f9d89281d68f",
+      "bytes": 10124,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1612,12 +1656,12 @@
         "@deepseek-ai/dsh-bash-sandbox",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-deepseek-chat-import",
         "@deepseek-ai/dsh-experimental-forge-github",
         "@deepseek-ai/dsh-fs-local",
-        "@deepseek-ai/dsh-home-paths",
-        "@deepseek-ai/dsh-plugin-manager"
+        "@deepseek-ai/dsh-home-paths"
       ],
       "gates": [
         "G0"
@@ -1666,7 +1710,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "e7092a546f439b44da522e58b544909e96c63664ee474173970fe88963e66520",
+      "sha256": "cfe152ef7a1c550eb4b9c2ef32bb0e21e6ab064385154f457576806c523f42dc",
       "files": 34,
       "fragility": "medium",
       "upstreamTouchpoints": [],

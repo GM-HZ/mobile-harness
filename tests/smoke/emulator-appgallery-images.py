@@ -1,6 +1,7 @@
-"""Verify image uploads in an installed AppGallery Release build on a Phone emulator."""
+"""Verify image uploads through the shared native decoder on a Phone emulator."""
 import argparse
 import binascii
+import hashlib
 import importlib
 import json
 import re
@@ -67,6 +68,12 @@ def test(emulator, port):
                 dimensions = image["width"], image["height"]
                 if expected_dimensions and dimensions != expected_dimensions:
                     raise RuntimeError(f"Unexpected image dimensions: {dimensions}")
+                digest = image["attachmentId"].removeprefix("sha256:")
+                assert re.fullmatch("[a-f0-9]{64}", digest)
+                obj = f"alpine/native-benchmark-home/attachments/v1/objects/{digest[:2]}/{digest}"
+                assert emulator.app(f"sha256sum {obj}").split()[0] == digest
+                if media_type == "image/png":
+                    assert digest == hashlib.sha256(data).hexdigest()
                 return image
 
             check_image(fixture_png(), "image/png", (3, 2))

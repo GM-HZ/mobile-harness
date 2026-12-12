@@ -265,6 +265,30 @@
       "gates": [
         "G1 patch-rehearsal"
       ]
+    },
+    {
+      "file": "plugin-lookup-timeout.patch",
+      "package": "@deepseek-ai/dsh-plugin-manager",
+      "path": "lib/index.js",
+      "marker": "inspectTimeoutMs: z.number().step(1).min(1e3).default(60000)",
+      "removed": null,
+      "reason": "Allow for on-device pnpm startup while preserving explicit profile settings and cancellation.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "plugin-timeout-message.patch",
+      "package": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "path": "lib/client.js",
+      "marker": "/^pnpm view timed out after",
+      "removed": null,
+      "reason": "Use the localized timeout message for registry inspection and installation timeouts.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
     }
   ]
 }

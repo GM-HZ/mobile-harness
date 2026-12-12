@@ -582,17 +582,33 @@ async function main() {
           { name: 'ConversionError', code: 'unavailable' });
       }
     });
-  if (appGallery) {
-    const { createNativeSharp } = require(path.join(root, 'dsh-native-image.cjs'));
-    let runImage;
-    globalThis.__harmonySharp = createNativeSharp(root, (...args) => {
-      runImage ??= addon('libdshimage.so').runImage;
-      return runImage(...args);
-    });
-  } else {
-    const { createSharp } = require(path.join(root, 'dsh-harmony-sharp.cjs'));
+  // The attachment service probes, decodes and rechecks each encoded image.
+  // Reuse the Image Kit binding across those calls for the lifetime of this Host.
+  let imageFactory;
+  globalThis.__harmonySharp = (...args) => {
+    if (!imageFactory) {
+      let runImage;
+      try {
+        runImage = addon('libdshimage.so').runImage;
+      } catch (error) {
+        if (appGallery) throw error;
+        mark('image-binding-unavailable');
+      }
+      // Only a missing binding can use the legacy worker. Never retry invalid
+      // images, failed writes or rejected dimensions through a second decoder.
+      if (typeof runImage === 'function') {
+        const { createNativeSharp } = require(path.join(root, 'dsh-native-image.cjs'));
+        imageFactory = createNativeSharp(root, runImage);
+      } else {
+        if (appGallery) throw new Error('Missing native image binding');
+        const { createSharp } = require(path.join(root, 'dsh-harmony-sharp.cjs'));
+        imageFactory = createSharp(root, launchGuest);
+      }
+    }
+    return imageFactory(...args);
+  };
+  if (!appGallery) {
     const { createPackageRunner, createRegistryOrigins } = require(path.join(root, 'dsh-harmony-package.cjs'));
-    globalThis.__harmonySharp = createSharp(root, launchGuest);
     globalThis.__harmonyPackageRunner = createPackageRunner(root, home, launchGuest);
     globalThis.__harmonyRegistryOrigins = createRegistryOrigins(home, mark);
   }

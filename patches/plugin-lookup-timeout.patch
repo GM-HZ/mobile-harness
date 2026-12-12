@@ -1,0 +1,5 @@
+--- a/@deepseek-ai/dsh-plugin-manager/lib/index.js
++++ b/@deepseek-ai/dsh-plugin-manager/lib/index.js
+@@ -2019 +2019 @@
+-			inspectTimeoutMs: z.number().step(1).min(1e3).default(2e4),
++			inspectTimeoutMs: z.number().step(1).min(1e3).default(60000),

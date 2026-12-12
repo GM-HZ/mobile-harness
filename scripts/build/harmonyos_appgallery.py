@@ -25,7 +25,7 @@ HOST_FILES = {
     "dsh-native-search.cjs",
     "dsh-native-web.cjs",
 }
-APPGALLERY_ONLY = {"appgallery.patch.yml", "dsh-native-image.cjs", "dsh-native-search.cjs"}
+APPGALLERY_ONLY = {"appgallery.patch.yml", "dsh-native-search.cjs"}
 
 NODE_MODULES = "dsh/node_modules/"
 DEEPSEEK_PACKAGES = NODE_MODULES + "@deepseek-ai/"
@@ -210,7 +210,7 @@ def set_appgallery_version(config):
     config["versionCode"] = number
 
 
-def stage_appgallery_image(root, libraries):
+def stage_native_image(root, libraries):
     sdk = Path(os.environ.get("DEVECO_HOME", "/Applications/DevEco-Studio.app/Contents")) / "sdk/default/openharmony/native"
     subprocess.run([
         sdk / "llvm/bin/clang", "--target=aarch64-linux-ohos26.0.0", f"--sysroot={sdk / 'sysroot'}",

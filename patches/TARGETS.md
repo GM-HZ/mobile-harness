@@ -28,6 +28,8 @@ build can use it.
 | `mobile-fs-local.patch` | `@deepseek-ai/dsh-fs-local` · `lib/index.js` | `const mobileHome = process.env.DSH_HOME` | Map the desktop ~/.dsh spelling to the existing native profile only. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
 | `mobile-file-handles.patch` | `@deepseek-ai/dsh-attachment-local` · `lib/index.js` | `function mobileExistingObject(` | Only expose existing regular attachment objects to tools. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
 | `mobile-composer.patch` | `@deepseek-ai/dsh-client-ui-conversation` · `lib/client.js` | `function MobileDraftRecovery(` | Recover unsubmitted local files by session and normalize mobile picker photos. | inconsistent mobile file paths or ownership | G1 patch-rehearsal, mobile-files |
+| `plugin-lookup-timeout.patch` | `@deepseek-ai/dsh-plugin-manager` · `lib/index.js` | `inspectTimeoutMs: z.number().step(1).min(1e3).default(60000)` | Allow for on-device pnpm startup while preserving explicit profile settings and cancellation. | Public registry inspection times out before pnpm answers | G1 patch-rehearsal, mobile-files |
+| `plugin-timeout-message.patch` | `@deepseek-ai/dsh-client-ui-plugin-manager` · `lib/client.js` | `/^pnpm view timed out after` | Use the localized timeout message for registry inspection and installation timeouts. | Reports an unreachable network when the package runner timed out | G1 patch-rehearsal, mobile-files |
 
 Each row corresponds to a section in `docs/architecture/seams/` or a compat
 decision; if upstream changes the anchor, `scripts/adaptation/bump.py` and the

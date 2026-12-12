@@ -69,7 +69,7 @@ keep-compat (covered by pnpm install tests). Gates: `emulator-plugin-market`,
 
 ### dsh-harmony-sharp.cjs
 
-Image-processing (`sharp`) adapter for attachments/images. Decision:
+普通版仅在原生图片绑定无法加载时使用的 sharp 适配器。 Decision:
 upstream-seam-candidate. Gates: `emulator-toolkit`, `capability-parity-gate`.
 
 ### dsh-harmony-speech.cjs

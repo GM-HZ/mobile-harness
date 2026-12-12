@@ -160,6 +160,20 @@
       "path": "lib/client.js",
       "marker": "function MobileDraftRecovery(",
       "reason": "Recover unsubmitted local files by session and normalize mobile picker photos."
+    },
+    {
+      "file": "plugin-lookup-timeout.patch",
+      "package": "@deepseek-ai/dsh-plugin-manager",
+      "path": "lib/index.js",
+      "marker": "inspectTimeoutMs: z.number().step(1).min(1e3).default(60000)",
+      "reason": "Allow for on-device pnpm startup while preserving explicit profile settings and cancellation."
+    },
+    {
+      "file": "plugin-timeout-message.patch",
+      "package": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "path": "lib/client.js",
+      "marker": "/^pnpm view timed out after",
+      "reason": "Use the localized timeout message for registry inspection and installation timeouts."
     }
   ]
 }

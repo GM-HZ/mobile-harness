@@ -62,3 +62,21 @@ const receiver = entry.skills.find(skill => skill.actions.includes('ohos.want.ac
 for (const utd of ['general.file', 'general.object']) {
   assert.ok(receiver?.uris.some(uri => uri.scheme === 'file' && uri.utd === utd && uri.maxFileSupported === 9));
 }
+
+// Use the packaged presentation helper and the actual schema default. A private
+// registry or a failed connection must not be mistaken for a lookup timeout.
+const lib = (pkg, file) => readFileSync(join(base, 'dsh-' + pkg, 'lib', file + '.js'), 'utf8');
+const manager = lib('plugin-manager', 'index');
+const ui = lib('client-ui-plugin-manager', 'client');
+const sentence = ui.slice(ui.indexOf('function inputProblemSentence('), ui.indexOf('function registryList('));
+const describe = (await import('node:vm')).runInNewContext(
+  sentence + '\ninputProblemSentence', { registryList: () => 'sources', INPUT_PROBLEM_KEYS: {network:'installProblemNetwork'} });
+for (const registries of [[null], [null, 'https://registry.npmmirror.com/']]) {
+  const message = reason => describe({ problem: 'network', reason, registries }, key => key);
+  assert.equal(message('pnpm view timed out after 20000ms'), 'installFailureTimeout');
+  assert.equal(message('getaddrinfo ENOTFOUND'), registries.length > 1 ? 'installProblemNetworkAll' : 'installProblemNetwork');
+}
+assert.match(manager.match(/inspectTimeoutMs: [^,]+/)?.[0] ?? '', /\.default\(60000\)$/);
+const composer = lib('client-ui-conversation', 'client');
+assert.ok(composer.includes('function MobileImageStatus('));
+assert.ok(composer.includes('||machineBusy||uploadsPending'));

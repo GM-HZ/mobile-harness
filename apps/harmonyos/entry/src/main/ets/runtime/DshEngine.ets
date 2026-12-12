@@ -140,11 +140,11 @@ class DshEngine {
     if (fileIo.accessSync(launchFile)) fileIo.unlinkSync(launchFile);
     if (fileIo.accessSync(root + '/tmp/dsh-native-timeline.log')) fileIo.unlinkSync(root + '/tmp/dsh-native-timeline.log');
     const appGallery = isAppGalleryBuild(context);
-    for (const name of ['dsh-native-web.cjs', 'dsh-harmony-http.cjs', 'dsh-harmony-llhttp.cjs']) {
+    for (const name of ['dsh-native-web.cjs', 'dsh-native-image.cjs', 'dsh-harmony-http.cjs', 'dsh-harmony-llhttp.cjs']) {
       this.copyGuest(context, name, root + '/' + name);
     }
     if (appGallery) {
-      for (const name of ['appgallery.patch.yml', 'dsh-native-image.cjs', 'dsh-native-search.cjs',
+      for (const name of ['appgallery.patch.yml', 'dsh-native-search.cjs',
         'dsh-harmony-fs.mjs']) {
         this.copyGuest(context, name, root + '/' + name);
       }
