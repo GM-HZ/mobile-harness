@@ -1,0 +1,616 @@
+{
+  "commit": "bef853f8ae16a144ace33b3b92bac2130bb86939",
+  "device": "Mate 60 BRA-AL00 USB",
+  "versionCode": 107,
+  "variant": "self",
+  "localInference": false,
+  "passedGateIds": {
+    "G0-G1": [
+      "adaptation-verify",
+      "manifest-fresh",
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets"
+    ],
+    "G1": [
+      "patch-rehearsal",
+      "host-contracts"
+    ],
+    "G3": [
+      "device-lab-lsp",
+      "device-lab-office",
+      "device-lab-coding"
+    ]
+  },
+  "retry": {
+    "coding": {
+      "original": {
+        "error": "read-edit",
+        "stage": "edit",
+        "checkedAt": "2026-12-12T16:18:32+0800",
+        "fixtureCleanupOk": true,
+        "toolCalls": {
+          "edit": [
+            "other",
+            "read",
+            "edit"
+          ]
+        }
+      },
+      "rerunAttempts": 1,
+      "unchangedAssertions": true
+    }
+  },
+  "G2": "Not rerun for this fix. Device behavior was verified on the physical Mate 60.",
+  "G3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 5,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T16:17:32+0800",
+      "build": {
+        "versionName": "0.5.4",
+        "versionCode": 107,
+        "selfBuild": true,
+        "updated": "2026-12-12T16:13:34+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 134,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 25,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T16:17:40+0800",
+      "build": {
+        "versionName": "0.5.4",
+        "versionCode": 107,
+        "selfBuild": true,
+        "updated": "2026-12-12T16:13:34+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "20dfa91adab4bf05a0a932ae82db610aaf0a9f903ff2e07ee2de43df7eca566a"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 24,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T16:18:07+0800",
+      "build": {
+        "versionName": "0.5.4",
+        "versionCode": 107,
+        "selfBuild": true,
+        "updated": "2026-12-12T16:13:34+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "2d42439c6e5b5c477b40435978449d8f48b17f00ff53dd7c576856dbb5e0dc33"
+      }
+    },
+    "coding": {
+      "ok": true,
+      "stage": "complete",
+      "toolCalls": {
+        "edit": [
+          "read",
+          "edit"
+        ],
+        "default": [
+          "bash"
+        ],
+        "reject": [
+          "bash"
+        ],
+        "approve": [
+          "bash"
+        ],
+        "after": [
+          "bash"
+        ],
+        "undo": [
+          "read",
+          "edit"
+        ]
+      },
+      "tokens": {
+        "inputTokens": 3391,
+        "outputTokens": 1922
+      },
+      "durationMs": {
+        "edit": 5523,
+        "default": 2829,
+        "reject": 4407,
+        "approve": 9867,
+        "after": 2510,
+        "undo": 3612
+      },
+      "commit": "bef853f8ae16a144ace33b3b92bac2130bb86939",
+      "checkedAt": "2026-12-12T16:20:55+0800",
+      "versionCode": 107,
+      "versionName": "0.5.4",
+      "selfBuild": true,
+      "model": "deepseek-flash",
+      "fixtureCleanupOk": true,
+      "reconnected": true,
+      "rssKiB": {
+        "edit": 382212,
+        "default": 383940,
+        "reject": 383196,
+        "approve": 382892,
+        "after": 383552,
+        "undo": 384328
+      },
+      "diffVerified": true,
+      "defaultVerified": true,
+      "rejectVerified": true,
+      "exits": {},
+      "approveVerified": true,
+      "afterVerified": true,
+      "reverseEditVerified": true,
+      "elapsedSec": 35.37
+    },
+    "lsp": {
+      "stage": "complete",
+      "ok": true,
+      "definitions": {
+        "py": "shapes.py:1:5",
+        "ts": "shapes.ts:1:17"
+      },
+      "toolCalls": {
+        "py": [
+          "lsp"
+        ],
+        "ts": [
+          "lsp"
+        ]
+      },
+      "commit": "bef853f8ae16a144ace33b3b92bac2130bb86939",
+      "versionCode": 107,
+      "initialEnabled": false,
+      "initialCache": true,
+      "delivery": "lsp-abb8c8f96952c10c8209",
+      "enableMs": 1442,
+      "versions": {
+        "typescript": "6.0.3",
+        "typescript-language-server": "5.0.0",
+        "pyright": "1.1.414"
+      },
+      "fixtureCleanupOk": true,
+      "reuseMs": 1099,
+      "sameInstallReused": true,
+      "restored": true
+    },
+    "office": {
+      "stage": "complete",
+      "ok": true,
+      "toolCalls": {
+        "skill": [
+          "skill"
+        ],
+        "office_convert": [
+          "office_convert"
+        ]
+      },
+      "commit": "bef853f8ae16a144ace33b3b92bac2130bb86939",
+      "versionCode": 107,
+      "pdfBytes": 11517,
+      "pages": 1,
+      "engine": "arkweb",
+      "probeValue": 42,
+      "delivery": "cached",
+      "conversionMs": 6132,
+      "ticketsReleased": true,
+      "fixtureRemoved": true
+    }
+  },
+  "versionName": "0.5.4",
+  "install": {
+    "build": 107,
+    "previous": 106,
+    "sha256": "78a1c308d9ea68aede6c135e081da97b138dceeec3a82b1a340af7118a007eb1",
+    "sizeBytes": 510175677,
+    "sameWorkspaces": 86,
+    "hostOverlayMatches": true,
+    "selfBuild": true,
+    "localInference": false,
+    "boot": {
+      "mode": "normal",
+      "pending": false
+    },
+    "timeline": [
+      {
+        "event": "node-js",
+        "ms": 1,
+        "safeMode": false,
+        "appGallery": false
+      },
+      {
+        "event": "cli-imported",
+        "ms": 222
+      },
+      {
+        "event": "web-announced",
+        "ms": 3542,
+        "loadCount": 986,
+        "loadMs": 392
+      },
+      {
+        "event": "profile-mounted",
+        "ms": 3640
+      },
+      {
+        "event": "loopback-ready",
+        "ms": 3781,
+        "exchange": 303,
+        "page": 200
+      }
+    ],
+    "checkedAt": "2026-12-12T16:13:37+0800"
+  },
+  "releaseEvidence": "docs/evidence/release/0.5.4-bef853f8ae16a144ace33b3b92bac2130bb86939.json",
+  "startup": {
+    "clock": "DSHClient hilog timestamps from starting native Web to native loopback ready after HTTP 303 + authenticated 200. Retained data, fresh processes. UI metric from ability foreground to ArkWeb loaded. Main process RSS only.",
+    "targetMs": 3000,
+    "baseline": {
+      "build": 104,
+      "samples": [
+        {
+          "hostToReadyMs": 3330,
+          "foregroundToBodyMs": 5021,
+          "jsToReadyMs": 2958,
+          "rssAt20sKiB": 339672,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3267,
+          "foregroundToBodyMs": 4792,
+          "jsToReadyMs": 2930,
+          "rssAt20sKiB": 336580,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3274,
+          "foregroundToBodyMs": 4820,
+          "jsToReadyMs": 2918,
+          "rssAt20sKiB": 338444,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3226,
+          "foregroundToBodyMs": 4751,
+          "jsToReadyMs": 2886,
+          "rssAt20sKiB": 335552,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3213,
+          "foregroundToBodyMs": 4739,
+          "jsToReadyMs": 2881,
+          "rssAt20sKiB": 337392,
+          "loadCount": 986
+        }
+      ],
+      "median": {
+        "hostToReadyMs": 3267,
+        "foregroundToBodyMs": 4792,
+        "jsToReadyMs": 2918,
+        "rssAt20sKiB": 337392,
+        "loadCount": 986
+      }
+    },
+    "candidate": {
+      "build": 107,
+      "samples": [
+        {
+          "hostToReadyMs": 3920,
+          "foregroundToBodyMs": 5677,
+          "jsToReadyMs": 3524,
+          "rssAt20sKiB": 356312,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3325,
+          "foregroundToBodyMs": 4851,
+          "jsToReadyMs": 2950,
+          "rssAt20sKiB": 341512,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3281,
+          "foregroundToBodyMs": 4796,
+          "jsToReadyMs": 2929,
+          "rssAt20sKiB": 340776,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3271,
+          "foregroundToBodyMs": 4819,
+          "jsToReadyMs": 2920,
+          "rssAt20sKiB": 373244,
+          "loadCount": 986
+        },
+        {
+          "hostToReadyMs": 3222,
+          "foregroundToBodyMs": 4751,
+          "jsToReadyMs": 2889,
+          "rssAt20sKiB": 338988,
+          "loadCount": 986
+        }
+      ],
+      "median": {
+        "hostToReadyMs": 3281,
+        "foregroundToBodyMs": 4819,
+        "jsToReadyMs": 2929,
+        "rssAt20sKiB": 341512,
+        "loadCount": 986
+      }
+    },
+    "targetMet": false
+  },
+  "package": {
+    "baselineBytes": 510097268,
+    "selfBytes": 510175677,
+    "labUnsignedSha256": "e84119fb78b25d70d9dbc0bb5c37b54061be02273b8544e615cfc668cef9d954"
+  },
+  "checkedLayouts": {
+    "self": {
+      "count": 2399,
+      "packages": 593,
+      "withoutOptional": 592
+    },
+    "store": {
+      "count": 2399,
+      "packages": 595,
+      "withoutOptional": 594
+    },
+    "lab": {
+      "count": 2399,
+      "packages": 595,
+      "withoutOptional": 594
+    }
+  },
+  "office": {
+    "before": {
+      "build": 104,
+      "reproduction": "office_convert failed, no PDF; native process received signal 5 and fallback did not return 42."
+    },
+    "diagnostic": {
+      "build": 105,
+      "sharedMemory": true,
+      "value": 42,
+      "libreOfficeInitialized": true
+    },
+    "firstUse": {
+      "ok": true,
+      "stage": "complete",
+      "toolCalls": {
+        "skill": [
+          "skill"
+        ],
+        "office_convert": [
+          "office_convert"
+        ]
+      },
+      "versionCode": 107,
+      "pdfBytes": 11755,
+      "pages": 1,
+      "engine": "arkweb",
+      "probeValue": 42,
+      "delivery": "installed",
+      "conversionMs": 6661,
+      "ticketsReleased": true,
+      "fixtureRemoved": true,
+      "verifiedFiles": 2,
+      "firstUse": true,
+      "restoredOriginals": true,
+      "events": [
+        {
+          "event": "office-native-capability",
+          "ms": 43883,
+          "available": true,
+          "elapsedMs": 588,
+          "value": 42,
+          "engine": "arkweb"
+        },
+        {
+          "event": "office-worker-started",
+          "ms": 43883,
+          "runtime": "native"
+        },
+        {
+          "event": "office-assets-requested",
+          "ms": 43884
+        },
+        {
+          "event": "office-assets-download",
+          "ms": 43893
+        },
+        {
+          "event": "office-assets-ready",
+          "ms": 64314,
+          "status": "installed"
+        },
+        {
+          "event": "office-operation-running",
+          "ms": 64607
+        },
+        {
+          "event": "office-operation-ended",
+          "ms": 71268,
+          "elapsedMs": 6661,
+          "code": "completed"
+        }
+      ]
+    },
+    "cancelAndRetry": {
+      "stage": "complete",
+      "toolCalls": {
+        "skill": [
+          "skill"
+        ],
+        "office_convert": [
+          "office_convert"
+        ]
+      },
+      "ok": true,
+      "versionCode": 107,
+      "cancelledActiveView": true,
+      "cancelTurn": "aborted",
+      "scratchClean": true,
+      "releaseMs": 767,
+      "pdfBytes": 11710,
+      "pages": 1,
+      "engine": "arkweb",
+      "probeValue": 42,
+      "delivery": "active",
+      "conversionMs": 5677,
+      "ticketsReleased": true,
+      "fixtureRemoved": true,
+      "retrySameSession": true
+    },
+    "downloadAndVerifyMs": 20421,
+    "firstUseSetup": "Backed up both verified files, removed them for first-use verification, then checked the new files against the original hashes and removed the backups.",
+    "desktop": {
+      "jitlessKit": true,
+      "chromiumWorker": true,
+      "docxPdfPages": 1,
+      "pdfPngBytes": 16026
+    },
+    "scope": "Foreground on-demand self, synthetic DOCX to one-page PDF. No visual assertion of toast, offline account, or bundled device conversion."
+  },
+  "finalState": {
+    "versionCode": 107,
+    "selfBuild": true,
+    "mode": "normal",
+    "pending": false,
+    "workspaceDirs": 86,
+    "activeOfficeTickets": 0,
+    "testForwardsLeft": false,
+    "routableProviders": [
+      "deepseek-account"
+    ]
+  },
+  "G3SuitesPassed": [
+    "coding",
+    "exec",
+    "lsp",
+    "office",
+    "overlay",
+    "verify"
+  ]
+}

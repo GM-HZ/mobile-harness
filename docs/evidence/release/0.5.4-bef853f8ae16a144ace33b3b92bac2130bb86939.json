@@ -1,0 +1,56 @@
+{
+  "version": "0.5.4",
+  "commit": "bef853f8ae16a144ace33b3b92bac2130bb86939",
+  "generatedAt": "2026-12-12T16:16:39+0800",
+  "artifacts": {
+    "store": {
+      "file": "store-107.hap",
+      "sha256": "cd045869b23d5e23caf37c92e82b2ef9fde4a41a95ba20e5c236471f5b749e95",
+      "bytes": 556932948,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "self-107.hap",
+      "sha256": "78a1c308d9ea68aede6c135e081da97b138dceeec3a82b1a340af7118a007eb1",
+      "bytes": 510175677,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "appgallery-107.app",
+      "sha256": "0df8855547d5d705686e03c4fcc192b09bd98b4c108e32d843e28d38cb037d00",
+      "bytes": 110001546,
+      "maxBytes": 300000000
+    }
+  },
+  "checks": [
+    {
+      "command": "scripts/adaptation/store_build_check.py --hap .build/wasm/store-107.hap",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 store shape OK: store-107.hap (222 entries)"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant store --hap .build/wasm/store-107.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: store <- store-107.hap"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant self --hap .build/wasm/self-107.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: self <- self-107.hap"
+    },
+    {
+      "command": "AppGallery variant check on appgallery-107.app",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: appgallery <- appgallery.hap"
+    }
+  ],
+  "rsiScoreboard": {
+    "path": "docs/evidence/release/rsi-6fec9e6ba9675cfc543aa1452df44b3baeee1ddfdcad981619c4e2adc0924222.md",
+    "sha256": "6fec9e6ba9675cfc543aa1452df44b3baeee1ddfdcad981619c4e2adc0924222"
+  },
+  "ok": true
+}
