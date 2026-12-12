@@ -1,0 +1,123 @@
+{
+  "scope": "Installed self build, on-device local model. USB Mate 60. No reinstall. Not Store or AppGallery release evidence.",
+  "deviceModel": "BRA-AL00",
+  "bundle": "org.sayact.nodepoc",
+  "installedHapSha256": null,
+  "baselineProbeCommit": "c22d07216f35f74176af5edf408f6c0a82f26e00",
+  "probeCommit": "40ae16d628f7826d261b64d5ffca3a4d9222e991",
+  "hostGates": {
+    "passed": 12,
+    "skipped": 0,
+    "failed": 0
+  },
+  "beforeFix": [
+    {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 5,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T10:30:54+0800",
+      "build": {
+        "versionName": "0.5.0",
+        "versionCode": 80,
+        "selfBuild": true,
+        "updated": "2026-11-28T18:47:14+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 142,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    {
+      "suite": "exec",
+      "exit": 1,
+      "probeOk": null,
+      "passed": false,
+      "durationSeconds": 2,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T10:36:26+0800",
+      "build": {
+        "versionName": "0.5.0",
+        "versionCode": 80,
+        "selfBuild": true,
+        "updated": "2026-11-28T18:47:14+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "selfBuild": true,
+        "fixtureCleanupOk": true
+      },
+      "errorClasses": [
+        "RuntimeError"
+      ],
+      "failedAt": "session/selectModel",
+      "errorCode": "session/model-unavailable"
+    },
+    {
+      "suite": "overlay",
+      "exit": 1,
+      "probeOk": null,
+      "passed": false,
+      "durationSeconds": 2,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T10:36:56+0800",
+      "build": {
+        "versionName": "0.5.0",
+        "versionCode": 80,
+        "selfBuild": true,
+        "updated": "2026-11-28T18:47:14+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "selfBuild": true,
+        "fixtureCleanupOk": true
+      },
+      "errorClasses": [
+        "RuntimeError"
+      ],
+      "failedAt": "session/selectModel",
+      "errorCode": "session/model-unavailable"
+    }
+  ],
+  "isolatedSelectionCheck": {
+    "onDeviceDefault": true,
+    "catalogHasReasoningControls": false,
+    "sameSession": true,
+    "forcedOff": "session/model-unavailable",
+    "omittedEffort": "selected original default",
+    "defaultUnchanged": true,
+    "fixtureCleanupOk": true
+  },
+  "setupSkips": [
+    {
+      "suite": "exec",
+      "exit": 4,
+      "reason": "screen locked",
+      "waitUnlockSeconds": 120
+    }
+  ],
+  "afterFix": [],
+  "afterFixVerdict": {
+    "verify": "not_run",
+    "exec": "not_run",
+    "overlay": "not_run"
+  },
+  "ok": false,
+  "unlockWait": {
+    "additionalWaitSeconds": 300,
+    "checkedAt": "2026-12-12T10:45:39+08:00",
+    "usbConnected": true,
+    "screenLocked": true,
+    "testPortsReleased": true
+  },
+  "status": "blocked_pending_unlocked_device"
+}
