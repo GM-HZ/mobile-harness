@@ -95,7 +95,7 @@ def run(emulator, output):
     nonce = '/data/local/tmp/mh-import-ui-' + uuid.uuid4().hex
     try:
         emulator.ready('normal')
-        originals = {path: flow['agent']['read_bytes'](emulator, path) for path in [
+        originals = {path: flow['read_config'](emulator, path) for path in [
             flow['PROFILE']+'/package.json', flow['PROFILE']+'/pnpm-lock.yaml', 'mobile-harness-boot.json',
         ]}
         flow['bundle'](emulator, False)
@@ -119,13 +119,13 @@ def run(emulator, output):
             if originals:
                 emulator.stop()
                 for i, (path, body) in enumerate(originals.items()):
-                    flow['lsp']['restore_bytes'](emulator, path, body, nonce+str(i))
+                    flow['restore_config'](emulator, path, body, nonce+str(i))
                 emulator.start()
                 evidence['restoredReadyMs'] = emulator.ready('normal')
-                after = {path: flow['agent']['read_bytes'](emulator, path) for path in originals}
+                after = {path: flow['read_config'](emulator, path) for path in originals}
                 assert after == originals
                 evidence['restoredConfigurationHashes'] = {
-                    path: hashlib.sha256(body).hexdigest() for path, body in after.items()
+                    path: hashlib.sha256(body).hexdigest() if body is not None else None for path, body in after.items()
                 }
         finally:
             output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2)+'\n')

@@ -1,0 +1,5 @@
+--- a/@deepseek-ai/dsh-client-ui-settings-general/lib/index.js
++++ b/@deepseek-ai/dsh-client-ui-settings-general/lib/index.js
+@@ -4 +4 @@
+-const Config = z.object({ welcomeNoticeVersion: z.string().volatile() });
++const Config = z.object({ welcomeNoticeVersion: z.string().volatile(), historyImportSeen: z.boolean().volatile() });

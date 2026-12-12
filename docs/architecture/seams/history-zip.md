@@ -4,9 +4,10 @@
 
 ## 入口与位置
 
-- 通过 `conversation.hero.frame` 在空白会话展示历史导入入口。首次点按启用已打包的导入器，按 Host 返回状态提示重启。访问权限与服务是否挂载分别判断，启动时不写配置。原侧边栏入口继续使用同一对话框。
+- 在 DSH 的首次引导 `settings.onboarding` 中，账号步骤之后显示独立的导入引导页。点「跳过」或打开导入框后，沿用欢迎说明的设置存储，记录 `ui-settings-general.historyImportSeen`。跳过不启用导入器。聊天页不挂载提示。
+- 常用入口为「设置 → 通用设置 → 导入 DeepSeek 历史会话」。首次引导和设置复用同一对话框，点导入时按需加载。导入器挂载时提供 `mobileHistoryDialog`，由 `shell.overlay` 展示。不要求手动启用或重启。
 - 只有所有者能发起导入。复用 `ctx.workspaces.initializeDefault(signal)` 取得已登记的工作区 ID，改名不影响定位，不能按名称猜测或默认为当前项目。无默认项时保留手选。手选优先于迟到响应，取消关闭后忽略回复。目标失效时保留 Host 原校验。
-- 延用原生的单次导入锁、请求认证、大小限制、图片存储、消息转换和 JSONL 会话。导入不执行历史操作，不发送模型请求。会话列表刷新后按原标题打开续聊。
+- 沿用原生的单次导入锁、请求认证、大小限制、图片存储、消息转换和 JSONL 会话。导入不执行历史操作，不发送模型请求。会话列表刷新后按原标题打开续聊。
 
 ## 重导
 
@@ -18,4 +19,4 @@
 
 1. 按[补丁索引](../../../patches/TARGETS.md)跑 `python3 scripts/adaptation/patch_rehearsal.py`。
 2. 在已装候选且初始未启用导入器的专用回环模拟器运行 `MH_EMULATOR=127.0.0.1:5555 python3 gates/run.py --tier G2 --only history-zip-offline --record --fail-on-skip`，按实际端口替换。夹具创建临时工作区，结束时归档测试会话并恢复配置。验证原始事件、跳过损坏项、重启后复用和匿名拒绝。
-3. 界面另验首页启用、系统选文件、默认工作区、手动切换和关闭。在线续聊按原 `tests/smoke/emulator-chat-import.py` 带专用测试账号验证，不能用离线测试推断。
+3. 界面另验首次提示、跳过后重启、设置入口、系统选文件、默认工作区、手动切换和关闭。在线续聊按原 `tests/smoke/emulator-chat-import.py` 带专用测试账号验证，不能用离线测试推断。

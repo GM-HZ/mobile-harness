@@ -10,4 +10,4 @@
 - self 的 TypeScript CLI 在下载校验后、发布前应用签名包提供的单个补丁片段。结果必须与构建机排练后的 SHA-256 匹配。
 - 验证启动补丁时，在装配后的 `dsh/` 目录上跑 `node --jitless tests/contract/host-startup.mjs <dsh目录>`，检查设置修订、动态注册及 HTML 清洗。不得延迟身份交换或省略首页校验来缩短计时。
 - `office-arkweb.patch` 仅用于 self 按需版，保留上游输入、字体与输出校验。升级同时复核 `office_worker` 的来源摘要和函数边界。
-- 历史导入补丁只处理官网普通会话。保留所有者权限、ZIP 限额和显式工作区选择。首页判断加载状态要看导入服务是否挂载，所有者的权限判断不能区分开关。验证重启重导时核对会话标识和原事件，见[导入合同](../docs/architecture/seams/history-zip.md)。
+- 历史导入补丁只处理官网普通会话。保留所有者权限、ZIP 限额和显式工作区选择。引导使用 `settings.onboarding`，跳过标记沿用欢迎说明的持久设置。聊天页不挂提示。验证重启重导时核对会话标识和原事件，见[导入合同](../docs/architecture/seams/history-zip.md)。

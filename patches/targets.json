@@ -44,7 +44,7 @@
       "path": "lib/client.js",
       "marker": "registerMobileHarnessRecovery(ctx);",
       "removed": null,
-      "reason": "Register the Mobile Harness recovery and open source notices rows in the General Settings client.",
+      "reason": "Register the Mobile Harness recovery and open source notices rows in the General Settings client. Offer ZIP import once on first use and from General Settings.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"
@@ -164,19 +164,19 @@
       "path": "lib/client.js",
       "marker": "function MobileHistoryEntry(",
       "removed": null,
-      "reason": "Offer owner ZIP import on the blank home and select the registered default workspace by identity.",
+      "reason": "Reuse the owner import dialog and select the registered default workspace by identity.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"
       ]
     },
     {
-      "file": "history-zip-entry.patch",
-      "package": "@deepseek-ai/dsh-client-ui-brand-official",
-      "path": "lib/client.js",
-      "marker": "function MobileHistorySetup(",
+      "file": "history-zip-preference.patch",
+      "package": "@deepseek-ai/dsh-client-ui-settings-general",
+      "path": "lib/index.js",
+      "marker": "historyImportSeen: z.boolean().volatile()",
       "removed": null,
-      "reason": "Offer explicit activation of the bundled importer on the owner home without changing profiles on startup.",
+      "reason": "Remember the onboarding choice in the same durable scope as the preview notice.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"

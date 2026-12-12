@@ -262,6 +262,21 @@ def verify(emulator, path, workspace, evidence, sessions, *, offline=False):
     evidence['testCredentialRemoved'] = True
 
 
+def read_config(emulator, path):
+    # A clean web profile has no lockfile until the first dependency change.
+    if path == PROFILE+'/pnpm-lock.yaml' and emulator.app('test ! -e '+path+' && printf ABSENT') == 'ABSENT':
+        return None
+    return agent['read_bytes'](emulator, path)
+
+
+def restore_config(emulator, path, data, remote):
+    if data is None:
+        assert path == PROFILE+'/pnpm-lock.yaml'
+        emulator.app('rm -f '+path)
+    else:
+        lsp['restore_bytes'](emulator, path, data, remote)
+
+
 def run(emulator, output, *, offline=False):
     name = 'mh-chat-import-' + uuid.uuid4().hex[:10]
     path = support['WORKSPACE'] + '/' + name
@@ -273,7 +288,7 @@ def run(emulator, output, *, offline=False):
     evidence = {'fixture': name}
     try:
         emulator.ready('normal')
-        originals = {file: agent['read_bytes'](emulator, file) for file in [
+        originals = {file: read_config(emulator, file) for file in [
             PROFILE+'/package.json', PROFILE+'/pnpm-lock.yaml', 'mobile-harness-boot.json',
         ]}
         evidence['initialCatalog'] = bundle(emulator, False)
@@ -282,7 +297,7 @@ def run(emulator, output, *, offline=False):
         workspace = registration['workspace']['workspaceId']
         assert registration['created'], registration
         verify(emulator, path, workspace, evidence, sessions, offline=offline)
-        assert agent['read_bytes'](emulator, PROFILE+'/pnpm-lock.yaml') == originals[PROFILE+'/pnpm-lock.yaml']
+        assert read_config(emulator, PROFILE+'/pnpm-lock.yaml') == originals[PROFILE+'/pnpm-lock.yaml']
     finally:
         try:
             if originals:
@@ -297,12 +312,12 @@ def run(emulator, output, *, offline=False):
                     emulator.stop()
                     emulator.app('rm -rf ' + folder)
                     for index, (file, data) in enumerate(originals.items()):
-                        lsp['restore_bytes'](emulator, file, data, remote+'-'+str(index))
+                        restore_config(emulator, file, data, remote+'-'+str(index))
                     emulator.start()
                     evidence['restoredReadyMs'] = emulator.ready('normal')
-                    after = {file: agent['read_bytes'](emulator, file) for file in originals}
+                    after = {file: read_config(emulator, file) for file in originals}
                     assert after == originals
-                    evidence['restoredConfigurationHashes'] = {file: hashlib.sha256(data).hexdigest() for file, data in after.items()}
+                    evidence['restoredConfigurationHashes'] = {file: hashlib.sha256(data).hexdigest() if data is not None else None for file, data in after.items()}
             finally:
                 output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False)+'\n')
 

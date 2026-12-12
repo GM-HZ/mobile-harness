@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "7d9740f69229bd619bf0a5ad30a8ad39dff3a2bc",
+  "generatedFrom": "18e6f9a87d4c925d0012e71cdb0d149e67416ca1",
   "layers": [
     "host",
     "web",
@@ -1179,8 +1179,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "b65df1113cfcb41b7a2e8eb431f2e2a1e3f2efbcf8ba74b7242b1de32d24b297",
-      "bytes": 1995,
+      "sha256": "2c56f76425aab4baeeffa4d49adcfbea5dcf925a0b9773e9c46ae669dfecf077",
+      "bytes": 2002,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1207,14 +1207,13 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "4c25af5a619078df4c70c1ca32def2232370c77da827d14d6a92b6077d1e0def",
-      "bytes": 5150,
+      "sha256": "f9e2cceca6e063cf8fb9a240aedf9a05eea4145b95bdb16c28a38807c9d69b4e",
+      "bytes": 5186,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-bash-local",
         "@deepseek-ai/dsh-bash-sandbox",
-        "@deepseek-ai/dsh-client-ui-brand-official",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-deepseek-chat-import",
         "@deepseek-ai/dsh-experimental-forge-github",
@@ -1285,8 +1284,8 @@
       "kind": "file",
       "source": "patches/history-zip-client.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "4bca8b6e4ea6b7523db51a1e8a2ba227e3a98c44410058ceaaf55b990512dbf9",
-      "bytes": 84731,
+      "sha256": "2ca5170d33187fbc10a6639a3aab5d2c882b5a36167c7fc4f8ae04556009f9c7",
+      "bytes": 84661,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-primitives",
@@ -1298,19 +1297,17 @@
       ]
     },
     {
-      "id": "patches:patches/history-zip-entry.patch",
+      "id": "patches:patches/history-zip-preference.patch",
       "layer": "patches",
       "kind": "file",
-      "source": "patches/history-zip-entry.patch",
+      "source": "patches/history-zip-preference.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "29a8837dc7660f394dfd6adc5ac70b8e8068ade57840ded73d16391b65c07afc",
-      "bytes": 23771,
-      "fragility": "medium",
+      "sha256": "f2e491dcd79ce885cbdaf05719fa16d9e74ba698a6b3a99b827e6155233cb632",
+      "bytes": 331,
+      "fragility": "low",
       "upstreamTouchpoints": [
-        "@deepseek-ai/dsh-client-ui-brand-official",
-        "@deepseek-ai/dsh-client-ui-primitives",
-        "@deepseek-ai/dsh-deepseek-chat-import",
-        "dsh-client-ui-brand-official/lib/client.js"
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "dsh-client-ui-settings-general/lib/index.js"
       ],
       "gates": [
         "G0"
@@ -1401,14 +1398,13 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "bd976534a6c400c9f235eca7feb9b6a9f809119de7ffb5278bf69a65a2a4fa1f",
-      "bytes": 4992,
+      "sha256": "b1aafcac9b1f24f278a1a01fce09e1a0463aa6ea5f8a682665587fed77feaa5a",
+      "bytes": 5036,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-bash-local",
         "@deepseek-ai/dsh-bash-sandbox",
-        "@deepseek-ai/dsh-client-ui-brand-official",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-deepseek-chat-import",
         "@deepseek-ai/dsh-experimental-forge-github",
@@ -1445,11 +1441,12 @@
       "kind": "file",
       "source": "patches/settings-client-recovery.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "92b90414894acdad1e4810bc3e294c53f8926f6ea6579c7efd20f0c1ada8a864",
-      "bytes": 40210,
+      "sha256": "3d8605bcc4108089839096e7d3d7f854ac993d4c78cfce0602aa7346e7ccfe39",
+      "bytes": 49674,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-deepseek-chat-import",
         "dsh-client-ui-settings-general/lib/client.js"
       ],
       "gates": [
@@ -1479,14 +1476,13 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "9cc8307d39d81193cf4ac0ac78661afb471b4e2a71c0e5411703b791a885b023",
-      "bytes": 6474,
+      "sha256": "89e72c754f924dc7f9197ad7569deae8da3ff067a84cc0da3669366b649113b6",
+      "bytes": 6518,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-bash-local",
         "@deepseek-ai/dsh-bash-sandbox",
-        "@deepseek-ai/dsh-client-ui-brand-official",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-deepseek-chat-import",
         "@deepseek-ai/dsh-experimental-forge-github",
