@@ -25,6 +25,7 @@ LOCK = ROOT / ".build/device-lab.lock"
 BUNDLE = "org.sayact.nodepoc"
 SUITES = {
     "verify": ["tests/smoke/mate60-verify.py"],
+    "daily": ["tests/smoke/mate60-daily.py"],
     "coding": ["tests/smoke/mate60-coding.py"],
     "lsp": ["tests/smoke/mate60-lsp.py"],
     "office": ["tests/smoke/mate60-office.py"],
@@ -102,7 +103,7 @@ def run_suite(serial, suite):
     return {"suite": suite, "exit": result.returncode, "passed": passed, "probeOk": probe.get("ok"),
             "durationSeconds": elapsed, "outputTail": (result.stdout + result.stderr)[-1500:],
             "evidence": str(output.relative_to(ROOT)) if output.is_file() else None,
-            "requiresModel": suite in ("exec", "overlay", "coding", "lsp", "office")}
+            "requiresModel": suite in ("exec", "overlay", "coding", "daily", "lsp", "office")}
 
 
 def main():
@@ -126,30 +127,32 @@ def main():
     if not serial:
         print("SKIP device lab: no matching USB device connected", file=sys.stderr)
         return 2
-    device = status(serial)
-    if args.command == "status":
-        print(json.dumps(device, ensure_ascii=False, indent=2))
-        return 0
-    deadline = time.monotonic() + args.wait_unlock
-    while device.get("screenLocked") and time.monotonic() < deadline:
-        time.sleep(5)
-        device = status(serial)
-    if device.get("screenLocked"):
-        print("SKIP device lab: screen is locked (unlock the phone and retry)", file=sys.stderr)
-        return 4
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     lock = LOCK.open("w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
+        lock.close()
         print("SKIP device lab: another lab run holds the lock", file=sys.stderr)
         return 3
     try:
+        # status() launches the ability. Never interrupt another suite's background interval.
+        device = status(serial)
+        if args.command == "status":
+            print(json.dumps(device, ensure_ascii=False, indent=2))
+            return 0
+        deadline = time.monotonic() + args.wait_unlock
+        while device.get("screenLocked") and time.monotonic() < deadline:
+            time.sleep(5)
+            device = status(serial)
+        if device.get("screenLocked"):
+            print("SKIP device lab: screen is locked (unlock the phone and retry)", file=sys.stderr)
+            return 4
         run = run_suite(serial, args.suite)
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
-    if args.suite in ("coding", "lsp", "office"):
+    if args.suite in ("coding", "daily", "lsp", "office"):
         device.pop("serial", None)
     evidence = {"device": device, "run": run, "ok": run["passed"]}
     output = EVIDENCE / (time.strftime("%Y%m%dT%H%M%S") + "-" + args.suite + ".json")

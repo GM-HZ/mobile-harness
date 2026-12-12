@@ -37,7 +37,12 @@ def copy(source, destination):
         source.stat().st_size == destination.stat().st_size
         and filecmp.cmp(source, destination, shallow=False)
     ):
-        shutil.copy2(source, destination)
+        # Ninja compares staged native inputs with existing objects. Restoring a
+        # previous revision must invalidate the object even if its source is older.
+        if destination.is_relative_to(CPP):
+            shutil.copy(source, destination)
+        else:
+            shutil.copy2(source, destination)
 
 
 def files_from_index(directory):

@@ -104,3 +104,26 @@ async function verifyReadiness() {
   assert.equal(timers.length, 0);
 }
 verifyReadiness().catch(error => { console.error(error); process.exitCode = 1; });
+
+// The initial blank document may finish before or after the authenticated URL is ready.
+const prepared = source.match(/^  private loadPreparedPage\b[^{]*\{([\s\S]*?)^  }$/m);
+assert.ok(prepared, 'wait for both the blank renderer and a confirmed session');
+const load = vm.runInNewContext('(function(view) {' + prepared[1] + '})');
+for (const blankFirst of [true, false]) {
+  const loads = [];
+  const controller = { loadUrl(url) { loads.push(url); } };
+  const state = { controller, detachEngine() {}, pageDeadline: blankFirst ? -1 : 9,
+    preparedView: blankFirst ? controller : undefined, launchUrl: blankFirst ? '' : origin + '/' };
+  load.call(state, controller);
+  assert.deepEqual(loads, []);
+  Object.assign(state, { preparedView: controller, launchUrl: origin + '/', pageDeadline: 9 });
+  for (const blocked of [{ webFailed: true }, { consentRequired: true }, { controller: old },
+    { detachEngine: undefined }, { pageDeadline: -1 }, { preparedView: old }]) {
+    load.call({ ...state, ...blocked }, controller);
+  }
+  assert.deepEqual(loads, []);
+  load.call(state, controller);
+  state.preparedView = controller; // a duplicate about:blank event must not replay the navigation
+  load.call(state, controller);
+  assert.deepEqual(loads, [origin + '/']);
+}

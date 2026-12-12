@@ -127,6 +127,13 @@ def main():
     for name in sorted(device):
         command = f"python3 {name} --target <usb-serial> --output <output>"
         requires = ["USB device", "screen unlocked"]
+        if Path(name).stem == "mate60-daily":
+            g3.append({"id": "device-lab-daily",
+                       "command": "python3 scripts/adaptation/device_lab.py run --suite daily",
+                       "covers": "foreground and background PSS, one edit after Home, reconnect and completed-session restart",
+                       "requires": requires + ["idle Mate 60 self", "DeepSeek cloud account"],
+                       "optional": True, "timeout": 1300})
+            continue
         if Path(name).stem == "mate60-office":
             g3.append({"id": "device-lab-office",
                        "command": "python3 scripts/adaptation/device_lab.py run --suite office",

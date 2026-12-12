@@ -1,5 +1,5 @@
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { backgroundKeeper } from '../runtime/BackgroundKeeper';
+import { dshEngine } from '../runtime/DshEngine';
 import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -15,7 +15,7 @@ export default class EntryAbility extends UIAbility {
   private handleStop(stop: boolean): void {
     if (stop) {
       hilog.info(0xD005, 'DSHClient', 'background stop action requested');
-      void backgroundKeeper.stop(this.context);
+      void dshEngine.setBackgroundEnabled(this.context, false);
     }
   }
 

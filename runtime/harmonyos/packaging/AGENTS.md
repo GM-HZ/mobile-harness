@@ -12,3 +12,4 @@
 - Host 索引基于最终装配布局，不能用于裁剪后的 AppGallery 图。self 按需 LSP 与 Store/lab 随包模式必须分开缓存，核验三个 npm 包及不可移除的 carrier TypeScript。见[交付合同](../../../docs/architecture/seams/host-startup-lsp.md)。
 - `HARMONY_OFFICE_DELIVERY` 和 LSP 分别参与分层缓存键。只允许 self 按需获取锁定的两个 Office 资源。引擎升级时复核归档范围、SHA-512、文件长度和 SHA-256，用最终 HAP 验证离线与按需两种布局。
 - 按需交付必须同步 Office 构建标记、Kit 补丁与两份 Worker 文件。随包版禁止携带该补丁或安装器。升级时复核 Kit 摘要和提取范围。
+- 更新暂存区原生源码和头文件时以内容决定是否复制。内容有变化时使用本次写入时间，避免回切旧源码后 Ninja 复用较新的目标文件。

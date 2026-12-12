@@ -24,17 +24,24 @@ export class BackgroundKeeper {
   private heartbeatTimer: number = -1;
   private retryTimer: number = -1;
   private userStopped: boolean = false;
-  private context?: common.UIAbilityContext;
+  // The platform start/stop calls and permission prompt can span several UI events.
+  private transition: Promise<void> = Promise.resolve();
   private cancelHandler?: CancelHandler;
   private suspendHandler?: SuspendHandler;
   private activeHandler?: ActiveHandler;
   private powerLock?: runningLock.RunningLock;
   private notificationId: number = 1001;
 
-  async start(context: common.UIAbilityContext): Promise<boolean> {
-    if (this.started) return true;
+  start(context: common.UIAbilityContext): Promise<boolean> {
     this.userStopped = false;
-    this.context = context;
+    const start = this.transition.then(() => this.begin(context));
+    this.transition = start.then(() => {});
+    return start;
+  }
+
+  private async begin(context: common.UIAbilityContext): Promise<boolean> {
+    if (this.userStopped) return false;
+    if (this.started) return true;
     try {
       const info: wantAgent.WantAgentInfo = {
         wants: [{ bundleName: context.abilityInfo.bundleName, abilityName: context.abilityInfo.name }],
@@ -42,31 +49,41 @@ export class BackgroundKeeper {
         requestCode: 0,
       };
       const agent: WantAgent = await wantAgent.getWantAgent(info);
+      if (this.userStopped) return false;
       await backgroundTaskManager.startBackgroundRunning(
         context, backgroundTaskManager.BackgroundMode.DATA_TRANSFER, agent);
       this.started = true;
+      if (this.userStopped) return false;
+      this.registerEvents(context);
       await this.acquirePowerLock();
+      if (this.userStopped || this.retryTimer >= 0) return false;
       this.startHeartbeat(context);
-      this.registerEvents();
       await this.publishNotification(context);
+      if (this.userStopped || this.retryTimer >= 0) return false;
       this.refreshTimer = setInterval(() => { this.refresh(context); }, 60000);
       hilog.info(0xD005, 'DSHClient', 'background continuous task started');
       return true;
     } catch (error) {
+      await this.release(context, true);
       hilog.warn(0xD005, 'DSHClient', 'background continuous task unavailable: %{public}s', String(error));
       return false;
     }
   }
 
-  async stop(context: common.UIAbilityContext): Promise<void> {
+  stop(context: common.UIAbilityContext): Promise<void> {
     this.userStopped = true;
-    if (!this.started) return;
-    this.started = false;
-    this.unregisterEvents();
     if (this.retryTimer >= 0) {
       clearTimeout(this.retryTimer);
       this.retryTimer = -1;
     }
+    this.transition = this.transition.then(() => this.release(context, true));
+    return this.transition;
+  }
+
+  private async release(context: common.UIAbilityContext, stopTask: boolean): Promise<void> {
+    if (!this.started) return;
+    this.started = false;
+    this.unregisterEvents();
     if (this.refreshTimer >= 0) {
       clearInterval(this.refreshTimer);
       this.refreshTimer = -1;
@@ -78,7 +95,7 @@ export class BackgroundKeeper {
     try {
       await this.releasePowerLock();
       try { await notificationManager.cancel(this.notificationId); } catch (error) { /* optional */ }
-      await backgroundTaskManager.stopBackgroundRunning(context);
+      if (stopTask) await backgroundTaskManager.stopBackgroundRunning(context);
     } catch (error) {
       hilog.warn(0xD005, 'DSHClient', 'background continuous task stop failed: %{public}s', String(error));
     }
@@ -148,11 +165,11 @@ export class BackgroundKeeper {
     });
   }
 
-  private registerEvents(): void {
+  private registerEvents(context: common.UIAbilityContext): void {
     this.cancelHandler = (info) => {
       hilog.warn(0xD005, 'DSHClient', 'background task cancelled reason=%{public}d detail=%{public}d',
         info.reason, info.detailedReason ?? -1);
-      this.scheduleRetry();
+      this.scheduleRetry(context);
     };
     this.suspendHandler = (info) => {
       hilog.warn(0xD005, 'DSHClient', 'background task suspended reason=%{public}d', info.suspendReason);
@@ -174,15 +191,16 @@ export class BackgroundKeeper {
     this.activeHandler = undefined;
   }
 
-  private scheduleRetry(): void {
-    if (this.retryTimer >= 0 || this.userStopped || !this.context) return;
+  private scheduleRetry(context: common.UIAbilityContext): void {
+    if (this.retryTimer >= 0 || this.userStopped || !this.started) return;
+    // The OS already stopped the task. Drop this generation's timers, listeners
+    // and power lock before starting another one, even when the retry fails.
+    this.transition = this.transition.then(() => this.release(context, false));
     this.retryTimer = setTimeout(() => {
       this.retryTimer = -1;
-      const context = this.context;
-      if (!context || this.userStopped) return;
+      if (this.userStopped) return;
       hilog.info(0xD005, 'DSHClient', 'background task retry');
-      this.started = false;
-      this.start(context);
+      void this.start(context);
     }, 3000);
   }
 

@@ -200,6 +200,9 @@ class DshEngine {
           recovery.write(mode, false);
           if (mode === 'normal') this.savePluginSnapshot(context, root);
           ready = true;
+          // Once authenticated, this timer only observes Host exit.
+          this.stopPolling();
+          this.nativePoll = setInterval(checkNative, 1000);
           session.safe = mode === 'safe';
           this.publish('', session, { phase: '加载界面', percent: 90 });
           if (!appGallery && this.backgroundPreference) void backgroundKeeper.start(context);
@@ -216,7 +219,7 @@ class DshEngine {
           this.publish('本机服务启动较慢，仍在等待连接。可打开恢复选项。');
         }
         // Use a short readiness interval only during foreground startup.
-        if (fastPoll && (ready || Date.now() - nativeStarted > 8000)) {
+        if (!ready && fastPoll && Date.now() - nativeStarted > 8000) {
           fastPoll = false;
           this.stopPolling();
           this.nativePoll = setInterval(checkNative, 200);
@@ -253,6 +256,8 @@ class DshEngine {
 
   async setBackgroundEnabled(context: common.UIAbilityContext, enabled: boolean): Promise<void> {
     this.backgroundPreference = enabled;
+    // The stop action can arrive from the notification while the settings page is visible.
+    if (this.session) this.publish(this.status, this.session);
     try {
       const path = context.filesDir + '/background-enabled.json';
       const file = fileIo.openSync(path,

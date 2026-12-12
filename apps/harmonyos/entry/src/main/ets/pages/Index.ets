@@ -84,6 +84,9 @@ struct Index {
   @State restartError: string = '';
   @State restarting: boolean = false;
   private controller: webview.WebviewController = new webview.WebviewController();
+  @State warmRenderer: boolean = false;
+  private preparedView?: webview.WebviewController;
+  private navigationStarted: boolean = false;
   private pageDeadline: number = -1;
   @State loginVisible: boolean = false;
   @State loginAddress: string = '正在连接 DeepSeek…';
@@ -110,6 +113,11 @@ struct Index {
     this.detachEngine = dshEngine.attach(context, (status: string, session?: BrowserSession,
       progress?: EngineProgress, failed?: boolean) => {
       this.status = status;
+      this.warmRenderer = !this.appGallery && !failed;
+      if (failed) {
+        this.preparedView = undefined;
+        this.navigationStarted = false;
+      }
       if (progress) {
         this.progressPhase = progress.phase;
         this.progressPercent = Math.max(this.progressPercent, progress.percent);
@@ -139,6 +147,7 @@ struct Index {
           webview.ProxyController.applyProxyOverride(proxy, () => {
             if (this.detachEngine && this.controller === view && this.pageDeadline !== -1) {
               this.launchUrl = session.url;
+              this.loadPreparedPage(view);
             }
           });
         } catch (e) {
@@ -149,7 +158,20 @@ struct Index {
     });
   }
 
+  private loadPreparedPage(view: webview.WebviewController): void {
+    if (this.navigationStarted || !this.launchUrl || this.controller !== view || this.preparedView !== view ||
+      !this.detachEngine || this.consentRequired || this.webFailed || this.pageDeadline === -1) return;
+    this.preparedView = undefined;
+    this.navigationStarted = true;
+    try {
+      view.loadUrl(this.launchUrl);
+    } catch (_) {
+      this.pageFailed(view);
+    }
+  }
+
   aboutToDisappear(): void {
+    this.preparedView = undefined;
     this.clearPageDeadline();
     this.detachEngine?.();
     this.detachEngine = undefined;
@@ -176,6 +198,8 @@ struct Index {
   private retryPage(): void {
     if (!this.webFailed || this.restarting || this.consentRequired || this.launchUrl !== LOCAL_ORIGIN + '/') return;
     // Reconnect a fresh renderer to the live Host. Never replay a login URL or a prompt.
+    this.navigationStarted = false;
+    this.preparedView = undefined;
     this.controller = new webview.WebviewController();
     this.recoveryOpen = false;
     this.recoveryFromSplash = false;
@@ -219,9 +243,13 @@ struct Index {
     if (!this.splashVisible) return;
     this.progressPhase = '就绪';
     this.progressPercent = 100;
-    animateTo({ duration: 320, curve: Curve.EaseOut }, () => { this.splashOpacity = 0; });
+    animateTo({ duration: 160, curve: Curve.EaseOut }, () => { this.splashOpacity = 0; });
     const view = this.controller;
-    setTimeout(() => { if (this.controller === view) this.splashVisible = false; }, 340);
+    setTimeout(() => {
+      if (this.controller !== view || !this.detachEngine || this.webFailed) return;
+      this.splashVisible = false;
+      hilog.info(0xD005, 'DSHClient', 'startup cover dismissed');
+    }, 180);
   }
 
   private async requestMicrophone(request: PermissionRequest): Promise<void> {
@@ -651,7 +679,7 @@ struct Index {
             Row({ space: 12 }) {
               Column({ space: 5 }) {
                 Text('后台常驻').fontSize(15).fontWeight(FontWeight.Medium).fontColor(SHELL_INK)
-                Text(this.backgroundEnabled ? '本机服务在后台保持运行' : '切到后台后，系统可能暂停任务')
+                Text(this.backgroundEnabled ? '已请求后台常驻，运行状态以系统通知为准' : '切到后台后，系统可能暂停任务')
                   .fontSize(13).fontColor(SHELL_SECONDARY)
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
               Toggle({ type: ToggleType.Switch, isOn: this.backgroundEnabled })
@@ -726,7 +754,8 @@ struct Index {
 
   @Builder
   private hostPage(view: webview.WebviewController) {
-    Web({ src: this.launchUrl, controller: view })
+    // Create only a blank renderer in parallel with the Host. AppGallery keeps its consent-first path.
+    Web({ src: this.appGallery ? this.launchUrl : 'about:blank', controller: view })
       .layoutWeight(1)
       .width('100%')
       .visibility(this.loginVisible || this.recoveryOpen || this.forgeAccountOpen ||
@@ -763,7 +792,16 @@ struct Index {
         }
         return !url.startsWith(LOCAL_ORIGIN + '/') && url !== 'about:blank';
       })
-      .onPageEnd(() => { this.checkPageReady(view); })
+      .onPageEnd((event) => {
+        if (!this.appGallery && event?.url === 'about:blank') {
+          if (this.controller === view && this.detachEngine && !this.webFailed) {
+            this.preparedView = view;
+            this.loadPreparedPage(view);
+          }
+          return;
+        }
+        this.checkPageReady(view);
+      })
       .onErrorReceive((event) => {
         if (event?.request.isMainFrame() && event.error.getErrorCode() !== -3 &&
             ![RECOVERY_URL, GITHUB_URL, PRIVACY_URL, NOTICES_URL].includes(event.request.getRequestUrl())) {
@@ -782,9 +820,9 @@ struct Index {
 
   build() {
     Stack({ alignContent: Alignment.Center }) {
-      if (!this.consentRequired && this.launchUrl && !this.webFailed) {
+      if (!this.consentRequired && !this.webFailed && (this.launchUrl || this.warmRenderer)) {
         this.hostPage(this.controller)
-        if (this.officeEnabled && !this.safe) {
+        if (this.launchUrl && this.officeEnabled && !this.safe) {
           OfficeViews()
         }
       }

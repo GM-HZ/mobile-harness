@@ -39,7 +39,7 @@ for (const delay of [60100, 120100]) {
   assert.equal(state.updates[1].session.url, session.url);
   assert.deepEqual(state.writes, [{ mode: 'normal', pending: false }]);
   assert.equal(state.snapshots, 1);
-  assert.deepEqual(state.periods, [50, 200]);
+  assert.deepEqual(state.periods, [50, 200, 1000]);
 }
 for (const failure of [{ status: -2, session }, { session: { ...session, url: 'https://example.invalid' } },
                        { session: { url: session.url } }]) {
@@ -48,4 +48,19 @@ for (const failure of [{ status: -2, session }, { session: { ...session, url: 'h
   assert.ok(state.stopped && state.updates[0].failed);
   assert.equal(state.snapshots, 0);
   assert.equal(state.writes.length, 0);
+}
+
+// A late descriptor still needs a quick handoff. Once ready, only check for Host failure.
+for (const delay of [2000, 14000]) {
+  const state = boot();
+  state.now = delay;
+  if (delay > 8000) state.tick();
+  state.session = session;
+  state.tick();
+  state.tick();
+  assert.deepEqual(state.periods, delay > 8000 ? [50, 200, 1000] : [50, 1000]);
+  assert.equal(state.snapshots, 1);
+  state.status = -1;
+  state.tick();
+  assert.ok(state.stopped && state.updates.at(-1).failed);
 }

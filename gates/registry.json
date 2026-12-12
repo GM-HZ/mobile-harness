@@ -736,6 +736,19 @@
           "timeout": 1300
         },
         {
+          "id": "device-lab-daily",
+          "command": "python3 scripts/adaptation/device_lab.py run --suite daily",
+          "covers": "foreground and background PSS, one edit after Home, reconnect and completed-session restart",
+          "requires": [
+            "USB device",
+            "screen unlocked",
+            "idle Mate 60 self",
+            "DeepSeek cloud account"
+          ],
+          "optional": true,
+          "timeout": 1300
+        },
+        {
           "id": "device-lab-lsp",
           "command": "python3 scripts/adaptation/device_lab.py run --suite lsp",
           "covers": "self LSP activation, real TS/Python definition queries, restart and reuse",

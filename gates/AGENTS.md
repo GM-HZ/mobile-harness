@@ -9,3 +9,4 @@
 - `device-lab-coding` 为显式选择的真机门禁，会使用手机当前的云端账号。运行范围与清理见[门禁手册](README.md)。
 - `device-lab-lsp` 只在显式选择时运行。区分首次下载和缓存复用，真机前提与副作用见[门禁手册](README.md)。
 - `device-lab-office` 为显式选择的 self 真机门禁。只用默认云账号，首次转换会下载锁定资源。
+- `device-lab-daily` 限空闲的 Mate 60 self 显式执行。设备锁覆盖状态查询和套件执行，防止后台采样时其他门禁拉起应用。

@@ -106,6 +106,24 @@ def probe_reports_failed_turn():
     return False
 
 
+def device_lab_checks_lock_before_launch():
+    # Even the status subcommand can bring the app to the foreground.
+    import fcntl
+    import io
+    lab_main = runpy.run_path(str(DEVICE_LAB))["main"]
+    with TemporaryDirectory() as tmp:
+        lock = Path(tmp) / "lab.lock"
+        with lock.open("w") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            with patch.dict(lab_main.__globals__, LOCK=lock, detect=lambda _: "fixture", status=None), \
+                    patch.object(sys, "stderr", io.StringIO()):
+                for args in (["status"], ["run", "--suite", "daily"]):
+                    with patch.object(sys, "argv", ["device_lab.py", *args]):
+                        if lab_main() != 3:
+                            return False
+    return True
+
+
 def coding_approval_contract():
     coding = runpy.run_path(str(ROOT / "tests/smoke/mate60-coding.py"))
     matches = coding["matching_request"]
@@ -161,6 +179,10 @@ def main():
     if "proxyEnv" not in host or "'HTTPS_PROXY'" not in host:
         failures.append("guest gh runner no longer forwards proxy environment variables")
     engine_path = ROOT / "apps/harmonyos/entry/src/main/ets/runtime/DshEngine.ets"
+    native_stage = subprocess.run([sys.executable, str(ROOT / "tests/contract/native-stage.py")],
+                                  capture_output=True, text=True, timeout=30)
+    if native_stage.returncode:
+        failures.append("native stage invalidation: " + native_stage.stderr.strip())
     layout = subprocess.run([sys.executable, str(ROOT / "tests/contract/dsh-zod.py")],
                             capture_output=True, text=True, timeout=30)
     if layout.returncode:
@@ -183,6 +205,7 @@ def main():
         failures.append("plugin snapshot/rollback wiring missing from DshEngine")
     for name, source in (("archive-unpack-cache", engine_path), ("late-host", engine_path),
                          ("zod-upgrade", engine_path),
+                         ("background-keeper", engine_path.parent / "BackgroundKeeper.ets"),
                          ("page-reconnect", engine_path.parent.parent / "pages/Index.ets")):
         contract = subprocess.run(["node", str(ROOT / f"tests/contract/{name}.cjs"), str(source)],
                                   capture_output=True, text=True, timeout=30)
@@ -203,6 +226,8 @@ def main():
         failures.append("G3 probe overrides the default model's reasoning effort")
     if not probe_reports_failed_turn():
         failures.append("G3 probe masks a terminal model failure or discloses private diagnostics")
+    if not device_lab_checks_lock_before_launch():
+        failures.append("busy device lab must not launch the app")
     if not coding_approval_contract():
         failures.append("coding probe approval must match a single exact test call in its own session")
     if not signed_command_copy_contract():

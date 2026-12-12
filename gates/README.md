@@ -52,3 +52,15 @@ python3 gates/run.py --tier G3 --only device-lab-coding --record --fail-on-skip
 ### Mate 60 Office
 
 `python3 gates/run.py --tier G3 --only device-lab-office --record --fail-on-skip` 在解锁的 Mate 60 self 按需版上运行。应用在前台且无运行中的会话，使用默认 DeepSeek 云账号调用 Office 技能和转换工具。首次使用需要访问 npm，约 46 MiB。探针仅删除自己建立的夹具并归档会话，保留安装缓存。验收要求生成完整的一页 PDF，不能用能力探测、下载成功或不支持提示替代。
+
+## G3 日常使用
+
+仅在空闲、已解锁、使用默认 DeepSeek Flash 云账号的 Mate 60 self 上显式运行。关闭其他操作，确认没有未保存的编辑。使用四轮真实对话，保留原有后台常驻选择。
+
+```sh
+python3 gates/run.py --tier G3 --only device-lab-daily --record --fail-on-skip
+```
+
+探针新建隔离工程，验证一次 read、一次 edit 与文件差异。生成期间回到桌面，断开测试转发 30 秒，采集前后台进程 PSS。回到前台后检查上下文，在确认会话全部空闲后停止并重启 App，再检查历史与口令。最后归档测试会话并清理工程。任务在后台是否已写入单列，不要求关闭常驻时系统持续调度。
+
+`resumeWithBridgeMs` 包含 HDC 启动、系统任务状态确认和转发恢复。该数值不代表屏幕绘制时间。当前转发中断只模拟客户端断连。测试不切换手机网络，不修改权限、账号或后台常驻设置。
