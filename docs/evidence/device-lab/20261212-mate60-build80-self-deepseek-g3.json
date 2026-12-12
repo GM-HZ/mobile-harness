@@ -1,0 +1,300 @@
+{
+  "probeCommit": "7f7dd5ebddd9b57dec216d6d0109ac5599fcefba",
+  "device": "Mate 60 (BRA-AL00)",
+  "connection": "USB",
+  "bundle": "org.sayact.nodepoc",
+  "variant": "self",
+  "hostGates": {
+    "G0G1Passed": 12,
+    "skipped": 0
+  },
+  "model": "deepseek-flash",
+  "localInferenceEnabled": false,
+  "installedHapSha256": null,
+  "referenceLayerCheck": {
+    "referenceArtifactSha256": "72997e0651fe7884e129d31f4781872e973350235d3ccb134fcb0ec9175c308a",
+    "shellExtrasIdentityMatches": true,
+    "archiveFilesChecked": 609,
+    "regularFilesInScope": 609,
+    "digestMatches": 609
+  },
+  "previousEvidence": "20261212-mate60-build80-self-g3.json",
+  "priorLocalAttempts": {
+    "probeCommit": "40ae16d628f7826d261b64d5ffca3a4d9222e991",
+    "interruption": {
+      "suite": "exec",
+      "checkedAt": "2026-12-12T10:46:23+0800",
+      "passed": false,
+      "interrupted": "USB disconnected during model turn",
+      "fixtureCleanupOk": true,
+      "recoveredSession": {
+        "matchedPrompt": true,
+        "elapsedSincePromptSeconds": 255,
+        "toolCallCount": 0,
+        "turnEndObserved": false
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "matchedPrompt": true,
+      "turnEndKind": "error",
+      "failureCode": "TRANSPORT",
+      "destination": "loopback",
+      "elapsedMs": 120076,
+      "toolCallCount": 0,
+      "timeoutMs": 120000
+    },
+    "overlayOriginalWaitSeconds": 243,
+    "overlayFixtureCleanupOk": true,
+    "execStoppedAtUserRequest": {
+      "kind": "aborted",
+      "toolCallCount": 0
+    },
+    "execFixtureCleanupOk": true
+  },
+  "coldStart": {
+    "newProcessConfirmed": true,
+    "readyAt": "2026-12-12T10:59:48+08:00",
+    "localProviderAbsent": true
+  },
+  "build": {
+    "versionName": "0.5.0",
+    "versionCode": 80,
+    "selfBuild": true,
+    "updated": "2026-11-28T18:47:14+08:00"
+  },
+  "runs": [
+    {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 3,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T10:57:46+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 150,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    {
+      "suite": "exec",
+      "exit": 1,
+      "probeOk": false,
+      "passed": false,
+      "durationSeconds": 18,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T10:57:51+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": false,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": false
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "126",
+          "COPY_NODE_EXIT": "126",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=126\nCOPY_NODE_EXIT=126\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "a3d9d84819278a3b7c86eb986893e5cbe4ff5a03600088f5665f554a54d9db8d",
+        "observedChildExitCodes": [
+          126,
+          126
+        ]
+      },
+      "errorClasses": []
+    },
+    {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 24,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T10:58:11+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "68c9af0dc8134599f02788b899e76fdf6d42da2a159afec940afec81df593b94"
+      }
+    },
+    {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 3,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T10:59:49+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 138,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    {
+      "suite": "exec",
+      "exit": 1,
+      "probeOk": false,
+      "passed": false,
+      "durationSeconds": 17,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T10:59:54+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": false,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": false
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "126",
+          "COPY_NODE_EXIT": "126",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=126\nCOPY_NODE_EXIT=126\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "93c3455f5abb2a98fdbb02256ab5afeac4addf58e44b62efb60c409771af23ca",
+        "observedChildExitCodes": [
+          126,
+          126
+        ]
+      },
+      "errorClasses": []
+    }
+  ],
+  "results": {
+    "verify": true,
+    "exec": false,
+    "overlay": true
+  },
+  "ok": false
+}

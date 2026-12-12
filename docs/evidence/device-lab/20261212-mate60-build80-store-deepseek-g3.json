@@ -1,0 +1,167 @@
+{
+  "probeCommit": "7f7dd5ebddd9b57dec216d6d0109ac5599fcefba",
+  "device": "Mate 60 (BRA-AL00)",
+  "connection": "USB",
+  "bundle": "org.sayact.nodepoc",
+  "variant": "store",
+  "hostGates": {
+    "G0G1Passed": 12,
+    "skipped": 0
+  },
+  "model": "deepseek-flash",
+  "localInferenceEnabled": false,
+  "install": {
+    "device": "BRA-AL00",
+    "sourceCommit": "483916a686212106bd8945aa0c7f520ea8247a60",
+    "artifactSha256": "3642a83dbbd024bd137c2c27979ba2eb3decea0727d4f247d2c1a164ec207a78",
+    "checkedAt": "2026-12-12T11:02:54+0800",
+    "replaceInstall": true,
+    "beforeSelfBuild": true,
+    "afterSelfBuild": false,
+    "versionCode": 80,
+    "versionName": "0.5.0",
+    "uninstall": false,
+    "onlyDeepSeekAccount": true,
+    "workspaceFoldersBefore": 86,
+    "workspaceFoldersAfter": 86,
+    "existingWorkspaceFoldersRetained": true,
+    "modelFileStatUnchanged": true
+  },
+  "build": {
+    "versionName": "0.5.0",
+    "versionCode": 80,
+    "selfBuild": false,
+    "updated": "2026-12-12T11:02:52+08:00"
+  },
+  "runs": [
+    {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 4,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T11:03:12+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 123,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 16,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T11:03:18+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": false,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "STORE_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "STORE_SELF_BUILD_TOOLS_ABSENT": true,
+          "STORE_SELF_BUILD_OVERLAY_ABSENT": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nSTORE_SELF_BUILD_TOOLS_ABSENT\nSTORE_SELF_BUILD_OVERLAY_ABSENT\nSTORE_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "3ea75fdf5fb7b263c952ab010826578bd497bcfbe935454d88033633f534fd51"
+      }
+    },
+    {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 5,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T11:03:36+0800",
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": false,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "STORE_OVERLAY_PROBE_DONE": true,
+          "STORE_SELF_BUILD_TOOLS_ABSENT": true,
+          "STORE_SELF_BUILD_OVERLAY_ABSENT": true
+        },
+        "exits": {},
+        "expectedExits": {},
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "STORE_SELF_BUILD_TOOLS_ABSENT\nSTORE_SELF_BUILD_OVERLAY_ABSENT\nSTORE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "15b040d45015479d94118ddb56ef0b69aa484e2b1cb9c6b3a5f738fcf868265d"
+      }
+    }
+  ],
+  "results": {
+    "verify": true,
+    "exec": true,
+    "overlay": true
+  },
+  "ok": true,
+  "finalCheck": {
+    "checkedAt": "2026-12-12T11:04:01+08:00",
+    "web": 200,
+    "state": {
+      "mode": "normal",
+      "pending": false
+    },
+    "workspaceFolders": 86,
+    "remainingFixtureMarkers": 0,
+    "testPortsReleased": true,
+    "onlyDeepSeekAccount": true
+  }
+}
