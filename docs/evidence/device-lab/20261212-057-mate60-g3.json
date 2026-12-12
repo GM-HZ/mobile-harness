@@ -1,0 +1,362 @@
+{
+  "runtimeCommit": "02cc59c28ed30c0798522cf71c55ff8137bed382",
+  "commit": "1465e5d7e4b8b1dd62dafe737de8fadd18173b3e",
+  "version": "0.5.7",
+  "versionCode": 112,
+  "variant": "self",
+  "device": "Mate 60 (BRA-AL00)",
+  "transport": "USB",
+  "defaultCloud": "deepseek-flash",
+  "signedHapSHA256": "ad292103e30fc91494861c200fc9158d4720c31c76e53e936dadb0814050438b",
+  "installation": "20261212-057-entry-performance.json",
+  "phase": "branch",
+  "suites": [
+    {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 3,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T21:12:33+0800",
+      "buildUnchanged": true,
+      "runner": "device_lab.py",
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "readyMs": 145,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200
+      }
+    },
+    {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 21,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T21:12:47+0800",
+      "buildUnchanged": true,
+      "runner": "device_lab.py",
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "c84d8c79ee568cdfabb45921d9f27155b7ef1cfd4c80adca14c65d1c8e4ae3a6",
+        "exitsMatchExpected": true
+      }
+    },
+    {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 25,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T21:13:19+0800",
+      "buildUnchanged": true,
+      "runner": "device_lab.py",
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "2999153b169306d6900356bd39924a94cd903ee0e7dda86d817133402808e2ed",
+        "exitsMatchExpected": true
+      }
+    },
+    {
+      "suite": "coding",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 34,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T21:13:54+0800",
+      "runner": "gates/run.py",
+      "gateId": "device-lab-coding",
+      "gateDurationSeconds": 34.1,
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "stage": "complete",
+        "toolCalls": {
+          "edit": [
+            "read",
+            "edit"
+          ],
+          "default": [
+            "bash"
+          ],
+          "reject": [
+            "bash"
+          ],
+          "approve": [
+            "bash"
+          ],
+          "after": [
+            "bash"
+          ],
+          "undo": [
+            "read",
+            "edit"
+          ]
+        },
+        "durationMs": {
+          "edit": 4373,
+          "default": 3397,
+          "reject": 3392,
+          "approve": 8481,
+          "after": 2557,
+          "undo": 5015
+        },
+        "model": "deepseek-flash",
+        "fixtureCleanupOk": true,
+        "reconnected": true,
+        "diffVerified": true,
+        "defaultVerified": true,
+        "rejectVerified": true,
+        "approveVerified": true,
+        "afterVerified": true,
+        "reverseEditVerified": true,
+        "policyUnchanged": true
+      }
+    },
+    {
+      "suite": "daily",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 69,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T21:14:37+0800",
+      "runner": "gates/run.py",
+      "gateId": "device-lab-daily",
+      "gateDurationSeconds": 69.6,
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "stage": "complete",
+        "backgroundSamplesSec": [
+          3.3,
+          10.3,
+          18.3,
+          28.3,
+          30.3
+        ],
+        "fixtureCleanupOk": true,
+        "chat": true,
+        "ranBeforeResume": true,
+        "resumeWithBridgeMs": 600,
+        "hostRetained": true,
+        "toolCalls": [
+          "read",
+          "edit"
+        ],
+        "turnEnds": 1,
+        "diffVerified": true,
+        "recall": true,
+        "journalRetained": true,
+        "restartRecall": true
+      }
+    },
+    {
+      "suite": "lsp",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 109,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T21:15:56+0800",
+      "runner": "gates/run.py",
+      "gateId": "device-lab-lsp",
+      "gateDurationSeconds": 110.1,
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "stage": "complete",
+        "definitions": {
+          "py": "shapes.py:1:5",
+          "ts": "shapes.ts:1:17"
+        },
+        "toolCalls": {
+          "py": [
+            "lsp"
+          ],
+          "ts": [
+            "lsp"
+          ]
+        },
+        "initialEnabled": false,
+        "initialCache": true,
+        "enableMs": 1315,
+        "versions": {
+          "typescript": "6.0.3",
+          "typescript-language-server": "5.0.0",
+          "pyright": "1.1.414"
+        },
+        "fixtureCleanupOk": true,
+        "reuseMs": 964,
+        "sameInstallReused": true,
+        "restored": true
+      }
+    },
+    {
+      "suite": "office",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 19,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T21:17:56+0800",
+      "runner": "gates/run.py",
+      "gateId": "device-lab-office",
+      "gateDurationSeconds": 19.3,
+      "attempts": 1,
+      "probe": {
+        "ok": true,
+        "stage": "complete",
+        "toolCalls": {
+          "skill": [
+            "skill"
+          ],
+          "office_convert": [
+            "office_convert"
+          ]
+        },
+        "pdfBytes": 11916,
+        "pages": 1,
+        "engine": "arkweb",
+        "probeValue": 42,
+        "delivery": "cached",
+        "conversionMs": 6376,
+        "ticketsReleased": true,
+        "fixtureRemoved": true
+      }
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0
+  },
+  "ui": {
+    "checkedAt": "2026-12-12T21:19:37+08:00",
+    "device": "Mate 60",
+    "build": 112,
+    "variant": "self",
+    "actions": [
+      {
+        "page": "automations",
+        "controlsVerified": [
+          "任务状态",
+          "已开启",
+          "已暂停",
+          "已结束",
+          "新建"
+        ]
+      },
+      {
+        "page": "plugins",
+        "controlsVerified": [
+          "内置插件配置",
+          "插件说明",
+          "查看 子智能体",
+          "查看 网页搜索与获取"
+        ]
+      },
+      {
+        "page": "automations",
+        "controlsVerified": [
+          "任务状态",
+          "已开启",
+          "已暂停",
+          "已结束",
+          "新建"
+        ]
+      },
+      {
+        "page": "plugins",
+        "controlsVerified": [
+          "内置插件配置",
+          "插件说明",
+          "查看 子智能体",
+          "查看 网页搜索与获取"
+        ]
+      }
+    ],
+    "unchangedSessionIds": true,
+    "unchangedWorkspaceDirectories": true,
+    "onboardingUnchanged": true,
+    "noActiveTurns": true,
+    "method": "HarmonyOS uitest uiInput click and app-scoped dumpLayout via USB. Only navigation and presence of controls checked. No frame timing.",
+    "preflight": "Paused on refresh activity and confirmed that the sidebar itself is a dialog. Resumed after checking inactivity and the expected controls.",
+    "changedTasksOrPlugins": false,
+    "finalPage": "plugins",
+    "passed": true
+  },
+  "ok": true
+}
