@@ -1,23 +1,9 @@
-# AGENTS.md — 打包/装配（`runtime/harmonyos/packaging` 与 `scripts/build`）
-
-这一层决定 HAP 里装什么、上游怎么装配、补丁什么时候应用。**可重复性优先。**
+# 打包与装配（含 scripts/build）
 
 ## 规则
 
-1. **输入必须 pin**：新增外部输入 → `docs/build-inputs.sha256`（或 lock 文件）记录 hash；
-   构建脚本必须校验，不允许隐式下载未 pin 内容。
-2. **stage 顺序敏感**：`stage_assets → dsh layer（patch 应用）→ guest extras（库/扩展）→
-   native shell → hvigor`；改动顺序要同步 `stage-harmonyos.py` 与文档。
-3. **补丁只在装配期应用**：`harmonyos_dsh.py` 在 `npm ci` 后按 `patches/series.json` 应用并校验 marker；
-   cache key 包含补丁 hash；不要恢复"运行时字符串替换"来替代。
-4. **变体**：`HARMONY_SELF_BUILD`、`HARMONY_GUEST_LIB_GROUPS`、signing profile 的语义在
-   `variants/*.json` 定义；新增开关先加变体与断言。
-5. **体积/许可证**：overlay 库受 `variants/*.json` 的 maxBytes 限制；新增库要更新 NOTICE/LICENSE。公共打包流程从锁定子模块复制 DSH、dshm 和 Node.js 的许可证，供普通版和 AppGallery 版的声明页读取。
-6. **可诊断**：装配日志写 `.build/batch-*/`；失败信息要指出文件/哈希/步骤。
-7. **包内签名工具**：`guest-tools-lock.json` 中的 `installAs` 生成校验清单，CLI 和动态依赖随同组的 HAP 签名。更新附加层后要核对覆盖安装会重新解包。
-
-## 检查清单
-
-- [ ] `HARMONY_UNSIGNED=1 ./build.sh --package` 与 self 构建都通过；
-- [ ] `store_build_check.py`、`variant_check.py` 通过；
-- [ ] 新增/修改输入已更新 hash 与 inventory。
+- 外部输入在 `docs/build-inputs.sha256` 或 lock 固定哈希，构建时校验，禁止隐式下载未锁定内容。日志放 `.build/batch-*/`，失败指明步骤、文件与哈希。
+- 顺序为 stage_assets → DSH layer → guest extras → native shell → hvigor。调整顺序同步 `stage-harmonyos.py` 与文档。`harmonyos_dsh.py` 在 `npm ci` 后按[补丁规则](../../../patches/AGENTS.md)应用一次。
+- `HARMONY_SELF_BUILD`、`HARMONY_GUEST_LIB_GROUPS`、签名配置和体积预算受 `variants/*.json` 约束。新增开关先定义变体与断言。新增库同步 NOTICE/LICENSE，普通版和 AppGallery 共用锁定的 DSH、dshm 和 Node.js 许可证。
+- `docs/guest-tools-lock.json` 的 `installAs` 生成校验清单，CLI 和动态依赖随同组 HAP 签名。更新附加层要验证覆盖安装重新解包。
+- 打包行为变化须验证 unsigned Store 与 self 构建，跑 `store_build_check.py`、`variant_check.py`。涉及 AppGallery 时另验原生包。发行范围见[发布手册](../../../docs/architecture/release-runbook.md)。

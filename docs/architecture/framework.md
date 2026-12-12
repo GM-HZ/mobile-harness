@@ -29,7 +29,7 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 | 收敛状态与迁移目标 | `adaptation/convergence.json` |
 | compat 决策 | `adaptation/compat.json` + `docs/architecture/compat-layer.md` |
 | 上游接触点合同 | `docs/architecture/seams/*.md` |
-| 门禁定义/运行/证据 | `gates/registry.json`、`gates/run.py`、`docs/evidence/gates/` |
+| 门禁定义/运行/证据 | `scripts/adaptation/registry.py` → `gates/registry.json`，由 `gates/run.py` 运行并写入 `docs/evidence/gates/` |
 | 构建变体 | `variants/{store,self,lab,appgallery}.json` + `scripts/adaptation/variant_check.py` |
 | 发布记录/闸门 | `scripts/adaptation/release_evidence.py`、`release_gate.py`、`docs/evidence/release/` |
 | RSI 台账/周报 | `docs/evidence/rsi/ledger.jsonl`、`scoreboard.md` |
@@ -37,7 +37,7 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 
 ## 3. 硬性不变量
 
-1. **manifest 覆盖**：新增/删除/改名任何适配文件，必须重生成 manifest 且 G0 通过。
+1. **manifest 覆盖**：补丁和运行时改写须明确归属、上游接触点和门禁。适配文件内容、名称或集合变化时，重生成 manifest 并通过 G0。
 2. **补丁闭环**：`series.json` 的每条补丁必须能在 `patch_rehearsal` 中应用到 pin 的 tarball，
    必须在 `TARGETS.md` 有行，必须有 Gate（至少 G1）。
 3. **锚点闭环**：`anchors.json` 的每个锚点要么是字面量、要么是 patch marker，必须能被
@@ -76,9 +76,9 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 
 ## 6. 上游 bump 流程
 
-1. `scripts/adaptation/bump.py`（dry-run：拉 npm 包、逐条锚点、列受影响 manifest 条目）；
+1. `python3 scripts/adaptation/bump.py`（dry-run：拉 npm 包、逐条锚点、列受影响 manifest 条目）；
 2. 更新 `versions.lock.json`/lock/子模块 gitlink；
-3. 应用到 `patches/` 的包版本（`patch_rehearsal`）；
+3. 对目标版本排练 `patches/` 补丁（`patch_rehearsal`）；
 4. 构建 store、self、AppGallery，并跑发布演练。
 5. G0–G4 全绿 + 证据 → 合并；失败项按锚点定位到 manifest 条目。
 
@@ -86,21 +86,20 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 
 | 层 | 触发 | 内容 |
 | --- | --- | --- |
-| G0 | 每次改动/PR | manifest、pin、子模块、补丁索引、workflow 接线 |
-| G1 | 每次改动/PR | host 语法、锚点、host 行为合同、compat 清单/合同、真实设备回归守卫 |
+| G0 | 每组改动/PR | manifest、pin、子模块 |
+| G1 | 每组改动/PR | host 语法、锚点、compat 清单/合同、设备回归守卫、补丁索引、文档和 workflow 接线。host-contracts 与补丁排练须显式选择 |
 | G2 | nightly/合并前 | capability gate + 无模型 nightly 子集（模拟器） |
 | G3 | 设备在线/lab | verify/exec/overlay + forge 等；解锁检测、flock、证据 |
-| G4 | 发布/每日 | store、self、AppGallery 构建和形状、体积断言、release evidence + gate |
+| G4 | 发布演练/标签 | 按发行范围构建，检查形状、体积及当前提交证据 |
 
-证据目录与 schema 由 `gates/run.py` 统一写入；`docs/evidence/rsi/ledger.jsonl` 记录每次运行，
-`gate_report.py` 生成周报。flake 重试上限 2 次并单独计数。
+门禁选择、`--record` 记账与设备前提见[门禁手册](../../gates/README.md)。回归、重试与隔离策略见 [RSI](rsi-loop.md)。
 
 ## 8. 已知边界（不要假装支持）
 
 - 运行时下载任意未签名 `.so` 的 `dlopen`：不支持（只有构建期签名 overlay）；
 - PTY/终端：平台限制，已延期；GUI 自动化/容器/systemd 等：不在范围；
 - 真机夹具（forge 等）只接受 loopback 模拟器；真机用真实账号走真实网络；
-- 真机屏幕锁定时 `aa start` 会被系统拒绝：用 `device_lab.py run --wait-unlock` 或先解锁。
+- 真机锁屏时系统会拒绝 `aa start`，须先解锁或按门禁手册传入等待秒数。
 
 ## 9. 相关文档
 

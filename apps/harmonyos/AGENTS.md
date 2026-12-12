@@ -1,23 +1,9 @@
-# AGENTS.md — HarmonyOS App 宿主（`apps/harmonyos`）
-
-ArkTS 层负责生命周期、rawfile 装配、模式/开关、把 Host 拉起来。**不要在这里写业务逻辑。**
+# HarmonyOS App 宿主
 
 ## 规则
 
-1. **DshEngine 只做装配**：解包层、复制 host 脚本、启动/重启 Host、故障恢复、模式文件
-   （`proot-seccomp-*`、`legacy-proot.enabled`）。新功能应进 packages/runtime，而不是 ArkTS。
-2. **rawfile 清单与 stage 对齐**：新增 rawfile 资产必须同步 `scripts/build/stage-harmonyos.py`；
-   `DshEngine.ets` 只复制 stage 产出的文件。AppGallery 以 `appgallery.patch.yml` 为标记，使用原生归档并在用户同意隐私说明后启动。
-3. **失败要可恢复**：启动失败要有 fallback（fast→compat）与用户可见错误；不要 silent catch。原地解包前使旧标记失效，完整解包后原子发布新标记。
-4. **插件回滚**：只在正常 Host 就绪后保存配置快照。安全模式保留上一份快照，并在恢复页提供回滚和返回会话入口。
-5. **安全**：不落盘凭据；不把 token/Account 信息写 hilog；权限申请最小化。后台常驻默认关闭，用户开启开关后再请求通知权限。远程连接入口只在 self/lab 开放。
-6. **UI/客户端**：优先官方 DSH client plugin/bundle 扩展点；本目录只保留手机壳能力。系统启动窗口、应用启动页和恢复页共用鲸鱼图标与白色底色。从启动页手动进入恢复选项时，本机服务就绪前可以返回启动页。「版权与开源声明」展示锁定的 DeepSeek Harness 许可证和对应变体随包提供的组件声明。
-7. **验证**：改变启动流程必须跑真机 G3（verify/exec/overlay）+ 模拟器 nightly；证据落盘。
-8. **运行时策略**：嵌入式 Node 的启动参数由原生层统一设置。ArkTS 的分块解包状态只用于装配、进度和启动计时。
-9. **发行变体切换**。Store 启动清理旧 self/lab 的运行时工具，并仅删除满足历史占位文件特征的 demo 扩展文件。
-
-## 检查清单
-
-- [ ] `./build.sh --package` 成功、`variant_check` 通过；
-- [ ] 真机可启动且 `mobile-harness-boot.json` 变 `pending:false`；
-- [ ] 新 rawfile 已在 stage 与 DshEngine 两边登记。
+- ArkTS 管生命周期、开关和装配。业务放 packages/runtime，客户端扩展优先 DSH plugin/bundle。嵌入式 Node 参数归原生层。分块状态仅用于解包、进度与计时。
+- `DshEngine.ets` 管模式文件（`proot-seccomp-*`、`legacy-proot.enabled`）、复制与启动恢复。新增 rawfile 同步 `scripts/build/stage-harmonyos.py` 和消费端。原地解包前使旧标记失效，全部成功后原子发布。Store 启动清理旧 self/lab 工具，demo 扩展只删符合历史占位文件特征的文件。
+- 启动失败保留 fast → compat 回退并展示错误。仅正常 Host 就绪后保存插件快照。安全模式保留旧快照，提供回滚和返回会话。系统启动窗口、启动页与恢复页共用白底鲸鱼。手动打开恢复选项时，服务就绪前可返回启动页。
+- 凭据不落盘，hilog 不含 token 或账号。权限最小化，后台常驻默认关闭，用户开启才请求通知权限。远程入口仅 self/lab。AppGallery 以 `appgallery.patch.yml` 标识，使用原生归档，用户同意隐私说明后才启动。版权页展示锁定的 DeepSeek Harness 许可证和随包组件声明。
+- App 代码或资源变化须通过打包、`variant_check.py` 和真机启动检查，确认 `mobile-harness-boot.json` 的 `pending` 为 false。启动流程变更另跑模拟器 nightly 和真机 G3 的 verify、exec、overlay，按[门禁手册](../../gates/README.md)留证。

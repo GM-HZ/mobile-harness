@@ -39,30 +39,14 @@
 2. `python3 scripts/adaptation/inventory.py`；G4 `variant_check` 会检查体积预算；
 3. 真机使用 `tests/smoke/mate60-proot-exec.py --target <usb-key> --probe native-overlay`，模拟器使用对应 G2 用例。
 
-### B. 增加一个上游包级补丁
-1. `patches/<name>.patch`（git-style diff，node_modules 相对路径）；
-2. `patches/series.json`（含 marker/removed）、`patches/TARGETS.md` 行；
-3. `python3 scripts/adaptation/patch_rehearsal.py`；`patch_targets.py` 重生成；
-4. 若替换运行时改写，更新 `adaptation/anchors.json` + `convergence.json`，删除 host 改写。
+### B. 适配与验证
 
-### C. 新增/修改 host overlay（`packages/dsh-host`）
-1. 先确认不能走上游 seam / pnpm patch；
-2. 若必须运行时改写：在 `dsh-native-web.cjs` 加 patch 函数，同时在 `anchors.json` 加锚点、
-   `host_contracts.py` 加行为合同、`convergence.json` 给出迁移目标；
-3. 加 G1 守卫（参考 `host_regressions.py`）；涉及真机行为的加 G2/G3 用例。
+- 上游 npm 包小修按[包级补丁规则](../../patches/AGENTS.md)处理。替代已有运行时改写时一并删除旧改写，按[收敛清单](patch-convergence.md)更新锚点与迁移状态。
+- 需要启动前改写时先核对[框架的分层决策](framework.md)，再按 [Host 规则](../../packages/dsh-host/AGENTS.md)补合同与回归守卫。
+- 上游在手机上无法原样工作时，按[兼容层规则](../../runtime/harmonyos/compat/AGENTS.md)登记消费者、决策和行为门禁。
+- 新用例按[门禁规则](../../gates/AGENTS.md)生成注册表，先本机验证再纳入 nightly。[探针规则](../../tests/smoke/AGENTS.md)覆盖设备选择和清理。
 
-### D. 增加 compat 模块（`runtime/harmonyos/compat`）
-1. 先写 seam 判断（上游是否真的没有 provider/slot）；
-2. `adaptation/compat.json` 行（consumers/upstream/gates/decision/priority）；
-3. `docs/architecture/compat-layer.md` 对应小节；G1 `compat_check` 会强制；
-4. 至少一个 G2/G3 行为门禁；能写成 fixture 的写 fixture（loopback-only）。
-
-### E. 增加门禁/用例
-1. `gates/registry.json`（tier/command/requires/timeout）；
-2. 证据写 `docs/evidence/<area>/`；需要设备用 `device_lab` 协议；
-3. 新用例先在本机跑通，再纳入 nightly 子集；flake 用 `--retries`。
-
-### F. 上游 bundle/plugin 能力
+### C. 上游 bundle/plugin 能力
 优先把上游 bundle 挂进 mobile profile，而不是在 host overlay 里重写；参考 forge
 （`patches/forge-github-guest-runner.patch` + `__harmonyPackagedShell`）。
 
@@ -108,7 +92,7 @@
 | P2 | Liveshare/语音/Office 真机验收 | G2/G3 用例 |
 | P2 | JIT 评估（Node 构建变体） | 构建/变体矩阵 |
 
-## 4. 判定规则
+## 6. 判定规则
 
 - 新能力如果没有 gate、没有证据、没有 manifest/compat 登记：**视为未完成**；
 - 能通过上游 seam 解决时，不允许新增运行时 patch；

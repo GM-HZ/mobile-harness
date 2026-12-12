@@ -16,8 +16,10 @@ Template fields:
 
 Current contracts:
 
-- [host-bash-hooks.md](host-bash-hooks.md) — bash/session-persistence runtime hooks (`replacePinned` anchors).
+- [host-bash-hooks.md](host-bash-hooks.md) — Bash and session persistence package patches.
 - [web-settings-injection.md](web-settings-injection.md) — settings client injection.
 - [native-overlay.md](native-overlay.md) — HAP native bindings and guest library/extension overlay.
-
+- [Forge](forge-upstream-seam.md) — GitHub provider and account bridge.
+- [LiveShare](liveshare-upstream-seam.md) — relay and bundle integration.
+- [Speech](speech-upstream-seam.md) — SenseVoice provider.
 - [AppGallery 原生 Host 接入](appgallery-native-host.md) · 受限 profile、原生图片和工作区搜索

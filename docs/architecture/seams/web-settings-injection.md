@@ -5,7 +5,7 @@
 - Anchor: `function apply(ctx){` must appear exactly once.
 - The package patch registers the recovery and copyright rows through the `settings.general.item` slot. AppGallery adds its privacy row through its variant overlay. The native app opens the copyright page for either variant and displays the licensed texts from raw resources.
 - Failure mode: the module fails to load or a row is missing or registered twice. The host contract asserts that the bundled copyright row has one registration and one navigation target.
-- Replacement strategy: upstream settings extension point (plugin/slot) if exposed; otherwise `pnpm patch`.
+- Replacement strategy: retire the [package patch](../../../patches/AGENTS.md) when upstream can register the rows directly.
 - Gate: G1 (upstream anchors and host contracts), G2 (recovery acceptance), G4 (packaged license resources).
 - History: 0.2.2-rc.5; previous RC bump changed this entry once.
 

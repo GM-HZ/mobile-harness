@@ -9,7 +9,7 @@ git submodule update --init --depth=1
 ./scripts/vendor/verify.sh
 ```
 
-父仓库 Git 链接固定每个组件的完整提交。当前直接子模块为 DSH、Node、Termux PRoot、DSHM、Termony、TypeScript language server、TypeScript 和 Pyright。构建只读取锁定的子模块，DSHM 的 fetch shim 与许可证直接取自相应子模块。Termony 的嵌套终端组件在当前路径未使用。升级子模块时先提交并推送上游改动，再更新父仓库的 Git 链接。
+父仓库 Git 链接固定每个组件的完整提交。当前直接子模块为 DSH、Node、Termux PRoot、DSHM、Termony、TypeScript language server、TypeScript 和 Pyright。构建只读取锁定的子模块，DSHM 的 fetch shim 与许可证直接取自相应子模块。Termony 的嵌套终端组件在当前路径未使用。升级时引用上游已发布的提交，按[框架的升级流程](architecture/framework.md)更新父仓库 Git 链接与锁定图。
 
 ## 准备输入并打包
 
@@ -36,15 +36,7 @@ HARMONY_SIGNING_PROFILE=/absolute/path/to/build-profile.json5 ./build.sh --packa
 
 GitHub Actions 的 **Build HarmonyOS HAP** 可在 `main` 上手动触发。注册带 `deveco` 标签的 ARM64 macOS runner，并预装 DevEco Studio SDK 26。将校验清单中的运行时输入存放在 runner 检出目录之外。通过仓库 Actions 变量 `DEVECO_HOME` 和 `HARMONY_INPUTS_DIR` 指定绝对路径。工作流调用同一个打包命令并上传未签名 HAP 和校验文件。
 
-在模拟器通过回归后，从对应的 Git 提交创建 Release。发布包名中的版本号来自 `apps/harmonyos/AppScope/app.json5`，例如以下命令上传 0.4.26 的模拟器包。需要分发真机调试包时，将 `signed.hap` 及其校验文件一同附到该私有仓库的 Release。
-
-```sh
-version=0.4.26
-git push origin main
-gh release create "v$version" --target "$(git rev-parse HEAD)" \
-  --title "DSH-MH $version · HarmonyOS" --notes-file /absolute/path/to/release-notes.md \
-  .build/artifacts/harmonyos/dsh-mh-harmonyos-arm64-v"$version"-unsigned.hap{,.sha256}
-```
+发布前按[发布手册](architecture/release-runbook.md)核对当前源码提交、发行范围、版本、产物摘要与门禁证据。仅在授权的渠道发布对应产物。设备调试签名包只适用于配置覆盖的设备，不作为公开分发包。
 
 ## AppGallery 候选包
 

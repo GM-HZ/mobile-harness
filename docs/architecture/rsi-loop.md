@@ -1,15 +1,13 @@
 # RSI loop
 
 The gate suite exists so the repo can improve itself without a human memory of
-"what used to work": every run is recorded, every escape becomes a new case.
+"what used to work": record acceptance runs and turn escaped defects into regression cases.
 
 ## Signals
 
 - **Gate run** → `docs/evidence/rsi/ledger.jsonl` (one line per run: commit,
   tiers, ok, evidence path, note). `gates/run.py --record` appends it.
-- **CI run** → uploaded evidence artifact; the nightly workflow keeps the last
-  90 artifacts (GitHub retention) and mirrors the summary into the ledger on a
-  release job (planned).
+- **CI run** → uploaded evidence artifact; CI artifact upload alone does not append to the local ledger.
 - **Escape** (bug found after merge, or a nightly/device failure that does not
   reproduce on the same commit) → the run is recorded with `ok=false` and a
   `note`, and a new gate case is added before fixing.
@@ -32,11 +30,10 @@ The gate suite exists so the repo can improve itself without a human memory of
 
 ## Current coverage
 
-- G0/G1: automatic (PR gate + local).
+- G0/G1: automatic on pull requests. Use the [local acceptance command](../../AGENTS.md) for ledger entries.
 - G2: `gate-nightly.yml` runs the consolidated capability gate; ad-hoc smoke
   suites are listed in `gates/registry.json` and run by hand until the matrix is
   wired.
 - G3: `device_lab.py` protocol + `gate-device.yml` (manual dispatch while the
   device is not always attached).
-- G4: variant builds and `variant_check.py`; wire the build matrix into the
-  nightly release job next.
+- G4: [release rehearsal and tag workflow](release-runbook.md) with variant checks.

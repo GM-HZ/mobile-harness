@@ -1,18 +1,18 @@
-# Seam: host bash / session-persistence runtime hooks
+# Seam: Bash and session persistence package patches
 
 - Upstream packages (npm `0.2.2-rc.5`, pinned by `runtime/harmonyos/dsh/package-lock.json`):
   - `@deepseek-ai/dsh-bash-local` (`lib/index.js`)
   - `@deepseek-ai/dsh-bash-sandbox` (`lib/index.js`)
   - `@deepseek-ai/dsh-session-persistence-jsonl` (`lib/index.js`)
-- Code: `packages/dsh-host/dsh-client.cjs` (`registerHooks`, `replacePinned`), `packages/dsh-host/dsh-native-web.cjs`
-- Anchors:
+- Ownership: [package patches](../../../patches/AGENTS.md) applied during assembly. The Host supplies the native fallback and command bridge.
+- Upstream anchors before patching:
   - `await link(tmp, finalPath);` — exactly once in the session-persistence module;
   - `"bash",\n\t\t\t"-c",` — exactly once in each bash module; replaced with the guest bash path literal.
   - native bash launcher expects `args.length === 2 && args[0] === '-c'` (one non-interactive command).
-- Our assumption: bash modules receive a `-c` command, cwd `/workspace`, inherited environment; session persistence exposes a `link(tmp, finalPath)` step we replace with a copy for HarmonyOS.
-- Failure mode: `replacePinned` throws `Unexpected pinned DSH implementation: <url>` at Host boot; or the hook silently stops applying after an upstream refactor.
-- Replacement strategy: move to a Cordis/bundle extension seam (upstream "no privileged core") or a `pnpm patch` of the npm packages; keep runtime string replacement as a last resort.
-- Gate: G1 anchor snapshot (planned), G2 capability gate (`bash`, exec probes), upstream bump rehearsal (`scripts/adaptation/verify.py`).
+- Bash receives a non-interactive `-c` command, workspace cwd and inherited environment. A missing shell path can break command dispatch.
+- When publishing a session, only `EACCES` from `link` triggers the native no-replace fallback. Other errors propagate. An existing session must never be overwritten.
+- Prefer an upstream extension point when available. Keep these patches out of boot-time string rewrites.
+- Check `upstream-anchors`, `patch-rehearsal` and `host-contracts` in G1, recovery in G2 and execution in G3. Rehearse upstream upgrades with `scripts/adaptation/bump.py`.
 - History: 0.2.2-rc.5 pinned 2026-11.
 
 ### Session-persistence migration (2026-11-20)

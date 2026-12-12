@@ -77,8 +77,8 @@ The DevEco source project lives in `apps/harmonyos/`. The build generates a DevE
 
 ## 开发规则 / Contributor guidelines
 
-改动前先读仓库与模块的 `AGENTS.md`、框架规则和能力矩阵。适配、补丁和功能改动须通过对应门禁，并留下可追溯的验证证据。
+从根 `AGENTS.md` 出发，按改动范围查阅模块规则和相关合同。适配、补丁和功能改动须通过对应门禁，并留下可追溯的验证证据。
 
-Before making changes, read the repository and module `AGENTS.md` files, the framework rules, and the capability matrix. Adaptations, patches, and feature changes require the applicable gate to pass and traceable validation evidence.
+Start with the root `AGENTS.md` and follow the module rules and contracts relevant to your change. Adaptations, patches, and feature changes require the applicable gate to pass and traceable validation evidence.
 
 [开发规则 / AGENTS.md](AGENTS.md) · [框架规则 / Framework](docs/architecture/framework.md) · [能力矩阵 / Capability matrix](docs/architecture/feature-roadmap.md) · [门禁系统 / Quality gates](gates/README.md)

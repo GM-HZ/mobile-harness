@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "27a495aaec1fdd496538cb2236b887b32f47156a",
+  "generatedFrom": "483916a686212106bd8945aa0c7f520ea8247a60",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "1250eb3ef14ec90aee5fd868e90ba643f443e06b47f320e3f01581720c616289",
-      "bytes": 1989,
+      "sha256": "03889de3194b9919c037138567de7acde7794106e4dffc5779d8e6c35b8884ab",
+      "bytes": 1054,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -313,8 +313,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/AGENTS.md",
       "role": "upstream capability shim",
-      "sha256": "bb9f9d925f497bea13d8137a4658f152584ab4b8359105b28c303997de6ef778",
-      "bytes": 1373,
+      "sha256": "921ac6931c8570b171fa747d3632eea8d9a30ff39c15301f6f819b0f7c065fb3",
+      "bytes": 875,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -527,8 +527,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/AGENTS.md",
       "role": "native runtime / adapter",
-      "sha256": "09697066df9c4237900aa641234fc065d376279386dd65ab2ac53e550eb8df28",
-      "bytes": 1710,
+      "sha256": "506a9f5ad9c2b15993e6d59acbdf096790e205630ac68b5093ac433f68d21db2",
+      "bytes": 1000,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -793,8 +793,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "3459ba31bbc7814b202612b141af8eb55536df624acff7acf1bcea6b507cdd47",
-      "bytes": 1710,
+      "sha256": "7b042f6003bcf9b73176a07ddc35d2cfbc405d1c495c6721dd7d6c69eb094709",
+      "bytes": 1134,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1081,8 +1081,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "a45b48e056f005cc7ecf9f84ea7055f5af2faf36aa8600bb5ee9544fe233ff61",
-      "bytes": 954,
+      "sha256": "276b3086cbec31e3322e4b33450d3c72681a872a8094e28b61fb81ef9345b291",
+      "bytes": 729,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1254,7 +1254,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "a4e62dfa7581888344c3ab94f3344e8a1b1d0104ef84628dd40447c6f4ec070b",
+      "sha256": "5734ec232d05fb50b8d37a24048a49f3f349314aa2f1f9472567218a9e1086f7",
       "files": 32,
       "fragility": "medium",
       "upstreamTouchpoints": [],
@@ -1272,14 +1272,14 @@
       "places": [
         ".github/workflows/gate-nightly.yml",
         ".github/workflows/harmonyos.yml",
-        "runtime/harmonyos/native/AGENTS.md",
         "runtime/harmonyos/packaging/AGENTS.md",
         "runtime/harmonyos/packaging/build-native-shell.sh",
         "runtime/harmonyos/tools/mh-exec.py",
         "scripts/adaptation/inventory.py",
         "scripts/adaptation/registry.py",
         "scripts/adaptation/release_dry_run.sh",
-        "scripts/build/harmonyos.sh"
+        "scripts/build/harmonyos.sh",
+        "scripts/build/harmonyos_guest_extras.py"
       ],
       "gates": [
         "G0",
@@ -1313,7 +1313,6 @@
         ".github/workflows/gate-nightly.yml",
         ".github/workflows/gate-release.yml",
         ".github/workflows/harmonyos.yml",
-        "runtime/harmonyos/packaging/AGENTS.md",
         "scripts/adaptation/inventory.py",
         "scripts/adaptation/registry.py",
         "scripts/adaptation/release_dry_run.sh",
