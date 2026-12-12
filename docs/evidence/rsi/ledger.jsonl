@@ -247,3 +247,4 @@
 {"commit": "0cd06fe394479a00c11a071ed714715137d11055", "tiers": ["G0", "G1"], "ok": true, "flakes": 0, "evidence": "docs/evidence/gates/G0-G1/0cd06fe394479a00c11a071ed714715137d11055.json", "note": "", "at": "2026-12-12T17:32:22+0800"}
 {"commit": "868140ed0bcb4952f223e53034fd8e217f53d325", "tiers": ["G0", "G1"], "ok": true, "flakes": 0, "evidence": "docs/evidence/gates/G0-G1/868140ed0bcb4952f223e53034fd8e217f53d325.json", "note": "", "at": "2026-12-12T18:34:02+0800"}
 {"commit": "b855319d3a6eb09c5233cb7ad35a96459e8c5869", "tiers": ["G0", "G1"], "ok": true, "flakes": 0, "evidence": "docs/evidence/gates/G0-G1/b855319d3a6eb09c5233cb7ad35a96459e8c5869.json", "note": "", "at": "2026-12-12T18:38:05+0800"}
+{"commit": "7a9d55e38106f95d1b61a1295843ab95e26247b7", "tiers": ["G0", "G1"], "ok": true, "flakes": 0, "evidence": "docs/evidence/gates/G0-G1/7a9d55e38106f95d1b61a1295843ab95e26247b7.json", "note": "", "at": "2026-12-12T18:46:45+0800"}
