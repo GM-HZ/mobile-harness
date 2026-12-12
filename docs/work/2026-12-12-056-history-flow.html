@@ -32,8 +32,8 @@ footer{padding-top:13px;border-top:1px solid #ccdadd}
 <h1>把以前的对话接着聊</h1>
 <p>两种方案均为模拟。没有联网、读取文件、登录或调用模型。</p>
 <nav aria-label="切换方案">
-<button id="cloud">B · 授权同步优先</button>
-<button id="zip">A · 仅 ZIP 导入</button>
+<button id="cloud">B · API 自动导入</button>
+<button id="zip">A · ZIP 备用</button>
 </nav>
 <section>
 <article aria-label="首页与会话草图">
@@ -48,14 +48,14 @@ footer{padding-top:13px;border-top:1px solid #ccdadd}
 <button id="reset">重新走查</button>
 </aside>
 </section>
-<footer>01 首页 → 02 选文件或单独授权 → 03 加入默认工作区 → 04 打开原会话 → 05 使用已有工具。取消授权、文件重复或导入失败时，保留已有记录。方案 B 的前提是官方提供会话读取和增量授权，当前产品尚无此入口。</footer>
+<footer>01 首页 → 02 选文件或单独授权 → 03 加入默认工作区 → 04 打开会话继续聊。取消授权、文件重复或导入失败时，保留已有记录。方案 B 的前提是官方提供会话读取和增量授权，当前产品尚无此入口。</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id)
 const screenBox=$('screen')
-let cloud=true, saved=false, sync=false, used=false
+let cloud=true, saved=false, sync=false
 function reset(flag){
-  cloud=flag; saved=sync=used=false
+  cloud=flag; saved=sync=false
   $('zip').setAttribute('aria-pressed',String(!flag))
   $('cloud').setAttribute('aria-pressed',String(flag))
   show('home')
@@ -72,7 +72,7 @@ function show(id){
   const act=(...args)=>button('screen',...args)
   const scenario=(...args)=>button('cases',...args)
   const page=(step,note,title,body)=>{
-    $('mode').textContent=cloud?'方案 B · 仅供评审，依赖官方支持':'方案 A · 0.5.6 建议流程'
+    $('mode').textContent=cloud?'方案 B · API 授权自动导入（模拟）':'方案 A · ZIP 备用入口'
     $('step').textContent=step
     $('note').textContent=note
     $('title').textContent=title
@@ -102,40 +102,10 @@ function show(id){
     act('返回',saved?'list':'home')
   }else if(id==='thread'){
     page('04 可直接续聊','只有主动发送新问题时，才向所选模型提供相关上下文。','周末去哪里','<div class="card">上次说好去哪里？</div><p>先去白鲸湾，再沿着海边散步。</p><small>继续对话时，所选模型可能收到这条会话的历史并消耗额度。</small>')
-    if(used)screenBox.insertAdjacentHTML('beforeend','<p class="card">日历查询完成 · 周六上午有空</p>')
-    act('使用工具','tools')
     act('返回会话列表','list')
   }else if(id==='local'){
     page('04 本机会话','两种来源共用同一列表。进入本机会话不会带入其他对话的上下文。','整理采购清单','<p>上次列了牛奶、燕麦和水果。</p>')
     act('返回会话列表','list')
-  }else if(id==='tools'){
-    page('05 从原对话处理任务','工具入口是流程示意。只展示示例操作，实际优先使用已有技能菜单、插件页和 MCP 设置。','周末去哪里 · 可用工具','<p>只使用当前工作区可用且已授权的能力。</p>')
-    act('Skill · 选择技能','skill')
-    act('插件 · 管理扩展','plugin')
-    act('MCP · 查日历空档','mcp')
-    act('返回原对话','thread')
-  }else if(id==='skill'){
-    page('05 选择技能','从现有斜杠菜单插入技能。发送前允许修改或放弃。','选择技能','<p>示例技能 · 旅行清单</p><div class="card">/trip 帮我整理周末出行清单</div>')
-    act('放入草稿','draft')
-    act('取消','tools')
-  }else if(id==='draft'){
-    page('05 草稿待确认','只填入示例文字，未提交模型请求。','周末去哪里','<p>草稿</p><div class="card">/trip 帮我整理周末出行清单</div>')
-    act('放弃示例草稿','thread')
-  }else if(id==='plugin'){
-    page('05 管理插件','从设置返回仍是原对话。插件开关和导入后的会话分开管理。','插件','<div class="card">DeepSeek 会话导入<br><small>官方随包插件 · 示例状态</small></div><p>停用插件后，已导入的本机会话仍保留。</p>')
-    act('返回原对话','thread')
-  }else if(id==='mcp'){
-    page('05 核对发送范围','示例只传日期与时区。拒绝后不发起请求，历史文字不构成工具授权。','允许查询日历？','<div class="card">示例日历 · 只读<br>查询周六上午的空闲时段</div><p>仅发送日期范围与时区。</p>')
-    act('拒绝','thread')
-    act('允许一次','result',true)
-    scenario('模拟连接超时','timeout')
-  }else if(id==='result'){
-    used=true
-    show('thread')
-  }else if(id==='timeout'){
-    page('05 手动恢复','未拿到结果，保留会话。再次执行前重新确认。','无法确认查询结果','<p>连接已超时，未自动重试。</p>')
-    act('重新核对','mcp')
-    act('返回原对话','thread')
   }else{
     if(id==='synced')sync=true
     if(id==='stopped')sync=false
