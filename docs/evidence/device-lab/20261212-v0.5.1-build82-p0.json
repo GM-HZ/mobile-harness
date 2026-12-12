@@ -1,0 +1,664 @@
+{
+  "commit": "e14b4248c6db44466c0cbe945f275ac7e584df57",
+  "appSourceCommit": "f547b6381015c475bfbde9214e5347360eb82767",
+  "variant": "self",
+  "versionName": "0.5.1",
+  "versionCode": 82,
+  "device": "Mate 60 BRA-AL00",
+  "connection": "USB",
+  "model": "deepseek-flash",
+  "artifacts": {
+    "self": {
+      "sha256": "16d1eed425f54b082c6840a0fa579d883ea03e4d5d48ce99fac2f71844abf5e5",
+      "bytes": 684434567,
+      "signed": true,
+      "variantCheck": true
+    },
+    "store": {
+      "sha256": "ff9acb903d616038ecc306d9e1b70ebae2442199deb72eb426dc2a1684b60917",
+      "bytes": 675467122,
+      "signed": false,
+      "variantCheck": true,
+      "storeBuildCheck": true,
+      "selfNegativeControlRejected": true
+    }
+  },
+  "baseline": {
+    "build80": "Workspace read/edit succeeded. Bash failed closed with irrelevant desktop setup and a session-wide switch suggestion.",
+    "build81": {
+      "sourceCommit": "7784f8c98e9c062be1d0725e839ea6e130c2025f",
+      "initialStartup": "The Host was still alive at timeout, the launch file arrived 685 ms later. The recovery page remained open until a normal restart.",
+      "manualNormalRestartRequired": true,
+      "hostTimeoutLocal": "2026-12-12T11:40:56.166+08:00",
+      "descriptorLocal": "2026-12-12T11:40:56.851+08:00",
+      "pending": true
+    }
+  },
+  "replaceInstallAndDelayedStartup": {
+    "device": "BRA-AL00",
+    "sourceCommit": "f547b6381015c475bfbde9214e5347360eb82767",
+    "artifactSha256": "16d1eed425f54b082c6840a0fa579d883ea03e4d5d48ce99fac2f71844abf5e5",
+    "checkedAt": "2026-12-12T11:43:20+0800",
+    "replaceInstall": true,
+    "beforeSelfBuild": true,
+    "afterSelfBuild": true,
+    "versionCode": 82,
+    "versionName": "0.5.1",
+    "localInferenceArtifactsAbsent": true,
+    "uninstall": false,
+    "workspaceFoldersAfterUpgrade": 86,
+    "beforeBackground": {
+      "mode": "normal",
+      "pending": true
+    },
+    "beforeResume": {
+      "mode": "normal",
+      "pending": true
+    },
+    "launchFileBeforeResume": false,
+    "elapsedToResumeSec": 68.6,
+    "afterResume": {
+      "mode": "normal",
+      "pending": false
+    },
+    "web": 200,
+    "elapsedToReadySec": 77.8,
+    "onlyCloud": true,
+    "workspaceFoldersAcrossRestartRetained": true,
+    "webView": true,
+    "recoveryVisible": false
+  },
+  "passedGates": {
+    "G0-G1": [
+      "adaptation-verify",
+      "manifest-fresh",
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets"
+    ],
+    "G1": [
+      "patch-rehearsal",
+      "host-contracts"
+    ],
+    "G2": [
+      "nightly-recovery"
+    ]
+  },
+  "g2": {
+    "environment": "isolated loopback Phone emulator, unsigned Store",
+    "initialFailure": "The recovery probe waited for a stopped app after install. The fixed probe starts it before waiting.",
+    "nightlyRecovery": {
+      "ok": true,
+      "normalReadyMs": 7016,
+      "anonymousHttp": 401,
+      "pluginInstalledDisabled": true,
+      "actualPluginCrash": true,
+      "interruptedNormalBoot": {
+        "mode": "normal",
+        "pending": true
+      },
+      "safeReadyMs": 5337,
+      "safeAuthenticatedHttp": 200,
+      "pluginNotLoadedAgain": true,
+      "sameSessionInSafeMode": true,
+      "normalSnapshotPreservedInSafeMode": true,
+      "rollbackReadyMs": 5045,
+      "rollbackRestoredManifest": true,
+      "sameSessionAfterRollback": true,
+      "normalProfileRestored": true,
+      "returnNormalReadyMs": 4661,
+      "manifestAndLockRestored": true
+    },
+    "pageReconnectSeparateTestBuild": {
+      "fault": "initial main-frame GET to /api/changes.summary with missing coordinates in a separate test HAP",
+      "faultHttp": 400,
+      "sameHost": true,
+      "sameSessionCookie": true,
+      "web": true,
+      "buttonTapped": true,
+      "state": {
+        "mode": "normal",
+        "pending": false
+      },
+      "http": 200,
+      "recoveryVisible": false,
+      "sessionListPreserved": true,
+      "noRunning": true
+    }
+  },
+  "g3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 6,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T11:44:02+0800",
+      "build": {
+        "versionName": "0.5.1",
+        "versionCode": 82,
+        "selfBuild": true,
+        "updated": "2026-12-12T11:43:18+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 142,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 32,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T11:45:50+0800",
+      "build": {
+        "versionName": "0.5.1",
+        "versionCode": 82,
+        "selfBuild": true,
+        "updated": "2026-12-12T11:43:18+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "2361d69b6d69c349c3cf7f7302ddc57cdfef38949d3a2f38ad06eb352f9c8257"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 29,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T11:46:24+0800",
+      "build": {
+        "versionName": "0.5.1",
+        "versionCode": 82,
+        "selfBuild": true,
+        "updated": "2026-12-12T11:43:18+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "538d0522bb86df92f01ba6b01eb5c6ee208d3fa93d62b4810dae7bf851bca000"
+      }
+    }
+  },
+  "deviceLabCoding": {
+    "scope": "Six scripted cloud prompts per new workspace. Background and reconnect the test client during the edit. Check summary, exact diff, default refusal, rejection, one-shot approval, default refusal again, reverse edit and cleanup.",
+    "approvals": "$events protocol, bound to session, call ID, fixed command and verified project bytes",
+    "everyRound": {
+      "model": "deepseek-flash",
+      "initialPolicy": [
+        [
+          1,
+          "sandbox/mode",
+          "workspace-write"
+        ],
+        [
+          2,
+          "approval/policy",
+          "ask"
+        ]
+      ],
+      "finalPolicy": [
+        [
+          1,
+          "sandbox/mode",
+          "workspace-write"
+        ],
+        [
+          2,
+          "approval/policy",
+          "ask"
+        ]
+      ],
+      "toolCalls": {
+        "edit": [
+          "read",
+          "edit"
+        ],
+        "default": [
+          "bash"
+        ],
+        "reject": [
+          "bash"
+        ],
+        "approve": [
+          "bash"
+        ],
+        "after": [
+          "bash"
+        ],
+        "undo": [
+          "read",
+          "edit"
+        ]
+      },
+      "resultText": "PAGINATION_TEST_OK\nCODING_DONE",
+      "diffVerified": true,
+      "defaultVerified": true,
+      "rejectVerified": true,
+      "approveVerified": true,
+      "afterVerified": true,
+      "reverseEditVerified": true,
+      "reconnected": true,
+      "fixtureCleanupOk": true
+    },
+    "summary": {
+      "runs": 10,
+      "firstPass": 10,
+      "minSec": 33.98,
+      "maxSec": 38.19,
+      "medianSec": 36.14,
+      "meanSec": 36.07,
+      "totalReportedTokens": {
+        "inputTokens": 35202,
+        "outputTokens": 14456
+      },
+      "appProcessSampleRangeKiB": [
+        567452,
+        722640
+      ]
+    },
+    "samples": [
+      {
+        "round": 1,
+        "checkedAt": "2026-12-12T11:51:10+0800",
+        "ok": true,
+        "elapsedSec": 38.11,
+        "tokens": {
+          "inputTokens": 3668,
+          "outputTokens": 1216
+        },
+        "durationMs": {
+          "edit": 4130,
+          "default": 2252,
+          "reject": 6163,
+          "approve": 14495,
+          "after": 2431,
+          "undo": 3019
+        },
+        "rssKiB": {
+          "edit": 573304,
+          "default": 574840,
+          "reject": 572324,
+          "approve": 567452,
+          "after": 568672,
+          "undo": 568692
+        }
+      },
+      {
+        "round": 2,
+        "checkedAt": "2026-12-12T11:51:51+0800",
+        "ok": true,
+        "elapsedSec": 34.95,
+        "tokens": {
+          "inputTokens": 3518,
+          "outputTokens": 1421
+        },
+        "durationMs": {
+          "edit": 4141,
+          "default": 2652,
+          "reject": 3468,
+          "approve": 14325,
+          "after": 1997,
+          "undo": 2810
+        },
+        "rssKiB": {
+          "edit": 572896,
+          "default": 575268,
+          "reject": 578624,
+          "approve": 587488,
+          "after": 586380,
+          "undo": 585668
+        }
+      },
+      {
+        "round": 3,
+        "checkedAt": "2026-12-12T11:52:29+0800",
+        "ok": true,
+        "elapsedSec": 33.98,
+        "tokens": {
+          "inputTokens": 3578,
+          "outputTokens": 1358
+        },
+        "durationMs": {
+          "edit": 4205,
+          "default": 1965,
+          "reject": 3178,
+          "approve": 13316,
+          "after": 2352,
+          "undo": 3098
+        },
+        "rssKiB": {
+          "edit": 590152,
+          "default": 589804,
+          "reject": 591160,
+          "approve": 593896,
+          "after": 593300,
+          "undo": 592976
+        }
+      },
+      {
+        "round": 4,
+        "checkedAt": "2026-12-12T11:53:05+0800",
+        "ok": true,
+        "elapsedSec": 35.72,
+        "tokens": {
+          "inputTokens": 3680,
+          "outputTokens": 1556
+        },
+        "durationMs": {
+          "edit": 4163,
+          "default": 2639,
+          "reject": 3177,
+          "approve": 13976,
+          "after": 2759,
+          "undo": 3336
+        },
+        "rssKiB": {
+          "edit": 617052,
+          "default": 619732,
+          "reject": 623716,
+          "approve": 630216,
+          "after": 622052,
+          "undo": 622716
+        }
+      },
+      {
+        "round": 5,
+        "checkedAt": "2026-12-12T11:53:43+0800",
+        "ok": true,
+        "elapsedSec": 36.57,
+        "tokens": {
+          "inputTokens": 3468,
+          "outputTokens": 1709
+        },
+        "durationMs": {
+          "edit": 4153,
+          "default": 2365,
+          "reject": 3162,
+          "approve": 13893,
+          "after": 2824,
+          "undo": 3209
+        },
+        "rssKiB": {
+          "edit": 628376,
+          "default": 624820,
+          "reject": 629304,
+          "approve": 642456,
+          "after": 629356,
+          "undo": 631456
+        }
+      },
+      {
+        "round": 6,
+        "checkedAt": "2026-12-12T11:54:23+0800",
+        "ok": true,
+        "elapsedSec": 36.62,
+        "tokens": {
+          "inputTokens": 3475,
+          "outputTokens": 1488
+        },
+        "durationMs": {
+          "edit": 4273,
+          "default": 2696,
+          "reject": 3900,
+          "approve": 14128,
+          "after": 2180,
+          "undo": 3545
+        },
+        "rssKiB": {
+          "edit": 632240,
+          "default": 636128,
+          "reject": 638108,
+          "approve": 641628,
+          "after": 638760,
+          "undo": 639348
+        }
+      },
+      {
+        "round": 7,
+        "checkedAt": "2026-12-12T11:55:02+0800",
+        "ok": true,
+        "elapsedSec": 36.68,
+        "tokens": {
+          "inputTokens": 3369,
+          "outputTokens": 1654
+        },
+        "durationMs": {
+          "edit": 4595,
+          "default": 2707,
+          "reject": 3139,
+          "approve": 14436,
+          "after": 2803,
+          "undo": 3206
+        },
+        "rssKiB": {
+          "edit": 693968,
+          "default": 689432,
+          "reject": 696736,
+          "approve": 695676,
+          "after": 693556,
+          "undo": 689584
+        }
+      },
+      {
+        "round": 8,
+        "checkedAt": "2026-12-12T11:55:41+0800",
+        "ok": true,
+        "elapsedSec": 38.19,
+        "tokens": {
+          "inputTokens": 3423,
+          "outputTokens": 1482
+        },
+        "durationMs": {
+          "edit": 4249,
+          "default": 2341,
+          "reject": 3762,
+          "approve": 14706,
+          "after": 2425,
+          "undo": 4885
+        },
+        "rssKiB": {
+          "edit": 698132,
+          "default": 705100,
+          "reject": 696524,
+          "approve": 722640,
+          "after": 696852,
+          "undo": 711076
+        }
+      },
+      {
+        "round": 9,
+        "checkedAt": "2026-12-12T11:56:22+0800",
+        "ok": true,
+        "elapsedSec": 34.36,
+        "tokens": {
+          "inputTokens": 3533,
+          "outputTokens": 1275
+        },
+        "durationMs": {
+          "edit": 4171,
+          "default": 2061,
+          "reject": 2860,
+          "approve": 13535,
+          "after": 2675,
+          "undo": 3363
+        },
+        "rssKiB": {
+          "edit": 699264,
+          "default": 706120,
+          "reject": 697528,
+          "approve": 720136,
+          "after": 705220,
+          "undo": 705768
+        }
+      },
+      {
+        "round": 10,
+        "checkedAt": "2026-12-12T11:56:58+0800",
+        "ok": true,
+        "elapsedSec": 35.56,
+        "tokens": {
+          "inputTokens": 3490,
+          "outputTokens": 1297
+        },
+        "durationMs": {
+          "edit": 4110,
+          "default": 2785,
+          "reject": 3202,
+          "approve": 14346,
+          "after": 2471,
+          "undo": 3052
+        },
+        "rssKiB": {
+          "edit": 703568,
+          "default": 701356,
+          "reject": 708416,
+          "approve": 710752,
+          "after": 715124,
+          "undo": 703568
+        }
+      }
+    ],
+    "postRun": {
+      "workspaceFoldersAfter": 86,
+      "allProbeForwardsRemoved": true,
+      "onlyDeepSeekCloud": true,
+      "noActiveSessionsAtStart": true,
+      "normalPendingFalse": true,
+      "rssKiB": [
+        {
+          "secondsAfterCleanupCheck": 0,
+          "value": 706892
+        },
+        {
+          "secondsAfterCleanupCheck": 15,
+          "value": 694468
+        },
+        {
+          "secondsAfterCleanupCheck": 30,
+          "value": 694292
+        },
+        {
+          "secondsAfterCleanupCheck": 60,
+          "value": 694320
+        }
+      ],
+      "noActiveSessionsAtEnd": true,
+      "sameProcess": true
+    }
+  },
+  "limits": [
+    "The interruption removes only the test client port forward. Carrier/Wi-Fi loss and forced lock were not simulated.",
+    "The test checks reverse edits and the diff API. It does not tap an Undo control.",
+    "The phone cannot enforce a workspace-only Bash sandbox. The approved command uses app-level permissions.",
+    "RSS is a snapshot of the largest matching app process after each turn. Reported assistant usage is not a billing estimate.",
+    "No full G2 matrix, AppGallery distribution test or release dry run."
+  ]
+}
