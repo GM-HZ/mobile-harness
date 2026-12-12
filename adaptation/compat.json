@@ -100,9 +100,11 @@
       "decision": "keep-compat",
       "gates": [
         "emulator-plugin-market",
-        "emulator-plugin-public-graph"
+        "emulator-plugin-public-graph",
+        "extensions-market",
+        "extensions-session"
       ],
-      "gateNote": "plugin install path",
+      "gateNote": "plugin lifecycle and cwd-local MCP command resolution",
       "priority": "P2"
     },
     {

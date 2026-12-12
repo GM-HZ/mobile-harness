@@ -1,7 +1,8 @@
 const readline = require('node:readline');
 const { writeFileSync } = require('node:fs');
 const { cwd, argv, env } = process;
-if (!cwd().endsWith('/workspace-native') || argv[2] !== "literal '$(); \" argument" ||
+const expectedCwd = env.MH_CWD ? '/workspace-native/' + env.MH_CWD : '/workspace-native';
+if (!cwd().endsWith(expectedCwd) || argv[2] !== "literal '$(); \" argument" ||
     env.MH_FIXTURE !== "space 'quote'\nnext" || env.DEEPSEEK_API_KEY !== undefined) {
   process.exit(3);
 }

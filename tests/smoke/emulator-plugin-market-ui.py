@@ -1,5 +1,6 @@
 """Verify the official Discover page and install confirmation in ArkWeb."""
 import argparse
+from contextlib import nullcontext
 import hashlib
 from http.server import ThreadingHTTPServer
 import json
@@ -15,11 +16,12 @@ support, agent, lsp = (market[key] for key in ['support', 'agent', 'lsp'])
 TITLE = 'Harmony market fixture'
 
 
-def run(emulator, output):
+def run(emulator, output, *, offline=False):
     fixture = 'mh-market-ui-' + uuid.uuid4().hex[:10]
     remote = '/data/local/tmp/' + fixture
     profile = market['PROFILE']
     originals = {}
+    flags = None
     evidence = {}
     server = ThreadingHTTPServer(('127.0.0.1', 0), market['Registry'])
     device_port = market['DEVICE_PORT']
@@ -38,7 +40,8 @@ def run(emulator, output):
         reply = emulator.hdc('rport', *reverse)
         assert 'Forwardport result:OK' in reply, reply
         connected = True
-        with support['model_key'](emulator):
+        flags = ui['general'](emulator).get('user', {})
+        with nullcontext() if offline else support['model_key'](emulator):
             evidence['enabledReadyMs'] = market['switch'](emulator, True)
             emulator.rpc('pluginMarket/setIndexes', {'urls': [server.base+'/market.json']})
             ui['open_sidebar'](emulator)
@@ -57,7 +60,9 @@ def run(emulator, output):
             evidence['cancelledBeforeDownloadOrInstall'] = True
             emulator.rpc('pluginMarket/setIndexes', {'urls': []})
             evidence['disabledReadyMs'] = market['switch'](emulator, False)
-        evidence['testCredentialRemoved'] = True
+        evidence['credentialUsed'] = not offline
+        if not offline:
+            evidence['testCredentialRemoved'] = True
     finally:
         try:
             if originals:
@@ -69,6 +74,9 @@ def run(emulator, output):
                         lsp['restore_bytes'](emulator, file, body, remote+'-'+str(i))
                 emulator.start()
                 evidence['restoredReadyMs'] = emulator.ready('normal')
+                if flags is not None:
+                    ui['set_onboarding'](emulator, flags)
+                    assert ui['general'](emulator).get('user', {}) == flags
                 for file, body in originals.items():
                     if body is None:
                         assert emulator.app(f'test ! -e {file} && printf ABSENT') == 'ABSENT'
@@ -90,13 +98,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--offline', action='store_true', help='Dismiss the signed-out onboarding without a test account')
     args = parser.parse_args()
-    if not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
+    if not args.offline and not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
         parser.error('MH_TEST_DEEPSEEK_API_KEY is required for the configured-client fixture')
     emulator = support['Emulator'](args.target, 19643)
     forward = ('tcp:19643', 'tcp:19592')
-    emulator.hdc('fport', *forward)
+    assert emulator.hdc('shell', 'param get const.product.model') == 'emulator'
+    assert 'Forwardport result:OK' in emulator.hdc('fport', *forward)
     try:
-        run(emulator, args.output)
+        run(emulator, args.output, offline=args.offline)
     finally:
         emulator.hdc('fport', 'rm', *forward)

@@ -47,6 +47,38 @@ check('forge-command-guard', async () => {});
     assert.equal(typeof module.createPackageRunner, 'function');
     assert.equal(typeof module.createRegistryOrigins, 'function');
   });
+  check('mcp-local-cli', () => {
+    const { mcpCommand } = require(path.join(base, 'dsh-harmony-package.cjs'));
+    const cwd = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'mh-mcp-')));
+    try {
+      const dir = path.join(cwd, 'node_modules/@org/demo');
+      fs.mkdirSync(dir, { recursive: true });
+      const manifest = (bin, name = '@org/demo') => fs.writeFileSync(path.join(dir, 'package.json'),
+        JSON.stringify({ name, version: '1.2.3', bin }));
+      fs.writeFileSync(path.join(dir, 'run.cjs'), '');
+      manifest({ demo: 'run.cjs', another: './unrelated.js' });
+      const args = ['-y', '@org/demo@1.2.3', 'a $() b', '--port', '1'];
+      const expected = ['/bin/node', './node_modules/@org/demo/run.cjs', ...args.slice(2)];
+      assert.deepStrictEqual(mcpCommand('npx', args, cwd), expected);
+      manifest('./run.cjs');
+      assert.deepStrictEqual(mcpCommand('npx', ['@org/demo', ...args.slice(2)], cwd), expected);
+      assert.deepStrictEqual(mcpCommand('node', args, cwd), ['node', ...args]);
+      assert.deepStrictEqual(mcpCommand('python3', args, cwd), ['python3', ...args]);
+      for (const spec of ['../demo', '@org/demo@2.0.0', '@org/demo@latest', '-p', 'missing', 'https://host/a']) {
+        assert.throws(() => mcpCommand('npx', [spec], cwd), /鸿蒙 MCP/);
+      }
+      assert.throws(() => mcpCommand('uvx', ['server'], cwd), /python3/);
+      manifest('run.cjs', '@org/wrong');
+      assert.throws(() => mcpCommand('npx', args, cwd), /node_modules/);
+      fs.symlinkSync('run.cjs', path.join(dir, 'linked'));
+      for (const bin of ['../run.cjs', '/bin/node', 'linked', { one: 'a', two: 'b' }]) {
+        manifest(bin);
+        assert.throws(() => mcpCommand('npx', args, cwd), /bin/);
+      }
+    } finally {
+      fs.rmSync(cwd, { recursive: true, force: true });
+    }
+  });
   check('package-registry-roundtrip', () => {
     const module = require(path.join(base, 'dsh-harmony-package.cjs'));
     const home = fs.mkdtempSync(path.join(os.tmpdir(), 'mh-registry-'));

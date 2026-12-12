@@ -64,3 +64,13 @@ python3 gates/run.py --tier G3 --only device-lab-daily --record --fail-on-skip
 探针新建隔离工程，验证一次 read、一次 edit 与文件差异。生成期间回到桌面，断开测试转发 30 秒，采集前后台进程 PSS。回到前台后检查上下文，在确认会话全部空闲后停止并重启 App，再检查历史与口令。最后归档测试会话并清理工程。任务在后台是否已写入单列，不要求关闭常驻时系统持续调度。
 
 `resumeWithBridgeMs` 包含 HDC 启动、系统任务状态确认和转发恢复。该数值不代表屏幕绘制时间。当前转发中断只模拟客户端断连。测试不切换手机网络，不修改权限、账号或后台常驻设置。
+
+## G2 扩展体系
+
+在已启动普通 profile 的专用回环模拟器上运行。要求未配置 MCP，官方插件市场初始关闭且无用户索引，无并行操作。测试使用隔离的工作区、回环 Chat Completions、MCP、市场和 npm 服务，不需要模型账号。测试中会重启应用、替换测试配置并在结束时恢复。UI 用例会关闭引导并恢复标记。此组用例不接受真机。
+
+```sh
+python3 gates/run.py --tier G2 --only extensions-session,extensions-market,extensions-discover --record --fail-on-skip
+```
+
+覆盖范围见[扩展合同](../docs/architecture/seams/extensions.md)。公开索引、第三方认证和真机模型另验。

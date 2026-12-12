@@ -58,6 +58,8 @@ convergence is package-patching the client upload patches. Gates:
 
 Package-manager (pnpm) bridge used by the plugin market/install path. Decision:
 keep-compat. Gates: `emulator-plugin-market`, `emulator-plugin-public-graph`.
+The same module resolves local Node MCP commands within the selected working directory.
+See [the extension contract](seams/extensions.md) and gates `extensions-market`, `extensions-session`.
 
 ### dsh-harmony-pnpm-fetch.cjs
 

@@ -158,6 +158,36 @@
           "timeout": 900
         },
         {
+          "id": "extensions-session",
+          "command": "python3 tests/smoke/emulator-extensions.py \"$MH_EMULATOR\" .build/gate-evidence/extensions-session.json",
+          "covers": "Skills, MCP stdio, local npx, HTTP, real tool results and restart",
+          "requires": [
+            "MH_EMULATOR env",
+            "dedicated loopback profile"
+          ],
+          "timeout": 1200
+        },
+        {
+          "id": "extensions-market",
+          "command": "python3 tests/smoke/emulator-plugin-market.py \"$MH_EMULATOR\" .build/gate-evidence/extensions-market.json --scenario",
+          "covers": "market install, plugin skill + tool + MCP, upgrade, rollback and removal",
+          "requires": [
+            "MH_EMULATOR env",
+            "dedicated loopback profile"
+          ],
+          "timeout": 1200
+        },
+        {
+          "id": "extensions-discover",
+          "command": "python3 tests/smoke/emulator-plugin-market-ui.py \"$MH_EMULATOR\" .build/gate-evidence/extensions-discover.json --offline",
+          "covers": "ArkWeb Discover, install source and cancellation",
+          "requires": [
+            "MH_EMULATOR env",
+            "dedicated loopback profile"
+          ],
+          "timeout": 1200
+        },
+        {
           "id": "history-zip-onboarding",
           "command": "python3 tests/smoke/emulator-chat-import-ui.py \"$MH_EMULATOR\" .build/gate-evidence/history-onboarding.json --first-run",
           "covers": "preview, account, skippable full-screen history, restart and General Settings without a chat action",
@@ -390,6 +420,13 @@
         {
           "id": "emulator-dsh-capabilities",
           "command": "python3 tests/smoke/emulator-dsh-capabilities.py <target> <output> [scenario flags]",
+          "covers": "smoke acceptance",
+          "requires": [],
+          "timeout": 1800
+        },
+        {
+          "id": "emulator-extensions",
+          "command": "python3 tests/smoke/emulator-extensions.py <target> <output> [scenario flags]",
           "covers": "smoke acceptance",
           "requires": [],
           "timeout": 1800

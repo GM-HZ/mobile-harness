@@ -12,3 +12,4 @@
 - `device-lab-daily` 限空闲的 Mate 60 self 显式执行。设备锁覆盖状态查询和套件执行，防止后台采样时其他门禁拉起应用。
 - G2 `history-zip-offline` 需要初始未启用历史导入的普通版回环模拟器，不要求云账号。分别记录文件导入、界面点按和模型续聊的结果。
 - G2 `history-zip-onboarding` 仅在未登录、无模型配置且导入功能未启用的专用回环模拟器上显式运行，起始页为新会话。
+- G2 `extensions-session`、`extensions-market`、`extensions-discover` 共用专用回环模拟器，串行运行。按[手册](README.md)区分模型回环、公开索引和真机证据。

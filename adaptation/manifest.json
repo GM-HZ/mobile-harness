@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "c26ec7aa43bf46e2177613b4390ea6d2e09da47c",
+  "generatedFrom": "b0bc0f73df1158410df42cf485aa4d90b37f09da",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "6464a2832accf85d3236735bd9a1d3b4c3d48ed896f315ecec8498d0828f0f9f",
-      "bytes": 1665,
+      "sha256": "59a86c802606bccfc0f348db45bea4dceb3573b445b63d6a484120770b740921",
+      "bytes": 1929,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -255,8 +255,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "769eb9f6d0db63c55fd9476ad4000aca4500198bbf9ad4cd8635b5f9498b5645",
-      "bytes": 53587,
+      "sha256": "05f754bb6f2c11ad0d78225aea498f07f1bab831d217c45019d9dd1e5afc2a5e",
+      "bytes": 53773,
       "fragility": "high",
       "upstreamTouchpoints": [
         "...exec.agent === void 0 || policy?.mode !== standingPolicy?.mode ? {} : { stateOwner: exec.agent },",
@@ -313,8 +313,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/AGENTS.md",
       "role": "upstream capability shim",
-      "sha256": "fdfac94cff16f7db57197493179ba0f97a14c543ffb255b8fe7e3e83f0641ff9",
-      "bytes": 1011,
+      "sha256": "491b17a07ebc073a00ab282b57f86a63984a532a206dd518e0df6c79adaab656",
+      "bytes": 1222,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -420,8 +420,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/dsh-harmony-package.cjs",
       "role": "upstream capability shim",
-      "sha256": "1fc3f78a32a484ac0ec9398e95b47bdab627c5c8f7e0a42288c3d38905467ee8",
-      "bytes": 7653,
+      "sha256": "77a3560a1b8278cdaee7ccddb8b51a36976142050dd14471886c86792a0e07f7",
+      "bytes": 10078,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1539,7 +1539,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "3d754aff6a0554dd2247af85c310f33037efe13eefd2f4ec852eeb67c219b55f",
+      "sha256": "41a69660f694bf2c842530bbfc22441278ed990b2b8c25d7d6f37c688019e31a",
       "files": 33,
       "fragility": "medium",
       "upstreamTouchpoints": [],

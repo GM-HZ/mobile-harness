@@ -78,6 +78,14 @@ def main():
                "command": 'python3 tests/smoke/emulator-chat-import.py "$MH_EMULATOR" .build/gate-evidence/history-zip.json --offline',
                "covers": "owner ZIP import, malformed entries, attachment integrity, restart and exact replay without inference",
                "requires": ["MH_EMULATOR env"], "timeout": 900})
+    for gate, script, flags, covers in [
+        ("extensions-session", "extensions", "", "Skills, MCP stdio, local npx, HTTP, real tool results and restart"),
+        ("extensions-market", "plugin-market", " --scenario", "market install, plugin skill + tool + MCP, upgrade, rollback and removal"),
+        ("extensions-discover", "plugin-market-ui", " --offline", "ArkWeb Discover, install source and cancellation"),
+    ]:
+        g2.append({"id": gate,
+                   "command": f'python3 tests/smoke/emulator-{script}.py "$MH_EMULATOR" .build/gate-evidence/{gate}.json{flags}',
+                   "covers": covers, "requires": ["MH_EMULATOR env", "dedicated loopback profile"], "timeout": 1200})
     g2.append({"id": "history-zip-onboarding",
                "command": 'python3 tests/smoke/emulator-chat-import-ui.py "$MH_EMULATOR" .build/gate-evidence/history-onboarding.json --first-run',
                "covers": "preview, account, skippable full-screen history, restart and General Settings without a chat action",

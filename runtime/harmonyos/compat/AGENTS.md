@@ -7,3 +7,4 @@
 - 决策取 `keep-compat`、`upstream-seam-candidate`、`migrate-patch` 或 `converged`。候选项写 `seamEvidence`，上游提供扩展点后按 `adaptation/convergence.json` 迁移并标为 `converged`。
 - 纯逻辑如 Forge 命令守卫、registry 来源进 `scripts/adaptation/compat_contracts.py`。提供至少一条 G2/G3 行为用例，能用夹具时用回环模拟器。
 - Office 无 JIT 进程的 `needsArkWeb` 仅请求独立探测。上层拿到实际返回值 42 和共享内存后才能准备引擎。
+- `mcpCommand` 只处理本地启动器兼容，不能读取其他项目或在解析时下载依赖。G1 校验入口、版本和链接边界，G2 `extensions-session` 核对工具实际回传及错误脱敏。

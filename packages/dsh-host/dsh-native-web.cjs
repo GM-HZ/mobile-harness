@@ -262,6 +262,7 @@ function installProotSpawn(workspace) {
     }
     return child;
   };
+  // Installed once for the MCP SDK stdio transport and Office launcher.
   globalThis.__harmonyMcpSpawn = (program, args, options) => {
     if (safeMode) throw new Error('Local MCP servers are disabled in HarmonyOS recovery mode');
     if (typeof program !== 'string' || program.length === 0) throw new TypeError('Expected an MCP command');
@@ -269,7 +270,8 @@ function installProotSpawn(workspace) {
     const hostCwd = requested === '/workspace-native' || requested.startsWith('/workspace-native/')
       ? path.join(allowedRoot, path.posix.relative('/workspace-native', requested))
       : path.resolve(allowedRoot, requested);
-    const guest = path.posix.join('/workspace-native', relativeInWorkspace(allowedRoot, fs.realpathSync(hostCwd)));
+    const cwd = fs.realpathSync(hostCwd);
+    const guest = path.posix.join('/workspace-native', relativeInWorkspace(allowedRoot, cwd));
     const environment = Object.entries(options.env ?? {}).map(([key, value]) => {
       if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) ||
           /^(?:HARMONY_|PROOT_|LD_)/.test(key) ||
@@ -279,7 +281,8 @@ function installProotSpawn(workspace) {
       }
       return key + '=' + value;
     });
-    return launchGuest(guest, 'exec -- ' + [program, ...args].map(quoteShellArgument).join(' '), environment);
+    const { mcpCommand } = require(path.join(root, 'dsh-harmony-package.cjs'));
+    return launchGuest(guest, 'exec -- ' + mcpCommand(program, args, cwd).map(quoteShellArgument).join(' '), environment);
   };
   globalThis.__harmonyProotSpawn = (program, args, options) => {
     if (program !== 'bash' && program !== '/bin/bash' && program !== ripgrep) return spawn(program, args, options);

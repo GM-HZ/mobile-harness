@@ -6,6 +6,51 @@ const { finished, pipeline } = require('node:stream/promises');
 
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
 
+// The MCP SDK delegates stdio to the Host. Resolve only a package already
+// present in the selected cwd. Never search parent projects or fetch code.
+function mcpCommand(program, args, cwd) {
+  if (program === 'uvx' || (program === 'uv' && args[0] === 'tool')) {
+    throw new Error('鸿蒙未提供 uvx。请用 python3 启动已安装的 MCP 服务，或改用 Streamable HTTP。');
+  }
+  if (program !== 'npx') return [program, ...args];
+  const index = ['-y', '--yes', '--no-install'].includes(args[0]) ? 1 : 0;
+  const spec = /^((?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*)(?:@(\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?))?$/.exec(args[index] ?? '');
+  if (!spec || spec[0] !== args[index]) {
+    throw new Error('鸿蒙 MCP 仅支持 npx [-y] 包名[@明确版本]，也可直接用 node 启动脚本。');
+  }
+  const [, name, version] = spec;
+  const folder = path.join(cwd, 'node_modules', name);
+  const missing = '鸿蒙 MCP 的 npx 只运行 cwd 中已安装的包。请核对 node_modules、包名和版本，或用 node 启动脚本。';
+  let manifest;
+  try {
+    const file = path.join(folder, 'package.json');
+    const stat = fs.lstatSync(file);
+    if (!stat.isFile() || stat.size > 1024 * 1024 || fs.realpathSync(file) !== file) throw new Error();
+    manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    throw new Error(missing);
+  }
+  if (manifest?.name !== name || (version && manifest.version !== version)) throw new Error(missing);
+  const bins = manifest.bin;
+  let entry;
+  if (typeof bins === 'string') entry = bins;
+  else if (bins && typeof bins === 'object' && !Array.isArray(bins)) {
+    const key = path.basename(name);
+    const targets = new Set(Object.values(bins));
+    entry = targets.size === 1 ? targets.values().next().value : Object.hasOwn(bins, key) ? bins[key] : undefined;
+  }
+  const invalid = '鸿蒙 MCP 需要包内唯一或与包同名的 Node.js 命令入口。请检查 package.json 的 bin。';
+  if (typeof entry !== 'string' || !entry || path.isAbsolute(entry)) throw new Error(invalid);
+  const target = path.resolve(folder, entry);
+  if (!target.startsWith(folder + path.sep)) throw new Error(invalid);
+  try {
+    if (fs.realpathSync(target) !== target || !fs.statSync(target).isFile()) throw new Error();
+  } catch {
+    throw new Error(invalid);
+  }
+  return ['/bin/node', './' + path.relative(cwd, target), ...args.slice(index + 1)];
+}
+
 function createPackageRunner(root, home, launch) {
   function inside(directory, target) {
     const rel = path.relative(directory, target);
@@ -171,4 +216,4 @@ function createRegistryOrigins(home, mark) {
   };
 }
 
-module.exports = { createPackageRunner, createRegistryOrigins };
+module.exports = { mcpCommand, createPackageRunner, createRegistryOrigins };

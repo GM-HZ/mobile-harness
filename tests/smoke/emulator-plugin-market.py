@@ -1,6 +1,7 @@
 """Verify the official market against an owned npm registry and real DSH plugin updates."""
 import argparse
 import base64
+from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -12,6 +13,7 @@ from pathlib import Path
 import runpy
 import tarfile
 import threading
+import time
 from urllib.parse import urlsplit
 import uuid
 
@@ -82,18 +84,32 @@ def registry_record(name, releases, latest):
             'time': {'created': STAMP, 'modified': STAMP, **dict.fromkeys(releases, STAMP)}}
 
 
-def plugin_source(version, dependency, marker, module_path):
+def plugin_source(version, dependency, marker, module_path, scenario):
     # A deliberate activation error tests the real PluginManager rollback.
     setup = 'throw new Error("Owned fixture refused activation");' if version == '1.2.0' else ''
+    services = "['tools', 'skills', 'mcpManager']" if scenario else "['tools']"
+    contribute = f"""
+  ctx.skills.register({{
+    name: '{scenario}', description: 'Run the scenario plugin', source: 'runtime',
+    content: 'SCENARIO_SKILL_{version}'
+  }});
+  ctx.mcpManager.register('{scenario}', {{
+    transport: 'stdio', command: 'node',
+    args: [new URL('./server.cjs', import.meta.url).pathname, "literal '$(); \\\" argument"],
+    env: {{ MH_FIXTURE: "space 'quote'\\nnext", MH_LIVE: '1' }},
+    startupTimeoutMs: 20000
+  }});
+""" if scenario else ""
     return f'''
 import {{ appendFileSync }} from 'node:fs';
 import {{ defineTool }} from {json.dumps(module_path)};
 import {{ token }} from {json.dumps(dependency)};
 export const name = 'mh-market-probe';
-export const inject = ['tools'];
+export const inject = {services};
 export function apply(ctx) {{
   appendFileSync({json.dumps(marker)}, {json.dumps('start ' + version + chr(10))});
   {setup}
+  {contribute}
   ctx.effect(() => () => appendFileSync({json.dumps(marker)}, {json.dumps('stop ' + version + chr(10))}));
   ctx.tools.register(defineTool({{
     name: 'mh_market_probe',
@@ -109,7 +125,7 @@ export function apply(ctx) {{
 '''
 
 
-def populate(server, name, root, workspace):
+def populate(server, name, root, workspace, *, scenario=False):
     dependency = name + '-dep'
     settings = {'name': dependency, 'version': '1.0.0', 'type': 'module', 'main': './index.mjs'}
     dep = register_release(server, settings, {'index.mjs': 'export const token = "OWNED_DEPENDENCY_LOADED";\n'})
@@ -126,12 +142,16 @@ def populate(server, name, root, workspace):
                     'dependencies': {dependency: '1.0.0'},
                     'scripts': {'postinstall': 'node -e "require(\'node:fs\').writeFileSync(\'/workspace-native/' +
                                 name + '/HOOK_MUST_NOT_RUN\',\'unexpected\')"'}}
-        source = plugin_source(version, dependency, workspace+'/events.log', module_path)
+        source = plugin_source(version, dependency, workspace+'/events.log', module_path, name if scenario else None)
         # A candidate's new entry can actually be evaluated even when a
         # same-path replacement must wait for the process to restart.
         entry = name+'/candidate' if version == '1.2.0' else name
         patch = json.dumps([{'insert': [{'id': name, 'name': entry}]}])
-        built[version] = register_release(server, manifest, {
+        extra = {}
+        if scenario:
+            script = (Path(__file__).parent/'fixtures/mcp-stdio.cjs').read_text()
+            extra['server.cjs'] = script.replace('MH_MCP_STDIO_OK', 'SCENARIO_MCP_' + version)
+        built[version] = register_release(server, manifest, {**extra,
             'index.mjs': source, 'candidate.mjs': source, 'cordis.patch.yml': patch,
         })
     server.responses['/'+name] = json_body(registry_record(name, built, '1.1.0'))
@@ -207,10 +227,37 @@ def configure_indexes(emulator, server, evidence):
     return first['entries'][0], index_url
 
 
-def assert_tool(emulator, session, version):
+@contextmanager
+def model_session(emulator, name, scenario):
+    if scenario:
+        from extension_session import local_session
+        with local_session(emulator, name) as session:
+            yield session
+    else:
+        with support['model_key'](emulator):
+            yield support['session'](emulator, True)
+
+
+def assert_tool(emulator, session, version, scenario):
     marker = 'MARKET_' + uuid.uuid4().hex.upper()
-    result, _ = agent['tool'](emulator, session, 'mh_market_probe', {'marker': marker})
-    value = json.loads(agent['toolkit']['texts']([result]))
+    if scenario:
+        assert scenario in session.catalog()
+        session.invoke('skill', {'name': scenario}, 'SCENARIO_SKILL_' + version)
+        # Host readiness precedes the MCP handshake. Require a new tools/list
+        # for each activation, including a rollback to the previous version.
+        ready = f'{PROFILE}/node_modules/{scenario}/server.cjs.ready'
+        deadline = time.monotonic() + 25
+        while emulator.app(f'test -f {ready} && cat {ready}') != 'ok':
+            if time.monotonic() >= deadline:
+                raise AssertionError('Scenario MCP did not list tools after activation')
+            time.sleep(.3)
+        emulator.app(f'rm {ready}')
+        session.invoke(f'mcp__{scenario}__stdio_fixture_echo', {}, 'SCENARIO_MCP_' + version)
+        body = session.invoke('mh_market_probe', {'marker': marker}, marker)
+    else:
+        result, _ = agent['tool'](emulator, session, 'mh_market_probe', {'marker': marker})
+        body = agent['toolkit']['texts']([result])
+    value = json.loads(body)
     assert value == {'version': version, 'dependency': 'OWNED_DEPENDENCY_LOADED', 'marker': marker}, value
     return value
 
@@ -258,7 +305,13 @@ def verify_install_cancellation(emulator, server, name, folder, target):
         installing = worker.submit(emulator.rpc, 'pluginManager/installBundle',
                                    {'spec': target['spec'], 'options': options}, timeout=90)
         try:
-            assert started.wait(28) and not installing.done(), 'Expected a live package download'
+            # Cold pnpm startup on self can consume over 28s before the first archive request.
+            for _ in range(65):
+                if started.wait(1):
+                    break
+                if installing.done():
+                    raise AssertionError(('Install ended before tarball', installing.result().get('application')))
+            assert started.is_set() and not installing.done(), 'Expected a live package download'
             cancellation = emulator.rpc('pluginManager/cancelInstall', {'requestId': request_id}, timeout=20)
             result = installing.result(timeout=4)
             assert cancellation == {'status': 'cancelled'} and result['application'] == 'cancelled', (cancellation, result)
@@ -274,7 +327,7 @@ def verify_install_cancellation(emulator, server, name, folder, target):
             'profileFilesUnchanged': True, 'pluginNeverActivated': True}
 
 
-def verify(emulator, server, name, folder, evidence):
+def verify(emulator, server, name, folder, evidence, scenario):
     entry, index_url = configure_indexes(emulator, server, evidence)
     assert entry['name'] == name and entry['installation']['status'] == 'not-installed', entry
     versions = {row['version']: row for row in entry['versions']}
@@ -305,10 +358,9 @@ def verify(emulator, server, name, folder, evidence):
         evidence.setdefault('updates', {})[version] = value
         return value
 
-    with support['model_key'](emulator):
-        session = support['session'](emulator, True)
-        evidence['sessionId'] = session
-        evidence['firstPluginToolResult'] = assert_tool(emulator, session, '1.0.0')
+    with model_session(emulator, name, scenario) as session:
+        evidence['sessionId'] = session.sid if scenario else session
+        evidence['firstPluginToolResult'] = assert_tool(emulator, session, '1.0.0', name if scenario else None)
         print('Verified real installed tool and dependency', flush=True)
         before = snapshot(emulator, folder, name)
         refused = update('2.0.0')
@@ -323,7 +375,7 @@ def verify(emulator, server, name, folder, evidence):
         origin = json.loads(agent['read_bytes'](emulator, origin_path(name)))
         assert origin == {'name': name, 'version': '1.1.0', 'registry': target['registry']}, origin
         evidence['registryOriginAfterRestart'] = origin
-        evidence['updatedToolResult'] = assert_tool(emulator, session, '1.1.0')
+        evidence['updatedToolResult'] = assert_tool(emulator, session, '1.1.0', name if scenario else None)
         print('Verified the upgraded tool after honoring restart-required', flush=True)
         rollback = update('1.2.0', explicit_registry=False)
         assert rollback['result']['application'] == 'failed' and rollback['result']['stage'] == 'enable', rollback
@@ -332,29 +384,33 @@ def verify(emulator, server, name, folder, evidence):
         evidence['rollbackRestarts'] = {}
         activate_version(emulator, rollback['restore'], '1.1.0', evidence['rollbackRestarts'])
         installed(emulator, name, '1.1.0')
-        evidence['toolAfterRollback'] = assert_tool(emulator, session, '1.1.0')
+        evidence['toolAfterRollback'] = assert_tool(emulator, session, '1.1.0', name if scenario else None)
+        evidence['realLifecycle'] = snapshot(emulator, folder, name)
+        starts = [event for event in evidence['realLifecycle'] if event.startswith('start ')]
+        transitions = [event for event, _ in groupby(starts)]
+        assert transitions == ['start 1.0.0', 'start 1.1.0', 'start 1.2.0', 'start 1.1.0'], starts
+        assert starts.count('start 1.2.0') == 1, starts
+        evidence['lifecycleScriptWasSuppressed'] = True
+        removed = emulator.rpc('pluginManager/removeBundle', {'name': name}, timeout=100)
+        assert removed['application'] in ['applied', 'restart-required'] and removed['packageResult']['exitCode'] == 0, removed
+        assert catalog(emulator, name) is None
+        assert emulator.app(f'test ! -e {origin_path(name)} && printf ABSENT') == 'ABSENT'
+        if removed['application'] == 'restart-required':
+            assert removed['restartReason'] == 'module-comparison', removed
+            emulator.stop()
+            emulator.start()
+            evidence['removedReadyMs'] = emulator.ready('normal')
+        assert catalog(emulator, name) is None
+        evidence['removedViaManager'] = True
+        print('Verified registry install, dependency loading, upgrade and activation rollback', flush=True)
+        if scenario:
+            assert name not in session.catalog()
+            session.withdrawn('mh_market_probe', f'mcp__{name}__stdio_fixture_echo')
+            evidence['scenarioSkillToolAndMcp'] = ['1.0.0', '1.1.0', 'rollback to 1.1.0', 'withdrawn']
     evidence['testCredentialRemoved'] = True
-    evidence['realLifecycle'] = snapshot(emulator, folder, name)
-    starts = [event for event in evidence['realLifecycle'] if event.startswith('start ')]
-    transitions = [event for event, _ in groupby(starts)]
-    assert transitions == ['start 1.0.0', 'start 1.1.0', 'start 1.2.0', 'start 1.1.0'], starts
-    assert starts.count('start 1.2.0') == 1, starts
-    evidence['lifecycleScriptWasSuppressed'] = True
-    removed = emulator.rpc('pluginManager/removeBundle', {'name': name}, timeout=100)
-    assert removed['application'] in ['applied', 'restart-required'] and removed['packageResult']['exitCode'] == 0, removed
-    assert catalog(emulator, name) is None
-    assert emulator.app(f'test ! -e {origin_path(name)} && printf ABSENT') == 'ABSENT'
-    if removed['application'] == 'restart-required':
-        assert removed['restartReason'] == 'module-comparison', removed
-        emulator.stop()
-        emulator.start()
-        evidence['removedReadyMs'] = emulator.ready('normal')
-    assert catalog(emulator, name) is None
-    evidence['removedViaManager'] = True
-    print('Verified registry install, dependency loading, upgrade and activation rollback', flush=True)
 
 
-def run(emulator, output):
+def run(emulator, output, *, scenario=False):
     name = 'mh-market-' + uuid.uuid4().hex[:10]
     folder = 'alpine/workspace-native/' + name
     root = support['WORKSPACE'].rsplit('/', 1)[0]
@@ -367,15 +423,18 @@ def run(emulator, output):
     server.requests = []
     server.responses = {}
     server.download_gates = {}
-    populate(server, name, root, workspace)
+    populate(server, name, root, workspace, scenario=scenario)
     reverse = (f'tcp:{DEVICE_PORT}', f'tcp:{server.server_port}')
     task = threading.Thread(target=server.serve_forever, daemon=True)
     task.start()
     forwarded = False
     try:
         emulator.ready('normal')
+        # A cancelled or interrupted pnpm run can leave a private lock even on a
+        # fresh profile. Stale package names must not enter the next resolution.
         for path in [PROFILE+'/package.json', PROFILE+'/pnpm-lock.yaml', 'mobile-harness-boot.json',
-                     PROFILE+'/cordis.patch.yml']:
+                     PROFILE+'/cordis.patch.yml', PROFILE+'/node_modules/.pnpm/lock.yaml',
+                     PROFILE+'/node_modules/.modules.yaml', PROFILE+'/node_modules/.pnpm-workspace-state-v1.json']:
             originals[path] = profile_file(emulator, path)
         evidence['defaultCatalog'] = market(emulator, False)
         emulator.app('mkdir ' + folder)
@@ -384,7 +443,7 @@ def run(emulator, output):
         forwarded = True
         evidence['enabledReadyMs'] = switch(emulator, True)
         evidence['enabledCatalog'] = market(emulator, True)
-        verify(emulator, server, name, folder, evidence)
+        verify(emulator, server, name, folder, evidence, scenario)
         emulator.rpc('pluginMarket/setIndexes', {'urls': []})
         evidence['disabledReadyMs'] = switch(emulator, False)
         evidence['disabledCatalog'] = market(emulator, False)
@@ -424,13 +483,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--scenario', action='store_true', help='Loopback model and plugin contributing a skill, tool and MCP server')
     args = parser.parse_args()
-    if not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
+    if not args.scenario and not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
         parser.error('MH_TEST_DEEPSEEK_API_KEY is required')
     emulator = support['Emulator'](args.target, 19643)
     forward = ('tcp:19643', 'tcp:19592')
-    emulator.hdc('fport', *forward)
+    assert emulator.hdc('shell', 'param get const.product.model') == 'emulator'
+    assert 'Forwardport result:OK' in emulator.hdc('fport', *forward)
     try:
-        run(emulator, args.output)
+        run(emulator, args.output, scenario=args.scenario)
     finally:
         emulator.hdc('fport', 'rm', *forward)

@@ -24,3 +24,4 @@ Current contracts:
 - [Speech](speech-upstream-seam.md) — SenseVoice provider.
 - [AppGallery 原生 Host 接入](appgallery-native-host.md) · 受限 profile、原生图片和工作区搜索
 - [Host 启动与 LSP](host-startup-lsp.md) · 安装图、静态导入和 self 语言服务交付。
+- [Skill、插件与 MCP](extensions.md) · 会话工具注册、命令解析、更新和回滚。

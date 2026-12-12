@@ -23,7 +23,9 @@
 | DeepSeek 官网历史 | 🔶 | [v3 ZIP 导入](seams/history-zip.md)优先默认工作区，精确重导复用会话。授权 API 自动同步待接入。 |
 | 语音输入（SenseVoice） | 🔶 | 设备路径适配中；`emulator-voice-input` |
 | Office 预览/转换 | 🔶 | self 按需获取转换资源，Store/lab 随包。Mate 60 self 按需版已通过 ArkWeb 的 DOCX → PDF 真机验证，其他格式和随包版仍需分别验收。见[交付合同](seams/host-startup-lsp.md#office)、`device-lab-office` 和 `emulator-office*` |
-| 包管理（pnpm/插件） | 🔶 | pnpm 桥 + fetch shim；`emulator-plugin-*` |
+| Skill | 🔶 | 内置、项目和插件提供的技能。项目优先级、热更新和隔离见 `extensions-session`。 |
+| 包管理（pnpm/插件） | 🔶 | 官方市场、纯 JS 依赖、升级回滚、卸载和恢复。见 `extensions-market`、`extensions-discover` 和 `emulator-plugin-*`。 |
+| MCP | 🔶 | Node、Python 3、已安装包的 npx 兼容入口和 Streamable HTTP。无通用 npx 下载或 uvx。见[扩展合同](seams/extensions.md)。 |
 | PTY / 终端 | ⏸ 延期 | 平台无 `/dev/ptmx`；不作为当前目标 |
 | GUI/手机操控、容器/systemd/dbus | ⏸ 范围外 | 平台边界 |
 | Node JIT | ⏸ 当前 jitless | 构建默认 `--jitless`；可另评估 |
@@ -77,7 +79,7 @@
   （`BootRecovery` 自动进入安全模式，保留正常启动快照并打开恢复页）；
 - **P0/P1** 插件门禁：`nightly-plugin-git-update` 已加入 nightly（本地 PASS）；
   `nightly-recovery` 在模拟器通过恢复页点击回滚，核对配置和原会话。真机装包后复验；
-  市场/公开图用例需要模型 key，暂不纳入；
+  市场组合插件和发现页已提供回环模型或离线入口。公网依赖图单独验证；
 - **P2** 原生插件走构建期 `extensions[]` 签名 overlay（不承诺运行时任意 dlopen）；
 - **P2** 安全模型：插件拥有 App 权限，需明示来源/信任与审核策略。
 
