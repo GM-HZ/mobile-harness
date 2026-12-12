@@ -1,0 +1,310 @@
+{
+  "commit": "fe4d60cf11b8902b843ef80ee8a8bdbdc6eecebc",
+  "device": "Mate 60 BRA-AL00 USB",
+  "versionCode": 97,
+  "variant": "self",
+  "localInference": false,
+  "appSourceCommit": "e8577182a44db35f48383c37c82c67557bc14ca8",
+  "artifactSha256": "3b109419e420ace1b2bc9aca70658aa83ea8c66da21b449a523e9c5ccd5f0990",
+  "passedGateIds": {
+    "G0-G1": [
+      "adaptation-verify",
+      "manifest-fresh",
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets"
+    ],
+    "G1": [
+      "patch-rehearsal",
+      "host-contracts"
+    ],
+    "G2": [
+      "startup-warm-budget",
+      "nightly-plugin-git-update",
+      "nightly-lsp-bundle",
+      "nightly-recovery"
+    ],
+    "G3": [
+      "device-lab-coding",
+      "device-lab-lsp"
+    ]
+  },
+  "G2": {
+    "plugin-git-update": {
+      "retainedUpgrade": true,
+      "configRestored": true
+    },
+    "lsp-bundle": {
+      "defaultMigrationDidNotReenable": true,
+      "officialProviderActive": true
+    },
+    "recovery": {
+      "ok": true,
+      "pluginInstalledDisabled": true,
+      "actualPluginCrash": true,
+      "pluginNotLoadedAgain": true,
+      "sameSessionInSafeMode": true,
+      "normalSnapshotPreservedInSafeMode": true,
+      "rollbackRestoredManifest": true,
+      "sameSessionAfterRollback": true,
+      "normalProfileRestored": true
+    },
+    "startup-warm": {
+      "ready": true
+    }
+  },
+  "G3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 5,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T15:19:53+0800",
+      "build": {
+        "versionName": "0.5.3",
+        "versionCode": 97,
+        "selfBuild": true,
+        "updated": "2026-12-12T13:34:45+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 143,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 22,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T15:20:01+0800",
+      "build": {
+        "versionName": "0.5.3",
+        "versionCode": 97,
+        "selfBuild": true,
+        "updated": "2026-12-12T13:34:45+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "5a4590acf28318ce2d462b9c9765aaef25abc0c154a04f5dc38614abbbfbc4f8"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 23,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T15:20:24+0800",
+      "build": {
+        "versionName": "0.5.3",
+        "versionCode": 97,
+        "selfBuild": true,
+        "updated": "2026-12-12T13:34:45+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "9e4ceeb374d907bedcf16ad61e0b80dd5b18f1b7791c11ce8e1f117439648c05"
+      }
+    },
+    "coding": {
+      "ok": true,
+      "stage": "complete",
+      "toolCalls": {
+        "edit": [
+          "read",
+          "edit"
+        ],
+        "default": [
+          "bash"
+        ],
+        "reject": [
+          "bash"
+        ],
+        "approve": [
+          "bash"
+        ],
+        "after": [
+          "bash"
+        ],
+        "undo": [
+          "read",
+          "edit"
+        ]
+      },
+      "tokens": {
+        "inputTokens": 3824,
+        "outputTokens": 1409
+      },
+      "durationMs": {
+        "edit": 4247,
+        "default": 2308,
+        "reject": 3774,
+        "approve": 9205,
+        "after": 3080,
+        "undo": 3431
+      },
+      "commit": "fe4d60cf11b8902b843ef80ee8a8bdbdc6eecebc",
+      "checkedAt": "2026-12-12T15:20:49+0800",
+      "versionCode": 97,
+      "versionName": "0.5.3",
+      "selfBuild": true,
+      "model": "deepseek-flash",
+      "fixtureCleanupOk": true,
+      "reconnected": true,
+      "rssKiB": {
+        "edit": 389748,
+        "default": 392540,
+        "reject": 386636,
+        "approve": 387668,
+        "after": 386108,
+        "undo": 387032
+      },
+      "diffVerified": true,
+      "defaultVerified": true,
+      "rejectVerified": true,
+      "exits": {},
+      "approveVerified": true,
+      "afterVerified": true,
+      "reverseEditVerified": true,
+      "elapsedSec": 31.55
+    },
+    "lsp": {
+      "stage": "complete",
+      "ok": true,
+      "definitions": {
+        "py": "shapes.py:1:5",
+        "ts": "shapes.ts:1:17"
+      },
+      "toolCalls": {
+        "py": [
+          "lsp"
+        ],
+        "ts": [
+          "lsp"
+        ]
+      },
+      "commit": "fe4d60cf11b8902b843ef80ee8a8bdbdc6eecebc",
+      "versionCode": 97,
+      "initialEnabled": false,
+      "initialCache": true,
+      "delivery": "lsp-abb8c8f96952c10c8209",
+      "enableMs": 1521,
+      "versions": {
+        "typescript": "6.0.3",
+        "typescript-language-server": "5.0.0",
+        "pyright": "1.1.414"
+      },
+      "fixtureCleanupOk": true,
+      "reuseMs": 1145,
+      "sameInstallReused": true,
+      "restored": true
+    }
+  }
+}
