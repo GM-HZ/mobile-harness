@@ -1,0 +1,48 @@
+{
+  "commit": "42fa1471ba90598b928f81c1d228ca64cbacd02d",
+  "appSourceCommit": "483916a686212106bd8945aa0c7f520ea8247a60",
+  "scope": "Main integration, existing Store ARM64 API 26 emulator HAP, targeted G2 recovery and license UI",
+  "artifactSha256": "fff36eae02b7ac16725e320a501af66b805e7f53d67398990f5cec74c2bf4fe1",
+  "emulator": {
+    "checkedAt": "2026-12-12T10:23:24+08:00",
+    "installedVersion": "0.5.0",
+    "versionCode": 80,
+    "generalSettingsNoticesOpened": true,
+    "deepSeekCopyrightVisible": true,
+    "mitLicenseTextVisible": true,
+    "normalBootReady": true
+  },
+  "defaultG0G1Passed": 12,
+  "optionalG1Passed": [
+    "patch-rehearsal",
+    "host-contracts"
+  ],
+  "nightlyRecovery": {
+    "beforeMerge": {
+      "durationSeconds": 44.4,
+      "actualPluginCrash": true,
+      "sameSessionInSafeMode": true,
+      "normalSnapshotPreservedInSafeMode": true,
+      "rollbackRestoredManifest": true,
+      "sameSessionAfterRollback": true,
+      "normalProfileRestored": true,
+      "safeAuthenticatedHttp": 200
+    },
+    "afterMerge": {
+      "durationSeconds": 42.3,
+      "actualPluginCrash": true,
+      "sameSessionInSafeMode": true,
+      "normalSnapshotPreservedInSafeMode": true,
+      "rollbackRestoredManifest": true,
+      "sameSessionAfterRollback": true,
+      "normalProfileRestored": true,
+      "safeAuthenticatedHttp": 200
+    }
+  },
+  "G3": {
+    "suite": "device-lab-verify",
+    "skipped": true,
+    "exit": 2,
+    "reason": "SKIP device lab: no matching USB device connected"
+  }
+}
