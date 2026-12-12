@@ -552,17 +552,26 @@ async function main() {
   if (!restrictedMode) {
     require(path.join(root, 'dsh-harmony-forge.cjs')).startForgeAccountBridge(root, globalThis.__harmonyGh, mark);
   }
+  const officeKit = path.join(dsh, '@deepseek-ai/libreoffice-kit/lib');
+  const officeRequests = path.join(root, '../mh-office');
+  const officeLock = () => require(path.join(dsh, '../package.json')).mobileOffice;
   globalThis.__harmonyOffice = restrictedMode ? {
     createConverter() { throw Object.assign(new Error('Office workers are unavailable in this HarmonyOS mode'), { code: 'unavailable' }); },
   } : require(path.join(root, 'dsh-harmony-office.cjs')).createOfficeFactory(root,
-    require(path.join(root, 'dsh-harmony-office-launch.cjs')).createOfficeLauncher(addon('libdshworkflow.so'), globalThis.__harmonyMcpSpawn, mark),
-    mark, pathToFileURL(path.join(dsh, '@deepseek-ai/libreoffice-kit/lib/index.js')).href, async () => {
+    require(path.join(root, 'dsh-harmony-office-launch.cjs')).createOfficeLauncher(addon('libdshworkflow.so'), globalThis.__harmonyMcpSpawn, mark,
+      () => officeLock() && (() => require(path.join(officeKit, 'mh-arkweb.cjs')).probe(officeRequests))),
+    mark, pathToFileURL(path.join(officeKit, 'index.js')).href, async () => {
       // Check the current carrier, never a leftover installer from a previous variant.
-      const lock = require(path.join(dsh, '../package.json')).mobileOffice;
+      const lock = officeLock();
       if (!lock) return;
       mark('office-assets-requested');
       try {
-        const status = await require(path.join(dsh, '../mh-office.cjs'))(lock);
+        const status = await require(path.join(dsh, '../mh-office.cjs'))(lock, () => {
+          const notice = path.join(officeRequests, 'download');
+          fs.writeFileSync(notice + '.tmp', '', { mode: 0o600 });
+          fs.renameSync(notice + '.tmp', notice);
+          mark('office-assets-download');
+        });
         mark('office-assets-ready', { status });
       } catch {
         throw Object.assign(new Error('Office 转换资源准备失败，请检查网络和剩余空间后重试。首次下载约 46 MiB。'),

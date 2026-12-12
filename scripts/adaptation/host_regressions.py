@@ -169,6 +169,10 @@ def main():
                          capture_output=True, text=True, timeout=30)
     if lsp.returncode:
         failures.append("self LSP delivery: " + lsp.stderr.strip())
+    browser = subprocess.run(["node", str(ROOT / "tests/contract/office-arkweb.cjs")],
+                             capture_output=True, text=True, timeout=30)
+    if browser.returncode:
+        failures.append("Office ArkWeb probe: " + browser.stderr.strip())
     office = subprocess.run(["node", str(ROOT / "tests/contract/office-delivery.cjs")],
                             capture_output=True, text=True, timeout=30)
     if office.returncode:

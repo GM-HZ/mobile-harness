@@ -3,6 +3,7 @@ import { url, util } from '@kit.ArkTS';
 import { webview } from '@kit.ArkWeb';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BrowserSession, EngineProgress, dshEngine } from '../runtime/DshEngine';
+import { OfficeViews, officeOnDemand } from './OfficeViews';
 import { ForgeAccount } from './ForgeAccount';
 import { RemoteHostsPage } from './RemoteHosts';
 import { isRemoteHostsEnabled } from '../runtime/RemoteHosts';
@@ -54,6 +55,7 @@ const APPGALLERY_NOTICES: ComponentNotice[] = [
 struct Index {
   @State status: string = '正在准备本机 DSH…';
   @State consentRequired: boolean = false;
+  private officeEnabled: boolean = false;
   @State appGallery: boolean = false;
   @State privacyDetails: boolean = false;
   @State noticesOpen: boolean = false;
@@ -94,6 +96,7 @@ struct Index {
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     this.appGallery = isAppGalleryBuild(context);
+    this.officeEnabled = !this.appGallery && officeOnDemand(context);
     this.remoteHostsEnabled = !this.appGallery && isRemoteHostsEnabled(context);
     if (this.appGallery) {
       this.privacyPolicyUrl = readAppGalleryLink(context, 'appgallery-privacy-url');
@@ -781,6 +784,9 @@ struct Index {
     Stack({ alignContent: Alignment.Center }) {
       if (!this.consentRequired && this.launchUrl && !this.webFailed) {
         this.hostPage(this.controller)
+        if (this.officeEnabled && !this.safe) {
+          OfficeViews()
+        }
       }
       if (this.consentRequired || this.privacyDetails) {
         this.privacyPage()

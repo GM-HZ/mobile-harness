@@ -264,12 +264,15 @@ def main():
         cmake = CPP / "CMakeLists.txt"
         with cmake.open("a") as stream:
             stream.write("\ntarget_compile_definitions(poc PRIVATE MH_SELF_BUILD=1)\n")
+            if office == "on-demand":
+                stream.write("target_compile_definitions(poc PRIVATE MH_OFFICE_ARKWEB=1)\n")
     # The stage is reused across builds and branches. Discard overlays removed
     # from the v1 source tree before packing the HAP.
     for name in appgallery.APPGALLERY_ONLY | {"dsh-layer.zip", "dsh-settings-client.js", "dsh-harmony-remote-ssh.cjs"}:
         (RAW / name).unlink(missing_ok=True)
     (RAW / "dsh-self-build.json").write_text(json.dumps({
         "selfBuild": SELF_BUILD,
+        "officeDelivery": office,
         "signedExecBypass": SELF_BUILD,
         "note": "Self-built HAPs include the in-memory ELF runner at /usr/bin/mh-exec; store builds never include it.",
     }) + "\n")

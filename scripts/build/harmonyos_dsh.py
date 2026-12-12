@@ -203,6 +203,26 @@ def mobile_bundle(bundle, modules, pinned, on_demand):
 OFFICE = "node_modules/@deepseek-ai/libreoffice-kit-wasm/"
 
 
+def office_worker(modules, office):
+    # Export just the pure Kit session, conversion and raster functions. These
+    # spans are pinned to one exact release; never evaluate document-supplied JS.
+    source = (modules / "@deepseek-ai/libreoffice-kit/lib/worker.js").read_bytes()
+    if hashlib.sha256(source).hexdigest() != "8b1f790435dd6e3d3c5c1c0b59d74550948c9204d62abc1bf63f61fbe7145aa1":
+        raise ValueError("Review Office browser functions for the new Kit")
+    lines = source.splitlines(keepends=True)
+    spans = [
+        (11, 44),     # error categories
+        (84, 121),    # font-family priority
+        (511, 535),   # font preloading and MEMFS configuration
+        (609, 611),   # profile XML
+        (619, 629),   # output validation
+        (634, 1419),  # WASM session, conversion, raster and PNG
+    ]
+    functions = b"\n".join(b"".join(lines[start - 1:end]) for start, end in spans)
+    return b"\n;\n".join([(modules / "fflate/umd/index.js").read_bytes(), functions,
+                           (office / "browser.js").read_bytes()])
+
+
 def office_assets(modules, pinned, lock):
     package = pinned[OFFICE.rstrip("/")]
     url = "https://registry.npmjs.org/@deepseek-ai/libreoffice-kit-wasm/-/libreoffice-kit-wasm-" + lock["version"] + ".tgz"
@@ -245,7 +265,7 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
     indexer = root / "runtime/harmonyos/packaging/index-host.mjs"
     office = bundle.parent / "mobile-office"
     if office_on_demand:
-        bundle_files.extend([office / "assets.json", office / "prepare.cjs"])
+        bundle_files.extend(office / name for name in ("assets.json", "prepare.cjs", "arkweb.cjs", "browser.js"))
         application["mobileOffice"] = json.loads((office / "assets.json").read_text())
     key = hashlib.sha256(bytes([on_demand, office_on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
     pinned = json.loads(lock.read_text())["packages"]
@@ -293,9 +313,16 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
                     raise ValueError(f"DSH native input changed and needs a new HAP binding: {name}")
         # patches/series.json replaces fragile boot-time string surgery where a
         # package-level fix is enough (see patches/README.md).
+        browser_worker = office_worker(modules, office) if office_on_demand else None
+        if browser_worker:
+            # Parse as a classic Web Worker, without Node's CommonJS wrapper.
+            parse = "new (require('node:vm').Script)(require('node:fs').readFileSync(0, 'utf8'))"
+            subprocess.run([str(node), "-e", parse], input=browser_worker, check=True)
         series_path = patch_dir / "series.json"
         if series_path.is_file():
             for entry in json.loads(series_path.read_text())["patches"]:
+                if entry.get("onDemandOffice") and not office_on_demand:
+                    continue
                 if entry.get("onDemandLsp") and not on_demand:
                     continue
                 subprocess.run(["patch", "-p1", "--forward", "--batch", "-s",
@@ -334,6 +361,9 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
                 write("dsh/package.json", (json.dumps(application, indent=2) + '\n').encode())
                 if office_on_demand:
                     write("dsh/mh-office.cjs", (office / "prepare.cjs").read_bytes())
+                    kit = "dsh/node_modules/@deepseek-ai/libreoffice-kit/lib/"
+                    write(kit + "mh-arkweb.cjs", (office / "arkweb.cjs").read_bytes())
+                    write(kit + "mh-worker.js", browser_worker)
                 for file, content in mobile_bundle(bundle, modules, pinned, on_demand).items():
                     write("dsh/node_modules/@mobile-harness/lsp/" + file, content)
                 for path in sorted(modules.rglob("*")):

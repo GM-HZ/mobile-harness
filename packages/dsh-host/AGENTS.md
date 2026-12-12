@@ -8,4 +8,4 @@
 - AppGallery 凭 `appgallery.patch.yml` 隔离 profile，仅装配该变体的组件，图片和工作区搜索走原生实现。
 - G1 的 `host-syntax` 已批量执行 `node --check`。涉及设备行为再补对应 G2/G3 用例与证据。
 - [启动索引](../../docs/architecture/seams/host-startup-lsp.md)只覆盖锁定核心模块。新增导入必须保留未命中、用户插件和安全模式的原始解析。绝对路径 Node 只认随包签名清单，裸命令继续走 PATH。
-- Office Worker 先验证 WASM 实例化，再按当前 carrier 清单准备资源。不能凭旧安装器文件判断变体。能力失败与下载失败要分开报告，真机验收以实际生成的 PDF 为准。见[Office 合同](../../docs/architecture/seams/host-startup-lsp.md#office)。
+- Office Worker 先验证 WASM 实例化（self 按需版要求独立 ArkWeb 返回 42 及共享内存），再按当前 carrier 清单准备资源。不能凭旧安装器文件判断变体。能力失败与下载失败要分开报告，真机验收以实际生成的 PDF 为准。见[Office 合同](../../docs/architecture/seams/host-startup-lsp.md#office)。

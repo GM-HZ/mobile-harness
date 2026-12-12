@@ -133,6 +133,18 @@
       "gates": [
         "G1 patch-rehearsal"
       ]
+    },
+    {
+      "file": "office-arkweb.patch",
+      "package": "@deepseek-ai/libreoffice-kit",
+      "path": "lib/worker.js",
+      "marker": "await bridge.run(workerData, document",
+      "removed": null,
+      "reason": "Keep Kit input validation and font resolution in the jitless Office process. Run WASM only in an isolated ArkWeb worker.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
     }
   ]
 }

@@ -8,3 +8,4 @@
 - 原生改动保留可诊断且脱敏的错误，提交前移除临时探针、日志和调试符号。验证 self 打包、Store/self 形状及对应 G3，记录到 `docs/evidence/device-lab/`。改自建宏同跑 `store_build_check.py` 与 `variant_check.py`。shim/loader 改动必须有签名真机证据。
 - 普通包的主 Host 单独设置 V8 新生代半空间。调整时同时测同机启动和连续任务 RSS，保持工作区 Node、Worker 和 AppGallery 参数独立。
 - 流式命令的标准输入、输出、错误各用一条单向管道。父进程写 stdin，子进程读 stdin，退出状态独立。改动后用 Mate 60 的 G3 LSP 做双向通信验收。
+- `MH_OFFICE_ARKWEB` 仅用于按需版。保持 Host 与该版 Office 进程无 JIT，保留 broker 配额与回收。

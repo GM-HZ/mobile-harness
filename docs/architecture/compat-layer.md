@@ -79,7 +79,9 @@ Gate: `emulator-voice-input`.
 
 Office document conversion worker (paired with `packages/dsh-host/dsh-harmony-office*`).
 Decision: keep-compat. Gates: `emulator-office`, `emulator-office-provider`,
-`emulator-office-cancel`.
+`emulator-office-cancel`, `device-lab-office`. On-demand self builds require
+a real [ArkWeb probe](seams/host-startup-lsp.md#office) before downloading.
+The jitless Office process keeps the Kit checks and delegates WASM work only.
 
 ## Upstream seam watch
 

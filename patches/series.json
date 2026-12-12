@@ -82,6 +82,14 @@
       "path": "lib/index.js",
       "marker": "htmlConverter().turndown(content)",
       "reason": "Load the pinned DOM and Markdown converter only on HTML fetches."
+    },
+    {
+      "file": "office-arkweb.patch",
+      "package": "@deepseek-ai/libreoffice-kit",
+      "path": "lib/worker.js",
+      "marker": "await bridge.run(workerData, document",
+      "reason": "Keep Kit input validation and font resolution in the jitless Office process. Run WASM only in an isolated ArkWeb worker.",
+      "onDemandOffice": true
     }
   ]
 }

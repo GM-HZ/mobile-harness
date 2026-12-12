@@ -750,6 +750,20 @@
           "timeout": 1300
         },
         {
+          "id": "device-lab-office",
+          "command": "python3 scripts/adaptation/device_lab.py run --suite office",
+          "covers": "self ArkWeb capability, real Office skill, DOCX to PDF and ticket cleanup",
+          "requires": [
+            "USB device",
+            "screen unlocked",
+            "Mate 60 self",
+            "npm access on first use",
+            "DeepSeek cloud account"
+          ],
+          "optional": true,
+          "timeout": 1300
+        },
+        {
           "id": "mate60-proot-exec",
           "command": "python3 tests/smoke/mate60-proot-exec.py --target <usb-serial> --output <output>",
           "covers": "real-device acceptance",

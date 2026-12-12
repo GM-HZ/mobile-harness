@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "66304d029eed934449055c12a36d5712db935f84",
+  "generatedFrom": "4eaea96f4afe6000bc1c12a560168954dca6e639",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "0286e071ccd01791f169354fde3ba7add25ca5543735093b3e6ccf1a93410451",
-      "bytes": 1600,
+      "sha256": "6464a2832accf85d3236735bd9a1d3b4c3d48ed896f315ecec8498d0828f0f9f",
+      "bytes": 1665,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -117,8 +117,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-office-launch.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "4847a051813bf4813d73426c31d981143653b533598566c271f76221597d32d8",
-      "bytes": 5713,
+      "sha256": "ba2e57a1c72d61848ea45944ca66ff037e4113ef2873c4225560769fa320a6b8",
+      "bytes": 6475,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -255,11 +255,10 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "8f13d3503c412b570c176a4a219d43b7b4e43360e9d3622f861a62ab2c8e9a44",
-      "bytes": 53096,
+      "sha256": "769eb9f6d0db63c55fd9476ad4000aca4500198bbf9ad4cd8635b5f9498b5645",
+      "bytes": 53587,
       "fragility": "high",
       "upstreamTouchpoints": [
-        "\"darwin-arm64\",",
         "...exec.agent === void 0 || policy?.mode !== standingPolicy?.mode ? {} : { stateOwner: exec.agent },",
         "...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],",
         "...loadOptionalPatches(binName, join(context.home, \"cordis.patch.yml\")) ?? [],",
@@ -270,7 +269,8 @@
         "This does not change PATH or package-manager settings.",
         "case \"context-overflow\": {\\n\\t\\t\\t\\tthis.ctx.get(\"toolResultPruner\")?.pruneSession(agent.session);\\n\\t\\t\\t\\tconst measurement = this.ctx.tokenMeter.measure(agent.session);\\n\\t\\t\\t\\tconst range = selectCompactableRange(agent.session, measurement, 0);",
         "console.log(`dsh inspector: ${handle.endpoint.devtoolsFrontendUrl}`);",
-        "dsh-agent-preset/lib/index.js"
+        "dsh-agent-preset/lib/index.js",
+        "dsh-app-boot/lib/index.js"
       ],
       "gates": [
         "G0",
@@ -313,8 +313,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/AGENTS.md",
       "role": "upstream capability shim",
-      "sha256": "921ac6931c8570b171fa747d3632eea8d9a30ff39c15301f6f819b0f7c065fb3",
-      "bytes": 875,
+      "sha256": "fdfac94cff16f7db57197493179ba0f97a14c543ffb255b8fe7e3e83f0641ff9",
+      "bytes": 1011,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -405,8 +405,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/dsh-harmony-office-worker.mjs",
       "role": "upstream capability shim",
-      "sha256": "fe2823ce97ceb3cd2e3e4c2c6dbb92ab2c7be861daaa9cf8a2a731e21f16c54b",
-      "bytes": 2917,
+      "sha256": "45af4a322fc88cd20a9c479f71d16dcdbb7aa063f27b77e1c825cbfd469ba8b7",
+      "bytes": 3150,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -527,8 +527,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/AGENTS.md",
       "role": "native runtime / adapter",
-      "sha256": "22348ef06f08fc61d3fd0469b321c2675517f81b6646ce53653d218867a4fa38",
-      "bytes": 1367,
+      "sha256": "fe8bb9061a7f6175a0bf8e2f0e443cea4328d73580b8e3191054d5cba156dfa4",
+      "bytes": 1487,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -765,8 +765,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/workflow-broker.c",
       "role": "native runtime / adapter",
-      "sha256": "e2d198d29435435529206522c3facdc09ab88495c21c000ef1befa9570b23a66",
-      "bytes": 13466,
+      "sha256": "cfec3b71b5ff4bb737b3deee1151fc659b2d4bb3aea6aa601fa3f61a61e95efb",
+      "bytes": 13615,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -793,8 +793,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "90dd0f2de6a7f87450f82edc3a62554e38ca80df85175078cb615a2293ed4af0",
-      "bytes": 2015,
+      "sha256": "ce0688dc419ab81b7d88b3328ab9c4bfadb0a6d64c2b4f7f1f8a1ddba357c645",
+      "bytes": 2190,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1048,6 +1048,20 @@
       ]
     },
     {
+      "id": "bundles:packages/bundles/mobile-office/arkweb.cjs",
+      "layer": "bundles",
+      "kind": "file",
+      "source": "packages/bundles/mobile-office/arkweb.cjs",
+      "role": "profile/bundle overlays",
+      "sha256": "2055a2be0b513895b87b0b059d7bf65a8252d1757a7b7f55d46b76253e6a82ce",
+      "bytes": 9050,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "bundles:packages/bundles/mobile-office/assets.json",
       "layer": "bundles",
       "kind": "file",
@@ -1062,13 +1076,27 @@
       ]
     },
     {
+      "id": "bundles:packages/bundles/mobile-office/browser.js",
+      "layer": "bundles",
+      "kind": "file",
+      "source": "packages/bundles/mobile-office/browser.js",
+      "role": "profile/bundle overlays",
+      "sha256": "da72bd9f318100b1102ffbf2520746f2eec1a047d06f94a17cf1b2a3c8dd1d32",
+      "bytes": 2492,
+      "fragility": "low",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "bundles:packages/bundles/mobile-office/prepare.cjs",
       "layer": "bundles",
       "kind": "file",
       "source": "packages/bundles/mobile-office/prepare.cjs",
       "role": "profile/bundle overlays",
-      "sha256": "4cfba689dc71ba5735151c3a6691b169688432fbb4191cb63c837ff5dbabad79",
-      "bytes": 4372,
+      "sha256": "bdb447c7300e7c907543cebf243c766460ecf75e630edded1fb1ff9403561922",
+      "bytes": 4414,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1151,8 +1179,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "e4dd1a0c7343a9a33990a7a118325e891d639e03011730ad31147e0768f8e293",
-      "bytes": 1499,
+      "sha256": "2a0cb07686c884fed81e457c40a17c8e924bdea6470e3f84ed736674922f1799",
+      "bytes": 1664,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1179,8 +1207,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "805c9d3277230a7dfbe6260210d03d9eafdf1942e5808d7dbbc150f597f3cd8f",
-      "bytes": 3855,
+      "sha256": "fd60d71c730fedd3ddee6397982a5facb0f7a963d221e9ace332642179e55142",
+      "bytes": 4108,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1267,6 +1295,20 @@
       ]
     },
     {
+      "id": "patches:patches/office-arkweb.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/office-arkweb.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "01146c474a2ad714d2a0f28db4559647e7653c225e066410bfbc89a51786954a",
+      "bytes": 1101,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "patches:patches/self-lsp-enable.patch",
       "layer": "patches",
       "kind": "file",
@@ -1303,8 +1345,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "d902b9a69c5b3754fbeb0bc26a6af7808787124717fe105093cf73aa1cbfdc18",
-      "bytes": 3714,
+      "sha256": "7dcfadbd30cdaba8edd7ed060795ea7b7a7d2e797c3756ea921db3340081215c",
+      "bytes": 4070,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1379,8 +1421,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "b241e389023d7a51c4bb04e5f36f5d7c0cc8de8239f4e1280152e919e045b1f1",
-      "bytes": 4810,
+      "sha256": "6e0640de9ed3944c1f6cda737afee8d91652082bf1cb05fd9a59839777dda0ba",
+      "bytes": 5240,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1441,8 +1483,8 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "ec64ff9fbf8be1d1de426c1b65b1acfefd749a506dd23bd16b09d41a37172d27",
-      "files": 32,
+      "sha256": "c912ca8b48d315c5dc3382cee5b2676edb9b592c4ffa8b136f6e0206334c735c",
+      "files": 33,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [

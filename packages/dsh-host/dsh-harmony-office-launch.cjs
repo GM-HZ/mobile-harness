@@ -5,7 +5,7 @@ const { EventEmitter } = require('node:events');
 const { randomUUID } = require('node:crypto');
 const { constants } = require('node:os');
 
-function createOfficeLauncher(native, guest, record) {
+function createOfficeLauncher(native, guest, record, browserProbe) {
   let unsupported = false;
   const signals = new Map(Object.entries(constants.signals).map(([name, value]) => [value, name]));
   function launchNative() {
@@ -74,6 +74,7 @@ function createOfficeLauncher(native, guest, record) {
             catch { return reject(new Error('Invalid native Office capability response')); }
             if (frame.id !== id) continue;
             if (frame.error) return reject(new Error(frame.error.message));
+            if (frame.value?.needsArkWeb && child.runtime === 'native' && browserProbe) return resolve(frame.value);
             if (frame.value?.wasm !== true || frame.value.value !== 42) return reject(new Error('Native Office WebAssembly is unavailable'));
             resolve(frame.value);
           }
@@ -94,14 +95,24 @@ function createOfficeLauncher(native, guest, record) {
   return async () => {
     if (!unsupported) {
       // Broker admission errors propagate; falling back must not bypass its process limit.
+      const probe = browserProbe?.();
       const child = launchNative();
       const started = Date.now();
       try {
-        const value = await capabilities(child);
+        let value = await capabilities(child);
+        if (probe) {
+          if (!value.needsArkWeb || await probe() !== 42) throw new Error('Office ArkWeb probe failed');
+          value = { wasm:true, value:42, engine:'arkweb' };
+        } else if (value.needsArkWeb) throw new Error('Missing Office browser runtime');
         record('office-native-capability', { pid: child.pid, available: true, elapsedMs: Date.now() - started, ...value });
         return child;
       } catch (error) {
         child.kill(); child.stdin.destroy(); await child.closed;
+        if (probe) {
+          record('office-native-capability', { available:false, engine:'arkweb' });
+          throw Object.assign(new Error('Office 转换需要应用在前台运行，并支持 ArkWeb 共享内存。未下载转换资源。'),
+            { name:'ConversionError', code:'unavailable' });
+        }
         unsupported = true;
         record('office-native-capability', { pid: child.pid, available: false, error: String(error.message).slice(0, 500) });
       }

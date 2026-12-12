@@ -48,3 +48,7 @@ python3 gates/run.py --tier G3 --only device-lab-coding --record --fail-on-skip
 ## G3 self 代码导航
 
 在已解锁、无运行中会话的 Mate 60 self 上执行 `python3 gates/run.py --tier G3 --only device-lab-lsp --record --fail-on-skip`。使用手机当前云账号和实际网络，首次启用需访问 npm。探针会重启应用、切换内置 LSP，结束时恢复原启用状态，保留下载缓存。证据的 `initialCache` 区分首次安装和已有安装，后者不能作为首次下载证据。
+
+### Mate 60 Office
+
+`python3 gates/run.py --tier G3 --only device-lab-office --record --fail-on-skip` 在解锁的 Mate 60 self 按需版上运行。应用在前台且无运行中的会话，使用默认 DeepSeek 云账号调用 Office 技能和转换工具。首次使用需要访问 npm，约 46 MiB。探针仅删除自己建立的夹具并归档会话，保留安装缓存。验收要求生成完整的一页 PDF，不能用能力探测、下载成功或不支持提示替代。

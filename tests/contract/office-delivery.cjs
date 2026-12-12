@@ -76,10 +76,14 @@ async function run() {
     wrong.files['dsoffice.wasm'].sha256 = hash('fail');
     await assert.rejects(prepare(wrong), /digest/);
     assert.deepEqual(await fs.readdir(assets), []);
-    await Promise.all([prepare(lock), prepare(lock)]);
+    let notices = 0;
+    const notify = () => { notices++; };
+    await Promise.all([prepare(lock, notify), prepare(lock, notify)]);
+    assert.equal(notices, 1);
     assert.equal(requests, 4);
     status = 503;
-    await prepare(lock);
+    await prepare(lock, notify);
+    assert.equal(notices, 1);
     assert.equal(requests, 4);
     const active = await factory.createConverter();
     await active.dispose();

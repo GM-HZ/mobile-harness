@@ -73,7 +73,7 @@ async function extract(archive, stage, lock, signal) {
   }
 }
 
-async function install(lock) {
+async function install(lock, notify) {
   if (!(await files.lstat(root)).isDirectory()) throw new Error('Invalid Office asset directory');
   const missing = [];
   for (const name of names) {
@@ -84,6 +84,7 @@ async function install(lock) {
   const stage = await files.mkdtemp(path.join(root, '.install-'));
   try {
     const archive = path.join(stage, 'engine.tgz');
+    notify?.();
     await download(archive, lock, signal);
     await extract(archive, stage, lock, signal);
     for (const name of names) {
@@ -99,4 +100,4 @@ async function install(lock) {
   }
 }
 
-module.exports = lock => pending ??= install(lock).finally(() => { pending = undefined; });
+module.exports = (lock, notify) => pending ??= install(lock, notify).finally(() => { pending = undefined; });

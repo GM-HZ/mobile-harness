@@ -1,0 +1,18 @@
+--- a/@deepseek-ai/libreoffice-kit/lib/worker.js
++++ b/@deepseek-ai/libreoffice-kit/lib/worker.js
+@@ -1440,5 +1440,10 @@
+-	if (engine.backend === "wasm") {
+-		if (fontFaces.length === 0 && extension !== "pdf") throw new ConversionError("unavailable", "No usable fonts were found. Install fonts or configure fontDirectories before converting documents.");
+-		if (images) {
+-			let cacheEntries = [];
+-			const result = await renderImagesWithWasm({
++	if (engine.backend === "wasm") {
++		if (fontFaces.length === 0 && extension !== "pdf") throw new ConversionError("unavailable", "No usable fonts were found. Install fonts or configure fontDirectories before converting documents.");
++		if (typeof WebAssembly === "undefined") {
++			const bridge = require("./mh-arkweb.cjs");
++			const { result, entries } = await bridge.run(workerData, document, { createFontLoader, preloadPdfFonts, validateOutput });
++			port.postMessage({ kind: "font-cache", entries });
++			port.postMessage({ ok: true, ...result });
++		} else if (images) {
++			let cacheEntries = [];
++			const result = await renderImagesWithWasm({

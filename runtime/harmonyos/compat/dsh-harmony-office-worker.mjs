@@ -13,6 +13,11 @@ async function execute(frame) {
   if (method === 'cancel') { active.get(frame.target)?.abort(new Error('Office operation cancelled')); return; }
   if (typeof id !== 'string') throw new Error('Office request is missing its identity');
   if (method === 'capabilities') {
+    if (typeof WebAssembly === 'undefined' && process.execArgv.includes('--jitless')) {
+      // The launcher must still verify WASM + shared memory in the isolated view.
+      respond(id, { needsArkWeb: true });
+      return;
+    }
     const bytes = Buffer.from('0061736d010000000105016000017f0302010007070103666f6f00000a06010400412a0b', 'hex');
     const value = new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports.foo();
     respond(id, { wasm: true, value, platform: process.platform, node: process.version });

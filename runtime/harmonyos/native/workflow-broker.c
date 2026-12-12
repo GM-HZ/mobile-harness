@@ -72,8 +72,13 @@ static void run_worker(const char *entry, int channel, pid_t parent, int office)
     NodeStart start = node ? (NodeStart)dlsym(node, "_ZN4node5StartEiPPc") : NULL;
     if (!start) _exit(126);
     char *argv[] = {"node", "--jitless", "--no-warnings", "--max-old-space-size=64", (char *)entry, NULL};
-    char *office_argv[] = {"node", "--no-warnings", "--max-old-space-size=512", (char *)entry, NULL};
-    _exit(start(office ? 4 : 5, office ? office_argv : argv));
+    char *office_argv[] = {"node",
+#ifdef MH_OFFICE_ARKWEB
+        "--jitless",
+#endif
+        "--no-warnings", "--max-old-space-size=512", (char *)entry, NULL};
+    int office_argc = (int)(sizeof(office_argv) / sizeof(office_argv[0])) - 1;
+    _exit(start(office ? office_argc : 5, office ? office_argv : argv));
 }
 
 static int send_reply(int channel, struct Reply reply, int fd)

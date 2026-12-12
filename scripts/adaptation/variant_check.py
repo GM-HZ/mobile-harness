@@ -35,6 +35,9 @@ def check_ptc(archive):
         return "missing or unreadable PTC layer"
 
 
+KIT = "dsh/node_modules/@deepseek-ai/libreoffice-kit/lib/"
+
+
 def check_office(members, carrier, delivery):
     prefix = "dsh/node_modules/@deepseek-ai/libreoffice-kit-wasm/"
     for suffix in ("assets/dsoffice.cjs", "licenses/NOTICE", "licenses/LICENSE", "licenses/DeepSeek-Harness-MIT.txt"):
@@ -44,11 +47,20 @@ def check_office(members, carrier, delivery):
     lock = json.loads((source / "assets.json").read_text())
     declared = json.loads(carrier["dsh/package.json"]).get("mobileOffice")
     installer = carrier.get("dsh/mh-office.cjs")
+    bridge = carrier.get(KIT + "mh-arkweb.cjs")
+    browser = carrier.get(KIT + "mh-worker.js")
+    worker = carrier.get(KIT + "worker.js", b"")
+    patched = b'await bridge.run(workerData, document' in worker
     assets = {prefix + "assets/" + name for name in lock["files"]}
     if delivery == "on-demand":
+        if (not patched or bridge != (source / "arkweb.cjs").read_bytes() or
+                not browser or not browser.endswith((source / "browser.js").read_bytes())):
+            return "self Office ArkWeb integration mismatch"
         if assets & members or declared != lock or installer != (source / "prepare.cjs").read_bytes():
             return "self Office payload, lock or installer mismatch"
     elif delivery == "bundled":
+        if not worker or patched or bridge is not None or browser is not None:
+            return "unexpected Office ArkWeb integration or missing offline worker"
         if not assets <= members or installer is not None or declared is not None:
             return "incomplete offline Office engine or unexpected installer"
     else:
@@ -69,12 +81,15 @@ def check_delivery(archive, delivery, office):
         for name in [x["file"] for x in chunks] + ["dsh-layer-optional.zip"]:
             with zipfile.ZipFile(io.BytesIO(archive.read(raw + name))) as layer:
                 members.update(layer.namelist())
-                for key in ("dsh/package.json", "dsh/mh-office.cjs"):
+                for key in ("dsh/package.json", "dsh/mh-office.cjs", KIT + "worker.js",
+                            KIT + "mh-arkweb.cjs", KIT + "mh-worker.js"):
                     if key in layer.namelist():
                         carrier[key] = layer.read(key)
                 for key in ("delivery.json", "cordis.patch.yml", "prepare.mjs", "ts-worker.cjs"):
                     if scope + key in layer.namelist():
                         files[key] = layer.read(scope + key)
+        if json.loads(archive.read(raw + "dsh-self-build.json")).get("officeDelivery") != office:
+            return "Office UI variant mismatch"
         problem = check_office(members, carrier, office)
         if problem:
             return problem

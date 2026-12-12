@@ -8,3 +8,4 @@
 - 选设备、留证和发行范围见[门禁手册](README.md)。发布须由 `release_gate.py` 核对当前提交与发行范围。
 - `device-lab-coding` 为显式选择的真机门禁，会使用手机当前的云端账号。运行范围与清理见[门禁手册](README.md)。
 - `device-lab-lsp` 只在显式选择时运行。区分首次下载和缓存复用，真机前提与副作用见[门禁手册](README.md)。
+- `device-lab-office` 为显式选择的 self 真机门禁。只用默认云账号，首次转换会下载锁定资源。
