@@ -1,0 +1,532 @@
+{
+  "commit": "02cc59c28ed30c0798522cf71c55ff8137bed382",
+  "version": "0.5.7",
+  "code": 112,
+  "baseline": "0.5.6 build 111 (a899b71)",
+  "g01": {
+    "startedAt": "2026-12-12T20:59:58+0800",
+    "passedSeconds": {
+      "adaptation-verify": 0.2,
+      "manifest-fresh": 0.3,
+      "host-syntax": 0.6,
+      "upstream-anchors": 0.1,
+      "compat-inventory": 0.0,
+      "compat-contracts": 0.1,
+      "guidance-docs": 0.0,
+      "remote-hosts-contract": 0.1,
+      "workflow-check": 0.0,
+      "anchor-coverage": 0.4,
+      "host-regressions": 0.8,
+      "patch-targets": 0.0
+    }
+  },
+  "extra": {
+    "startedAt": "2026-12-12T21:00:01+0800",
+    "passedSeconds": {
+      "installation-meta": 1.0,
+      "patch-rehearsal": 1.1,
+      "host-contracts": 0.3
+    }
+  },
+  "store": {
+    "startedAt": "2026-12-12T21:05:39+0800",
+    "passedSeconds": {
+      "entry-performance": 1.4,
+      "extensions-market": 237.8,
+      "extensions-discover": 30.6,
+      "nightly-plugin-git-update": 47.4,
+      "nightly-recovery": 26.4
+    }
+  },
+  "mate": {
+    "startedAt": "2026-12-12T21:01:00+0800",
+    "passedSeconds": {
+      "device-lab-verify": 2.9
+    }
+  },
+  "packageAudit": {
+    "selfSignedAndUnsignedEqualDshLayers": 9,
+    "appGalleryExcludesIndexes": true,
+    "coreMetaMatchesStore": true,
+    "indexedPackages": 324,
+    "indexBytes": 379713,
+    "indexSha256": "bb4724332cef51f712b0237f79cb4ae4d8088ec21fb47ada51a8322b97f4711f"
+  },
+  "market": {
+    "scenario": [
+      "1.0.0",
+      "1.1.0",
+      "rollback to 1.1.0",
+      "withdrawn"
+    ],
+    "upgraded": "1.1.0",
+    "afterRollback": "1.1.0",
+    "removed": true,
+    "testCredentialRemoved": true
+  },
+  "checks": [
+    "host-startup on unpacked self with --jitless",
+    "installation-meta with build Node on unpacked self",
+    "G4 release evidence for three artifacts"
+  ],
+  "rpc": {
+    "method": "Dedicated loopback emulator, five sequential samples. Inventory followed by both manager calls in parallel. Schedule request sent 80 ms into the parallel stage. Totals use inventory plus slower manager request. Includes transfer and decoding.",
+    "oldStore": {
+      "ok": false,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 1733.5,
+          "bundleMs": 599.8,
+          "entriesMs": 278.5,
+          "pluginMs": 2333.3,
+          "scheduleAloneMs": 6.9,
+          "scheduleDuringMs": 519.6
+        },
+        {
+          "inventoryMs": 180.4,
+          "bundleMs": 184.3,
+          "entriesMs": 377.8,
+          "pluginMs": 558.2,
+          "scheduleAloneMs": 5.5,
+          "scheduleDuringMs": 326.9
+        },
+        {
+          "inventoryMs": 169.7,
+          "bundleMs": 375.4,
+          "entriesMs": 197.8,
+          "pluginMs": 545.1,
+          "scheduleAloneMs": 5.5,
+          "scheduleDuringMs": 290.8
+        },
+        {
+          "inventoryMs": 164.0,
+          "bundleMs": 178.2,
+          "entriesMs": 371.3,
+          "pluginMs": 535.3,
+          "scheduleAloneMs": 4.9,
+          "scheduleDuringMs": 291.7
+        },
+        {
+          "inventoryMs": 165.4,
+          "bundleMs": 183.8,
+          "entriesMs": 390.7,
+          "pluginMs": 556.1,
+          "scheduleAloneMs": 4.5,
+          "scheduleDuringMs": 305.4
+        }
+      ],
+      "displaySha256": "8e52b72bbf139c67e03e5b6afff60e5b90346a0fcdb047c3091d6747b18edcff",
+      "medians": {
+        "inventoryMs": 169.7,
+        "bundleMs": 184.3,
+        "entriesMs": 371.3,
+        "pluginMs": 556.1,
+        "scheduleAloneMs": 5.5,
+        "scheduleDuringMs": 305.4
+      },
+      "counts": {
+        "entries": 207,
+        "bundles": 19
+      }
+    },
+    "newStore": {
+      "ok": true,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 117.3,
+          "bundleMs": 143.9,
+          "entriesMs": 59.6,
+          "pluginMs": 261.2,
+          "scheduleAloneMs": 7.9,
+          "scheduleDuringMs": 60.4
+        },
+        {
+          "inventoryMs": 51.5,
+          "bundleMs": 94.3,
+          "entriesMs": 147.1,
+          "pluginMs": 198.6,
+          "scheduleAloneMs": 5.5,
+          "scheduleDuringMs": 63.8
+        },
+        {
+          "inventoryMs": 27.7,
+          "bundleMs": 75.5,
+          "entriesMs": 109.9,
+          "pluginMs": 137.6,
+          "scheduleAloneMs": 6.6,
+          "scheduleDuringMs": 30.4
+        },
+        {
+          "inventoryMs": 28.7,
+          "bundleMs": 69.0,
+          "entriesMs": 106.2,
+          "pluginMs": 134.9,
+          "scheduleAloneMs": 5.3,
+          "scheduleDuringMs": 22.3
+        },
+        {
+          "inventoryMs": 27.4,
+          "bundleMs": 71.3,
+          "entriesMs": 113.1,
+          "pluginMs": 140.5,
+          "scheduleAloneMs": 4.7,
+          "scheduleDuringMs": 30.8
+        }
+      ],
+      "displaySha256": "8e52b72bbf139c67e03e5b6afff60e5b90346a0fcdb047c3091d6747b18edcff",
+      "medians": {
+        "inventoryMs": 28.7,
+        "bundleMs": 75.5,
+        "entriesMs": 109.9,
+        "pluginMs": 140.5,
+        "scheduleAloneMs": 5.5,
+        "scheduleDuringMs": 30.8
+      },
+      "counts": {
+        "entries": 207,
+        "bundles": 19
+      }
+    },
+    "newSelf": {
+      "ok": true,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 33.3,
+          "bundleMs": 71.3,
+          "entriesMs": 107.3,
+          "pluginMs": 140.6,
+          "scheduleAloneMs": 7.8,
+          "scheduleDuringMs": 35.3
+        },
+        {
+          "inventoryMs": 26.3,
+          "bundleMs": 114.4,
+          "entriesMs": 41.2,
+          "pluginMs": 140.7,
+          "scheduleAloneMs": 6.0,
+          "scheduleDuringMs": 32.3
+        },
+        {
+          "inventoryMs": 27.9,
+          "bundleMs": 100.3,
+          "entriesMs": 39.2,
+          "pluginMs": 128.2,
+          "scheduleAloneMs": 6.1,
+          "scheduleDuringMs": 17.9
+        },
+        {
+          "inventoryMs": 27.0,
+          "bundleMs": 98.7,
+          "entriesMs": 40.0,
+          "pluginMs": 125.7,
+          "scheduleAloneMs": 5.7,
+          "scheduleDuringMs": 17.9
+        },
+        {
+          "inventoryMs": 26.8,
+          "bundleMs": 64.7,
+          "entriesMs": 103.4,
+          "pluginMs": 130.2,
+          "scheduleAloneMs": 5.6,
+          "scheduleDuringMs": 13.9
+        }
+      ],
+      "displaySha256": "8e52b72bbf139c67e03e5b6afff60e5b90346a0fcdb047c3091d6747b18edcff",
+      "medians": {
+        "inventoryMs": 27.0,
+        "bundleMs": 98.7,
+        "entriesMs": 41.2,
+        "pluginMs": 130.2,
+        "scheduleAloneMs": 6.0,
+        "scheduleDuringMs": 17.9
+      },
+      "counts": {
+        "entries": 207,
+        "bundles": 19
+      }
+    },
+    "outlierNote": "The first self measurement immediately after installation failed both latency budgets while the optional layer was being extracted and a separate build ran. Baseline was steady-state. Repeated after extraction, no change to budgets or code. Not a cold install latency guarantee.",
+    "firstSelfAfterUpgrade": {
+      "ok": false,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 92.8,
+          "bundleMs": 785.4,
+          "entriesMs": 179.8,
+          "pluginMs": 878.2,
+          "scheduleAloneMs": 18.3,
+          "scheduleDuringMs": 700.7
+        },
+        {
+          "inventoryMs": 524.8,
+          "bundleMs": 716.4,
+          "entriesMs": 1135.3,
+          "pluginMs": 1660.1,
+          "scheduleAloneMs": 174.0,
+          "scheduleDuringMs": 1092.8
+        },
+        {
+          "inventoryMs": 78.2,
+          "bundleMs": 761.6,
+          "entriesMs": 1012.6,
+          "pluginMs": 1090.8,
+          "scheduleAloneMs": 124.9,
+          "scheduleDuringMs": 958.4
+        },
+        {
+          "inventoryMs": 266.5,
+          "bundleMs": 1055.5,
+          "entriesMs": 450.4,
+          "pluginMs": 1322.0,
+          "scheduleAloneMs": 126.0,
+          "scheduleDuringMs": 1005.1
+        },
+        {
+          "inventoryMs": 291.4,
+          "bundleMs": 660.2,
+          "entriesMs": 883.8,
+          "pluginMs": 1175.2,
+          "scheduleAloneMs": 97.9,
+          "scheduleDuringMs": 853.1
+        }
+      ],
+      "displaySha256": "8e52b72bbf139c67e03e5b6afff60e5b90346a0fcdb047c3091d6747b18edcff",
+      "medians": {
+        "inventoryMs": 266.5,
+        "bundleMs": 761.6,
+        "entriesMs": 883.8,
+        "pluginMs": 1175.2,
+        "scheduleAloneMs": 124.9,
+        "scheduleDuringMs": 958.4
+      },
+      "counts": {
+        "entries": 207,
+        "bundles": 19
+      }
+    }
+  },
+  "client": {
+    "method": "Isolated Chrome at 392 x 790 running the actual web UI served by the emulator. Each of four page loads tapped automation, plugins, automation and plugins again. Times from click to animation frame with rendered empty state or plugin buttons. Not ArkWeb panel presentation times.",
+    "oldStore": {
+      "drawerMs": 300,
+      "firstContentFrame": {
+        "automation": {
+          "samplesMs": [
+            30,
+            32,
+            31,
+            32
+          ],
+          "medianMs": 31.5
+        },
+        "plugins": {
+          "samplesMs": [
+            1281,
+            632,
+            683,
+            615
+          ],
+          "medianMs": 657.5
+        },
+        "automationReopen": {
+          "samplesMs": [
+            32,
+            32,
+            30,
+            32
+          ],
+          "medianMs": 32.0
+        },
+        "pluginsReopen": {
+          "samplesMs": [
+            15,
+            14,
+            15,
+            15
+          ],
+          "medianMs": 15.0
+        }
+      }
+    },
+    "newStore": {
+      "drawerMs": 140,
+      "firstContentFrame": {
+        "automation": {
+          "samplesMs": [
+            32,
+            31,
+            31,
+            31
+          ],
+          "medianMs": 31.0
+        },
+        "plugins": {
+          "samplesMs": [
+            232,
+            165,
+            148,
+            165
+          ],
+          "medianMs": 165.0
+        },
+        "automationReopen": {
+          "samplesMs": [
+            32,
+            31,
+            33,
+            32
+          ],
+          "medianMs": 32.0
+        },
+        "pluginsReopen": {
+          "samplesMs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "medianMs": 15.0
+        }
+      }
+    },
+    "newSelf": {
+      "drawerMs": 140,
+      "firstContentFrame": {
+        "automation": {
+          "samplesMs": [
+            31,
+            33,
+            32,
+            32
+          ],
+          "medianMs": 32.0
+        },
+        "plugins": {
+          "samplesMs": [
+            166,
+            182,
+            249,
+            184
+          ],
+          "medianMs": 183.0
+        },
+        "automationReopen": {
+          "samplesMs": [
+            33,
+            33,
+            33,
+            30
+          ],
+          "medianMs": 33.0
+        },
+        "pluginsReopen": {
+          "samplesMs": [
+            16,
+            16,
+            16,
+            15
+          ],
+          "medianMs": 16.0
+        }
+      }
+    }
+  },
+  "hardware": {
+    "device": "Mate 60 (BRA-AL00), signed self, USB",
+    "method": "Three read-only repetitions on an idle device. Wall time for sequential inventory then both concurrent manager requests, including USB and response validation. Automation request measured separately. No UI frame timing or fixture on USB. Device locked once after install. Checks resumed unlocked and idle.",
+    "install": {
+      "signedHapSHA256": "ad292103e30fc91494861c200fc9158d4720c31c76e53e936dadb0814050438b",
+      "updated": "2026-12-12T20:55:56+0800",
+      "variant": "self",
+      "version": "0.5.7",
+      "build": 112,
+      "previousSessions": 275,
+      "allPreserved": true,
+      "unchangedWorkspaceDirectories": 87,
+      "onboardingUnchanged": true,
+      "matchedOverlays": [
+        "dsh-native-web.cjs",
+        "dsh-harmony-package.cjs"
+      ],
+      "boot": {
+        "mode": "normal",
+        "pending": false
+      },
+      "defaultCloud": "deepseek-flash"
+    },
+    "before": [
+      {
+        "schedule": 17.5,
+        "inventory": 491.7,
+        "bundles": 386.0,
+        "plugins": 787.6,
+        "totalPlugin": 1299.6
+      },
+      {
+        "schedule": 17.1,
+        "inventory": 489.0,
+        "bundles": 838.0,
+        "plugins": 479.4,
+        "totalPlugin": 1349.2
+      },
+      {
+        "schedule": 21.9,
+        "inventory": 501.4,
+        "bundles": 850.1,
+        "plugins": 476.3,
+        "totalPlugin": 1379.5
+      }
+    ],
+    "after": {
+      "commit": "02cc59c28ed30c0798522cf71c55ff8137bed382",
+      "version": "0.5.7",
+      "code": 112,
+      "checkedAt": "2026-12-12T21:00:47+0800",
+      "rows": [
+        {
+          "schedule": 17.1,
+          "inventory": 218.3,
+          "bundles": 503.1,
+          "plugins": 204.2,
+          "totalPlugin": 740.3
+        },
+        {
+          "schedule": 9.1,
+          "inventory": 108.0,
+          "bundles": 348.4,
+          "plugins": 172.6,
+          "totalPlugin": 474.9
+        },
+        {
+          "schedule": 16.5,
+          "inventory": 114.2,
+          "bundles": 348.9,
+          "plugins": 194.7,
+          "totalPlugin": 480.7
+        }
+      ],
+      "pluginMedian": 480.7,
+      "scheduleMedian": 16.5,
+      "boot": {
+        "mode": "normal",
+        "pending": false
+      }
+    }
+  }
+}
