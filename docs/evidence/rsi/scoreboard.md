@@ -1,18 +1,17 @@
 # Gate scoreboard
 
-Generated 2026-12-12 18:46 from 200 ledger runs (of 250 recorded).
+Generated 2026-12-12 19:29 from 200 ledger runs (of 255 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 62 | 55 | 0 | 7 | 7a9d55e38106 PASS 2026-12-12T18:46:45+0800 |
-| G1 | 14 | 79 | 72 | 0 | 7 | 7a9d55e38106 PASS 2026-12-12T18:46:45+0800 |
-| G2 | 73 | 33 | 28 | 1 | 4 | bd7984cbaae4 PASS 2026-12-12T17:27:29+0800 |
-| G3 | 7 | 57 | 45 | 2 | 10 | bd7984cbaae4 PASS 2026-12-12T17:27:37+0800 |
+| G0 | 3 | 64 | 57 | 0 | 7 | 1c73762beede PASS 2026-12-12T19:28:07+0800 |
+| G1 | 14 | 81 | 74 | 0 | 7 | 1c73762beede PASS 2026-12-12T19:28:07+0800 |
+| G2 | 75 | 36 | 30 | 1 | 5 | 1c73762beede PASS 2026-12-12T19:29:39+0800 |
+| G3 | 7 | 52 | 41 | 2 | 9 | bd7984cbaae4 PASS 2026-12-12T17:27:37+0800 |
 | G4 | 8 | 25 | 25 | 0 | 0 | 27061f9cf495 PASS 2026-12-12T17:10:43+0800 |
 
 ## Recent failures
 
-- `58b9751cba1a` G3 2026-11-25T22:38:51+0800 — Mate 60: verify and overlay pass on the signed candidate. Copied Node exec remains unresolved.
 - `3737f3af3746` G3 2026-11-25T23:10:45+0800 — Mate 60 verify, signed overlay, inert jq upgrade and controlled exit-status tests pass. Original copied Node exec requirement remains unresolved.
 - `33574c7b00fd` G2 2026-11-27T09:00:57+0800 — First exact revision parity run failed the ArkWeb native-microphone UI step; nine other cases passed
 - `66863ce32ad8` G2 2026-11-27T21:39:34+0800 — Nightly recovery waiting for normal Host readiness timed out
@@ -22,11 +21,12 @@ Generated 2026-12-12 18:46 from 200 ledger runs (of 250 recorded).
 - `f547b6381015` G2 2026-12-12T11:48:43+0800 — failures=1
 - `66304d029eed` G0,G1 2026-12-12T15:43:37+0800 — failures=1
 - `bef853f8ae16` G3 2026-12-12T16:20:51+0800 — failures=1
+- `18e6f9a87d4c` G2 2026-12-12T19:09:35+0800 — failures=1
 
 ## Gate registry snapshot
 
 - G0 (static/consistency): 3 entries
 - G1 (host contracts): 14 entries
-- G2 (emulator capability): 73 entries
+- G2 (emulator capability): 75 entries
 - G3 (real-device lab): 7 entries
 - G4 (build/release): 8 entries

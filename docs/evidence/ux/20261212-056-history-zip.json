@@ -1,0 +1,98 @@
+{
+  "sourceCommit": "1c73762beede2aa1f00bb6b98ec8f9a9ad537f01",
+  "platform": "HarmonyOS self, dedicated loopback emulator, signed out, test data only",
+  "sha256": {
+    "emulatorUnsigned": "bd4de0a074ef81df7cd7278899d353a30f79d5d105236bdc251dc267aa757a47",
+    "onboarding": "372f21f9803f1dbfe7c16869189ad42e7a1d03fa2d03392be58b71bf07ce98ec",
+    "client": "c220618317c44749ce773f033df94595ed97199a7e3c4c7864c9d7fc4937011c",
+    "importer": "910550450fec2eae2115bc9d52bc0a56cda803f940422aca293b5826e62d31b9",
+    "localSigned": "383a3d6945525ea7aa3d9ea78f4fbb60af3240e0331aca06b4321e8cd7f27602",
+    "matchingLayers": 9
+  },
+  "gates": {
+    "G0-G1": [
+      "adaptation-verify",
+      "manifest-fresh",
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets"
+    ],
+    "G2": [
+      "history-zip-offline",
+      "history-zip-onboarding"
+    ]
+  },
+  "ui": {
+    "order": [
+      "预览版说明",
+      "开始使用",
+      "接着聊以前的对话"
+    ],
+    "skipSurvivedRestart": true,
+    "defaultSelected": true,
+    "noSidebarAfterActivation": true,
+    "accountStep": "Closed the original DeepSeek account dialog without signing in.",
+    "fullscreen": "Web viewport covered. A tap at the sidebar toggle position did not open it. No inline chat prompt after Skip.",
+    "firstRunImport": "Opened the importer and system picker. Cancelled without selecting a file.",
+    "settings": "通用设置 → 导入 DeepSeek 历史会话 → 默认工作区"
+  },
+  "offlineUpload": {
+    "inputConversations": 3,
+    "imported": 2,
+    "types": [
+      "text",
+      "picture"
+    ],
+    "anonymousUploadDenied": true,
+    "wrongTypeDenied": true,
+    "reusedAfterRestart": 2,
+    "modelInvoked": false,
+    "fixtureWorkspaceRemoved": true
+  },
+  "desktopSessionPersistence": {
+    "scenario": "Shipped importer with DSH JSONL storage. Appended a local follow-up, reopened in another process, then replayed the same ZIP.",
+    "runs": [
+      {
+        "run": "import",
+        "events": 9,
+        "workspaceCount": 2,
+        "defaultWorkspaceSessions": 2,
+        "localSessionRetained": true,
+        "directoryLookups": 1,
+        "otherProjectSessions": 0,
+        "rawFilesInTarget": 0
+      },
+      {
+        "run": "reopen",
+        "sessionIdRetained": true,
+        "workspaceIdRetained": true,
+        "sameInputDigest": true,
+        "events": 9,
+        "defaultWorkspaceSessions": 2,
+        "localSessionRetained": true,
+        "directoryLookups": 0
+      },
+      {
+        "run": "repeat",
+        "events": 9,
+        "workspaceCount": 2,
+        "defaultWorkspaceSessions": 2,
+        "localSessionRetained": true,
+        "directoryLookups": 0,
+        "otherProjectSessions": 0,
+        "rawFilesInTarget": 0
+      }
+    ]
+  },
+  "limits": [
+    "No physical device or live sign-in/model response.",
+    "System picker and authenticated ZIP upload tested separately."
+  ]
+}
