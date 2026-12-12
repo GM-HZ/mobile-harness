@@ -1,0 +1,56 @@
+{
+  "version": "0.5.2",
+  "commit": "9dbb96227777d686287c86184c6f80775eab78d1",
+  "generatedAt": "2026-12-12T12:17:39+0800",
+  "artifacts": {
+    "store": {
+      "file": "store-83.hap",
+      "sha256": "a89c646c76cbfbf50f42038ec4b7fa6a0ac6d1485d6101e0a6ff14b3d2eb87b2",
+      "bytes": 641407895,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "dsh-mh-self-v0.5.2-83-signed.hap",
+      "sha256": "bf053648fec2dc0ac41446e1e5dff6a53f20a4e884d5b8aa6229366af2e93362",
+      "bytes": 650376162,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "dsh-mh-arm64-v0.5.2-unsigned.app",
+      "sha256": "fa66dc78e3fbbf0c53cbefc8f0eae680873594ba8a08d6b5d421c0dbb78ae5ac",
+      "bytes": 174970548,
+      "maxBytes": 300000000
+    }
+  },
+  "checks": [
+    {
+      "command": "scripts/adaptation/store_build_check.py --hap .build/batch-052/store-83.hap",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 store shape OK: store-83.hap (221 entries)"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant store --hap .build/batch-052/store-83.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: store <- store-83.hap"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant self --hap .build/batch-052/dsh-mh-self-v0.5.2-83-signed.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: self <- dsh-mh-self-v0.5.2-83-signed.hap"
+    },
+    {
+      "command": "AppGallery variant check on dsh-mh-arm64-v0.5.2-unsigned.app",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: appgallery <- appgallery.hap"
+    }
+  ],
+  "rsiScoreboard": {
+    "path": "docs/evidence/release/rsi-4286cb6b38e8371c40ec90ba82b624fb2d844c86d695619387bbc812704f9495.md",
+    "sha256": "4286cb6b38e8371c40ec90ba82b624fb2d844c86d695619387bbc812704f9495"
+  },
+  "ok": true
+}
