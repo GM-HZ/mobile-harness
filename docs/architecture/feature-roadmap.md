@@ -13,7 +13,7 @@
 | 包内签名 ELF 与工作区脚本 | ✅ | Mate 60 已验证随包 Node 运行工作区 JS、Python 原生库和签名 jq。 [真机记录](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) |
 | 工作区原生文件直接执行（`./tool`） | 🔶 | self 对逐字节相同的核心命令副本复用包内签名原件，保留调用名和参数。Mate 60 已验证改名后的 Node 和 BusyBox，其他原生文件需单独验收。[主线对照与 G3 复验](../evidence/device-lab/20261212-main-self-build80-mate60-g3.json) · [历史复验](../evidence/device-lab/20261127-v1.0.0-mate60-self-g3-exec.json) |
 | 运行时下载静态/动态工具 | 🔶 | 已验证固定版本 jq 的包校验和随包签名执行路径。其他下载的原生工具仍须按各自路径验收。 |
-| 工作区限定执行（`workspace-write`） | 🔶 | Mate 60 应用内 Landlock 查询返回 `ENOSYS`，该模式仍缺可用的强制沙箱后端。 [真机记录](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) |
+| 工作区限定执行（`workspace-write`） | 🔶 | Mate 60 应用内 Landlock 查询返回 `ENOSYS`，该模式仍缺可用的强制沙箱后端。文件工具可以在工作区内编辑。Bash 准备失败时保留拒绝结果并提示按命令申请单次授权。 [真机记录](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) |
 | 常用动态库覆盖 | ✅ | `patches/`? 不，`docs/guest-tools-lock.json` libraries + `HARMONY_GUEST_LIB_GROUPS` |
 | 构建期签名原生扩展（dlopen） | ✅ | `extensions[]` overlay；node 扩展 dlopen 实测 |
 | 运行时任意未签名 `.so` dlopen | ❌ | 只有构建期签名；需用户态 dlopen 加载器（大工程） |

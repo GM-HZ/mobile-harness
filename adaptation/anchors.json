@@ -17,6 +17,13 @@
       "contract": "docs/architecture/seams/host-bash-hooks.md"
     },
     {
+      "id": "bash-workspace-unavailable",
+      "file": "dsh/node_modules/@deepseek-ai/dsh-bash-sandbox/lib/index.js",
+      "replacement": "HarmonyOS 当前无法在 workspace-write 下隔离 Bash",
+      "patch": "patches/bash-sandbox-shell-path.patch",
+      "contract": "docs/architecture/seams/host-bash-hooks.md"
+    },
+    {
       "id": "session-persistence-patch",
       "file": "dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js",
       "contract": "docs/architecture/seams/host-bash-hooks.md",

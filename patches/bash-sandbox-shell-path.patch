@@ -1,17 +1,29 @@
 --- a/@deepseek-ai/dsh-bash-sandbox/lib/index.js
 +++ b/@deepseek-ai/dsh-bash-sandbox/lib/index.js
-@@ -157,13 +157,13 @@
- 	* @param policy - resolved confined execution policy.
+@@ -158,12 +158,22 @@
  	* @param signal - cancellation of confinement preparation.
  	* @returns the provider's exact argv and settlement-classification facts.
  	*/
- 	confine(command, policy, signal) {
- 		return this.ctx.sandbox.confine([
+-	confine(command, policy, signal) {
+-		return this.ctx.sandbox.confine([
 -			"bash",
++	async confine(command, policy, signal) {
++		const argv = [
 +			"/bin/bash",
  			"-c",
  			command
- 		], policy, signal);
+-		], policy, signal);
++		];
++		try {
++			return await this.ctx.sandbox.confine(argv, policy, signal);
++		} catch (error) {
++			if (!signal?.aborted && error instanceof SandboxUnavailableError && policy.mode === "workspace-write") {
++				error.message = "HarmonyOS 当前无法在 workspace-write 下隔离 Bash，命令未执行。可继续用文件工具读写工作区。"
++					+ "仅在确需执行时，针对原命令申请一次授权，说明将以应用权限运行，文件访问将不限于工作区。"
++					+ "使用 sandbox_permissions=\"danger-full-access\" 和 justification。用户拒绝或取消后停止，不要切换会话权限。";
++			}
++			throw error;
++		}
  	}
  };
  //#endregion

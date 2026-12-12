@@ -30,9 +30,9 @@
       "file": "bash-sandbox-shell-path.patch",
       "package": "@deepseek-ai/dsh-bash-sandbox",
       "path": "lib/index.js",
-      "marker": "\"/bin/bash\",\n\t\t\t\"-c\",",
+      "marker": "HarmonyOS \u5f53\u524d\u65e0\u6cd5\u5728 workspace-write \u4e0b\u9694\u79bb Bash",
       "removed": "\"bash\",\n\t\t\t\"-c\",",
-      "reason": "The guest shell is /bin/bash; patch the argv literal instead of rewriting the module at boot.",
+      "reason": "Prepare /bin/bash and explain one-shot approval when HarmonyOS cannot confine a workspace-write command. Keep the sandbox failure and policy intact.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"

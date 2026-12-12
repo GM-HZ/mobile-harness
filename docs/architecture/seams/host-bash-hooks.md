@@ -31,3 +31,10 @@ targets this file. Validated by a real patched build + G2 recovery.
 `replacePinned` boot hook and the `registerHooks` source rewrite were removed.
 Contract: both modules contain the patched literal and `dsh-client.cjs` contains
 no replacement for the old anchor. Validated by a real patched build + G2.
+
+### HarmonyOS 工作区命令
+
+`bash-sandbox-shell-path.patch` 在准备命令时保留原始 argv、策略和取消信号。
+只有 `workspace-write` 的准备阶段抛出 `SandboxUnavailableError` 时，才说明命令尚未执行、
+文件工具仍可用和单次授权范围。沿用上游审批，禁止静默重试或修改会话模式。
+已取消、只读、普通拒绝和进程启动后的错误保持原样。G1 `host-contracts` 对装配层模拟这些准备结果。

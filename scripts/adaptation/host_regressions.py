@@ -154,6 +154,13 @@ def main():
     )
     if archive_cache.returncode != 0:
         failures.append("archive extraction cache contract: " + archive_cache.stderr.strip())
+    reconnect = subprocess.run(
+        ["node", str(ROOT / "tests/contract/page-reconnect.cjs"),
+         str(ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets")],
+        capture_output=True, text=True, timeout=30,
+    )
+    if reconnect.returncode != 0:
+        failures.append("page reconnect contract: " + reconnect.stderr.strip())
     if "回滚插件配置" not in index:
         failures.append("plugin rollback action missing from the recovery UI")
     compat = (ROOT / "runtime/harmonyos/compat/dsh-harmony-forge.cjs").read_text()

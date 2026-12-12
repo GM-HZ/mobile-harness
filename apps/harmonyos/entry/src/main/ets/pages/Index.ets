@@ -82,6 +82,7 @@ struct Index {
   @State restartError: string = '';
   @State restarting: boolean = false;
   private controller: webview.WebviewController = new webview.WebviewController();
+  private pageDeadline: number = -1;
   @State loginVisible: boolean = false;
   @State loginAddress: string = '正在连接 DeepSeek…';
   @State loginError: string = '';
@@ -118,6 +119,7 @@ struct Index {
       }
       this.backgroundEnabled = dshEngine.isBackgroundEnabled();
       if (!session) {
+        this.clearPageDeadline();
         this.launchUrl = '';
         this.webFailed = false;
         this.forgeAccountOpen = false;
@@ -129,11 +131,15 @@ struct Index {
           if (session.cookie) webview.WebCookieManager.configCookieSync(session.url, session.cookie, false, true);
           const proxy = new webview.ProxyConfig();
           proxy.insertDirectRule(webview.ProxySchemeFilter.MATCH_HTTP);
+          const view = this.controller;
+          this.watchPage(view);
           webview.ProxyController.applyProxyOverride(proxy, () => {
-            if (this.detachEngine) this.launchUrl = session.url;
+            if (this.detachEngine && this.controller === view && this.pageDeadline !== -1) {
+              this.launchUrl = session.url;
+            }
           });
         } catch (e) {
-          this.status = '本机 DSH 页面初始化失败。';
+          this.pageFailed(this.controller);
           hilog.error(0xD005, 'DSHClient', 'browser session setup failed');
         }
       }
@@ -141,8 +147,42 @@ struct Index {
   }
 
   aboutToDisappear(): void {
+    this.clearPageDeadline();
     this.detachEngine?.();
     this.detachEngine = undefined;
+  }
+
+  private clearPageDeadline(): void {
+    if (this.pageDeadline !== -1) clearTimeout(this.pageDeadline);
+    this.pageDeadline = -1;
+  }
+
+  private watchPage(view: webview.WebviewController): void {
+    this.clearPageDeadline();
+    this.pageDeadline = setTimeout(() => { this.pageFailed(view); }, 30000);
+  }
+
+  private pageFailed(view: webview.WebviewController): void {
+    if (this.controller !== view || this.webFailed) return;
+    this.clearPageDeadline();
+    this.closeLogin();
+    this.webFailed = true;
+    this.splashVisible = false;
+  }
+
+  private retryPage(): void {
+    if (!this.webFailed || this.restarting || this.consentRequired || this.launchUrl !== LOCAL_ORIGIN + '/') return;
+    // Reconnect a fresh renderer to the live Host. Never replay a login URL or a prompt.
+    this.controller = new webview.WebviewController();
+    this.recoveryOpen = false;
+    this.recoveryFromSplash = false;
+    this.restartError = '';
+    this.progressPhase = '正在重新连接会话';
+    this.progressPercent = 90;
+    this.splashOpacity = 1;
+    this.splashVisible = true;
+    this.watchPage(this.controller);
+    this.webFailed = false;
   }
 
   private finishSplash(): void {
@@ -150,7 +190,8 @@ struct Index {
     this.progressPhase = '就绪';
     this.progressPercent = 100;
     animateTo({ duration: 320, curve: Curve.EaseOut }, () => { this.splashOpacity = 0; });
-    setTimeout(() => { this.splashVisible = false; }, 340);
+    const view = this.controller;
+    setTimeout(() => { if (this.controller === view) this.splashVisible = false; }, 340);
   }
 
   private async requestMicrophone(request: PermissionRequest): Promise<void> {
@@ -550,14 +591,23 @@ struct Index {
           }.width('100%').padding(14).borderRadius(12).margin({ top: 20 })
             .backgroundColor(this.webFailed ? '#FFF2E6' : SHELL_BLUE_TINT)
         }
+        if (this.webFailed && this.launchUrl === LOCAL_ORIGIN + '/') {
+          Button('重新连接会话', { type: ButtonType.Normal })
+            .width('100%').constraintSize({ minHeight: 50 }).margin({ top: 14 })
+            .fontSize(16).fontWeight(FontWeight.Medium).fontColor(Color.White)
+            .backgroundColor(SHELL_BLUE).borderRadius(14)
+            .enabled(!this.restarting).onClick(() => { this.retryPage(); })
+          Text('只重新加载页面。请先查看任务进度，避免重复提交。')
+            .fontSize(14).fontColor(SHELL_SECONDARY).lineHeight(21).margin({ top: 8 })
+        }
         Text('安全模式使用最小配置启动，便于排查启动问题。')
           .fontSize(14).fontColor(SHELL_SECONDARY).lineHeight(21).margin({ top: 20, bottom: 12 })
         Column({ space: 10 }) {
           if (this.safe) {
-            this.restartButton('以正常模式重开', true, 'normal')
+            this.restartButton('以正常模式重开', !this.webFailed || !this.launchUrl, 'normal')
             this.restartButton('以安全模式重开', false, 'safe')
           } else {
-            this.restartButton('以安全模式重开', true, 'safe')
+            this.restartButton('以安全模式重开', !this.webFailed || !this.launchUrl, 'safe')
             this.restartButton('以正常模式重开', false, 'normal')
           }
         }.width('100%')
@@ -644,76 +694,84 @@ struct Index {
       .alignItems(HorizontalAlign.Center).opacity(this.splashOpacity)
   }
 
+  @Builder
+  private hostPage(view: webview.WebviewController) {
+    Web({ src: this.launchUrl, controller: view })
+      .layoutWeight(1)
+      .width('100%')
+      .visibility(this.loginVisible || this.recoveryOpen || this.forgeAccountOpen ||
+        this.privacyDetails || this.noticesOpen || this.remoteHostsOpen ? Visibility.None : Visibility.Visible)
+      .javaScriptAccess(true)
+      .domStorageAccess(true)
+      .fileAccess(false)
+      .multiWindowAccess(true)
+      .allowWindowOpenMethod(true)
+      .onWindowNew((event) => this.openLogin(event))
+      .onPermissionRequest((event: OnPermissionRequestEvent) => {
+        void this.requestMicrophone(event.request);
+      })
+      .onLoadIntercept((event) => {
+        if (!event || !event.data.isMainFrame()) return false;
+        const url = event.data.getRequestUrl();
+        if (url === RECOVERY_URL) {
+          this.recoveryFromSplash = false;
+          this.splashVisible = false;
+          this.recoveryOpen = true;
+          return true;
+        }
+        if (url === GITHUB_URL) {
+          if (!this.safe && !this.appGallery) this.forgeAccountOpen = true;
+          return true;
+        }
+        if (this.appGallery && url === PRIVACY_URL) {
+          this.privacyDetails = true;
+          return true;
+        }
+        if (url === NOTICES_URL) {
+          this.openNotices();
+          return true;
+        }
+        return !url.startsWith(LOCAL_ORIGIN + '/') && url !== 'about:blank';
+      })
+      .onPageEnd(() => {
+        setTimeout(() => {
+          if (this.controller !== view || !this.detachEngine || this.webFailed) return;
+          view.runJavaScript(
+            'JSON.stringify({ title: document.title, ready: document.readyState, atLoopback: location.hostname === "127.0.0.1", body: document.body?.innerText.length || 0 })'
+          ).then((value: string) => {
+            if (this.controller !== view || !this.detachEngine || this.webFailed) return;
+            this.clearPageDeadline();
+            hilog.info(0xD005, 'DSHClient', 'ArkWeb loaded %{public}s', value);
+            this.finishSplash();
+            const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
+            // Optional feature payloads are large; keep the first seconds
+            // after reveal free of extraction I/O so the client is responsive.
+            setTimeout(() => {
+              if (this.controller === view && this.detachEngine && !this.webFailed) dshEngine.extractOptional(host);
+            }, 8000);
+          }).catch(() => { this.pageFailed(view); });
+        }, 1500);
+      })
+      .onErrorReceive((event) => {
+        if (event?.request.isMainFrame() && event.error.getErrorCode() !== -3 &&
+            ![RECOVERY_URL, GITHUB_URL, PRIVACY_URL, NOTICES_URL].includes(event.request.getRequestUrl())) {
+          this.pageFailed(view);
+          hilog.error(0xD005, 'DSHClient', 'ArkWeb main error %{public}d', event.error.getErrorCode());
+        }
+      })
+      .onHttpErrorReceive((event) => {
+        if (event?.request.isMainFrame()) {
+          this.pageFailed(view);
+          hilog.error(0xD005, 'DSHClient', 'ArkWeb HTTP %{public}d', event.response.getResponseCode());
+        }
+      })
+      .onRenderExited(() => { this.pageFailed(view); })
+  }
+
   build() {
     Stack({ alignContent: Alignment.Center }) {
-      if (!this.consentRequired && this.launchUrl) {
-        Web({ src: this.launchUrl, controller: this.controller })
-          .layoutWeight(1)
-          .width('100%')
-          .visibility(this.loginVisible || this.recoveryOpen || this.forgeAccountOpen || this.webFailed ||
-            this.privacyDetails || this.noticesOpen || this.remoteHostsOpen ? Visibility.None : Visibility.Visible)
-          .javaScriptAccess(true)
-          .domStorageAccess(true)
-          .fileAccess(false)
-          .multiWindowAccess(true)
-          .allowWindowOpenMethod(true)
-          .onWindowNew((event) => this.openLogin(event))
-          .onPermissionRequest((event: OnPermissionRequestEvent) => {
-            void this.requestMicrophone(event.request);
-          })
-          .onLoadIntercept((event) => {
-            if (!event || !event.data.isMainFrame()) return false;
-            const url = event.data.getRequestUrl();
-            if (url === RECOVERY_URL) {
-              this.recoveryFromSplash = false;
-              this.splashVisible = false;
-              this.recoveryOpen = true;
-              return true;
-            }
-            if (url === GITHUB_URL) {
-              if (!this.safe && !this.appGallery) this.forgeAccountOpen = true;
-              return true;
-            }
-            if (this.appGallery && url === PRIVACY_URL) {
-              this.privacyDetails = true;
-              return true;
-            }
-            if (url === NOTICES_URL) {
-              this.openNotices();
-              return true;
-            }
-            return !url.startsWith(LOCAL_ORIGIN + '/') && url !== 'about:blank';
-          })
-          .onPageEnd(() => {
-            setTimeout(() => {
-              this.controller.runJavaScript(
-                'JSON.stringify({ title: document.title, ready: document.readyState, atLoopback: location.hostname === "127.0.0.1", body: document.body?.innerText.length || 0 })'
-              ).then((value: string) => {
-                hilog.info(0xD005, 'DSHClient', 'ArkWeb loaded %{public}s', value);
-                this.finishSplash();
-                const host = this.getUIContext().getHostContext() as common.UIAbilityContext;
-                // Optional feature payloads are large; keep the first seconds
-                // after reveal free of extraction I/O so the client is responsive.
-                setTimeout(() => { dshEngine.extractOptional(host); }, 8000);
-              }).catch(() => { this.finishSplash(); });
-            }, 1500);
-          })
-          .onErrorReceive((event) => {
-            if (event?.request.isMainFrame() && event.error.getErrorCode() !== -3 &&
-                ![RECOVERY_URL, GITHUB_URL, PRIVACY_URL, NOTICES_URL].includes(event.request.getRequestUrl())) {
-              this.webFailed = true;
-              this.splashVisible = false;
-              hilog.error(0xD005, 'DSHClient', 'ArkWeb main error %{public}d', event.error.getErrorCode());
-            }
-          })
-          .onHttpErrorReceive((event) => {
-            if (event?.request.isMainFrame()) {
-              this.webFailed = true;
-              this.splashVisible = false;
-              hilog.error(0xD005, 'DSHClient', 'ArkWeb HTTP %{public}d', event.response.getResponseCode());
-            }
-          })
-          .onRenderExited(() => { this.webFailed = true; this.splashVisible = false; })
+      if (!this.consentRequired && this.launchUrl && !this.webFailed) {
+        this.hostPage(this.controller)
       }
       if (this.consentRequired || this.privacyDetails) {
         this.privacyPage()

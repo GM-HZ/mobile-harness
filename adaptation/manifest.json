@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "c22d07216f35f74176af5edf408f6c0a82f26e00",
+  "generatedFrom": "5399b116d54d5f096d697fd819305ba59ce26c08",
   "layers": [
     "host",
     "web",
@@ -1081,8 +1081,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "276b3086cbec31e3322e4b33450d3c72681a872a8094e28b61fb81ef9345b291",
-      "bytes": 729,
+      "sha256": "989d290134c466e009c76113f8644a8dcc1954c31a3e6ff05d404028fa723417",
+      "bytes": 943,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1109,8 +1109,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "e53619a4008745dd18ff331d9b0493a5be15d2f319aefada01bfc5b559dbf151",
-      "bytes": 2227,
+      "sha256": "29f1ffdd1ff923f93da26ad6eabc7d33d59a1c44cc80f5a31175bb10215901fe",
+      "bytes": 2309,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-bash-local",
@@ -1146,8 +1146,8 @@
       "kind": "file",
       "source": "patches/bash-sandbox-shell-path.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "92f63cd6cdee6cee16c8b3bedf18fe656dc5df15f4d7457e673e0be689321dbf",
-      "bytes": 488,
+      "sha256": "097f4a2758cabebf741092aad76109a7568974bcd861cc5c03b093fb5c0bf682",
+      "bytes": 1156,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-bash-sandbox",
@@ -1180,8 +1180,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "f4ef492124191a18b5da74ad57c4911f56cf9f00333f7e9a0d3179bd9ef4717a",
-      "bytes": 1806,
+      "sha256": "f0be6c71591631c84fb76e2f849950fe8b6a173fdcb26a28a3e3c674fad99d81",
+      "bytes": 1888,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-bash-local",
@@ -1234,8 +1234,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "91ed1f595936fdda89fdf0aa1c2a10a6b7d1da6c32f1d1dc8b0cc2e9c6f1321b",
-      "bytes": 2331,
+      "sha256": "52ef03fa61a762f5e88d000bb45366a52ac0bbc5e1b3b53e19ed6375ba70da15",
+      "bytes": 2437,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-bash-local",
@@ -1254,7 +1254,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "5734ec232d05fb50b8d37a24048a49f3f349314aa2f1f9472567218a9e1086f7",
+      "sha256": "e0cf2377271f541258b5972934b3bb9fe3cfc7d56042a5302c4e9468d04df7a6",
       "files": 32,
       "fragility": "medium",
       "upstreamTouchpoints": [],

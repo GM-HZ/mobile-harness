@@ -77,6 +77,12 @@ def main():
             patched = '"/bin/bash",\n\t\t\t"-c",' in source
             syntax = node_check(source)
             ok = patched and boot_no_replacement and syntax.returncode == 0
+            if module.endswith("/dsh-bash-sandbox/lib/index.js"):
+                contract = subprocess.run(["node", str(ROOT / "tests/contract/workspace-bash.cjs")],
+                                          input=source, text=True, capture_output=True, timeout=30)
+                if contract.returncode:
+                    failures.append("workspace Bash contract: " + contract.stderr.strip())
+                    ok = False
             module_id = module.rsplit("/", 1)[0].rsplit("/", 1)[-1]
             checked.append({"id": "bash-command-" + module_id, "ok": ok, "mode": "patched"})
             if not ok:
