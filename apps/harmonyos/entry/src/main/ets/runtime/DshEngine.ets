@@ -1,5 +1,6 @@
 import { common, childProcessManager } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { util } from '@kit.ArkTS';
 import { fileIo } from '@kit.CoreFileKit';
 import fileIO from '@ohos.fileio';
 import zlib from '@ohos.zlib';
@@ -414,6 +415,7 @@ class DshEngine {
           { phase: '解包核心组件', percent: 8 + Math.round(45 * (chunkIndex + 1) / manifest.chunks.length) });
         if (await this.unpack(context, chunk.file, dshRelease, chunk.sha256)) extractedChunks++;
       }
+      this.retirePrivateZod(context, dshRelease);
       await this.unpackAuxLayers(context, root, mode);
       this.publish('正在准备运行时…', undefined, { phase: '环境准备', percent: 56 });
       hilog.info(0xD005, 'DSHClient', 'startup chunks extracted=%{public}d/%{public}d ms=%{public}d',
@@ -466,10 +468,45 @@ class DshEngine {
     if (!/^[a-f0-9]{64}$/.test(identity)) throw new Error('Invalid AppGallery runtime identity');
     this.publish('正在解包核心组件…', undefined, { phase: '解包核心组件', percent: 20 });
     await this.unpack(context, archive, release, identity);
+    this.retirePrivateZod(context, release);
     for (const name of ['fetch-shim.cjs', 'dsh-client.patch.yml']) {
       this.copyGuest(context, name, root + '/' + name);
     }
     this.runNative(context, root, started, mode);
+  }
+
+  // In-place upgrades leave old nested packages ahead of the shared scope
+  // in Node's search order. Retire only the locked copies in the shipped tree.
+  private retirePrivateZod(context: common.UIAbilityContext, release: string): void {
+    const scope = release + '/dsh/node_modules/@deepseek-ai';
+    const bytes = context.resourceManager.getRawFileContentSync('dsh-zod-owners.json');
+    const owners = JSON.parse(util.TextDecoder.create('utf-8').decodeToString(bytes)) as string[];
+    let retired = '';
+    try {
+      for (const dir of [release, release + '/dsh', release + '/dsh/node_modules', scope,
+        scope + '/node_modules', scope + '/node_modules/zod']) {
+        if (!fileIo.lstatSync(dir).isDirectory()) return;
+      }
+      const shared = fileIo.readTextSync(scope + '/node_modules/zod/package.json');
+      for (const owner of owners) {
+        if (!/^dsh-[a-z0-9-]+$/.test(owner)) continue;
+        const parent = scope + '/' + owner;
+        const nested = parent + '/node_modules/zod';
+        if (!fileIo.accessSync(nested)) continue;
+        // Never follow a link out of the packaged tree or move a different version.
+        if (!fileIo.lstatSync(parent).isDirectory() || !fileIo.lstatSync(parent + '/node_modules').isDirectory() ||
+          !fileIo.lstatSync(nested).isDirectory() || !fileIo.lstatSync(nested + '/package.json').isFile() ||
+          fileIo.readTextSync(nested + '/package.json') !== shared) continue;
+        if (!retired) retired = fileIo.mkdtempSync(context.cacheDir + '/dsh-zod-XXXXXX');
+        fileIo.renameSync(nested, retired + '/' + owner);
+      }
+    } catch (error) {
+      // Remaining private copies still resolve. Retry after an interrupted upgrade.
+      hilog.warn(0xD005, 'DSHClient', 'Bundled dependency cleanup deferred');
+    }
+    if (retired) void fileIo.rmdir(retired).catch(() => {
+      hilog.warn(0xD005, 'DSHClient', 'Retired dependency cleanup deferred to cache eviction');
+    });
   }
 
   private async unpackAuxLayers(context: common.UIAbilityContext, root: string, mode: string): Promise<void> {

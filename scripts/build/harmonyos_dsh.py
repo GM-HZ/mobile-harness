@@ -59,6 +59,41 @@ def pruned(name: str) -> bool:
     return any(pattern.search(name) for pattern in PRUNE_PATTERNS)
 
 
+def scoped_zod_owners(pinned):
+    """Hoist only identical, locked DSH copies. Keep the root SDK version separate."""
+    owners = []
+    integrity = set()
+    for path, package in pinned.items():
+        match = re.fullmatch(r"node_modules/@deepseek-ai/(dsh-[a-z0-9-]+)", path)
+        if not match:
+            continue
+        requested = package.get("dependencies", {}).get("zod")
+        nested = pinned.get(path + "/node_modules/zod")
+        if not requested and not nested:
+            continue
+        if (not nested or nested.get("version") != "4.6.6" or requested != nested["version"]
+                or not nested.get("integrity") or nested.get("dependencies")):
+            raise ValueError(f"Review scoped Zod resolution for {path}")
+        integrity.add(nested["integrity"])
+        if "os" not in package or "linux" in package["os"]:
+            owners.append(match[1])
+    if len(integrity) != 1 or not owners:
+        raise ValueError("Expected a single locked DSH Zod payload")
+    return sorted(owners)
+
+
+def layer_path(name, owners):
+    # Both Node loaders search the scope before the carrier's node_modules.
+    match = re.fullmatch(r"dsh/node_modules/@deepseek-ai/([^/]+)/node_modules/zod/(.+)", name)
+    if not match:
+        return name
+    if match[1] not in owners:
+        raise ValueError(f"Unreviewed scoped Zod owner: {match[1]}")
+    if match[1] != owners[0]:
+        return None
+    return "dsh/node_modules/@deepseek-ai/node_modules/zod/" + match[2]
+
+
 def chunk_index(name: str) -> int:
     """Group every file of a package into one chunk so upgrades replace whole packages."""
     parts = name.split("/")
@@ -110,6 +145,7 @@ def stage_dsh(root, raw, baseline):
                            for path in sorted(patch_dir.glob("*.patch")) if path.is_file())
     key = hashlib.sha256(lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
     pinned = json.loads(lock.read_text())["packages"]
+    owners = scoped_zod_owners(pinned)
     for package, source in json.loads((manifest / "lsp-sources.json").read_text()).items():
         recorded = pinned["node_modules/" + package]
         checkout = root / source["source"]
@@ -162,6 +198,8 @@ def stage_dsh(root, raw, baseline):
                 if entry["marker"] not in target.read_text():
                     raise ValueError(f"patch marker missing after apply: {entry['file']}")
 
+        if not (modules / "@deepseek-ai" / owners[0] / "node_modules/zod/package.json").is_file():
+            raise ValueError("Missing canonical DSH Zod input")
         chunk_paths = [cache / f"dsh-layer-{index}.zip" for index in range(CHUNKS)]
         chunk_pending = [path.with_suffix(".tmp") for path in chunk_paths]
         optional_pending = cache / (OPTIONAL_ARCHIVE + ".tmp")
@@ -186,7 +224,9 @@ def stage_dsh(root, raw, baseline):
                         name = "dsh/" + path.relative_to(cache).as_posix()
                         if pruned(name):
                             continue
-                        write(name, path.read_bytes())
+                        target = layer_path(name, owners)
+                        if target is not None:
+                            write(target, path.read_bytes())
                 compiler = modules / "typescript"
                 for path in sorted(compiler.rglob("*")):
                     if path.is_file():
@@ -218,6 +258,7 @@ def stage_dsh(root, raw, baseline):
             continue
         shutil.copy2(path, raw / path.name)
     shutil.copy2(cache / MANIFEST, raw / MANIFEST)
+    (raw / "dsh-zod-owners.json").write_text(json.dumps(owners))
     optional = cache / OPTIONAL_ARCHIVE
     if optional.is_file():
         shutil.copy2(optional, raw / OPTIONAL_ARCHIVE)

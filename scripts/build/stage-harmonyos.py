@@ -178,7 +178,7 @@ def stage_appgallery(inputs):
         full_layer = Path(directory)
         stage_dsh(ROOT, full_layer, inputs / "entry/src/main/resources/rawfile/dsh-layer.zip")
         stage_http(ROOT, full_layer)
-        for name in ("dsh-harmony-llhttp.cjs", "LICENSE.llhttp.txt", "LICENSE.undici.txt"):
+        for name in ("dsh-harmony-llhttp.cjs", "LICENSE.llhttp.txt", "LICENSE.undici.txt", "dsh-zod-owners.json"):
             copy(full_layer / name, RAW / name)
         appgallery.stage_layer(ROOT, full_layer, RAW)
     libraries = STAGE / "entry/libs/arm64-v8a"

@@ -161,11 +161,16 @@ def main():
     if "proxyEnv" not in host or "'HTTPS_PROXY'" not in host:
         failures.append("guest gh runner no longer forwards proxy environment variables")
     engine_path = ROOT / "apps/harmonyos/entry/src/main/ets/runtime/DshEngine.ets"
+    layout = subprocess.run([sys.executable, str(ROOT / "tests/contract/dsh-zod.py")],
+                            capture_output=True, text=True, timeout=30)
+    if layout.returncode:
+        failures.append("DSH dependency layout: " + layout.stderr.strip())
     engine = engine_path.read_text()
     index = (ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets").read_text()
     if "plugin-snapshot" not in engine or "restartWithPluginRollback" not in engine:
         failures.append("plugin snapshot/rollback wiring missing from DshEngine")
     for name, source in (("archive-unpack-cache", engine_path), ("late-host", engine_path),
+                         ("zod-upgrade", engine_path),
                          ("page-reconnect", engine_path.parent.parent / "pages/Index.ets")):
         contract = subprocess.run(["node", str(ROOT / f"tests/contract/{name}.cjs"), str(source)],
                                   capture_output=True, text=True, timeout=30)

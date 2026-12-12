@@ -8,3 +8,4 @@
 - `docs/guest-tools-lock.json` 的 `installAs` 生成校验清单，CLI 和动态依赖随同组 HAP 签名。更新附加层要验证覆盖安装重新解包。
 - 打包行为变化须验证 unsigned Store 与 self 构建，跑 `store_build_check.py`、`variant_check.py`。涉及 AppGallery 时另验原生包。发行范围见[发布手册](../../../docs/architecture/release-runbook.md)。
 - 普通包将 Amaro 和 PTC 入口同装进带 SHA-256 身份的独立层。构建目录复用时清掉散件，首次安装和升级验证四个文件均可用。
+- DSH 同一作用域内只合并锁定版本、完整性和依赖均一致的 Zod 副本。保留外部 SDK 的根版本，变更锁图时重验两种 Node 解析方式及旧版升级。

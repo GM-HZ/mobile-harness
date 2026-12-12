@@ -89,3 +89,9 @@ The recovery UI test requires an unlocked screen.
 普通包保留双 Node。主 Host 使用 4 MiB 的 V8 新生代半空间，老生代继续由 V8 管理。DSH 分块和可选层使用 DEFLATE 9，PTC 运行时使用独立的解包标记。压缩变化会触发一次重新解包。检查升级后工作区、四个 PTC 文件及其标记，再单独评估已解包的进程重启。
 
 同一台 Mate 60 上比较同签名 self 的 HAP 字节数。无活跃会话时停止应用并重启，按新主进程区分日志，取五次从 `ability foreground` 到 `ArkWeb loaded` 的中位数，同时报告回环就绪耗时和启动后第 20 秒的主进程 RSS。0.5.2 用回环页首次检测到正文替代固定等待，两个版本的页面日志不代表同一帧。连续编码任务另外记录每轮 RSS、退出码、清理结果与闲置 60 秒后的 RSS。
+
+## Host 依赖布局与升级
+
+从 build 85 开始，打包层把锁文件中内容相同的 DSH Zod 4.6.6 放在 `dsh/node_modules/@deepseek-ai/node_modules/zod`，保留外层 4.6.7。打包阶段过滤仅限 macOS 的调用方。G1 的 `host-regressions` 检查 ESM、CommonJS、版本分离、迁移中断和链接保护。普通包和 AppGallery 都携带来自锁文件的 `dsh-zod-owners.json`。
+
+验收时检查核心分块和可选层中两处 Zod 根目录的版本、许可证及路径。覆盖安装后，旧独立副本会比共享版本先被 Node 发现。仅在应用自有发行目录内迁移符合条件的副本到缓存，再异步清理。中断时下次启动重试。核对启动时间线中的模块数、回环就绪和认证结果，分别测量首次解包和进程重启。用真机复验 Cloud 账号、审批、命令和编辑，专用模拟器复验插件安装、恢复和回滚。
