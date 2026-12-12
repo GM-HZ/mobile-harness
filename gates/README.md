@@ -74,3 +74,14 @@ python3 gates/run.py --tier G2 --only extensions-session,extensions-market,exten
 ```
 
 覆盖范围见[扩展合同](../docs/architecture/seams/extensions.md)。公开索引、第三方认证和真机模型另验。
+
+## 插件页响应时间
+
+`MH_DSH_ROOT` 指向合并普通 self 或 Store HAP 所有 `dsh-layer-*.zip` 后的 `dsh/` 目录。指定构建使用的 Node 运行逐包比对。G1 的 `host-contracts` 同时检查分层索引及抽屉动画。G2 用已完成解包、未改动默认插件集且无并行任务的专用回环模拟器。
+
+```sh
+python3 gates/run.py --tier G1 --only installation-meta,host-contracts,patch-rehearsal --record --fail-on-skip
+python3 gates/run.py --tier G2 --only entry-performance --record --fail-on-skip
+```
+
+按客户端顺序，先读取插件清单，再并发读取包和条目。并发阶段开始 80 ms 后请求自动化目录。五轮取中位数，插件两阶段合计不超过 300 ms，期间的自动化读取不超过 160 ms。检查实时条目、展示内容一致性和只读保护。首次安装解包、实际画面及真机时间单独报告。

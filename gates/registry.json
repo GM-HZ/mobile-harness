@@ -107,6 +107,18 @@
           "timeout": 120
         },
         {
+          "id": "installation-meta",
+          "command": "\"${HARMONY_BUILD_NODE:-node}\" --jitless --expose-internals tests/contract/installation-meta.mjs \"$MH_DSH_ROOT\"",
+          "covers": "packed plugin metadata parity, copy isolation, profile overrides and live edits",
+          "requires": [
+            "MH_DSH_ROOT env",
+            "unpacked self or Store DSH tree",
+            "build Node"
+          ],
+          "optional": true,
+          "timeout": 120
+        },
+        {
           "id": "patch-rehearsal",
           "command": "python3 scripts/adaptation/patch_rehearsal.py",
           "covers": "patches/series.json applies cleanly to the pinned tarballs",
@@ -156,6 +168,16 @@
             "MH_EMULATOR env"
           ],
           "timeout": 900
+        },
+        {
+          "id": "entry-performance",
+          "command": "python3 tests/smoke/emulator-entry-performance.py \"$MH_EMULATOR\" .build/gate-evidence/entry-performance.json",
+          "covers": "plugin inventory, automation latency under load and protected entries",
+          "requires": [
+            "MH_EMULATOR env",
+            "dedicated loopback profile"
+          ],
+          "timeout": 1200
         },
         {
           "id": "extensions-session",
@@ -420,6 +442,13 @@
         {
           "id": "emulator-dsh-capabilities",
           "command": "python3 tests/smoke/emulator-dsh-capabilities.py <target> <output> [scenario flags]",
+          "covers": "smoke acceptance",
+          "requires": [],
+          "timeout": 1800
+        },
+        {
+          "id": "emulator-entry-performance",
+          "command": "python3 tests/smoke/emulator-entry-performance.py <target> <output> [scenario flags]",
           "covers": "smoke acceptance",
           "requires": [],
           "timeout": 1800

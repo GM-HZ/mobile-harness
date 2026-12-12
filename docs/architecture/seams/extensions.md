@@ -29,3 +29,13 @@
 `dsh-skill-filesystem`、`dsh-plugin-manager`、`dsh-plugin-market` 和 `dsh-mcp-manager` 仍负责发现、安装和生命周期。MCP SDK 的 `stdio.mjs` 固定使用 cross-spawn，无法靠配置给鸿蒙增加命令解析。[Host](../../../packages/dsh-host/dsh-native-web.cjs) 在既有 `__harmonyMcpSpawn` 中先校验工作目录和环境，再调用[包管理兼容层](../../../runtime/harmonyos/compat/dsh-harmony-package.cjs)的 `mcpCommand`。命令参数逐个引用，保留 SDK 的管道、进程退出和清理语义。上游提供可替换的 stdio launcher 后迁移，避免再改 SDK。升级需复核 `env` 隔离、命令入口、插件卸载和连接回收。
 
 G1 `compat-contracts` 验证命令映射、精确版本、越界、链接和诊断。G2 的 `extensions-session` 检查项目技能、工具回传、冷重启和停用。`extensions-market` 用专用回环索引和 npm 仓库安装组合插件，核对取消、升级、激活失败回滚和卸载后的可用工具。`extensions-discover` 覆盖 ArkWeb 的展示和取消。全部使用专用模拟器，前提见[门禁手册](../../../gates/README.md)。真机不安装夹具。G3 的 Office 与 LSP 各自验证一条真实技能和插件路径。不能据此推断任意第三方包、远程认证或真机外部 MCP 已通过。
+
+## 插件清单与侧栏切换
+
+进入插件页时 DSH 先用 `pluginInventory/list` 核对可管理状态，再同时请求 `pluginManager/listBundles` 和 `pluginManager/listPlugins`。三次读取使用实时配置。DSH 没有暴露替换内部查找或布局动画的扩展点，采用三份可独立撤销的包级补丁。
+
+- `installation-plugin-meta.patch` 按需加载 [安装索引](host-startup-lsp.md#安装范围)。每次查询先核对当前解析目录，只复用实际指向安装目录的包根展示信息，返回独立副本。索引缺失、缺项、子路径或 profile 同名覆盖都走 DSH 原始查询。启用状态、运行错误、清单行和管理权限均不进入索引。
+- `plugin-list-lookup.patch` 每次取清单时为实时 Loader 和配置行各建一次映射。保留首次匹配的 Loader 条目，重复配置 ID 仍不能操作，受保护项仍只读。映射不会跨请求保留。
+- `drawer-motion.patch` 将抽屉滑动、遮罩渐变和收起后的隐藏延时同步缩为 140 ms，保留即时关闭和减少动态效果行为。桌面分栏不变。
+
+升级时检查 DSH 的安装目录解析、元信息资源路径和 CSS 选择器。当上游提供等效的安装包展示索引、线性查找或可配置的移动端时长时，分别移除相应补丁。验收见[门禁手册](../../../gates/README.md#插件页响应时间)。

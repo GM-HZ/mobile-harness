@@ -111,6 +111,27 @@
       "path": "lib/index.js",
       "marker": "historyImportSeen: z.boolean().volatile()",
       "reason": "Remember the onboarding choice in the same durable scope as the preview notice."
+    },
+    {
+      "file": "installation-plugin-meta.patch",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "path": "lib/index.js",
+      "marker": "const mobileModules =",
+      "reason": "Read immutable display metadata only when the active resolver selects the shipped package root."
+    },
+    {
+      "file": "plugin-list-lookup.patch",
+      "package": "@deepseek-ai/dsh-plugin-manager",
+      "path": "lib/index.js",
+      "marker": "const uniqueRows = new Map();",
+      "reason": "Index live loader and patch IDs once per list. Preserve protection and duplicate-ID refusals."
+    },
+    {
+      "file": "drawer-motion.patch",
+      "package": "@deepseek-ai/dsh-client-ui-layout",
+      "path": "lib/client.js",
+      "marker": "visibility 0s linear 140ms",
+      "reason": "Shorten the mobile drawer transform, mask and visibility delay together. Keep reduced motion and desktop unchanged."
     }
   ]
 }

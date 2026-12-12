@@ -13,3 +13,4 @@
 - G2 `history-zip-offline` 需要初始未启用历史导入的普通版回环模拟器，不要求云账号。分别记录文件导入、界面点按和模型续聊的结果。
 - G2 `history-zip-onboarding` 仅在未登录、无模型配置且导入功能未启用的专用回环模拟器上显式运行，起始页为新会话。
 - G2 `extensions-session`、`extensions-market`、`extensions-discover` 共用专用回环模拟器，串行运行。按[手册](README.md)区分模型回环、公开索引和真机证据。
+- `installation-meta` 在普通版解包目录上跑。G2 `entry-performance` 在专用回环模拟器完成解包后单独跑，读清单时并发读取自动化任务，保留首次安装和稳态的区别。

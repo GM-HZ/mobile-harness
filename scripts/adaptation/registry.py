@@ -79,6 +79,7 @@ def main():
                "covers": "owner ZIP import, malformed entries, attachment integrity, restart and exact replay without inference",
                "requires": ["MH_EMULATOR env"], "timeout": 900})
     for gate, script, flags, covers in [
+        ("entry-performance", "entry-performance", "", "plugin inventory, automation latency under load and protected entries"),
         ("extensions-session", "extensions", "", "Skills, MCP stdio, local npx, HTTP, real tool results and restart"),
         ("extensions-market", "plugin-market", " --scenario", "market install, plugin skill + tool + MCP, upgrade, rollback and removal"),
         ("extensions-discover", "plugin-market-ui", " --offline", "ArkWeb Discover, install source and cancellation"),
@@ -212,6 +213,11 @@ def main():
                 {"id": "patch-targets", "command": "python3 scripts/adaptation/patch_targets.py --check",
                  "covers": "machine patch index matches series.json/anchors and TARGETS.md",
                  "timeout": 120},
+                {"id": "installation-meta",
+                 "command": '"${HARMONY_BUILD_NODE:-node}" --jitless --expose-internals tests/contract/installation-meta.mjs "$MH_DSH_ROOT"',
+                 "covers": "packed plugin metadata parity, copy isolation, profile overrides and live edits",
+                 "requires": ["MH_DSH_ROOT env", "unpacked self or Store DSH tree", "build Node"],
+                 "optional": True, "timeout": 120},
                 {"id": "patch-rehearsal", "command": "python3 scripts/adaptation/patch_rehearsal.py",
                  "covers": "patches/series.json applies cleanly to the pinned tarballs",
                  "requires": ["upstream tarball cache (scripts/adaptation/bump.py)"],

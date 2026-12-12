@@ -1,0 +1,19 @@
+--- a/@deepseek-ai/dsh-plugin-manager/lib/index.js
++++ b/@deepseek-ai/dsh-plugin-manager/lib/index.js
+@@ -2173,4 +2173,9 @@
+-			return (await readPluginInventory(this.ctx)).entries.map((entry) => {
+-				const actual = [...this.ctx.loader.entries()].find((row) => row.id === entry.entryId);
+-				const candidates = rows.filter((row) => row.id === actual?.options.id);
+-				const candidate = candidates[0];
++			// Per-call indexes preserve live loader state and ambiguous patch IDs.
++			const inventory = await readPluginInventory(this.ctx);
++			const live = new Map();
++			for (const entry of this.ctx.loader.entries()) if (!live.has(entry.id)) live.set(entry.id, entry);
++			const uniqueRows = new Map();
++			for (const row of rows) uniqueRows.set(row.id, uniqueRows.has(row.id) ? void 0 : row);
++			return inventory.entries.map((entry) => {
++				const actual = live.get(entry.entryId);
++				const candidate = uniqueRows.get(actual?.options.id);
+@@ -2181 +2186 @@
+-				if (candidate === void 0 || candidates.length > 1 || candidate.name !== entry.moduleName || actual?.parent.tree.ctx.fiber.entry?.id !== "include") return {
++				if (candidate === void 0 || candidate.name !== entry.moduleName || actual?.parent.tree.ctx.fiber.entry?.id !== "include") return {

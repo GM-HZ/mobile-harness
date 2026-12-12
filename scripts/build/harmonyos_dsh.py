@@ -140,10 +140,10 @@ def startup_indexes(node, modules, indexer, inputs):
             target = tree / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        subprocess.run([str(node), "--experimental-vm-modules", "--experimental-import-meta-resolve",
+        subprocess.run([str(node), "--expose-internals", "--experimental-vm-modules", "--experimental-import-meta-resolve",
                         str(indexer), str(modules / "@deepseek-ai/dsh-app-boot/lib/index.js")],
                        cwd=tree, check=True)
-        return {name: (tree / name).read_bytes() for name in ("mh-installation.json", "mh-esm.json")}
+        return {name: (tree / name).read_bytes() for name in ("mh-installation.json", "mh-esm.json", "mh-plugin-meta.json")}
 
 
 def ts_worker_edit(patch, target):
@@ -349,7 +349,11 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
                     # Keep the small engine wrapper and its licenses available before background extraction.
                     core_office = office_on_demand and name.startswith("dsh/" + OFFICE)
                     optional_file = not core_office and any(pattern.search(name) for pattern in OPTIONAL_PATTERNS)
-                    if ((name.startswith("dsh/") and name.endswith("/package.json")) or
+                    # Include all display resources of core DSH packages in the indexer's
+                    # final layout. Optional files must stay on the live resolution path.
+                    display = not optional_file and re.fullmatch(
+                        r"dsh/node_modules/@deepseek-ai/dsh-[^/]+/(locale/.+\.json|icon\.svg)", name)
+                    if (display or (name.startswith("dsh/") and name.endswith("/package.json")) or
                             (not optional_file and BOOT_MODULE.fullmatch(name) and not name.endswith("/client.js"))):
                         inputs[name[4:]] = payload
                     if optional_file:

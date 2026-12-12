@@ -1,11 +1,11 @@
-// Input is the symlink-free final carrier layout, with only manifests and selected ESM sources.
+// Input is the symlink-free final carrier layout, with manifests, display resources and selected ESM sources.
 // Parse imports without evaluating application modules or consulting a user profile.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { relative, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SourceTextModule } from 'node:vm';
 
-const { createRuntimeResolution } = await import(pathToFileURL(process.argv[2]));
+const { createRuntimeResolution, readPluginMeta } = await import(pathToFileURL(process.argv[2]));
 const root = process.cwd();
 const resolution = await createRuntimeResolution({ installAnchor: resolve('package.json'), home: root });
 function local(path) {
@@ -15,6 +15,19 @@ function local(path) {
 }
 const rows = resolution.entries.map(e => [e.name, local(e.packageDir), local(e.declarer), e.version]);
 writeFileSync('mh-installation.json', JSON.stringify(rows));
+
+// Precompute only immutable root packages with the pinned DSH reader. A
+// package without a core entry point may still be extracting at first launch.
+const display = Object.create(null);
+for (const [name, dir] of rows) {
+  if (!name.startsWith('@deepseek-ai/dsh-') || dir !== 'node_modules/' + name ||
+      !existsSync(dir + '/lib/index.js')) continue;
+  const parent = pathToFileURL(resolve(dir, 'package.json')).href;
+  const meta = readPluginMeta(name, parent);
+  if (meta && !meta.error) display[name] = meta;
+}
+if (!display['@deepseek-ai/dsh-client-ui-layout']?.title?.zh) throw new Error('Missing DSH plugin locales');
+writeFileSync('mh-plugin-meta.json', JSON.stringify(display));
 
 const prefix = pathToFileURL(root + '/node_modules/').href;
 const files = readdirSync('node_modules', {recursive: true}).sort();

@@ -41,7 +41,7 @@ RESTRICTED_TOOLS = {
 }
 PRESET_ROW = re.compile(r"^( +)- id: ([\w-]+)[ \t]*$", re.MULTILINE)
 EXCLUDED_PREFIXES = (
-    "dsh/mh-installation.json", "dsh/mh-esm.json",
+    "dsh/mh-installation.json", "dsh/mh-esm.json", "dsh/mh-plugin-meta.json",
     "toolchains/lsp/",
     NODE_MODULES + "@img/sharp-libvips-linuxmusl-arm64/",
     NODE_MODULES + "@img/sharp-wasm32/",

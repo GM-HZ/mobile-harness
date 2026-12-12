@@ -6,6 +6,7 @@
 
 - `installation-scope.patch` 只在当前安装锚点且无跳过的 bundle 时复用 `mh-installation.json`。可选层未装完时缺少的包触发原始扫描。用户 profile、链接目录、插件安装和热更新保留上游解析。非 SEA 目录规范化使用 Node 原生 realpath。
 - `index-host.mjs` 用构建机的 Node 解析静态 ESM 导入，不执行被索引的源码。仅记录核心层两个已知模块之间的无属性导入。普通 Host 仅在启动期间使用 `mh-esm.json`。Office 适配优先，其余导入仍走 Node，恢复模式不用静态导入表。AppGallery 裁剪不同，两个索引均排除。
+- `mh-plugin-meta.json` 收录普通版核心层的 DSH 包根展示信息。构建机 Node 在 `--expose-internals` 下使用锁定的 DSH 元信息读取器，按最终装配的清单、语言文件和图标生成。可选层和读取出错的条目不入索引，AppGallery 组装时排除该文件。更新 DSH 时用 `installation-meta` 逐项对比完整安装树。
 - 变更上游、构建 Node、条件导出、分层或应用补丁后重建索引。用构建工具和真机验证两种解析结果。上游提供安装图预编译接口后，优先换用上游接口。
 - 移动配置关闭会话与桌面遥测，两者的底层 `otel` 服务也不挂载。恢复上报前需要一起评估依赖和隐私边界。
 

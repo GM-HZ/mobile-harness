@@ -181,6 +181,42 @@
       "gates": [
         "G1 patch-rehearsal"
       ]
+    },
+    {
+      "file": "installation-plugin-meta.patch",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "path": "lib/index.js",
+      "marker": "const mobileModules =",
+      "removed": null,
+      "reason": "Read immutable display metadata only when the active resolver selects the shipped package root.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "plugin-list-lookup.patch",
+      "package": "@deepseek-ai/dsh-plugin-manager",
+      "path": "lib/index.js",
+      "marker": "const uniqueRows = new Map();",
+      "removed": null,
+      "reason": "Index live loader and patch IDs once per list. Preserve protection and duplicate-ID refusals.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "drawer-motion.patch",
+      "package": "@deepseek-ai/dsh-client-ui-layout",
+      "path": "lib/client.js",
+      "marker": "visibility 0s linear 140ms",
+      "removed": null,
+      "reason": "Shorten the mobile drawer transform, mask and visibility delay together. Keep reduced motion and desktop unchanged.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
     }
   ]
 }

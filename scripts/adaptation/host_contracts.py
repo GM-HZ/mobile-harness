@@ -9,6 +9,7 @@ Checks:
   3. session-persistence replacement is still present in dsh-client.cjs and the
      upstream anchor still exists (the exact replacement expression is executed
      only at boot, so syntax-level validation is the contract here).
+  4. mobile drawer timings and the shipped plugin display index are consistent.
 """
 import json
 import re
@@ -97,6 +98,27 @@ def main():
         if not ok:
             failures.append("forge contract: patched registration + guest runner adapter + no boot rewrite")
         profile = members[APP_BOOT].read(APP_BOOT).decode()
+        # Guard the actual packed CSS, including the delayed visibility change.
+        ui = "dsh/node_modules/@deepseek-ai/dsh-client-ui-layout/lib/client.js"
+        css = members[ui].read(ui).decode()
+        motion = (css.count("transition:transform 140ms") == 2
+                  and "visibility 0s linear 140ms" in css and "transition:opacity 140ms" in css
+                  and re.search(r"prefers-reduced-motion:reduce\)\{[^{}]*drawerMask\{transition:none\}", css)
+                  and re.search(r"data-sidebar-instant[^{}]*sidebarCol\{transition:none\}", css))
+        checked.append({"id": "drawer-motion", "ok": bool(motion)})
+        if not motion:
+            failures.append("drawer transitions, instant dismissal or reduced motion changed")
+        index = "dsh/mh-plugin-meta.json"
+        metadata = json.loads(members[index].read(index)) if index in members else {}
+        ok = bool(metadata) and all(
+            name.startswith("@deepseek-ai/dsh-") and name.count("/") == 1
+            and "dsh/node_modules/" + name + "/lib/index.js" in members
+            and not set(item).difference({"title", "description", "icon"})
+            for name, item in metadata.items())
+        ok = ok and 'this.interception.packageDir(specifier, parentURL)' in profile
+        checked.append({"id": "installation-plugin-meta", "ok": ok, "packages": len(metadata)})
+        if not ok:
+            failures.append("missing or invalid installation plugin display index")
         filtered = profile.replace(APPGALLERY_PROFILE,
             "...globalThis.__harmonyStoreSettings(initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? []),")
         search = members[SEARCH].read(SEARCH).decode()
