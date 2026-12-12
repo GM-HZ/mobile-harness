@@ -22,11 +22,17 @@ def run(emulator,output):
     remote='/data/local/tmp/'+name
     paths=[flow['PROFILE']+'/'+path for path in ('package.json','pnpm-lock.yaml','cordis.patch.yml')]+['mobile-harness-boot.json']
     forward=('tcp:19643','tcp:19592')
+    def original_bytes(path):
+        if emulator.app('test -f ' + path + ' && printf PRESENT') != 'PRESENT':
+            return None
+        return agent['read_bytes'](emulator,path)
     original, evidence, process, reverse={}, {}, None, None
     assert 'Forwardport result:OK' in emulator.hdc('fport',*forward)
     try:
         emulator.ready('normal')
-        original={path:agent['read_bytes'](emulator,path) for path in paths}
+        snapshot={path:original_bytes(path) for path in paths}
+        assert snapshot[paths[0]] and snapshot['mobile-harness-boot.json']
+        original=snapshot
         with tempfile.TemporaryDirectory(prefix=name) as temp:
             root=Path(temp)
             source=root/'source'
@@ -83,10 +89,13 @@ def run(emulator,output):
                 if original:
                     emulator.stop()
                     for i,(path,body) in enumerate(original.items()):
+                        if body is None:
+                            emulator.app('rm -f ' + path)
+                            continue
                         flow['lsp']['restore_bytes'](emulator,path,body,remote+'-'+str(i))
                     emulator.start()
                     evidence['restoredReadyMs']=emulator.ready('normal')
-                    assert all(agent['read_bytes'](emulator,path)==body for path,body in original.items())
+                    assert all(original_bytes(path)==body for path,body in original.items())
                     evidence['configRestored']=True
         finally:
             try:
