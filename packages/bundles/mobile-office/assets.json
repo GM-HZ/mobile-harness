@@ -1,0 +1,18 @@
+{
+  "version": "0.2.3",
+  "integrity": "sha512-g81zHATxolq/HKRglfrSO2gQgj4RZ//nJo98BcTIs9l8GPU4STNcWwplx5CE6Iy/20lZFbwT9jvGw1Key9xZmg==",
+  "compressed": 48081773,
+  "expanded": 152408064,
+  "files": {
+    "dsoffice.data": {
+      "start": 1092608,
+      "size": 23024619,
+      "sha256": "0bea03629341de18dc90bdfc1e67a2f3b791e31ef9fe22888c288226e8bd5b15"
+    },
+    "dsoffice.wasm": {
+      "start": 24560640,
+      "size": 127846009,
+      "sha256": "bb7d1121c7200020f0b6219e37655719cde0c63f905f9826c43c40bf5a7c17c8"
+    }
+  }
+}

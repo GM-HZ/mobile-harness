@@ -1,0 +1,41 @@
+--- a/@deepseek-ai/dsh-settings/lib/index.js
++++ b/@deepseek-ai/dsh-settings/lib/index.js
+@@ -387,5 +387,5 @@
+-			if (this.closed || this.ownerContext.fiber.state !== 2) return;
+-			try {
+-				this.describe();
+-			} catch (error) {
+-				this.ownerContext.logger.error(error);
++			if (this.closed || this.ownerContext.fiber.state !== 2) return;
++			try {
++				this.describe(void 0, true);
++			} catch (error) {
++				this.ownerContext.logger.error(error);
+@@ -411,7 +411,10 @@
+-	* @returns Forms keyed by unique profile entry ids.
+-	*/
+-	describe(options) {
+-		const active = /* @__PURE__ */ new Set();
+-		const descriptors = this.ownerContext.configEditor.configuration().flatMap(({ entry, inherited, override }) => {
+-			const schema = this.schema(entry);
+-			if (schema === void 0 || entry.fiber === void 0 || entry.fiber.runtime === null || entry.fiber.state !== 2) return [];
++	* @returns Forms keyed by unique profile entry ids.
++	*/
++	describe(options, notifyOnly = false) {
++		const active = /* @__PURE__ */ new Set();
++		// Revision notifications only need live entries. Public reads still compose all layers.
++		const editor = this.ownerContext.configEditor;
++		const rows = notifyOnly ? editor.entries().map((entry) => ({ entry })) : editor.configuration();
++		const descriptors = rows.flatMap(({ entry, inherited, override }) => {
++			const schema = this.schema(entry);
++			if (schema === void 0 || entry.fiber === void 0 || entry.fiber.runtime === null || entry.fiber.state !== 2) return [];
+@@ -434,4 +437,5 @@
+-			});
+-			if (previous?.raw !== raw || previous.autoGenerate !== autoGenerate) this.ownerContext.emit("settings/document-updated", entry.options.id, revision);
+-			const value = projectForm(form, plainConfig(entry.fiber.effectiveConfig));
+-			const resolved = interpolate(entry.fiber.ctx, inherited);
++			});
++			if (previous?.raw !== raw || previous.autoGenerate !== autoGenerate) this.ownerContext.emit("settings/document-updated", entry.options.id, revision);
++			if (notifyOnly) return [];
++			const value = projectForm(form, plainConfig(entry.fiber.effectiveConfig));
++			const resolved = interpolate(entry.fiber.ctx, inherited);

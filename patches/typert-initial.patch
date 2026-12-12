@@ -1,0 +1,60 @@
+--- a/@deepseek-ai/dsh-typert-loader/lib/index.js
++++ b/@deepseek-ai/dsh-typert-loader/lib/index.js
+@@ -307,6 +307,6 @@
+-	};
+-	/** Reconcile one entry name against the live loader entries; a mount returns its async task. */
+-	const processOne = (entryName) => {
+-		if (!qualifies(entryName)) {
+-			const dispose = registered.get(entryName);
+-			if (dispose !== void 0) {
++	};
++	/** Reconcile one entry name against the live loader entries; a mount returns its async task. */
++	const processOne = (entryName, initial) => {
++		if (!(initial ? initial.has(entryName) : qualifies(entryName))) {
++			const dispose = registered.get(entryName);
++			if (dispose !== void 0) {
+@@ -330,10 +330,10 @@
+-		return task;
+-	};
+-	const flush = (onError) => {
+-		const tasks = [];
+-		for (const entryName of [...dirty]) {
+-			dirty.delete(entryName);
+-			try {
+-				const task = processOne(entryName);
+-				if (task !== void 0) tasks.push(task.catch((error) => {
+-					onError(toError(error));
++		return task;
++	};
++	const flush = (onError, initial) => {
++		const tasks = [];
++		for (const entryName of [...dirty]) {
++			dirty.delete(entryName);
++			try {
++				const task = processOne(entryName, initial);
++				if (task !== void 0) tasks.push(task.catch((error) => {
++					onError(toError(error));
+@@ -360,9 +360,14 @@
+-	});
+-	for (const packageName of configured) dirty.add(packageName);
+-	for (const entry of ctx.loader.entries()) dirty.add(entry.options.name);
+-	const failures = [];
+-	await Promise.all(flush((err) => {
+-		failures.push(err);
+-	}));
+-	if (failures.length > 0) throw new AggregateError(failures, `typert-loader: ${String(failures.length)} typert contributor(s) failed to register:\n${failures.map((e) => `  - ${e.message}`).join("\n")}`);
+-}
++	});
++	for (const packageName of configured) dirty.add(packageName);
++	// Index the initial synchronous scan only. Async mounts and later events recheck live entries.
++	const initial = new Set(configured);
++	for (const entry of ctx.loader.entries()) {
++		dirty.add(entry.options.name);
++		if (entry.fiber !== void 0 && !entry.disabled) initial.add(entry.options.name);
++	}
++	const failures = [];
++	await Promise.all(flush((err) => {
++		failures.push(err);
++	}, initial));
++	if (failures.length > 0) throw new AggregateError(failures, `typert-loader: ${String(failures.length)} typert contributor(s) failed to register:\n${failures.map((e) => `  - ${e.message}`).join("\n")}`);
++}

@@ -5,7 +5,7 @@ const { randomUUID } = require('node:crypto');
 const FRAME = 'MH_OFFICE_RPC ';
 const MAX_FRAME = 128 * 1024;
 
-function createOfficeFactory(root, spawn, mark, kitModule) {
+function createOfficeFactory(root, spawn, mark, kitModule, prepare) {
   const physicalRoot = path.resolve(root);
   function guestPath(value) {
     if (typeof value !== 'string' || !path.isAbsolute(value)) throw new TypeError('Expected an absolute Office path');
@@ -131,8 +131,10 @@ function createOfficeFactory(root, spawn, mark, kitModule) {
           signal?.removeEventListener('abort', abort);
         }
       }
-      try { await call('initialize', { settings, engineModule: native ? kitModule : 'file:///dsh/node_modules/@deepseek-ai/libreoffice-kit/lib/index.js' }); }
-      catch (error) { stop(error); await exited; throw error; }
+      try {
+        await prepare?.();
+        await call('initialize', { settings, engineModule: native ? kitModule : 'file:///dsh/node_modules/@deepseek-ai/libreoffice-kit/lib/index.js' });
+      } catch (error) { stop(error); await exited; throw error; }
       function operation(method, request, signal) {
         guestPath(request.inputPath);
         guestPath(method === 'renderImages' ? request.outputDir : request.outputPath);

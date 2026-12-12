@@ -10,3 +10,4 @@
 - 普通包将 Amaro 和 PTC 入口同装进带 SHA-256 身份的独立层。构建目录复用时清掉散件，首次安装和升级验证四个文件均可用。
 - DSH 同一作用域内只合并锁定版本、完整性和依赖均一致的 Zod 副本。保留外部 SDK 的根版本，变更锁图时重验两种 Node 解析方式及旧版升级。
 - Host 索引基于最终装配布局，不能用于裁剪后的 AppGallery 图。self 按需 LSP 与 Store/lab 随包模式必须分开缓存，核验三个 npm 包及不可移除的 carrier TypeScript。见[交付合同](../../../docs/architecture/seams/host-startup-lsp.md)。
+- `HARMONY_OFFICE_DELIVERY` 和 LSP 分别参与分层缓存键。只允许 self 按需获取锁定的两个 Office 资源。引擎升级时复核归档范围、SHA-512、文件长度和 SHA-256，用最终 HAP 验证离线与按需两种布局。

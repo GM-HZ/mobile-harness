@@ -43,4 +43,17 @@ for (const [name, requests] of imports) {
     }
   }
 }
+// DSH's runtime router first chooses the declaring manifest. Only prelink
+// that exact installed package after routing, never a profile or linked path.
+for (const [specifier, directory, declarer] of rows) {
+  if (!declarer.startsWith('node_modules/@deepseek-ai/') || !specifier.startsWith('@deepseek-ai/')) continue;
+  const parent = declarer.slice('node_modules/'.length);
+  let url;
+  try { url = import.meta.resolve(specifier, prefix + parent); }
+  catch { continue; }
+  const target = url.slice(prefix.length);
+  if (url.startsWith(prefix) && ('node_modules/' + target).startsWith(directory + '/') && imports.has(target)) {
+    (edges[parent] ??= Object.create(null))[specifier] = target;
+  }
+}
 writeFileSync('mh-esm.json', JSON.stringify(edges));

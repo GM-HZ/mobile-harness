@@ -1,0 +1,54 @@
+--- a/@deepseek-ai/dsh-tool-web/lib/index.js
++++ b/@deepseek-ai/dsh-tool-web/lib/index.js
+@@ -2,6 +2,5 @@
+-import { defineTool } from "@deepseek-ai/dsh-tools";
+-import { truncateWithoutSplittingSurrogatePair } from "@deepseek-ai/dsh-output-retention";
+-import TurndownService from "turndown";
+-import { gfm } from "@joplin/turndown-plugin-gfm";
+-import { assertNever } from "@deepseek-ai/dsh-util-values";
+-//#region lib/types/trust.js
++import { defineTool } from "@deepseek-ai/dsh-tools";
++import { truncateWithoutSplittingSurrogatePair } from "@deepseek-ai/dsh-output-retention";
++import { createRequire } from "node:module";
++import { assertNever } from "@deepseek-ai/dsh-util-values";
++//#region lib/types/trust.js
+@@ -367,5 +366,11 @@
+-* stateless across `turndown()` calls and safe to share.
+-*/
+-const turndown = new TurndownService({
+-	headingStyle: "atx",
+-	codeBlockStyle: "fenced",
++* stateless across `turndown()` calls and safe to share.
++*/
++let converter;
++function htmlConverter() {
++	if (converter) return converter;
++	const require = createRequire(import.meta.url);
++	const TurndownService = require("turndown");
++	const { gfm } = require("@joplin/turndown-plugin-gfm");
++	const turndown = new TurndownService({
++	headingStyle: "atx",
++	codeBlockStyle: "fenced",
+@@ -433,4 +438,7 @@
+-	}
+-});
+-/**
+-* Validate value constraints the schema DSL can't express: a non-blank `url`.
++	}
++});
++	converter = turndown;
++	return converter;
++}
++/**
++* Validate value constraints the schema DSL can't express: a non-blank `url`.
+@@ -582,5 +590,5 @@
+-			try {
+-				return {
+-					text: turndown.turndown(content),
+-					sourceTruncated
+-				};
++			try {
++				return {
++					text: htmlConverter().turndown(content),
++					sourceTruncated
++				};

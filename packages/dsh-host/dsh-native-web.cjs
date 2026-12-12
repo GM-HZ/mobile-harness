@@ -556,7 +556,19 @@ async function main() {
     createConverter() { throw Object.assign(new Error('Office workers are unavailable in this HarmonyOS mode'), { code: 'unavailable' }); },
   } : require(path.join(root, 'dsh-harmony-office.cjs')).createOfficeFactory(root,
     require(path.join(root, 'dsh-harmony-office-launch.cjs')).createOfficeLauncher(addon('libdshworkflow.so'), globalThis.__harmonyMcpSpawn, mark),
-    mark, pathToFileURL(path.join(dsh, '@deepseek-ai/libreoffice-kit/lib/index.js')).href);
+    mark, pathToFileURL(path.join(dsh, '@deepseek-ai/libreoffice-kit/lib/index.js')).href, async () => {
+      // Check the current carrier, never a leftover installer from a previous variant.
+      const lock = require(path.join(dsh, '../package.json')).mobileOffice;
+      if (!lock) return;
+      mark('office-assets-requested');
+      try {
+        const status = await require(path.join(dsh, '../mh-office.cjs'))(lock);
+        mark('office-assets-ready', { status });
+      } catch {
+        throw Object.assign(new Error('Office 转换资源准备失败，请检查网络和剩余空间后重试。首次下载约 46 MiB。'),
+          { name: 'ConversionError', code: 'unavailable' });
+      }
+    });
   if (appGallery) {
     const { createNativeSharp } = require(path.join(root, 'dsh-native-image.cjs'));
     let runImage;
@@ -597,7 +609,7 @@ async function main() {
       await fs.promises.rm(temporary, { force: true });
     }
   };
-  // Build-time Node resolution of static imports between immutable shipped modules.
+  // Build-time Node resolution of static imports and routed installation manifest requests.
   // The normal DSH resolver owns profile plugins, runtime imports and recovery mode.
   const prefix = pathToFileURL(dsh + '/').href;
   const index = path.join(dsh, '../mh-esm.json');

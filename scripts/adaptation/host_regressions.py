@@ -169,6 +169,10 @@ def main():
                          capture_output=True, text=True, timeout=30)
     if lsp.returncode:
         failures.append("self LSP delivery: " + lsp.stderr.strip())
+    office = subprocess.run(["node", str(ROOT / "tests/contract/office-delivery.cjs")],
+                            capture_output=True, text=True, timeout=30)
+    if office.returncode:
+        failures.append("self Office delivery: " + office.stderr.strip())
     engine = engine_path.read_text()
     index = (ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets").read_text()
     if "plugin-snapshot" not in engine or "restartWithPluginRollback" not in engine:

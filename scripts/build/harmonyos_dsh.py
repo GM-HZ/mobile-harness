@@ -200,7 +200,27 @@ def mobile_bundle(bundle, modules, pinned, on_demand):
     return files
 
 
-def stage_dsh(root, raw, baseline, *, on_demand=False):
+OFFICE = "node_modules/@deepseek-ai/libreoffice-kit-wasm/"
+
+
+def office_assets(modules, pinned, lock):
+    package = pinned[OFFICE.rstrip("/")]
+    url = "https://registry.npmjs.org/@deepseek-ai/libreoffice-kit-wasm/-/libreoffice-kit-wasm-" + lock["version"] + ".tgz"
+    if (package["version"], package["resolved"], package["integrity"]) != (lock["version"], url, lock["integrity"]):
+        raise ValueError("Office engine does not match the carrier lock")
+    if set(lock["files"]) != {"dsoffice.data", "dsoffice.wasm"}:
+        raise ValueError("Unexpected Office payload")
+    omit = set()
+    for name, metadata in lock["files"].items():
+        leaf = OFFICE + "assets/" + name
+        path = modules.parent / leaf
+        if path.stat().st_size != metadata["size"] or hashlib.sha256(path.read_bytes()).hexdigest() != metadata["sha256"]:
+            raise ValueError("Office engine file mismatch: " + name)
+        omit.add("dsh/" + leaf)
+    return omit
+
+
+def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
     manifest = root / "runtime/harmonyos/dsh"
     lock = manifest / "package-lock.json"
     # This layer also carries our application manifest. Cache the complete
@@ -223,7 +243,11 @@ def stage_dsh(root, raw, baseline, *, on_demand=False):
     patch_bytes = b''.join(path.name.encode() + path.read_bytes()
                            for path in sorted(patch_dir.glob("*.patch")) if path.is_file())
     indexer = root / "runtime/harmonyos/packaging/index-host.mjs"
-    key = hashlib.sha256(bytes([on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
+    office = bundle.parent / "mobile-office"
+    if office_on_demand:
+        bundle_files.extend([office / "assets.json", office / "prepare.cjs"])
+        application["mobileOffice"] = json.loads((office / "assets.json").read_text())
+    key = hashlib.sha256(bytes([on_demand, office_on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
     pinned = json.loads(lock.read_text())["packages"]
     owners = scoped_zod_owners(pinned)
     for package, source in json.loads((manifest / "lsp-sources.json").read_text()).items():
@@ -290,9 +314,14 @@ def stage_dsh(root, raw, baseline, *, on_demand=False):
             optional_output = ZipFile(optional_pending, "w")
             try:
                 inputs = {}
+                omitted = office_assets(modules, pinned, application["mobileOffice"]) if office_on_demand else set()
 
                 def write(name: str, payload: bytes) -> None:
-                    optional_file = any(pattern.search(name) for pattern in OPTIONAL_PATTERNS)
+                    if name in omitted:
+                        return
+                    # Keep the small engine wrapper and its licenses available before background extraction.
+                    core_office = office_on_demand and name.startswith("dsh/" + OFFICE)
+                    optional_file = not core_office and any(pattern.search(name) for pattern in OPTIONAL_PATTERNS)
                     if ((name.startswith("dsh/") and name.endswith("/package.json")) or
                             (not optional_file and BOOT_MODULE.fullmatch(name) and not name.endswith("/client.js"))):
                         inputs[name[4:]] = payload
@@ -303,6 +332,8 @@ def stage_dsh(root, raw, baseline, *, on_demand=False):
                     target.writestr(ZipInfo(name), payload, compress_type=ZIP_DEFLATED, compresslevel=9)
 
                 write("dsh/package.json", (json.dumps(application, indent=2) + '\n').encode())
+                if office_on_demand:
+                    write("dsh/mh-office.cjs", (office / "prepare.cjs").read_bytes())
                 for file, content in mobile_bundle(bundle, modules, pinned, on_demand).items():
                     write("dsh/node_modules/@mobile-harness/lsp/" + file, content)
                 for path in sorted(modules.rglob("*")):

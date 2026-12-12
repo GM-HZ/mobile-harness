@@ -80,12 +80,14 @@ function createOfficeLauncher(native, guest, record) {
         };
         child.stdout.setEncoding('utf8'); child.stdout.on('data', onData);
         child.once('error', onError); child.once('exit', onExit);
+        child.stdin.once('error', onError);
         timer = setTimeout(() => reject(new Error('Native Office capability probe timed out')), 5000);
         child.stdin.write(JSON.stringify({ id, method: 'capabilities' }) + '\n');
       });
     } finally {
       clearTimeout(timer);
       child.stdout.removeListener('data', onData);
+      child.stdin.removeListener('error', onError);
       child.removeListener('error', onError); child.removeListener('exit', onExit);
     }
   }
@@ -105,7 +107,20 @@ function createOfficeLauncher(native, guest, record) {
       }
     }
     const child = guest('/bin/node', ['--no-jitless', '--max-old-space-size=512', '/dsh-harmony-office-worker.mjs'], {});
-    child.runtime = 'proot'; return child;
+    child.runtime = 'proot';
+    // A worker process can start successfully without being able to instantiate WASM.
+    try {
+      await capabilities(child);
+      record('office-guest-capability', { available: true });
+      return child;
+    } catch {
+      child.stdin.on('error', () => {});
+      child.kill('SIGKILL');
+      child.stdin.destroy();
+      record('office-guest-capability', { available: false });
+      throw Object.assign(new Error('当前设备无法运行 Office 转换引擎，未下载转换资源。文档读写仍可使用。'),
+        { name: 'ConversionError', code: 'unavailable' });
+    }
   };
 }
 module.exports = { createOfficeLauncher };

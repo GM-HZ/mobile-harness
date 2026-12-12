@@ -22,3 +22,18 @@
 ## 验收
 
 G1 执行补丁排练、安装器错误与缓存合同、启动超时合同。G2 使用专用 Store 模拟器核对插件安装、禁用与恢复。G3 的 `device-lab-lsp` 验证 Mate 60 self 启用、重启、两种语言的实际定义跳转、关闭后重启和复用。首次下载和已有缓存要分开记录。G4 打开 HAP 内所有 DSH 分块和可选归档核对各变体的入口与语言服务。
+
+## 启动期间的计算
+
+- DSH 先决定插件由哪个包声明。只有安装图中声明方为包内 `@deepseek-ai/*/package.json`、目标为同一安装图中已知核心 ESM 文件时才复用预解析结果。索引不替代 profile 路由和兼容检查。每轮安装图计算内复用目录的规范路径。
+- `settings-notifications.patch` 的失效通知只用实时条目计算修订号、删除和事件。读取设置仍合成继承值、覆盖值及脱敏结果。`typert-initial.patch` 只在首次同步枚举时复用启用集合，异步挂载与后续事件重新读取当前状态。
+- `web-html-lazy.patch` 在首次转换 HTML 时载入原有 Turndown、GFM 和 DOM 依赖，继续过滤隐藏内容并保留表格。用 `node --jitless tests/contract/host-startup.mjs <解包后的dsh目录>` 验证。
+
+## Office
+
+`HARMONY_OFFICE_DELIVERY` 只允许 self 选用 `on-demand`，也可设为 `bundled` 离线打包。Store 和 lab 配置为 `bundled`，AppGallery 沿用独立裁剪。以当前 carrier 的 `package.json.mobileOffice` 为准。旧版解压的安装器或缓存文件不改变变体。
+
+1. 转换请求先由原生 Worker 验证最小 WASM 函数确实返回 42。原生探测失败再检查原有备用 Worker。两个都失败时返回不可用，禁止下载。进程配额拒绝仍直接返回。
+2. self 保留引擎包装代码、清单和许可证。只在能力验证通过后检查两个文件。首次缺失或损坏时，从固定的 npm HTTPS 地址取约 45.85 MiB 的 `@deepseek-ai/libreoffice-kit-wasm@0.2.3`，不上传文档。既有完整资源验证通过即可离线复用。此路径不接收用户自定义地址、安装脚本或原生程序。
+3. 单进程并发请求共享一次安装。限时 180 秒，拒绝重定向和超长响应。先验证整包 SHA-512，再按签名清单中的固定区间流式提取 `dsoffice.data` 和 `dsoffice.wasm`，不使用 tar 内的路径。两个文件的长度和 SHA-256 全部正确后才逐文件原子替换，异常时清理临时目录。中断重试重新验证两者，再初始化 Worker。安装时需预留约 190 MiB 空间，另计转换临时文件。
+4. 升级需同时核对 npm lock 与 `packages/bundles/mobile-office/assets.json`。G1 用小型归档验证准备、失败、重试和并发，G4 检查 HAP 全部分层。真实转换须验证 PDF 文件头，不能用资源下载成功或设备不支持代替。

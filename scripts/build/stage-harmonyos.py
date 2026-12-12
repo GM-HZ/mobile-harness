@@ -249,8 +249,11 @@ def main():
     delivery = os.environ.get("HARMONY_LSP_DELIVERY", "on-demand" if SELF_BUILD else "bundled")
     if delivery not in ("on-demand", "bundled") or (delivery == "on-demand" and not SELF_BUILD):
         raise ValueError("On-demand LSP is restricted to self")
+    office = os.environ.get("HARMONY_OFFICE_DELIVERY", "on-demand" if SELF_BUILD else "bundled")
+    if office not in ("on-demand", "bundled") or (office == "on-demand" and not SELF_BUILD):
+        raise ValueError("On-demand Office is restricted to self")
     stage_dsh(ROOT, RAW, inputs / "entry/src/main/resources/rawfile/dsh-layer.zip",
-              on_demand=delivery == "on-demand")
+              on_demand=delivery == "on-demand", office_on_demand=office == "on-demand")
     stage_ptc_worker()
     stage_http(ROOT, RAW)
     subprocess.run(

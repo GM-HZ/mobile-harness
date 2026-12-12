@@ -63,18 +63,6 @@
       ]
     },
     {
-      "file": "installation-scope.patch",
-      "package": "@deepseek-ai/dsh-app-boot",
-      "path": "lib/index.js",
-      "marker": "\"mh-installation.json\"",
-      "removed": null,
-      "reason": "Use the packaged installation closure when complete and keep live profile resolution.",
-      "documented": true,
-      "gates": [
-        "G1 patch-rehearsal"
-      ]
-    },
-    {
       "file": "self-lsp-enable.patch",
       "package": "@deepseek-ai/dsh-plugin-manager",
       "path": "lib/index.js",
@@ -93,6 +81,54 @@
       "marker": "return new IpcChildServerProcess(worker);",
       "removed": "require$$1.fork(tsServerPath",
       "reason": "Run self tsserver in an isolated Node Worker with the pinned IPC protocol.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "settings-notifications.patch",
+      "package": "@deepseek-ai/dsh-settings",
+      "path": "lib/index.js",
+      "marker": "if (notifyOnly) return [];",
+      "removed": null,
+      "reason": "Avoid reloading and projecting every configuration layer for revision-only plugin events.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "typert-initial.patch",
+      "package": "@deepseek-ai/dsh-typert-loader",
+      "path": "lib/index.js",
+      "marker": "const initial = new Set(configured);",
+      "removed": null,
+      "reason": "Index active contributors once for the synchronous initial scan. Keep live async checks.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "installation-scope.patch",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "path": "lib/index.js",
+      "marker": "\"mh-installation.json\"",
+      "removed": null,
+      "reason": "Use the complete packaged installation closure, reuse canonical paths within each resolution and keep profile resolution live.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "web-html-lazy.patch",
+      "package": "@deepseek-ai/dsh-tool-web",
+      "path": "lib/index.js",
+      "marker": "htmlConverter().turndown(content)",
+      "removed": null,
+      "reason": "Load the pinned DOM and Markdown converter only on HTML fetches.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"

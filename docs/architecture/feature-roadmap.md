@@ -21,7 +21,7 @@
 | LiveShare（relay/浏览器） | 🔶 | 本地/中继 fixture 通过；真机与公网 Relay 未验 |
 | LSP（代码智能） | 🔶 | 默认关闭。PluginManager 启用，self 首次启用下载锁定的 JS 语言服务，Store / lab 在可选层离线提供。见 [交付合同](seams/host-startup-lsp.md) |
 | 语音输入（SenseVoice） | 🔶 | 设备路径适配中；`emulator-voice-input` |
-| Office 预览/转换 | 🔶 | compat worker；`emulator-office*` |
+| Office 预览/转换 | 🔶 | self 按需获取转换资源，Store/lab 随包。Mate 60 的 WASM 探测未通过，转换受限。见[交付合同](seams/host-startup-lsp.md#office) 和 `emulator-office*` |
 | 包管理（pnpm/插件） | 🔶 | pnpm 桥 + fetch shim；`emulator-plugin-*` |
 | PTY / 终端 | ⏸ 延期 | 平台无 `/dev/ptmx`；不作为当前目标 |
 | GUI/手机操控、容器/systemd/dbus | ⏸ 范围外 | 平台边界 |

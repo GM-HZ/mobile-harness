@@ -35,7 +35,27 @@ def check_ptc(archive):
         return "missing or unreadable PTC layer"
 
 
-def check_lsp(archive, delivery):
+def check_office(members, carrier, delivery):
+    prefix = "dsh/node_modules/@deepseek-ai/libreoffice-kit-wasm/"
+    for suffix in ("assets/dsoffice.cjs", "licenses/NOTICE", "licenses/LICENSE", "licenses/DeepSeek-Harness-MIT.txt"):
+        if prefix + suffix not in members:
+            return "missing Office wrapper or license: " + suffix
+    source = ROOT / "packages/bundles/mobile-office"
+    lock = json.loads((source / "assets.json").read_text())
+    declared = json.loads(carrier["dsh/package.json"]).get("mobileOffice")
+    installer = carrier.get("dsh/mh-office.cjs")
+    assets = {prefix + "assets/" + name for name in lock["files"]}
+    if delivery == "on-demand":
+        if assets & members or declared != lock or installer != (source / "prepare.cjs").read_bytes():
+            return "self Office payload, lock or installer mismatch"
+    elif delivery == "bundled":
+        if not assets <= members or installer is not None or declared is not None:
+            return "incomplete offline Office engine or unexpected installer"
+    else:
+        return "unknown Office delivery mode"
+
+
+def check_delivery(archive, delivery, office):
     """Check the actual split across every core chunk and the optional ZIP."""
     raw = "resources/rawfile/"
     scope = "dsh/node_modules/@mobile-harness/lsp/"
@@ -43,14 +63,21 @@ def check_lsp(archive, delivery):
               "toolchains/lsp/node_modules/typescript/")
     members = set()
     files = {}
+    carrier = {}
     try:
         chunks = json.loads(archive.read(raw + "dsh-chunks.json"))["chunks"]
         for name in [x["file"] for x in chunks] + ["dsh-layer-optional.zip"]:
             with zipfile.ZipFile(io.BytesIO(archive.read(raw + name))) as layer:
                 members.update(layer.namelist())
+                for key in ("dsh/package.json", "dsh/mh-office.cjs"):
+                    if key in layer.namelist():
+                        carrier[key] = layer.read(key)
                 for key in ("delivery.json", "cordis.patch.yml", "prepare.mjs", "ts-worker.cjs"):
                     if scope + key in layer.namelist():
                         files[key] = layer.read(scope + key)
+        problem = check_office(members, carrier, office)
+        if problem:
+            return problem
         patch = files["cordis.patch.yml"].decode()
         if "dsh/node_modules/typescript/lib/typescript.js" not in members:
             return "missing carrier TypeScript"
@@ -78,7 +105,7 @@ def check_lsp(archive, delivery):
         else:
             return "unknown LSP delivery mode"
     except (KeyError, ValueError, zipfile.BadZipFile):
-        return "invalid or missing LSP carrier assets"
+        return "invalid or missing Office or LSP carrier assets"
 
 
 def main():
@@ -120,7 +147,7 @@ def main():
             if problem:
                 failures.append(problem)
         if "lspDelivery" in variant["hap"]:
-            problem = check_lsp(archive, variant["hap"]["lspDelivery"])
+            problem = check_delivery(archive, variant["hap"]["lspDelivery"], variant["hap"].get("officeDelivery"))
             if problem:
                 failures.append(problem)
         maximum = variant["hap"].get("maxBytes")

@@ -39,13 +39,6 @@
       "reason": "Inject the guest gh runner at the provider registration site instead of rewriting the execa import at boot."
     },
     {
-      "file": "installation-scope.patch",
-      "package": "@deepseek-ai/dsh-app-boot",
-      "path": "lib/index.js",
-      "marker": "\"mh-installation.json\"",
-      "reason": "Use the packaged installation closure when complete and keep live profile resolution."
-    },
-    {
       "file": "self-lsp-enable.patch",
       "package": "@deepseek-ai/dsh-plugin-manager",
       "path": "lib/index.js",
@@ -61,6 +54,34 @@
       "removed": "require$$1.fork(tsServerPath",
       "reason": "Run self tsserver in an isolated Node Worker with the pinned IPC protocol.",
       "onDemandLsp": true
+    },
+    {
+      "file": "settings-notifications.patch",
+      "package": "@deepseek-ai/dsh-settings",
+      "path": "lib/index.js",
+      "marker": "if (notifyOnly) return [];",
+      "reason": "Avoid reloading and projecting every configuration layer for revision-only plugin events."
+    },
+    {
+      "file": "typert-initial.patch",
+      "package": "@deepseek-ai/dsh-typert-loader",
+      "path": "lib/index.js",
+      "marker": "const initial = new Set(configured);",
+      "reason": "Index active contributors once for the synchronous initial scan. Keep live async checks."
+    },
+    {
+      "file": "installation-scope.patch",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "path": "lib/index.js",
+      "marker": "\"mh-installation.json\"",
+      "reason": "Use the complete packaged installation closure, reuse canonical paths within each resolution and keep profile resolution live."
+    },
+    {
+      "file": "web-html-lazy.patch",
+      "package": "@deepseek-ai/dsh-tool-web",
+      "path": "lib/index.js",
+      "marker": "htmlConverter().turndown(content)",
+      "reason": "Load the pinned DOM and Markdown converter only on HTML fetches."
     }
   ]
 }
