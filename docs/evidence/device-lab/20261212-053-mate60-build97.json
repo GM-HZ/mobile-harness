@@ -1,0 +1,657 @@
+{
+  "commit": "e8577182a44db35f48383c37c82c67557bc14ca8",
+  "base": "3a9df74e577d9842d400270b2c7fe17005030eed",
+  "version": "0.5.3",
+  "device": "Mate 60 BRA-AL00 USB",
+  "localInference": false,
+  "install": {
+    "build": 97,
+    "previous": 96,
+    "sha256": "3b109419e420ace1b2bc9aca70658aa83ea8c66da21b449a523e9c5ccd5f0990",
+    "sizeBytes": 556390259,
+    "sameWorkspaces": 86,
+    "hostOverlayMatches": true,
+    "selfBuild": true,
+    "localInference": false,
+    "boot": {
+      "mode": "normal",
+      "pending": false
+    },
+    "timeline": [
+      {
+        "event": "node-js",
+        "ms": 1,
+        "safeMode": false,
+        "appGallery": false
+      },
+      {
+        "event": "cli-imported",
+        "ms": 141
+      },
+      {
+        "event": "web-announced",
+        "ms": 3492,
+        "loadCount": 1040,
+        "loadMs": 196
+      },
+      {
+        "event": "profile-mounted",
+        "ms": 3636
+      },
+      {
+        "event": "loopback-ready",
+        "ms": 3946,
+        "exchange": 303,
+        "page": 200
+      }
+    ],
+    "checkedAt": "2026-12-12T13:34:48+0800"
+  },
+  "method": {
+    "restart": "force stop then launch self with existing data and no chunk extraction",
+    "hostToLoopbackMs": "loopbackMs - hostMs per run",
+    "loopbackMs": "foreground to authenticated loopback ready",
+    "webMs": "foreground to body rendered",
+    "rssAt20sKiB": "main process only",
+    "controls": "OS cache and temperature uncontrolled",
+    "target": "Five retained-data process restarts, median Host to authenticated loopback <=3000 ms. No install or new device timing claim."
+  },
+  "baseline": {
+    "build": 85,
+    "reference": "docs/evidence/device-lab/20261212-host-startup-build85.json",
+    "median": {
+      "hostToLoopbackMs": 4818,
+      "loopbackMs": 5054,
+      "webMs": 6529,
+      "rssAt20sKiB": 371952
+    }
+  },
+  "packages": {
+    "self": {
+      "bytes": 556390259,
+      "baselineBytes": 565852229,
+      "deltaBytes": -9461970,
+      "sha256": "3b109419e420ace1b2bc9aca70658aa83ea8c66da21b449a523e9c5ccd5f0990"
+    },
+    "store": {
+      "bytes": 556905140,
+      "baselineBytes": 556882682,
+      "deltaBytes": 22458,
+      "sha256": "afe914f51c0ae3e7f130f5cbfc3c208723183af7ff5206610c24e3177f9b4ec2"
+    },
+    "appgallery": {
+      "bytes": 109996394,
+      "baselineBytes": 109995708,
+      "deltaBytes": 686,
+      "sha256": "0ea48339280e4b19ccefe55f2efe16ea8e3519de4c7ddc879f37fbc11faeb0ff"
+    }
+  },
+  "candidate": {
+    "build": 97,
+    "median": {
+      "hostToLoopbackMs": 3584,
+      "loopbackMs": 3812,
+      "webMs": 5112,
+      "rssAt20sKiB": 342412
+    },
+    "meets3000ms": false,
+    "runs": [
+      {
+        "chunksExtracted": 0,
+        "nativeMs": 3618,
+        "hostMs": 230,
+        "loopbackMs": 3817,
+        "webMs": 5112,
+        "webRssKiB": 374172,
+        "rssAt20sKiB": 342412,
+        "hostToLoopbackMs": 3587,
+        "timeline": [
+          {
+            "event": "node-js",
+            "ms": 2,
+            "safeMode": false,
+            "appGallery": false
+          },
+          {
+            "event": "cli-imported",
+            "ms": 161
+          },
+          {
+            "event": "web-announced",
+            "ms": 2990,
+            "loadCount": 1040,
+            "loadMs": 101
+          },
+          {
+            "event": "profile-mounted",
+            "ms": 3051
+          },
+          {
+            "event": "loopback-ready",
+            "ms": 3215,
+            "exchange": 303,
+            "page": 200
+          }
+        ]
+      },
+      {
+        "chunksExtracted": 0,
+        "nativeMs": 3603,
+        "hostMs": 228,
+        "loopbackMs": 3800,
+        "webMs": 5103,
+        "webRssKiB": 372480,
+        "rssAt20sKiB": 341948,
+        "hostToLoopbackMs": 3572,
+        "timeline": [
+          {
+            "event": "node-js",
+            "ms": 1,
+            "safeMode": false,
+            "appGallery": false
+          },
+          {
+            "event": "cli-imported",
+            "ms": 164
+          },
+          {
+            "event": "web-announced",
+            "ms": 2967,
+            "loadCount": 1040,
+            "loadMs": 101
+          },
+          {
+            "event": "profile-mounted",
+            "ms": 3027
+          },
+          {
+            "event": "loopback-ready",
+            "ms": 3191,
+            "exchange": 303,
+            "page": 200
+          }
+        ]
+      },
+      {
+        "chunksExtracted": 0,
+        "nativeMs": 3805,
+        "hostMs": 251,
+        "loopbackMs": 4026,
+        "webMs": 5322,
+        "webRssKiB": 372928,
+        "rssAt20sKiB": 345892,
+        "hostToLoopbackMs": 3775,
+        "timeline": [
+          {
+            "event": "node-js",
+            "ms": 1,
+            "safeMode": false,
+            "appGallery": false
+          },
+          {
+            "event": "cli-imported",
+            "ms": 188
+          },
+          {
+            "event": "web-announced",
+            "ms": 3139,
+            "loadCount": 1040,
+            "loadMs": 101
+          },
+          {
+            "event": "profile-mounted",
+            "ms": 3225
+          },
+          {
+            "event": "loopback-ready",
+            "ms": 3421,
+            "exchange": 303,
+            "page": 200
+          }
+        ]
+      },
+      {
+        "chunksExtracted": 0,
+        "nativeMs": 3615,
+        "hostMs": 228,
+        "loopbackMs": 3812,
+        "webMs": 5114,
+        "webRssKiB": 373980,
+        "rssAt20sKiB": 342788,
+        "hostToLoopbackMs": 3584,
+        "timeline": [
+          {
+            "event": "node-js",
+            "ms": 2,
+            "safeMode": false,
+            "appGallery": false
+          },
+          {
+            "event": "cli-imported",
+            "ms": 165
+          },
+          {
+            "event": "web-announced",
+            "ms": 2994,
+            "loadCount": 1040,
+            "loadMs": 96
+          },
+          {
+            "event": "profile-mounted",
+            "ms": 3053
+          },
+          {
+            "event": "loopback-ready",
+            "ms": 3219,
+            "exchange": 303,
+            "page": 200
+          }
+        ]
+      },
+      {
+        "chunksExtracted": 0,
+        "nativeMs": 3608,
+        "hostMs": 226,
+        "loopbackMs": 3804,
+        "webMs": 5075,
+        "webRssKiB": 353720,
+        "rssAt20sKiB": 341468,
+        "hostToLoopbackMs": 3578,
+        "timeline": [
+          {
+            "event": "node-js",
+            "ms": 1,
+            "safeMode": false,
+            "appGallery": false
+          },
+          {
+            "event": "cli-imported",
+            "ms": 162
+          },
+          {
+            "event": "web-announced",
+            "ms": 3019,
+            "loadCount": 1040,
+            "loadMs": 96
+          },
+          {
+            "event": "profile-mounted",
+            "ms": 3079
+          },
+          {
+            "event": "loopback-ready",
+            "ms": 3250,
+            "exchange": 303,
+            "page": 200
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": {
+    "notForBudget": true,
+    "baselineModules": 1397,
+    "stages": [
+      {
+        "build": 87,
+        "change": "omit unused exporter SDK",
+        "hostToLoopbackMs": [
+          4605,
+          4372
+        ]
+      },
+      {
+        "build": 89,
+        "change": "installation index",
+        "hostToLoopbackMs": [
+          3992,
+          3994
+        ]
+      },
+      {
+        "build": 90,
+        "change": "ESM index",
+        "hostToLoopbackMs": [
+          3573,
+          3575
+        ]
+      }
+    ],
+    "lsp": [
+      "92 fresh download succeeded but language server shell failed",
+      "94 workspace path and cleared environment still failed",
+      "95 separate pipes launched signed Node with guest and native cwd; Python passed",
+      "96 Python passed, TS returned no results; isolated Node fork returned EACCES",
+      "97 use tsserver worker in self only"
+    ]
+  },
+  "layout": {
+    "method": "fresh HAP extraction, compare indexed DSH package entries to live scan with and without optional openai, and every static import to Node resolution",
+    "self": {
+      "count": 2084,
+      "packages": 593,
+      "withoutOptional": 592
+    },
+    "store": {
+      "count": 2084,
+      "packages": 595,
+      "withoutOptional": 594
+    },
+    "appgalleryIndependent": true
+  },
+  "pristineInstallationDesktop": {
+    "node": "DevEco node --jitless",
+    "method": "Extract installer and bundle from final self HAP in empty tree. Feed lock-matched npm cache via stub HTTPS, run real language server, check TS jump without tsconfig. No on-device timing claim.",
+    "checks": [
+      "three lockfile archives, concurrent activation and offline reuse PASS",
+      "all final runtime digests PASS",
+      "TypeScript definition without tsconfig shapes.ts:1:17 PASS"
+    ]
+  },
+  "gates": {
+    "G0-G1": [
+      "adaptation-verify",
+      "manifest-fresh",
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets"
+    ],
+    "G1": [
+      "patch-rehearsal",
+      "host-contracts"
+    ],
+    "G2": [
+      "startup-warm-budget",
+      "nightly-plugin-git-update",
+      "nightly-lsp-bundle",
+      "nightly-recovery"
+    ],
+    "G3": [
+      "device-lab-coding",
+      "device-lab-lsp"
+    ],
+    "G4": {
+      "localOnly": true,
+      "ok": true,
+      "evidence": "docs/evidence/release/0.5.3-e8577182a44db35f48383c37c82c67557bc14ca8.json"
+    }
+  },
+  "storeEmulator": {
+    "plugin-git-update": {
+      "retainedUpgrade": true,
+      "configRestored": true
+    },
+    "lsp-bundle": {
+      "defaultMigrationDidNotReenable": true,
+      "officialProviderActive": true
+    },
+    "recovery": {
+      "ok": true,
+      "pluginInstalledDisabled": true,
+      "actualPluginCrash": true,
+      "pluginNotLoadedAgain": true,
+      "sameSessionInSafeMode": true,
+      "normalSnapshotPreservedInSafeMode": true,
+      "rollbackRestoredManifest": true,
+      "sameSessionAfterRollback": true,
+      "normalProfileRestored": true
+    },
+    "startup-warm": {
+      "ready": true
+    }
+  },
+  "deviceG3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 3,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T13:39:03+0800",
+      "build": {
+        "versionName": "0.5.3",
+        "versionCode": 97,
+        "selfBuild": true,
+        "updated": "2026-12-12T13:34:45+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 138,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 24,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T13:39:08+0800",
+      "build": {
+        "versionName": "0.5.3",
+        "versionCode": 97,
+        "selfBuild": true,
+        "updated": "2026-12-12T13:34:45+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "50f6183537fabf558b87bc35e43899773c3f45663aa2157c7465396d20aa6cbc"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 25,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T13:39:34+0800",
+      "build": {
+        "versionName": "0.5.3",
+        "versionCode": 97,
+        "selfBuild": true,
+        "updated": "2026-12-12T13:34:45+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "9e4ceeb374d907bedcf16ad61e0b80dd5b18f1b7791c11ce8e1f117439648c05"
+      }
+    },
+    "coding": {
+      "ok": true,
+      "stage": "complete",
+      "toolCalls": {
+        "edit": [
+          "read",
+          "edit"
+        ],
+        "default": [
+          "bash"
+        ],
+        "reject": [
+          "bash"
+        ],
+        "approve": [
+          "bash"
+        ],
+        "after": [
+          "bash"
+        ],
+        "undo": [
+          "read",
+          "edit"
+        ]
+      },
+      "tokens": {
+        "inputTokens": 3595,
+        "outputTokens": 1365
+      },
+      "durationMs": {
+        "edit": 4252,
+        "default": 2586,
+        "reject": 3387,
+        "approve": 9428,
+        "after": 2504,
+        "undo": 3547
+      },
+      "commit": "e8577182a44db35f48383c37c82c67557bc14ca8",
+      "checkedAt": "2026-12-12T13:40:00+0800",
+      "versionCode": 97,
+      "versionName": "0.5.3",
+      "selfBuild": true,
+      "model": "deepseek-flash",
+      "fixtureCleanupOk": true,
+      "reconnected": true,
+      "rssKiB": {
+        "edit": 375376,
+        "default": 375708,
+        "reject": 375984,
+        "approve": 368124,
+        "after": 366804,
+        "undo": 374924
+      },
+      "diffVerified": true,
+      "defaultVerified": true,
+      "rejectVerified": true,
+      "exits": {},
+      "approveVerified": true,
+      "afterVerified": true,
+      "reverseEditVerified": true,
+      "elapsedSec": 31.63
+    },
+    "lsp": {
+      "stage": "complete",
+      "ok": true,
+      "definitions": {
+        "py": "shapes.py:1:5",
+        "ts": "shapes.ts:1:17"
+      },
+      "toolCalls": {
+        "py": [
+          "lsp"
+        ],
+        "ts": [
+          "lsp"
+        ]
+      },
+      "commit": "e8577182a44db35f48383c37c82c67557bc14ca8",
+      "versionCode": 97,
+      "initialEnabled": false,
+      "initialCache": false,
+      "delivery": "lsp-abb8c8f96952c10c8209",
+      "enableMs": 16803,
+      "versions": {
+        "typescript": "6.0.3",
+        "typescript-language-server": "5.0.0",
+        "pyright": "1.1.414"
+      },
+      "fixtureCleanupOk": true,
+      "reuseMs": 1139,
+      "sameInstallReused": true,
+      "restored": true
+    }
+  }
+}

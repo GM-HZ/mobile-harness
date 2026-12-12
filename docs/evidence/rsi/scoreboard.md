@@ -1,14 +1,14 @@
 # Gate scoreboard
 
-Generated 2026-12-12 12:42 from 200 ledger runs (of 201 recorded).
+Generated 2026-12-12 13:42 from 200 ledger runs (of 212 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 67 | 61 | 0 | 6 | 0a67a18f956d PASS 2026-12-12T12:36:22+0800 |
-| G1 | 14 | 77 | 71 | 0 | 6 | 0a67a18f956d PASS 2026-12-12T12:36:23+0800 |
-| G2 | 73 | 32 | 27 | 1 | 4 | 0a67a18f956d PASS 2026-12-12T12:39:31+0800 |
-| G3 | 4 | 41 | 31 | 1 | 9 | 0a67a18f956d PASS 2026-12-12T12:42:00+0800 |
-| G4 | 8 | 26 | 26 | 0 | 0 | 0a67a18f956d PASS 2026-12-12T12:39:53+0800 |
+| G0 | 3 | 64 | 58 | 0 | 6 | e8577182a44d PASS 2026-12-12T13:34:40+0800 |
+| G1 | 14 | 76 | 70 | 0 | 6 | e8577182a44d PASS 2026-12-12T13:34:40+0800 |
+| G2 | 73 | 33 | 28 | 1 | 4 | e8577182a44d PASS 2026-12-12T13:38:24+0800 |
+| G3 | 5 | 45 | 35 | 1 | 9 | e8577182a44d PASS 2026-12-12T13:42:47+0800 |
+| G4 | 8 | 27 | 27 | 0 | 0 | e8577182a44d PASS 2026-12-12T13:36:18+0800 |
 
 ## Recent failures
 
@@ -28,5 +28,5 @@ Generated 2026-12-12 12:42 from 200 ledger runs (of 201 recorded).
 - G0 (static/consistency): 3 entries
 - G1 (host contracts): 14 entries
 - G2 (emulator capability): 73 entries
-- G3 (real-device lab): 4 entries
+- G3 (real-device lab): 5 entries
 - G4 (build/release): 8 entries
