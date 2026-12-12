@@ -80,7 +80,7 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 2. 更新 `versions.lock.json`/lock/子模块 gitlink；
 3. 对目标版本排练 `patches/` 补丁（`patch_rehearsal`）；
 4. 构建 store、self、AppGallery，并跑发布演练。
-5. G0–G4 全绿 + 证据 → 合并；失败项按锚点定位到 manifest 条目。
+5. 按[版本交付与合并](../../AGENTS.md#版本交付与合并)在分支提交 G0–G4 证据与验收报告，等待用户明确指示合并。失败项按锚点定位到 manifest 条目。
 
 ## 7. 门禁与证据模型
 
@@ -89,7 +89,7 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 | G0 | 每组改动/PR | manifest、pin、子模块 |
 | G1 | 每组改动/PR | host 语法、锚点、compat 清单/合同、设备回归守卫、补丁索引、文档和 workflow 接线。host-contracts 与补丁排练须显式选择 |
 | G2 | nightly/合并前 | capability gate + 无模型 nightly 子集（模拟器） |
-| G3 | 设备在线/lab | verify/exec/overlay + forge 等；解锁检测、flock、证据 |
+| G3 | 版本交付前、合并后 | [真机验收](../../gates/README.md#版本真机验收)和改动场景，核对解锁、设备锁及逐项证据 |
 | G4 | 发布演练/标签 | 按发行范围构建，检查形状、体积及当前提交证据 |
 
 门禁选择、`--record` 记账与设备前提见[门禁手册](../../gates/README.md)。回归、重试与隔离策略见 [RSI](rsi-loop.md)。

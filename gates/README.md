@@ -30,6 +30,28 @@ python3 scripts/adaptation/device_lab.py --target "${MH_DEVICE:?}" run --suite v
 - 默认结果在 `docs/evidence/gates/<层或层组合>/<commit>.json`，含退出码、用时和输出尾部。相同提交与层组合重跑会覆盖文件，分批验证用不同的 `--evidence-dir`。CI 单独上传产物。
 - `--record` 追加 `docs/evidence/rsi/ledger.jsonl`。核对记录与证据的提交和结果。周报按层聚合，单项以 JSON 为准。发布记录在 `docs/evidence/release/`。
 
+## 版本真机验收
+
+遵循[根目录的验收与合并规则](../AGENTS.md#真机验收)。self 候选版在同一签名包上完成下表七项，再验证本次改动的真机场景。开始前核对版本、构建号、变体、设备和云端账号。每项开始前确认手机仍可用，串行执行，用户在操作时等候。带 `<target>` 等占位符的条目会被跳过，直接跑整层或只跑 `verify` 都不能证明七项通过。
+
+| 项目 | 必须核对的结果 |
+| --- | --- |
+| `verify` | 普通模式、启动状态、认证请求与检查结束后的 Host 健康 |
+| `exec` | 默认模型的 Bash 调用、命令标记、输出和逐项退出码 |
+| `overlay` | 签名原生扩展、动态库和实际命令输出 |
+| `coding` | 文件修改、Diff、重连、拒绝、单次审批与撤销 |
+| `daily` | 前后台切换、上下文、重启后恢复与临时工程清理 |
+| `lsp` | TypeScript 和 Python 定义跳转、重启复用与启用状态恢复 |
+| `office` | 真实 Skill、DOCX 转 PDF、结果和临时资源清理 |
+
+前三项用设备实验室直接运行。连接多台 USB 真机时，按上文在 `run` 前传入 `--target`。后四项用下文的注册入口逐项运行，命令自动选设备，须只有一台 USB 真机连接。将多次验收的证据存到不同目录，保留失败及重试结果。检查机器记录中的 `passed`、`probeOk` 和 `ok`，脱敏后再提交。报告区分首次安装与缓存复用、后台已完成与返回后完成、接口耗时与屏幕实测。
+
+```sh
+python3 scripts/adaptation/device_lab.py run --suite verify
+python3 scripts/adaptation/device_lab.py run --suite exec
+python3 scripts/adaptation/device_lab.py run --suite overlay
+```
+
 ## G3 默认权限编程回归
 
 在已解锁的 USB 手机上使用已有的 DeepSeek Flash 云端账号。需要装配缓存中的 `ws`，
