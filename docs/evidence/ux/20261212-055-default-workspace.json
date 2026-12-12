@@ -1,0 +1,117 @@
+{
+  "sourceCommit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+  "hapSha256": "712161f10bf57007d3bb74043b604ee2ad46255bcb8996daaed67b228b68f154",
+  "variant": "self",
+  "versionCode": 110,
+  "desktopNode": "v22.23.2",
+  "bundle": "@deepseek-ai/dsh-deepseek-chat-import",
+  "version": "0.2.2-rc.5",
+  "method": "Desktop Node in a disposable directory. Used the same HAP importer and JSONL setup as 20261212-055-import-reopen.json. Initialized a real first-use workspace with initializeDefault, added a synthetic local titled session and registered a second project. Explicitly passed the default object to the importer. Reopened in another process before reimporting the same synthetic v3 ZIP.",
+  "observations": [
+    {
+      "run": "import",
+      "events": 8,
+      "workspaceCount": 2,
+      "defaultWorkspaceSessions": 2,
+      "localSessionRetained": true,
+      "directoryLookups": 1,
+      "otherProjectSessions": 0,
+      "rawFilesInTarget": 0
+    },
+    {
+      "run": "reopen",
+      "sessionIdRetained": true,
+      "workspaceIdRetained": true,
+      "sameInputDigest": true,
+      "events": 8,
+      "defaultWorkspaceSessions": 2,
+      "localSessionRetained": true,
+      "directoryLookups": 0
+    },
+    {
+      "run": "repeat",
+      "events": 8,
+      "workspaceCount": 2,
+      "defaultWorkspaceSessions": 3,
+      "localSessionRetained": true,
+      "directoryLookups": 0,
+      "otherProjectSessions": 0,
+      "rawFilesInTarget": 0
+    }
+  ],
+  "checkedPackageVersions": {
+    "dsh-client-ui-plugin-manager": "0.2.2-rc.5",
+    "dsh-client-ui-skill": "0.2.2-rc.5",
+    "dsh-mcp-client": "0.2.2-rc.5",
+    "dsh-mcp-manager": "0.2.2-rc.5",
+    "dsh-mcp-resources": "0.2.2-rc.5",
+    "dsh-plugin-manager": "0.2.2-rc.5",
+    "dsh-plugin-market": "0.2.2-rc.5",
+    "dsh-skill": "0.2.2-rc.5",
+    "dsh-skill-filesystem": "0.2.2-rc.5",
+    "dsh-tool-skill": "0.2.2-rc.5"
+  },
+  "limitations": "The host test supplies its own temporary directory resolver. It tests neither automatic UI selection, ordering nor deduplication. Package metadata in hash-checked HAP layers only establishes presence. No phone, cloud, sign-in, external installation or tool invocation.",
+  "mockReview": {
+    "scope": "Playwright CLI on loopback HTML mock only. No live services.",
+    "htmlSha256": "a9bec407460c3ded7049072a924708f82d70b761161d0b7e4ae07a0fd9b391d3",
+    "steps": [
+      "click 授权同步历史会话",
+      "click 同意并同步",
+      "verified 默认工作区",
+      "click 整理采购清单 ›",
+      "click 返回会话列表",
+      "click 周末去哪里 · DeepSeek ›",
+      "click 使用工具",
+      "click Skill · 选择技能",
+      "click 放入草稿",
+      "verified /trip",
+      "click 放弃示例草稿",
+      "click 使用工具",
+      "click 插件 · 管理扩展",
+      "click 返回原对话",
+      "click 使用工具",
+      "click MCP · 查日历空档",
+      "click 拒绝",
+      "click 使用工具",
+      "click MCP · 查日历空档",
+      "click 模拟连接超时",
+      "click 重新核对",
+      "click 允许一次",
+      "verified 日历查询完成",
+      "click 返回会话列表",
+      "click 停止同步",
+      "click 周末去哪里 · DeepSeek ›",
+      "verified 日历查询完成",
+      "click A · 仅 ZIP 导入",
+      "click 从 ZIP 导入",
+      "click 选择 ZIP 并导入",
+      "verified 默认工作区",
+      "click 从 ZIP 导入",
+      "click 选择 ZIP 并导入",
+      "verified 未创建副本"
+    ],
+    "layoutSamples": [
+      [
+        360,
+        360,
+        true
+      ],
+      [
+        320,
+        320,
+        true
+      ],
+      [
+        320,
+        320,
+        true
+      ]
+    ],
+    "columns": [
+      "viewportWidth",
+      "documentWidth",
+      "buttonHeightsAtLeast44CSSpx"
+    ]
+  }
+}
