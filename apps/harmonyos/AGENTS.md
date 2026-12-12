@@ -8,3 +8,4 @@
 - 凭据不落盘，hilog 不含 token 或账号。权限最小化，后台常驻默认关闭，用户开启才请求通知权限。远程入口仅 self/lab。AppGallery 以 `appgallery.patch.yml` 标识，使用原生归档，用户同意隐私说明后才启动。版权页展示锁定的 DeepSeek Harness 许可证和随包组件声明。
 - App 代码或资源变化须通过打包、`variant_check.py` 和真机启动检查，确认 `mobile-harness-boot.json` 的 `pending` 为 false。启动流程变更另跑模拟器 nightly 和真机 G3 的 verify、exec、overlay，按[门禁手册](../../gates/README.md)留证。
 - 主页面初始化超过 30 秒或渲染进程退出时显示恢复页。仅在已通过隐私检查且本机服务地址为固定回环首页时提供重新连接。重建页面不重启 Host、不重送任务，旧页面回调不得影响新页面。
+- 原生 Host 启动较慢时保留就绪检测，用户明确重开时取消旧轮询。只有校验过的新启动描述文件才能清除启动中的标记。

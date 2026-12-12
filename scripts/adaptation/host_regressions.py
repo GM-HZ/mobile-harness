@@ -148,19 +148,12 @@ def main():
     index = (ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets").read_text()
     if "plugin-snapshot" not in engine or "restartWithPluginRollback" not in engine:
         failures.append("plugin snapshot/rollback wiring missing from DshEngine")
-    archive_cache = subprocess.run(
-        ["node", str(ROOT / "tests/contract/archive-unpack-cache.cjs"), str(engine_path)],
-        capture_output=True, text=True, timeout=30,
-    )
-    if archive_cache.returncode != 0:
-        failures.append("archive extraction cache contract: " + archive_cache.stderr.strip())
-    reconnect = subprocess.run(
-        ["node", str(ROOT / "tests/contract/page-reconnect.cjs"),
-         str(ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets")],
-        capture_output=True, text=True, timeout=30,
-    )
-    if reconnect.returncode != 0:
-        failures.append("page reconnect contract: " + reconnect.stderr.strip())
+    for name, source in (("archive-unpack-cache", engine_path), ("late-host", engine_path),
+                         ("page-reconnect", engine_path.parent.parent / "pages/Index.ets")):
+        contract = subprocess.run(["node", str(ROOT / f"tests/contract/{name}.cjs"), str(source)],
+                                  capture_output=True, text=True, timeout=30)
+        if contract.returncode:
+            failures.append(f"{name} contract: " + contract.stderr.strip())
     if "回滚插件配置" not in index:
         failures.append("plugin rollback action missing from the recovery UI")
     compat = (ROOT / "runtime/harmonyos/compat/dsh-harmony-forge.cjs").read_text()

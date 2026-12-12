@@ -196,6 +196,8 @@ class DshEngine {
     const nativeStarted = Date.now();
     poc.startNative(root, mode === 'safe');
     let ready = false;
+    let slow = false;
+    let recoveryShown = false;
     this.nativePoll = setInterval(() => {
       try {
         const status = poc.nativeStatus();
@@ -216,10 +218,15 @@ class DshEngine {
           if (!appGallery && this.backgroundPreference) void backgroundKeeper.start(context);
           hilog.info(0xD005, 'DSHClient', 'native loopback ready ms=%{public}d mode=%{public}s',
             Date.now() - started, mode);
-        } else if (!ready && Date.now() - nativeStarted > 60000) {
-          this.stopPolling();
-          this.publish('本机 DSH 启动超时。可在恢复选项中选择安全模式。', undefined, undefined, true);
-          hilog.error(0xD005, 'DSHClient', 'native Host startup timed out status=%{public}d', status);
+        } else if (!ready && !recoveryShown && Date.now() - nativeStarted > 120000) {
+          // A lock screen can suspend startup. Keep observing the live Host so a late
+          // descriptor can still clear the pending marker and enable 返回会话.
+          recoveryShown = true;
+          this.publish('本机服务还在启动。可继续等待，或选择安全模式重开。', undefined, undefined, true);
+          hilog.warn(0xD005, 'DSHClient', 'native Host still starting status=%{public}d', status);
+        } else if (!ready && !slow && !recoveryShown && Date.now() - nativeStarted > 60000) {
+          slow = true;
+          this.publish('本机服务启动较慢，仍在等待连接。可打开恢复选项。');
         }
       } catch (e) {
         this.stopPolling();
@@ -345,8 +352,9 @@ class DshEngine {
   async restart(context: common.UIAbilityContext, mode: string): Promise<void> {
     const recovery = new BootRecovery(context.filesDir);
     recovery.write(mode, false);
+    // A late descriptor must not overwrite the user's chosen restart mode.
+    this.stopPolling();
     if (poc.usesHostProcess() && poc.nativeStatus() !== 0) {
-      this.stopPolling();
       this.publish('正在重启本机 Host…');
       if (poc.nativeStatus() > 0) {
         poc.stopNative();
