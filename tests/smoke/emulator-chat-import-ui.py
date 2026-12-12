@@ -13,6 +13,10 @@ flow = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import.py')))
 support = flow['support']
 APP_ID = 'org.sayact.nodepoc'
 IMPORT_LABELS = {'导入 DeepSeek 会话', 'Import DeepSeek chats'}
+HISTORY_LABELS = {'导入 DeepSeek 历史会话', 'Import DeepSeek chats'}
+WELCOME = {'接着聊以前的对话', 'Continue your conversations'}
+ACCOUNT = {'开始使用', 'Get started'}
+PREVIEW = {'预览版说明', 'Preview Notice'}
 TITLE_LABELS = {'导入 DeepSeek 会话记录', 'Import DeepSeek chat history'}
 
 
@@ -68,10 +72,12 @@ def open_sidebar(emulator):
     while time.monotonic() < deadline:
         rows = controls(emulator)
         new_session = None
-        if find(rows, {'预览版说明', 'Preview Notice'}, 'dialog'):
+        if find(rows, PREVIEW, 'dialog'):
             control = find(rows, {'继续', 'Continue'}, 'button')
-        elif find(rows, {'开始使用', 'Get started'}, 'dialog'):
+        elif find(rows, ACCOUNT, 'dialog'):
             control = find(rows, {'关闭', 'Close'}, 'button')
+        elif find(rows, WELCOME, 'dialog'):
+            control = find(rows, {'跳过', 'Skip'}, 'button')
         else:
             new_session = find(rows, {'新建会话', 'New session', '新建聊天', 'New chat'}, 'button')
             control = new_session or find(rows, {'打开侧边栏', 'Open sidebar'}, 'button')
@@ -89,9 +95,71 @@ def open_sidebar(emulator):
     raise AssertionError(f'New Session button did not appear after opening the sidebar ({len(rows)} UI nodes, types {types})')
 
 
-def run(emulator, output):
+def general(emulator):
+    return next(row for row in emulator.rpc('settings/describe', {})['namespaces']
+                if row['ns'] == 'ui-settings-general')
+
+
+def set_onboarding(emulator, flags):
+    current = general(emulator)
+    section = current.get('user', {}).copy()
+    for key in ('welcomeNoticeVersion', 'historyImportSeen'):
+        section.pop(key, None)
+        if key in flags:
+            section[key] = flags[key]
+    emulator.rpc('settings/replace', {'ns': current['ns'], 'section': section,
+                                      'expectedRevision': current['revision']})
+
+
+def first_run(emulator, evidence):
+    set_onboarding(emulator, {})
+    emulator.stop()
+    emulator.start()
+    emulator.ready('normal')
+    evidence['order'] = []
+    for title, action in [(PREVIEW, {'继续', 'Continue'}), (ACCOUNT, {'关闭', 'Close'}),
+                          (WELCOME, {'跳过', 'Skip'})]:
+        dialog = wait_control(emulator, title, 'dialog')
+        rows = controls(emulator)
+        evidence['order'].append(dialog['text'])
+        if title == WELCOME:
+            assert dialog['bounds'] == next(r['bounds'] for r in rows if r['type'] == 'Web')
+            assert find(rows, HISTORY_LABELS, 'button')
+        else:
+            assert not find(rows, HISTORY_LABELS)
+        tap(emulator, wait_control(emulator, action, 'button'))
+    wait_control(emulator, {'打开侧边栏', 'Open sidebar'}, 'button')
+    assert not find(controls(emulator), WELCOME | HISTORY_LABELS)
+    assert general(emulator)['user']['historyImportSeen'] is True
+    flow['bundle'](emulator, False)
+    emulator.stop()
+    emulator.start()
+    emulator.ready('normal')
+    wait_control(emulator, ACCOUNT, 'dialog')
+    tap(emulator, wait_control(emulator, {'关闭', 'Close'}, 'button'))
+    wait_control(emulator, {'打开侧边栏', 'Open sidebar'}, 'button')
+    assert general(emulator)['user']['historyImportSeen'] is True
+    assert not find(controls(emulator), WELCOME | HISTORY_LABELS)
+    evidence['skipSurvivedRestart'] = True
+
+
+def settings_import(emulator, evidence):
+    open_sidebar(emulator)
+    assert not find(controls(emulator), IMPORT_LABELS | HISTORY_LABELS)
+    for labels in [{'账号菜单', 'Account menu'}, {'设置', 'Settings'}, {'通用设置', 'General'}]:
+        tap(emulator, wait_control(emulator, labels))
+    wait_control(emulator, HISTORY_LABELS)
+    evidence['importButton'] = wait_control(emulator, {'导入', 'Import'}, 'button')
+    tap(emulator, evidence['importButton'])
+    evidence['importDialogTitle'] = wait_control(emulator, TITLE_LABELS, 'dialog')
+    evidence['exportFileControl'] = wait_control(emulator, {'导出文件', 'Export file'})
+    flow['bundle'](emulator, True)
+
+
+def run(emulator, output, *, onboarding=False):
     evidence = {}
     originals = {}
+    flags = None
     nonce = '/data/local/tmp/mh-import-ui-' + uuid.uuid4().hex
     try:
         emulator.ready('normal')
@@ -99,34 +167,46 @@ def run(emulator, output):
             flow['PROFILE']+'/package.json', flow['PROFILE']+'/pnpm-lock.yaml', 'mobile-harness-boot.json',
         ]}
         flow['bundle'](emulator, False)
-        # Verify the import action in a configured client. The first-use
-        # credential dialog can appear after the sidebar already opened and
-        # intercept a tap on an otherwise visible underlying control.
-        with support['model_key'](emulator):
-            evidence['enabledReadyMs'] = flow['switch'](emulator, True)
+        flags = general(emulator).get('user', {})
+        if onboarding:
+            first_run(emulator, evidence)
+            settings_import(emulator, evidence)
+            wait_control(emulator, {'默认工作区', 'Default workspace'})
+            evidence['defaultSelected'] = True
+            emulator.stop()
+            emulator.start()
+            emulator.ready('normal')
+            flow['bundle'](emulator, True)
             open_sidebar(emulator)
-            evidence['importButton'] = wait_control(emulator, IMPORT_LABELS, 'button')
-            evidence['importButtonTap'] = tap(emulator, evidence['importButton'])
-            evidence['importDialogTitle'] = wait_control(emulator, TITLE_LABELS, 'dialog')
-            evidence['exportFileControl'] = wait_control(emulator, {'导出文件', 'Export file'})
-            evidence['disabledReadyMs'] = flow['switch'](emulator, False)
-            open_sidebar(emulator)
-            assert find(controls(emulator), IMPORT_LABELS, 'button') is None
-            evidence['buttonRemovedAfterDisable'] = True
-        evidence['testCredentialRemoved'] = True
+            assert not find(controls(emulator), IMPORT_LABELS | HISTORY_LABELS)
+            evidence['noSidebarAfterActivation'] = True
+        else:
+            with support['model_key'](emulator):
+                evidence['enabledReadyMs'] = flow['switch'](emulator, True)
+                settings_import(emulator, evidence)
+                evidence['disabledReadyMs'] = flow['switch'](emulator, False)
+                flow['bundle'](emulator, False)
+                open_sidebar(emulator)
+                assert not find(controls(emulator), IMPORT_LABELS | HISTORY_LABELS)
+                evidence['noSidebarAfterDisable'] = True
+            evidence['testCredentialRemoved'] = True
     finally:
         try:
-            if originals:
-                emulator.stop()
-                for i, (path, body) in enumerate(originals.items()):
-                    flow['restore_config'](emulator, path, body, nonce+str(i))
-                emulator.start()
-                evidence['restoredReadyMs'] = emulator.ready('normal')
-                after = {path: flow['read_config'](emulator, path) for path in originals}
-                assert after == originals
-                evidence['restoredConfigurationHashes'] = {
-                    path: hashlib.sha256(body).hexdigest() if body is not None else None for path, body in after.items()
-                }
+            try:
+                if flags is not None:
+                    set_onboarding(emulator, flags)
+            finally:
+                if originals:
+                    emulator.stop()
+                    for i, (path, body) in enumerate(originals.items()):
+                        flow['restore_config'](emulator, path, body, nonce+str(i))
+                    emulator.start()
+                    evidence['restoredReadyMs'] = emulator.ready('normal')
+                    after = {path: flow['read_config'](emulator, path) for path in originals}
+                    assert after == originals
+                    evidence['restoredConfigurationHashes'] = {
+                        path: hashlib.sha256(body).hexdigest() if body is not None else None for path, body in after.items()
+                    }
         finally:
             output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2)+'\n')
 
@@ -135,13 +215,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--first-run', action='store_true', help='Dedicated signed-out emulator, no credentials')
     args = parser.parse_args()
-    if not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
+    if not args.first_run and not os.environ.get('MH_TEST_DEEPSEEK_API_KEY'):
         parser.error('MH_TEST_DEEPSEEK_API_KEY is required for the configured-client fixture')
     emulator = support['Emulator'](args.target, 19643)
     forward = ('tcp:19643', 'tcp:19592')
     emulator.hdc('fport', *forward)
     try:
-        run(emulator, args.output)
+        run(emulator, args.output, onboarding=args.first_run)
     finally:
         emulator.hdc('fport', 'rm', *forward)

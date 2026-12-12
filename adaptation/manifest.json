@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "18e6f9a87d4c925d0012e71cdb0d149e67416ca1",
+  "generatedFrom": "c26ec7aa43bf46e2177613b4390ea6d2e09da47c",
   "layers": [
     "host",
     "web",
@@ -1179,8 +1179,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "2c56f76425aab4baeeffa4d49adcfbea5dcf925a0b9773e9c46ae669dfecf077",
-      "bytes": 2002,
+      "sha256": "6550c877803195b77b1bb86979954f9f2de9b7775e93623fa0ca930401611624",
+      "bytes": 2057,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1207,8 +1207,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "f9e2cceca6e063cf8fb9a240aedf9a05eea4145b95bdb16c28a38807c9d69b4e",
-      "bytes": 5186,
+      "sha256": "8c24ac539ab3f6c03c8d44ddf128e41f0e5aea747f5ccf73d45f54f88244de3b",
+      "bytes": 5236,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1284,8 +1284,8 @@
       "kind": "file",
       "source": "patches/history-zip-client.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "2ca5170d33187fbc10a6639a3aab5d2c882b5a36167c7fc4f8ae04556009f9c7",
-      "bytes": 84661,
+      "sha256": "3b8297b671b875a92944f757c6af42b76989670dd6765664b97d41d2d5b38afb",
+      "bytes": 84486,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-primitives",
@@ -1398,8 +1398,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "b1aafcac9b1f24f278a1a01fce09e1a0463aa6ea5f8a682665587fed77feaa5a",
-      "bytes": 5036,
+      "sha256": "ec0e4375c0e90114c504e1588c2597cb2e3ef2fa4050ec798f3d2ef3bf0aaf56",
+      "bytes": 5060,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1441,8 +1441,8 @@
       "kind": "file",
       "source": "patches/settings-client-recovery.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "3d8605bcc4108089839096e7d3d7f854ac993d4c78cfce0602aa7346e7ccfe39",
-      "bytes": 49674,
+      "sha256": "d995812b91d1353d7a607fcb4f8c600babfa5d894e98010c13afd616d83bb08e",
+      "bytes": 49754,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-settings-general",
@@ -1476,8 +1476,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "89e72c754f924dc7f9197ad7569deae8da3ff067a84cc0da3669366b649113b6",
-      "bytes": 6518,
+      "sha256": "05f4b3f389a5d36ceb1752838e27422c5fc8aa396e8db8667e27a5019d019a6d",
+      "bytes": 6542,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",

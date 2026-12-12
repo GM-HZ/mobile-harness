@@ -86,6 +86,8 @@ def open_account(device):
             tap(device, '关闭', 'Close')
         elif ui['find'](rows, {'预览版说明', 'Preview Notice'}, 'dialog'):
             tap(device, '继续', 'Continue')
+        elif ui['find'](rows, ui['WELCOME'], 'dialog'):
+            tap(device, '跳过', 'Skip')
         elif menu := ui['find'](rows, {'账号菜单', 'Account menu'}):
             ui['tap'](device, menu)
             break

@@ -103,7 +103,7 @@
       "package": "@deepseek-ai/dsh-deepseek-chat-import",
       "path": "lib/client.js",
       "marker": "function MobileHistoryEntry(",
-      "reason": "Reuse the owner import dialog and select the registered default workspace by identity."
+      "reason": "Reuse the owner dialog from onboarding and settings only. Select the registered default workspace by identity."
     },
     {
       "file": "history-zip-preference.patch",

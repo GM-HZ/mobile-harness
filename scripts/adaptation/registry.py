@@ -78,6 +78,10 @@ def main():
                "command": 'python3 tests/smoke/emulator-chat-import.py "$MH_EMULATOR" .build/gate-evidence/history-zip.json --offline',
                "covers": "owner ZIP import, malformed entries, attachment integrity, restart and exact replay without inference",
                "requires": ["MH_EMULATOR env"], "timeout": 900})
+    g2.append({"id": "history-zip-onboarding",
+               "command": 'python3 tests/smoke/emulator-chat-import-ui.py "$MH_EMULATOR" .build/gate-evidence/history-onboarding.json --first-run',
+               "covers": "preview, account, skippable full-screen history, restart and General Settings without a chat action",
+               "requires": ["MH_EMULATOR env", "clean signed-out device"], "optional": True, "timeout": 900})
     g2.append({"id": "nightly-native-addon",
                "command": "python3 tests/smoke/emulator-native-addon-location.py \"$MH_EMULATOR\" .build/gate-evidence/native-addon.json",
                "covers": "native addon location + Inspector evaluation on the native Host",

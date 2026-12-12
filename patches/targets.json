@@ -164,7 +164,7 @@
       "path": "lib/client.js",
       "marker": "function MobileHistoryEntry(",
       "removed": null,
-      "reason": "Reuse the owner import dialog and select the registered default workspace by identity.",
+      "reason": "Reuse the owner dialog from onboarding and settings only. Select the registered default workspace by identity.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"
