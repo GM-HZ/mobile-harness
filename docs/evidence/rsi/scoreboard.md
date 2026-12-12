@@ -1,13 +1,13 @@
 # Gate scoreboard
 
-Generated 2026-12-12 17:19 from 200 ledger runs (of 241 recorded).
+Generated 2026-12-12 17:27 from 200 ledger runs (of 246 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 60 | 53 | 0 | 7 | 27061f9cf495 PASS 2026-12-12T17:07:46+0800 |
-| G1 | 14 | 77 | 70 | 0 | 7 | 27061f9cf495 PASS 2026-12-12T17:07:47+0800 |
-| G2 | 73 | 33 | 28 | 1 | 4 | 27061f9cf495 PASS 2026-12-12T17:14:53+0800 |
-| G3 | 7 | 55 | 43 | 2 | 10 | 27061f9cf495 PASS 2026-12-12T17:19:43+0800 |
+| G0 | 3 | 59 | 52 | 0 | 7 | bd7984cbaae4 PASS 2026-12-12T17:23:22+0800 |
+| G1 | 14 | 77 | 70 | 0 | 7 | bd7984cbaae4 PASS 2026-12-12T17:23:23+0800 |
+| G2 | 73 | 33 | 28 | 1 | 4 | bd7984cbaae4 PASS 2026-12-12T17:27:29+0800 |
+| G3 | 7 | 57 | 45 | 2 | 10 | bd7984cbaae4 PASS 2026-12-12T17:27:37+0800 |
 | G4 | 8 | 26 | 26 | 0 | 0 | 27061f9cf495 PASS 2026-12-12T17:10:43+0800 |
 
 ## Recent failures

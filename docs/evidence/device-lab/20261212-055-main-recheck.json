@@ -1,0 +1,460 @@
+{
+  "commit": "bd7984cbaae426613a9c9ba09fc7bb3b3e469b8e",
+  "branch": "main",
+  "sourceCommit": "27061f9cf495602e8bb278b2f292bfca5e1d11c3",
+  "device": "Mate 60 BRA-AL00 USB",
+  "version": "0.5.5",
+  "build": 110,
+  "variant": "self",
+  "localInference": false,
+  "deviceAudit": "20261212-055-mate60-build110.json",
+  "method": "Same installed signed build and same runtime sources as the feature branch audit. A fresh 30 s Home test, no lock screen or five-minute repeat. Dedicated Store emulator used for G2 only.",
+  "G3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 6,
+      "requiresModel": false,
+      "checkedAt": "2026-12-12T17:23:43+0800",
+      "build": {
+        "versionName": "0.5.5",
+        "versionCode": 110,
+        "selfBuild": true,
+        "updated": "2026-12-12T17:07:02+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 141,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 22,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T17:23:50+0800",
+      "build": {
+        "versionName": "0.5.5",
+        "versionCode": 110,
+        "selfBuild": true,
+        "updated": "2026-12-12T17:07:02+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "a174c62c01d95a9efca7478f13e58f6ba63fd4d85795246644ae357075edb72b"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 22,
+      "requiresModel": true,
+      "checkedAt": "2026-12-12T17:24:14+0800",
+      "build": {
+        "versionName": "0.5.5",
+        "versionCode": 110,
+        "selfBuild": true,
+        "updated": "2026-12-12T17:07:02+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "reasoningEffortProvided": true,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "91a86fb5b5747969725da968ceff451ff8957e4a51a6aae629c3eb3cf1c72a0b"
+      }
+    },
+    "daily": {
+      "ok": true,
+      "stage": "complete",
+      "backgroundSamplesSec": [
+        3.3,
+        10.2,
+        18.3,
+        28.3,
+        30.3
+      ],
+      "memory": {
+        "idle": [
+          {
+            "role": "host",
+            "rssKiB": 313056,
+            "pssKiB": 296519
+          },
+          {
+            "role": "child",
+            "rssKiB": 37340,
+            "pssKiB": 31616
+          },
+          {
+            "role": "render",
+            "rssKiB": 320608,
+            "pssKiB": 139742
+          }
+        ],
+        "chat": [
+          {
+            "role": "host",
+            "rssKiB": 309108,
+            "pssKiB": 292513
+          },
+          {
+            "role": "child",
+            "rssKiB": 37340,
+            "pssKiB": 31620
+          },
+          {
+            "role": "render",
+            "rssKiB": 224220,
+            "pssKiB": 196074
+          }
+        ],
+        "background": [
+          {
+            "role": "host",
+            "rssKiB": 262924,
+            "pssKiB": 272455
+          },
+          {
+            "role": "child",
+            "rssKiB": 29136,
+            "pssKiB": 31804
+          },
+          {
+            "role": "render",
+            "rssKiB": 184164,
+            "pssKiB": 215863
+          }
+        ],
+        "return": [
+          {
+            "role": "host",
+            "rssKiB": 286372,
+            "pssKiB": 316265
+          },
+          {
+            "role": "child",
+            "rssKiB": 29136,
+            "pssKiB": 31968
+          },
+          {
+            "role": "render",
+            "rssKiB": 176112,
+            "pssKiB": 154075
+          }
+        ]
+      },
+      "commit": "bd7984cbaae426613a9c9ba09fc7bb3b3e469b8e",
+      "versionCode": 110,
+      "versionName": "0.5.5",
+      "selfBuild": true,
+      "optIn": false,
+      "fixtureCleanupOk": true,
+      "chat": true,
+      "ranBeforeResume": true,
+      "resumeWithBridgeMs": 557,
+      "hostRetained": true,
+      "toolCalls": [
+        "read",
+        "edit"
+      ],
+      "turnEnds": 1,
+      "diffVerified": true,
+      "recall": true,
+      "journalRetained": true,
+      "restartRecall": true,
+      "finishedAt": "172619",
+      "durationSeconds": 69
+    },
+    "coding": {
+      "ok": true,
+      "stage": "complete",
+      "toolCalls": {
+        "edit": [
+          "read",
+          "edit"
+        ],
+        "default": [
+          "bash"
+        ],
+        "reject": [
+          "bash"
+        ],
+        "approve": [
+          "bash"
+        ],
+        "after": [
+          "bash"
+        ],
+        "undo": [
+          "read",
+          "edit"
+        ]
+      },
+      "tokens": {
+        "inputTokens": 3742,
+        "outputTokens": 1336
+      },
+      "durationMs": {
+        "edit": 4736,
+        "default": 2682,
+        "reject": 3125,
+        "approve": 9476,
+        "after": 2460,
+        "undo": 3219
+      },
+      "commit": "bd7984cbaae426613a9c9ba09fc7bb3b3e469b8e",
+      "checkedAt": "2026-12-12T17:24:38+0800",
+      "versionCode": 110,
+      "versionName": "0.5.5",
+      "selfBuild": true,
+      "model": "deepseek-flash",
+      "fixtureCleanupOk": true,
+      "reconnected": true,
+      "rssKiB": {
+        "edit": 314576,
+        "default": 313632,
+        "reject": 310180,
+        "approve": 309900,
+        "after": 309412,
+        "undo": 309900
+      },
+      "diffVerified": true,
+      "defaultVerified": true,
+      "rejectVerified": true,
+      "exits": {},
+      "approveVerified": true,
+      "afterVerified": true,
+      "reverseEditVerified": true,
+      "elapsedSec": 31.93,
+      "finishedAt": "172510",
+      "durationSeconds": 32
+    }
+  },
+  "gates": {
+    "G0-G1": [
+      {
+        "id": "adaptation-verify",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.2
+      },
+      {
+        "id": "manifest-fresh",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.4
+      },
+      {
+        "id": "host-syntax",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.9
+      },
+      {
+        "id": "upstream-anchors",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.2
+      },
+      {
+        "id": "compat-inventory",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.0
+      },
+      {
+        "id": "compat-contracts",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.1
+      },
+      {
+        "id": "guidance-docs",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.0
+      },
+      {
+        "id": "remote-hosts-contract",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.1
+      },
+      {
+        "id": "workflow-check",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.0
+      },
+      {
+        "id": "anchor-coverage",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.6
+      },
+      {
+        "id": "host-regressions",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 1.1
+      },
+      {
+        "id": "patch-targets",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.0
+      }
+    ],
+    "G1": [
+      {
+        "id": "patch-rehearsal",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.9
+      },
+      {
+        "id": "host-contracts",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 0.5
+      }
+    ],
+    "G3": [
+      {
+        "id": "device-lab-coding",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 32.9
+      },
+      {
+        "id": "device-lab-daily",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 69.7
+      }
+    ],
+    "G2": [
+      {
+        "id": "startup-warm-budget",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 11.6
+      },
+      {
+        "id": "nightly-plugin-git-update",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 78.5
+      },
+      {
+        "id": "nightly-lsp-bundle",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 31.9
+      },
+      {
+        "id": "nightly-recovery",
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 33.7
+      }
+    ]
+  }
+}
