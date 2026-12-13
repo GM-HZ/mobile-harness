@@ -285,24 +285,12 @@
     ]
   },
   "G3": {
-    "status": "blocked",
-    "passed": false,
-    "reason": "Mate 60 上次唤醒后确认锁屏，尚未安装本候选。build 136 的 6/7 结果单列，不能代替 137。",
-    "notRun": [
-      "verify",
-      "exec",
-      "overlay",
-      "coding",
-      "daily",
-      "lsp",
-      "office"
-    ],
-    "pendingProjects": [
-      "paths",
-      "node",
-      "discovery",
-      "python"
-    ]
+    "status": "completed",
+    "passed": true,
+    "initialStatus": "blocked while Mate 60 was locked before installation",
+    "evidence": "docs/evidence/device-lab/20261213-0521-137-mobile.json",
+    "passedSuites": 7,
+    "deviceRunCommit": "ed756d88314b99a471f860b650e1103250a59fb4"
   },
   "notes": {
     "previousDeviceEvidence": "docs/evidence/device-lab/20261213-0521-136-mobile.json",
