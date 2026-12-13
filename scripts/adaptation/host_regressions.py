@@ -304,6 +304,14 @@ def main():
         if "SYS_close_range" in source or any(f"close_child_descriptors({args})" not in source for args in arguments):
             failures.append(f"{name} no longer closes child descriptors with the expected IPC exceptions")
     shell = (NATIVE / "poc.c").read_text()
+    lsp_config = (ROOT / "packages/bundles/mobile-lsp/cordis.patch.yml").read_text()
+    ts, _, pyright = lsp_config.partition("          python:")
+    if (not pyright or ts.count("MH_LSP_SERVER: typescript") != 1 or "MH_LSP_SERVER" in pyright
+            or "dsh_test && host_paths && typescript_stdio(shell)" not in shell
+            or not all(key in shell for key in ("MH_LSP_SERVER=typescript", "/toolchains/lsp-",
+                       "/node_modules/typescript-language-server/lib/cli.mjs", "libguest_py_", "/lib-dynload/"))
+            or shell.count("if (ts_stdio && python_extension(packaged[n].name, packaged[n].guest)) continue;") != 2):
+        failures.append("only the on-demand TypeScript stdio server may omit Python extension bindings")
     if not all(f"pipe2(shell_{stream}, O_CLOEXEC)" in shell for stream in ("stdin", "stdout", "stderr")) or \
             "streaming ? shell_stdin[0]" not in shell or "shell->stdin_fd = shell_stdin[1]" not in shell:
         failures.append("guest stdio must preserve separate pipes and the parent write end for LSP")

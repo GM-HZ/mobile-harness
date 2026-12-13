@@ -113,6 +113,22 @@ struct ShellLaunch {
     int status_fd;
 };
 
+// Only the on-demand TypeScript CLI opts out of CPython extensions. Pyright
+// may consult the Python interpreter, and generic Node/MCP commands can run it.
+static int typescript_stdio(const struct ShellLaunch *shell) {
+    if (!shell->environment || !strstr(shell->command, "/toolchains/lsp-") ||
+        !strstr(shell->command, "/node_modules/typescript-language-server/lib/cli.mjs")) return 0;
+    for (char *const *item = shell->environment; *item; ++item) {
+        if (!strcmp(*item, "MH_LSP_SERVER=typescript")) return 1;
+    }
+    return 0;
+}
+
+static int python_extension(const char *name, const char *guest) {
+    return !strncmp(name, "libguest_py_", sizeof("libguest_py_") - 1) ||
+           !strncmp(guest, "/usr/lib/python3.12/lib-dynload/", sizeof("/usr/lib/python3.12/lib-dynload/") - 1);
+}
+
 static void close_pair(int pair[2]) {
     if (pair[0] >= 0) close(pair[0]);
     if (pair[1] >= 0) close(pair[1]);
@@ -384,8 +400,12 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
             bound_guest[bound_count++] = dsh_binding;
         }
         size_t bindings = dsh_test ? packaged_count : node_test ? 9 : 4;
+        // PRoot checks the binding list on path translation. Avoid both aliases
+        // for unrelated Python extensions during tsserver's file-intensive start.
+        int ts_stdio = dsh_test && host_paths && typescript_stdio(shell);
         size_t capacity = 0;
         for (size_t n = 0; n < bindings; ++n) {
+            if (ts_stdio && python_extension(packaged[n].name, packaged[n].guest)) continue;
             // native/name:guest plus NUL, repeated for the native path alias.
             size_t length = strlen(native) + strlen(packaged[n].name) + strlen(packaged[n].guest) + 3;
             capacity += length;
@@ -399,6 +419,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
         }
         char *next = binding_storage;
         for (size_t n = 0; n < bindings; ++n) {
+            if (ts_stdio && python_extension(packaged[n].name, packaged[n].guest)) continue;
             for (int alias = 0; alias < (shell ? 2 : 1); ++alias) {
                 int length = snprintf(next, capacity, "%s/%s:%s%s", native, packaged[n].name,
                                       alias ? root : "", packaged[n].guest);

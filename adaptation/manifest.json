@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "7942731c64c4a3d5704c0f711d3b391ebd3389b0",
+  "generatedFrom": "4b23d2e9b360699b1892aecdc7c2286cc9bd1490",
   "layers": [
     "host",
     "web",
@@ -602,8 +602,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/AGENTS.md",
       "role": "native runtime / adapter",
-      "sha256": "f9a04c88312d3e7d8dc1212b637288908290abdcacfe1c4b91894467f5867130",
-      "bytes": 2312,
+      "sha256": "65c10aa92faed829a862b8bbd877e7f9fd0871d6bd74d60de212d393c8b2fa49",
+      "bytes": 2477,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -770,8 +770,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/poc.c",
       "role": "native runtime / adapter",
-      "sha256": "f5fadd840f477529eb1cdf84e03d8e07f974a0343503aae9d6cc12abc3a53402",
-      "bytes": 37538,
+      "sha256": "56b0fc3a36834afddd7c5a6d7aea8a580922791246558be045935e75e0f96ef4",
+      "bytes": 38770,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1123,8 +1123,8 @@
       "kind": "file",
       "source": "packages/bundles/mobile-lsp/cordis.patch.yml",
       "role": "profile/bundle overlays",
-      "sha256": "a3bb52d3f084b878cee731e73ed1e670bc80cf04735c4c80507754b13382c7fa",
-      "bytes": 1577,
+      "sha256": "e7b182c420c2112b69f17433ddd3780b757ade74a4818b134ae9778ad6b788d1",
+      "bytes": 1634,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-lsp",
@@ -1877,7 +1877,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "f05136bd040bb4da6049517e56b418b7e0036dd2e0d4f422d6a028be94d45e0b",
+      "sha256": "1978c7973da253cb0f6dcdb1a1342ef95e67d0a5dfb93337f6d9593275f7ad2c",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

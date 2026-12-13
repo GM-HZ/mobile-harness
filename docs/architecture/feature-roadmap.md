@@ -43,7 +43,7 @@
 | plugins | 插件与 pnpm | 🔶 | 普通包 | 保留来源和信任确认、显式超时及取消。核对纯 JS 包安装、升级、回滚、卸载和配置还原，公网另验。 | extensions-market extensions-discover nightly-plugin-git-update 人工 |
 | plugin-list | 插件列表与自动化 | ✅ | 普通包 | [安装元数据与响应](seams/extensions.md)匹配实时状态，保留受保护项，核对并发查询预算。 | installation-meta entry-performance |
 | mcp | MCP | 🔶 | 普通包 | Node、Python 3 stdio、本地已安装包的 npx 入口与 Streamable HTTP。验证注册、调用和撤回，无通用 npx 下载或 uvx。 | extensions-session nightly-mcp-stdio |
-| lsp | 代码导航 | 🔶 | 普通包 | [LSP](seams/host-startup-lsp.md) 默认关闭。self 首次启用下载锁定包并可复用，Store、lab 随包。验证 TS 和 Python 跳转及启用状态恢复。 | device-lab-lsp nightly-lsp-bundle |
+| lsp | 代码导航 | 🔶 | 普通包 | [LSP](seams/host-startup-lsp.md) 默认关闭。self 首次启用下载锁定包并可复用，Store、lab 随包。仅按需 TS 服务省略 Python 扩展映射。验证 TS 和 Python 跳转及启用状态恢复。 | device-lab-lsp nightly-lsp-bundle |
 | office | 文档转换 | 🔶 | 普通包 | [Office](seams/host-startup-lsp.md#office) 在 self 按需，Store、lab 随包。转换进程空闲 15 秒后释放，下次使用重开。Mate 60 self 核对 DOCX 转 PDF 和进程退出，其他格式及随包版单验。 | host-regressions device-lab-office emulator-office |
 | forge | GitHub 与 Forge | ✅ | 普通包 | [账号及命令桥](seams/forge-upstream-seam.md)沿用随包启动器。曾通过真实私有 PR 验收，凭据与公网操作按授权另验。 | emulator-forge-account emulator-forge-github 人工 |
 | liveshare | LiveShare | 🔶 | 普通包 | [共享会话](seams/liveshare-upstream-seam.md)保持权限隔离。本地和中继夹具通过，真机与公网 Relay 待验。 | emulator-liveshare-browser emulator-liveshare-relay host-modules |

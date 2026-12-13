@@ -9,6 +9,8 @@
         servers:
           typescript:
             command: /bin/node
+            env:
+              MH_LSP_SERVER: typescript
             args: !!js >-
               ['--max-old-space-size=192', process.env.HARMONY_NATIVE_WEB_ROOT + '/.dsh-0.3.0-rc.1/dsh/node_modules/typescript-language-server/lib/cli.mjs', '--stdio']
             extensionToLanguage:

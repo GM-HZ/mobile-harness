@@ -26,7 +26,8 @@
 2. 只从 npm 官方 HTTPS 地址读取 Pyright、TypeScript 和 typescript-language-server 的锁定版本。三个包都以应用权限运行。校验 SHA-512、归档大小、普通文件路径和运行时 SHA-256，不执行 npm 脚本，不获取原生扩展。版本目录与旧可选层分离，校验通过后同目录改名发布。失败时不变更启用选择。进程中断后未发布的临时目录不参与解析。
 3. 配置通过已有签名程序清单选择绝对路径 `/bin/node`，不依赖 shell 的 PATH 搜索。语言服务在首次实际查询时启动。用户更改的其他命令继续按现有规则解析。流式子进程保留 Host 工作区路径和上游取消机制。签名 Mate 60 上原先的 socketpair 会导致 Shell 启动失败，改为每个标准流各用一条匿名管道，退出状态另走独立通道。
 4. 在 self 上，TypeScript 语言服务另起带 IPC 的进程会收到 EACCES。`self-ts-worker.patch` 将锁定 CLI 的这一个进程工厂改成 Node Worker，仍运行相同 `tsserver.js`，消息走独立通道。构建机排练补丁，并随签名包提供唯一的修改片段和最终摘要。安装器只在 SHA-512 校验后应用一次，再验证修改后的 CLI 与构建机逐字节一致。上游支持传入 Worker 工厂时移除补丁。Worker 与语言服务共享进程权限。
-5. 若旧 profile 已启用而新版本目录缺失，先关闭并重新启用以显式安装。运行时新增接口前，保留此升级限制。上游提供 bundle 准备钩子后迁移该补丁。
+5. 仅按需 TypeScript 服务在 stdio 配置中声明 `MH_LSP_SERVER=typescript`。Host 启动器同时匹配按需 CLI 路径时，省略 CPython 动态模块和 wheel 扩展的双路径绑定，减少 PRoot 路径查找开销。保留原工具的 60 秒时限、标准流、Node 预加载和签名要求。Pyright、通用 Node、Bash 和 MCP 沿用完整绑定。
+6. 若旧 profile 已启用而新版本目录缺失，先关闭并重新启用以显式安装。运行时新增接口前，保留此升级限制。上游提供 bundle 准备钩子后迁移该补丁。
 
 ## 验收
 

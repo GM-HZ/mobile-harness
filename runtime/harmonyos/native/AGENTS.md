@@ -14,3 +14,4 @@
 - 空闲回收入口限普通 Host，载入 DSH 前取走全局引用，不传给工作区或受限配置。保留自适应老生代上限。
 - 保持 workspace-tools.bash 限于非流式受管 Bash，避免改变 LSP 与 MCP 的协议流。新增 Git 子命令绑定同步打包脚本与 guest-tools.inc。
 - guest-python.inc 仅限 self，来自锁定的工作区 wheel。签名库路径字符串按实际长度分配，禁止按库数量扩大启动器线程栈。
+- 仅内置按需 TypeScript 服务可省略 Python 扩展的双路径绑定。Pyright、MCP、工作区命令保留完整绑定，验证两种语言实际跳转。
