@@ -75,7 +75,8 @@ def run(emulator, output, *, offline=False):
                 emulator.start()
                 evidence['restoredReadyMs'] = emulator.ready('normal')
                 if flags is not None:
-                    ui['set_onboarding'](emulator, flags)
+                    # The restored profile already owns these flags. A settings write
+                    # would reserialize cordis.patch.yml even for identical values.
                     assert ui['general'](emulator).get('user', {}) == flags
                 for file, body in originals.items():
                     if body is None:

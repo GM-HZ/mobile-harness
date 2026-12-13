@@ -88,7 +88,7 @@ def run(device, evidence):
     assert 'Forwardport result:OK' in device.hdc('fport', *PORT)
     try:
         assert device.ready(timeout=120)
-        catalog = device.rpc('session/modelCatalog', {})
+        catalog = device.rpc('models/catalog', {})
         default = catalog['default']
         assert default['provider'] == 'deepseek-account' and catalog['routableProviders'] == ['deepseek-account']
         assert not any(x['running'] for x in device.rpc('session/list', {'_request': {}})['items'])

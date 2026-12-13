@@ -301,9 +301,10 @@
         {
           "id": "nightly-lsp-bundle",
           "command": "python3 tests/smoke/emulator-lsp-bundle.py \"$MH_EMULATOR\" .build/gate-evidence/lsp-bundle.json",
-          "covers": "LSP bundle composition on the native Host",
+          "covers": "bundled LSP payload, toggles and restart on the Store Host",
           "requires": [
-            "MH_EMULATOR env"
+            "MH_EMULATOR env",
+            "Store HAP with bundled LSP"
           ],
           "timeout": 1200
         },

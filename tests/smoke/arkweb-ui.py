@@ -84,14 +84,3 @@ def open_sidebar(emulator):
 def general(emulator):
     return next(row for row in emulator.rpc('settings/describe', {})['namespaces']
                 if row['ns'] == 'ui-settings-general')
-
-
-def set_onboarding(emulator, flags):
-    current = general(emulator)
-    section = current.get('user', {}).copy()
-    for key in ('welcomeNoticeVersion',):
-        section.pop(key, None)
-        if key in flags:
-            section[key] = flags[key]
-    emulator.rpc('settings/replace', {'ns': current['ns'], 'section': section,
-                                      'expectedRevision': current['revision']})

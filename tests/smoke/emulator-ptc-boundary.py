@@ -41,7 +41,7 @@ def session(emulator, evidence, use_fixture_model):
     if use_fixture_model:
         provider, model = "deepseek-official", "deepseek-flash"
     else:
-        default = emulator.rpc("session/modelCatalog", {})["default"]
+        default = emulator.rpc("models/catalog", {})["default"]
         provider, model = default["provider"], default["model"]
     emulator.rpc("session/selectModel", {"request": {
         "sessionId": sid, "provider": provider, "model": model, "reasoningEffort": "off"}})

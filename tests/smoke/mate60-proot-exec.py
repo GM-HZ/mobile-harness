@@ -582,7 +582,7 @@ def run(device, port, output, probe=None, loader_file=None, payload_file=None, e
             raise RuntimeError("Could not register a new G3 fixture workspace")
         workspace = created["workspace"]["workspaceId"]
         session = device.rpc("session/create", {"request": {"workspaceId": workspace}})["sessionId"]
-        catalog = device.rpc("session/modelCatalog", {})
+        catalog = device.rpc("models/catalog", {})
         default = catalog.get("default") or {}
         evidence["model"] = {"default": default}
         select_default_model(device, session, default)

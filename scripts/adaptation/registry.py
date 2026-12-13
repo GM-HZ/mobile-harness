@@ -114,7 +114,8 @@ def main():
                "timeout": 900})
     g2.append({"id": "nightly-lsp-bundle",
                "command": "python3 tests/smoke/emulator-lsp-bundle.py \"$MH_EMULATOR\" .build/gate-evidence/lsp-bundle.json",
-               "covers": "LSP bundle composition on the native Host", "requires": ["MH_EMULATOR env"],
+               "covers": "bundled LSP payload, toggles and restart on the Store Host",
+               "requires": ["MH_EMULATOR env", "Store HAP with bundled LSP"],
                "timeout": 1200})
     g2.append({"id": "nightly-inspector",
                "command": "python3 tests/smoke/emulator-inspector.py \"$MH_EMULATOR\" .build/gate-evidence/inspector.json",

@@ -152,7 +152,7 @@ def run(device, output):
         attach(device)
         try:
             idle(device)
-            model = device.rpc("session/modelCatalog", {})["default"]
+            model = device.rpc("models/catalog", {})["default"]
             require(model.get("provider") == "deepseek-account" and model.get("model") == "deepseek-flash",
                     "cloud-default-required")
             memory(device, evidence, "idle")

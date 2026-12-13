@@ -291,7 +291,7 @@ def run(device, output):
         forward(device)
         try:
             require(device.ready(), "host-not-ready")
-            model = device.rpc("session/modelCatalog", {})["default"]
+            model = device.rpc("models/catalog", {})["default"]
             require(model.get("provider") == "deepseek-account" and model.get("model") == "deepseek-flash",
                     "cloud-default-required")
             evidence["model"] = "deepseek-flash"

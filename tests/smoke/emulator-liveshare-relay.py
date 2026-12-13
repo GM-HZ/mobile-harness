@@ -689,7 +689,7 @@ def run(device, output, model, owner_login, host_port, program_policy, attachmen
             sessions.append(device.rpc('session/create', {'request': args})['sessionId'])
         if owner_login:
             with support['model_key'](device):
-                catalog = device.rpc('session/modelCatalog', {})
+                catalog = device.rpc('models/catalog', {})
                 default = catalog['default']
                 assert default['provider'] in catalog.get('routableProviders', [default['provider']]), catalog
                 device.rpc('session/selectModel', {'request': {'sessionId': sessions[0], 'provider': default['provider'],

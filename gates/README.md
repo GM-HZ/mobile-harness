@@ -69,6 +69,8 @@ python3 gates/run.py --tier G3 --only device-lab-coding --record --fail-on-skip
 
 ## G3 self 代码导航
 
+G2 的 `nightly-lsp-bundle` 使用已安装普通 Store 包的专用回环模拟器。它会核对可选层内的 TypeScript 和 Pyright 文件。self 包按需下载这两项，使用下方真机流程验证。
+
 在已解锁、无运行中会话的 Mate 60 self 上执行 `python3 gates/run.py --tier G3 --only device-lab-lsp --record --fail-on-skip`。使用手机当前云账号和实际网络，首次启用需访问 npm。探针会重启应用、切换内置 LSP，结束时恢复原启用状态，保留下载缓存。证据的 `initialCache` 区分首次安装和已有安装，后者不能作为首次下载证据。
 
 ### Mate 60 Office
@@ -89,7 +91,7 @@ python3 gates/run.py --tier G3 --only device-lab-daily --record --fail-on-skip
 
 ## G2 扩展体系
 
-在已启动普通 profile 的专用回环模拟器上运行。要求未配置 MCP，官方插件市场初始关闭且无用户索引，无并行操作。测试使用隔离的工作区、回环 Chat Completions、MCP、市场和 npm 服务，不需要模型账号。测试中会重启应用、替换测试配置并在结束时恢复。UI 用例会关闭引导并恢复标记。此组用例不接受真机。
+在已启动普通 profile 的专用回环模拟器上运行。要求未配置 MCP，官方插件市场初始关闭且无用户索引，无并行操作。测试使用隔离的工作区、回环 Chat Completions、MCP、市场和 npm 服务，不需要模型账号。测试中会重启应用、替换测试配置并在结束时恢复。UI 用例会关闭引导。停机恢复原始配置文件后，启动时只读核对引导设置和文件字节。此组用例不接受真机。
 
 ```sh
 python3 gates/run.py --tier G2 --only extensions-session,extensions-market,extensions-discover --record --fail-on-skip
