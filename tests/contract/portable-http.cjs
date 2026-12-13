@@ -22,6 +22,8 @@ registerHooks({ load(url, context, next) {
   patched = true;
   return { ...result, source: patchClientH1(String(result.source)) };
 } });
+require('../../packages/dsh-host/dsh-harmony-http.cjs').installHostFetch(modules,
+  require('../../vendor/repos/dshm/hostcore/app/fetch-shim.js'));
 const undici = require(modules + '/undici');
 const fetch = (url, options = {}) => undici.fetch(url, { signal: AbortSignal.timeout(5000), ...options });
 const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -37,6 +39,7 @@ const close = server => new Promise(resolve => server.close(resolve));
   let proxyForwards = 0;
   const target = own(http.createServer(async (request, response) => {
     const url = request.url;
+    if (url === '/page') { response.writeHead(200, { 'content-type': 'text/html' }); response.end('<h1>DSH_HTTP_OK</h1>'); return; }
     if (url === '/redirect') { response.writeHead(302, { location: '/chunked' }); response.end(); return; }
     if (url === '/slow') { response.writeHead(200, { 'content-type': 'text/plain' }); response.write('pending'); return; }
     if (url === '/gzip') { response.writeHead(200, { 'content-encoding': 'gzip' }); response.end(zlib.gzipSync(payload)); return; }
@@ -78,7 +81,14 @@ const close = server => new Promise(resolve => server.close(resolve));
   try {
     await Promise.all([listen(target), listen(proxy), listen(malformed)]);
     const base = 'http://127.0.0.1:' + target.address().port;
-    const checks = [];
+    const { HttpFetchProvider } = await import(pathToFileURL(path.join(modules, '@deepseek-ai/dsh-web-fetch-http/lib/index.js')));
+    const provider = new HttpFetchProvider({ userAgent: 'MH-test', timeoutMs: 5000, maxRedirects: 2,
+      maxResponseBytes: 4096, maxBodyChars: 2048 });
+    const page = await provider.fetch({ url: base + '/page' });
+    assert.equal(page.statusCode, 200);
+    assert.equal(page.body.kind, 'html');
+    assert.match(JSON.stringify(page.body), /DSH_HTTP_OK/);
+    const checks = ['host-shim-before-web-fetch'];
     const record = name => { checks.push(name); if (process.env.MH_HTTP_TRACE) console.error(name); };
     for (let i = 0; i < 3; i++) assert.equal(await (await fetch(base + '/chunked')).text(), payload);
     record('chunked-trailers-large-body-repeated-keepalive');

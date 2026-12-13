@@ -1,8 +1,8 @@
-"""Exercise real attachment bytes and home resolution through one approved Bash call."""
+"""Exercise project browsing, search, and attachment and home paths on the emulator."""
 from contextlib import ExitStack
 from hashlib import sha256
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import sys
 from urllib.parse import urlencode
 from urllib.request import Request
@@ -13,14 +13,31 @@ from extension_session import agent, support, local_session
 
 def verify(device, stack, evidence):
     name = "mhfiles" + uuid.uuid4().hex[:10]
-    folder = "alpine/workspace-native/" + name
-    profile = "alpine/native-benchmark-home/" + name
-    assert device.app(f"mkdir {folder} && printf OK") == "OK"
+    initial = device.rpc("directoryPicker/list", {})
+    workspace_root = support["WORKSPACE"]
+    assert initial["path"] == initial["home"] == initial["crumbs"][-1]["path"] == workspace_root
+    project = device.rpc("directoryPicker/createDirectory", {"path": initial["path"], "name": name})
+    assert project == workspace_root + "/" + name
+    relative = PurePosixPath(project).relative_to(workspace_root).as_posix()
+    folder = "alpine/workspace-native/" + relative
     stack.callback(device.app, f"rm -rf {folder}")
+    listing = device.rpc("directoryPicker/list", {"path": project})
+    assert listing["path"] == project and listing["home"] == workspace_root
+    assert [crumb["path"] for crumb in listing["crumbs"][-2:]] == [workspace_root, project]
+    evidence["projectPicker"] = True
+    profile = "alpine/native-benchmark-home/" + name
     assert device.app(f"test ! -e {profile} && printf GLOBAL > {profile} && printf OK") == "OK"
     stack.callback(device.app, f"rm -f {profile}")
     assert device.app(f"mkdir {folder}/.dsh && printf LOCAL > {folder}/.dsh/{name} && printf OK") == "OK"
-    session = stack.enter_context(local_session(device, name))
+    session = stack.enter_context(local_session(device, relative))
+    search_file = "picker-" + name + ".txt"
+    search_marker = "MH_PICKER_" + name
+    assert device.app(f"printf '%s\\n' {search_marker} > {folder}/{search_file} && printf OK") == "OK"
+    session.invoke("glob", {"pattern": search_file}, search_file)
+    evidence["projectGlob"] = True
+    grep = session.invoke("grep", {"pattern": search_marker, "include": search_file}, "Line 1: " + search_marker)
+    assert search_file in grep
+    evidence["projectGrep"] = True
     body = ("MH_BYTES_" + name).encode()
     digest = sha256(body).hexdigest()
     filename = "报表 12月.txt"

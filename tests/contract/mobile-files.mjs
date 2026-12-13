@@ -21,8 +21,21 @@ try {
   const { resolveDshHome } = await load('home-paths');
   const { LocalFileSystem } = await load('fs-local');
   const { LocalAttachmentStore } = await load('attachment-local');
+  const { default: BrowseDirectoryPicker } = await load('host-directory-picker-browse');
   const { Context } = await import(pathToFileURL(join(base, "cordis/lib/index.js")));
   const fs = new LocalFileSystem(new Context(), { cwd, diffBasisMaxBytes: 1024 });
+  const picker = new BrowseDirectoryPicker(new Context(), { maxEntries: 10 }).capability();
+  const initial = await picker.list();
+  assert.equal(initial.path, cwd);
+  assert.equal(initial.home, cwd);
+  assert.equal(initial.crumbs.at(-1).path, cwd);
+  const project = await picker.createDirectory(initial.path, 'project');
+  assert.equal(project, join(cwd, 'project'));
+  assert.ok((await picker.list(initial.path)).entries.some(entry => entry.path === project));
+  const child = await picker.list(project);
+  assert.equal(child.home, cwd);
+  assert.deepEqual(child.crumbs.slice(-2).map(crumb => crumb.path), [cwd, project]);
+  assert.equal((await picker.list(home)).path, home);
   const absolute = async path => (await fs.resolve(path, { cwd })).displayPath;
   assert.equal(resolveDshHome(), home);
   assert.equal(resolveDshHome('~/.dsh'), home);
@@ -32,6 +45,9 @@ try {
   assert.equal(await absolute('~/notes.md'), join(home, 'notes.md'));
   delete process.env.HARMONY_NATIVE_WEB_ROOT;
   assert.equal(await absolute('~/.dsh/skills'), join(home, '.dsh/skills'));
+  const desktop = await picker.list();
+  assert.equal(desktop.path, home);
+  assert.equal(desktop.home, home);
   const store = Object.create(LocalAttachmentStore.prototype);
   store.root = join(home, 'attachments/v1');
   const name = '报表 12月.pdf';
@@ -50,7 +66,7 @@ try {
   symlinkSync(store.fileHostPath(two), path);
   assert.equal(store.fileHostPath(one), undefined);
   assert.throws(() => store.fileHostPath({ ...one, name:'../x' }));
-  console.log('Verified mobile home, workspace isolation, file identity, missing and substituted objects');
+  console.log('Verified project browsing, mobile home, workspace isolation, file identity, missing and substituted objects');
 } finally {
   rmSync(root, { recursive:true, force:true });
 }

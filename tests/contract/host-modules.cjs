@@ -80,6 +80,26 @@ if (process.argv[3] === '--trace') {
   }
 }
 
+// Start with a fresh dispatcher, before any UI test can touch the web globals.
+assert.ok(host.indexOf('  installHostFetch(') > host.indexOf('  registerHooks({'));
+assert.ok(host.indexOf('  installHostFetch(') < host.indexOf('  const nativePatch ='));
+if (typeof WebAssembly === 'undefined') {
+  const { installHostFetch } = require('../../packages/dsh-host/dsh-harmony-http.cjs');
+  const shim = require('../../vendor/repos/dshm/hostcore/app/fetch-shim.js');
+  const key = Symbol.for('undici.globalDispatcher.2');
+  assert.equal(globalThis[key], undefined);
+  installHostFetch(dsh, shim);
+  const undici = require(path.join(dsh, 'undici'));
+  assert.ok(undici.getGlobalDispatcher() instanceof undici.Agent);
+  const original = undici.getGlobalDispatcher();
+  const custom = new undici.Agent();
+  undici.setGlobalDispatcher(custom);
+  installHostFetch(dsh, shim);
+  assert.equal(undici.getGlobalDispatcher(), custom);
+  undici.setGlobalDispatcher(original);
+  custom.destroy();
+}
+
 // Keep the browser and component test globals out of the module hook tests.
 for (const file of ['loopback-recovery.cjs', 'settings-navigation.cjs', 'mcp-stdio.mjs']) {
   require('node:child_process').execFileSync(process.execPath, [

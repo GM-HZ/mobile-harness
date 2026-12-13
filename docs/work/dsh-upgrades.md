@@ -111,3 +111,15 @@
 | 保留 | exec exec-copy guest-tools native-extensions unsigned-libs approval ptc skill plugins plugin-list lsp office forge liveshare voice remote | 不改变运行时权限。 | G2、G3。 |
 | 保留 | appgallery terminal desktop jit device-lab | 保留独立包名、设备与运行范围。 | 本地 G4。 |
 | 冻结 | local-inference | 继续冻结。 | 不构建或测试本地推理。 |
+
+## 0.5.16 · DSH 0.3.0-rc.1
+
+根据 Mate 60 上的用户项目复现通过 `mobile-directory-picker.patch` 纠正目录选择，并修复网页抓取。保留旧项目和账号目录。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | home http exec | 选择器与执行目录对齐，保留单次审批。无 WASM 时先初始化随包请求调度器。 | G1 mobile-files、host-modules，G2 mobile-files-session、extensions-session，G3 真实新建项目和抓取。 |
+| 保留 | mcp variants ci startup images libraries inspector recovery settings host node-build account sessions context | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | history drawer attachments transfer background exec-copy guest-tools native-extensions unsigned-libs approval ptc skill plugins plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | lsp office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

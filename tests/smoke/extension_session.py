@@ -16,6 +16,16 @@ class Peer(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
+    def do_GET(self):
+        if self.path != "/mobile-page":
+            return self.send_error(404)
+        body = ("<h1>" + self.server.page_marker + "</h1>").encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
         request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         names = {item["function"]["name"] for item in request.get("tools", [])}
@@ -107,6 +117,7 @@ def local_session(device, folder, port=19747):
 
     with ExitStack() as cleanup:
         peer = cleanup.enter_context(ThreadingHTTPServer(("127.0.0.1", 0), Peer))
+        peer.page_marker = uuid.uuid4().hex
         peer.expected = None, {}
         threading.Thread(target=peer.serve_forever, daemon=True).start()
         cleanup.callback(peer.shutdown)

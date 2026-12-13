@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "org.sayact.nodepoc",
     "vendor": "HarmonyPoC",
-    "versionCode": 125,
-    "versionName": "0.5.15",
+    "versionCode": 126,
+    "versionName": "0.5.16",
     "icon": "$media:dsh_mh_whale",
     "label": "$string:app_name"
   }

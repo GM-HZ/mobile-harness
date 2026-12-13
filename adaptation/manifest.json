@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "b3cb11e5dd56189f43c361160d757fa83b23a091",
+  "generatedFrom": "93686bfd2beae988a4033755d73cdae286a6b2dc",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "4f36a99838cdd71ad70d058800c4dd239f80610d265dfbedaf5ed95d8f123008",
-      "bytes": 2947,
+      "sha256": "87d34c103438842f3d9dd4c9a64407f81a5ae055c90ef26dd023d44f68fec7b5",
+      "bytes": 3118,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -102,8 +102,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-http.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "917a6c77e378e48d408e63928a503555147bb5113ab7c4275fa91c533a4c21c2",
-      "bytes": 1094,
+      "sha256": "7b0e598ad21c2430afed3021966ce64d010136722d9b019e2d152b03b5950fbb",
+      "bytes": 1536,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -270,8 +270,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "82c43275a7ea9b7cc5f5031b2134f1fddb8cf18efff3eab471a4080d29c0a043",
-      "bytes": 54355,
+      "sha256": "aad56cebef352eda60eb29515ddd6dd59beb1b21afa3914f8e5863c53e382578",
+      "bytes": 54469,
       "fragility": "high",
       "upstreamTouchpoints": [
         "...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],",
@@ -1239,8 +1239,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "daa983c73a2634ff330e23105fd7f4b30f79b22f454bb528397b6f446d534ff8",
-      "bytes": 3061,
+      "sha256": "a837c22fce0e5bdb134cb2868fd9d00f3481cf3dadaeb998b11e60f97010eca1",
+      "bytes": 3252,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1267,8 +1267,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "cc0bd6404170a4362aeb43ab147093a7357db702ef9ab5e688fbe65c3026a750",
-      "bytes": 7640,
+      "sha256": "9fa0bd18a20bf1065f311b3ef554da4ce6bf4de253d1fb2e29ac36c17bc0bb08",
+      "bytes": 8048,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1404,6 +1404,23 @@
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-conversation",
         "dsh-client-ui-conversation/lib/client.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/mobile-directory-picker.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/mobile-directory-picker.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "d9ac25a28e8b4f1679e378259519f1b5d0e6714d12013a7a7c139f2576ee5678",
+      "bytes": 445,
+      "fragility": "medium",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-host-directory-picker-browse",
+        "dsh-host-directory-picker-browse/lib/index.js"
       ],
       "gates": [
         "G0"
@@ -1596,8 +1613,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "55327df8b34b4fe7e9a635e74730411c1902c81026133a8a2ed0234086f8b508",
-      "bytes": 7900,
+      "sha256": "3ead28ca9f98dfc021c4175a19989b8d4d08c7cd5bac4ad9d6fec13f5301e48e",
+      "bytes": 8322,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1674,8 +1691,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "bd4a084a3db72d0a304d3e76abff875cbe0f709a76682132c68ae51856e29236",
-      "bytes": 10272,
+      "sha256": "2853b62d58d5969cea66a7ddf9628aa860d73516c1ed63d9531550932ff413a3",
+      "bytes": 10775,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1752,7 +1769,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "dbfd915630154b7d0f3e6983268bfc368e085dda76bd40ef82ccbe1e15d223d0",
+      "sha256": "8aafeb393a6651f696a9a1434446b7e82042d65b9c0c43834ca6aae27a7d9dac",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

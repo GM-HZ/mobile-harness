@@ -42,6 +42,8 @@ def verify(device, stack, evidence):
     skill(primary, "project")
     skill(fallback, "shared")
     session = stack.enter_context(local_session(device, name))
+    session.invoke("web_fetch", {"url": "http://127.0.0.1:19747/mobile-page"}, session.peer.page_marker)
+    evidence["webFetchBody"] = True
     assert "dsh-doc" in session.catalog() and name in session.catalog()
     session.invoke("skill", {"name": "dsh-doc"}, '<skill_content name="dsh-doc">')
     session.invoke("skill", {"name": name}, "SKILL_project")

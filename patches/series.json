@@ -113,6 +113,14 @@
       "reason": "Shorten the mobile drawer transform, mask and visibility delay together. Keep reduced motion and desktop unchanged."
     },
     {
+      "file": "mobile-directory-picker.patch",
+      "package": "@deepseek-ai/dsh-host-directory-picker-browse",
+      "path": "lib/index.js",
+      "marker": "harmonyRoot ? join(harmonyRoot, \"workspace-native\") : homedir()",
+      "removed": "const home = homedir();",
+      "reason": "Start embedded Harmony project browsing and its Home breadcrumb at the Host workspace while preserving explicit paths."
+    },
+    {
       "file": "mobile-home-paths.patch",
       "package": "@deepseek-ai/dsh-home-paths",
       "path": "lib/index.js",

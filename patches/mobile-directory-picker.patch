@@ -1,0 +1,8 @@
+--- a/@deepseek-ai/dsh-host-directory-picker-browse/lib/index.js
++++ b/@deepseek-ai/dsh-host-directory-picker-browse/lib/index.js
+@@ -166,1 +166,4 @@
+-		const home = homedir();
++		// The embedded Host starts in this workspace. Use it for both the
++		// initial listing and the browser's Home breadcrumb.
++		const harmonyRoot = process.env.HARMONY_NATIVE_WEB_ROOT;
++		const home = harmonyRoot ? join(harmonyRoot, "workspace-native") : homedir();

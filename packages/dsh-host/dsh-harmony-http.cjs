@@ -18,4 +18,12 @@ function patchClientH1(source) {
   return source.slice(0, start) + '  return globalThis.__harmonyLlhttp({\n' + source.slice(end);
 }
 
-module.exports = { patchClientH1 };
+// Materializing the Node web constructors in the shim also creates a shared
+// dispatcher. Let packaged Undici install its default after the parser hook
+// is active. Its initializer preserves existing dispatchers and proxy policy.
+function installHostFetch(modules, shim) {
+  if (typeof WebAssembly === 'undefined') require(require('node:path').join(modules, 'undici/lib/global.js'));
+  return shim.installFetchShim();
+}
+
+module.exports = { patchClientH1, installHostFetch };

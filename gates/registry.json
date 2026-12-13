@@ -187,7 +187,7 @@
         {
           "id": "mobile-files-session",
           "command": "python3 tests/smoke/emulator-mobile-files.py \"$MH_EMULATOR\" .build/gate-evidence/mobile-files-session.json",
-          "covers": "same global DSH home, isolated project and real attachment read by Bash",
+          "covers": "directory picker project, glob, grep and approved Bash attachment read",
           "requires": [
             "MH_EMULATOR env",
             "dedicated loopback profile"
@@ -207,7 +207,7 @@
         {
           "id": "extensions-session",
           "command": "python3 tests/smoke/emulator-extensions.py \"$MH_EMULATOR\" .build/gate-evidence/extensions-session.json",
-          "covers": "Skills, MCP stdio, local npx, HTTP, real tool results and restart",
+          "covers": "web_fetch body, Skills, MCP stdio, local npx, HTTP, real tool results and restart",
           "requires": [
             "MH_EMULATOR env",
             "dedicated loopback profile"

@@ -75,9 +75,9 @@ def main():
            "command": "python3 tests/bench/capability-parity-regression.py --output .build/capability-parity-gate.json",
            "covers": "recovery/voice/ollama/ptc/liveshare/account/addon", "timeout": 1200}]
     for gate, script, flags, covers in [
-        ("mobile-files-session", "mobile-files", "", "same global DSH home, isolated project and real attachment read by Bash"),
+        ("mobile-files-session", "mobile-files", "", "directory picker project, glob, grep and approved Bash attachment read"),
         ("entry-performance", "entry-performance", "", "plugin inventory, automation latency under load and protected entries"),
-        ("extensions-session", "extensions", "", "Skills, MCP stdio, local npx, HTTP, real tool results and restart"),
+        ("extensions-session", "extensions", "", "web_fetch body, Skills, MCP stdio, local npx, HTTP, real tool results and restart"),
         ("extensions-market", "plugin-market", " --scenario", "market install, plugin skill + tool + MCP, upgrade, rollback and removal"),
         ("extensions-discover", "plugin-market-ui", " --offline", "ArkWeb Discover, install source and cancellation"),
     ]:

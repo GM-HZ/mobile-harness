@@ -400,7 +400,7 @@ function installProotSpawn(workspace) {
 function relativeInWorkspace(root, target) {
   const relative = path.relative(root, target);
   if (relative === '..' || relative.startsWith('../') || path.isAbsolute(relative)) {
-    throw new Error('Harmony tool requires a path in the native DSH workspace');
+    throw new Error('Harmony tool requires a path in the native DSH workspace. 请从工作区选择器的主目录打开项目。提高权限无法改变项目路径。');
   }
   return relative;
 }
@@ -470,7 +470,6 @@ async function main() {
   os.homedir[Symbol.toPrimitive] = os.homedir;
   os.tmpdir[Symbol.toPrimitive] = os.tmpdir;
   syncBuiltinESMExports();
-  require(path.join(root, 'fetch-shim.cjs')).installFetchShim();
 
   const realLoad = Module._load;
   Module._load = function (id, ...args) {
@@ -511,7 +510,7 @@ async function main() {
     ? () => { throw new Error('Speech workers are unavailable in this HarmonyOS mode'); }
     : require(path.join(root, 'dsh-harmony-speech.cjs')).speechLauncher(root, speechEntry, mark);
   const httpParserUrl = pathToFileURL(path.join(dsh, 'undici/lib/dispatcher/client-h1.js')).href;
-  const { patchClientH1 } = require(path.join(root, 'dsh-harmony-http.cjs'));
+  const { patchClientH1, installHostFetch } = require(path.join(root, 'dsh-harmony-http.cjs'));
   globalThis.__harmonyLlhttp = imports => require(path.join(root, 'dsh-harmony-llhttp.cjs'))(imports);
   const officeAdapter = pathToFileURL(path.join(root, 'dsh-harmony-office-entry.mjs')).href;
   const ptcEnabled = !restrictedMode && fs.readFileSync(path.join(root, 'dsh-harmony-ptc-enabled'), 'utf8') === '1';
@@ -853,6 +852,7 @@ async function main() {
     if (booting) throw new Error('DSH requested startup exit ' + code);
     return exit.call(this, code);
   };
+  installHostFetch(dsh, require(path.join(root, 'fetch-shim.cjs')));
   const print = console.log.bind(console);
   console.log = (...args) => {
     const text = args[0];
