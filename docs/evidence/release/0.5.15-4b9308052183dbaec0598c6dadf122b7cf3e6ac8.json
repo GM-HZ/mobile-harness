@@ -1,0 +1,74 @@
+{
+  "version": "0.5.15",
+  "commit": "4b9308052183dbaec0598c6dadf122b7cf3e6ac8",
+  "generatedAt": "2026-12-13T13:55:53+0800",
+  "artifacts": {
+    "store": {
+      "file": "store125-unsigned.hap",
+      "sha256": "77196f609db5c88af1dc0a1f4f5819ab4b858ffd7e7c6fdaaa5f5d01d2948c7a",
+      "bytes": 560512936,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "self125-signed.hap",
+      "sha256": "cb4781e89ec3935bb3c320ceab60f25a99497cf5b148e281eb48e764905f5404",
+      "bytes": 513787507,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "appgallery125.app",
+      "sha256": "a22092863c44a44ae87dab1ab8042a79725270f0a56fc21bbc627b9d974a80f7",
+      "bytes": 123387683,
+      "maxBytes": 300000000
+    }
+  },
+  "checks": [
+    {
+      "command": "scripts/adaptation/store_build_check.py --hap .build/stable/125/store125-unsigned.hap",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 store shape OK: store125-unsigned.hap (225 entries)"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant store --hap .build/stable/125/store125-unsigned.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: store <- store125-unsigned.hap"
+    },
+    {
+      "command": "store package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.15', 'versionCode': 125}, expected {'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.15', 'versionCode': 125} for release 0.5.15"
+    },
+    {
+      "command": "self package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.15', 'versionCode': 125}, expected {'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.15', 'versionCode': 125} for release 0.5.15"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant self --hap .build/stable/125/self125-signed.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: self <- self125-signed.hap"
+    },
+    {
+      "command": "AppGallery variant check on appgallery125.app",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: appgallery <- appgallery.hap"
+    },
+    {
+      "command": "appgallery package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.mobileharness.dshmh', 'versionName': '0.5.15', 'versionCode': 125}, expected {'bundleName': 'org.mobileharness.dshmh', 'versionName': '0.5.15', 'versionCode': 125} for release 0.5.15"
+    }
+  ],
+  "rsiScoreboard": {
+    "path": "docs/evidence/release/rsi-b185fe6def72933f53a698d5faead1d56ca642afa489eaeb2839fb82d0e2c5a3.md",
+    "sha256": "b185fe6def72933f53a698d5faead1d56ca642afa489eaeb2839fb82d0e2c5a3"
+  },
+  "ok": true
+}
