@@ -135,3 +135,4 @@
 { "libguest_cli_c6a521d0058b.so", "/usr/lib/python3.12/lib-dynload/zlib.cpython-312-aarch64-linux-musl.so" },
 { "libguest_cli_30c86bf72a0d.so", "/usr/libexec/git-core/git-remote-http" },
 { "libguest_cli_30c86bf72a0d.so", "/usr/libexec/git-core/git-remote-https" },
+{ "libguest_cli_e5ef41a4c9c4.so", "/usr/libexec/git-core/git-upload-pack" },

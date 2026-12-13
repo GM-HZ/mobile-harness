@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "2193194640a3b854105347569d6f8499f8ea9283",
+  "generatedFrom": "ee1397f799fa23b1b835fdbba22a039d02a179f3",
   "layers": [
     "host",
     "web",
@@ -542,8 +542,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/AGENTS.md",
       "role": "native runtime / adapter",
-      "sha256": "901120db58aa2d1edd131e4ccd54895bbfdd599e51ffc6b27a5c300670224fab",
-      "bytes": 1986,
+      "sha256": "f755b1b5bd6da414332494cd84ef4e278f616547aa56d0c07da529896ac04afa",
+      "bytes": 2152,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -654,8 +654,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/guest-tools.inc",
       "role": "native runtime / adapter",
-      "sha256": "17deebecfbc11a272e41dea22c24f4a6a03f7685036188966fe35fc6259bb3a3",
-      "bytes": 12629,
+      "sha256": "d9a692f83cbcf379eb75d3d74f5f8212b85a19da5b1f20fd68da0f4d885aa605",
+      "bytes": 12706,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -710,8 +710,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/native/poc.c",
       "role": "native runtime / adapter",
-      "sha256": "b20737cfd8be631f41ff52ac9f212206ac0c7cca63b9a73eb24f1e163e886996",
-      "bytes": 36466,
+      "sha256": "b5d1ae53d0982be2211a7441dcbff90c38d295d6bd841109cc23bb4449aff3f4",
+      "bytes": 36567,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -808,8 +808,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "2b4f0306a4fa2ce4e3013df11d83e28c5a366e56559bcd539e08f1f7728f3521",
-      "bytes": 3638,
+      "sha256": "c301882b52e2863befb7666423d7d3f1424b739fe46ddbdb81fb2dd4d33d8b43",
+      "bytes": 3801,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -965,8 +965,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/package-shell-tools.py",
       "role": "build and packaging scripts",
-      "sha256": "65d45d5c2ff1faa7bdd544f9074c2c1a32880df2fa574edb9af91381d69ab122",
-      "bytes": 3694,
+      "sha256": "3f1d066b85e9780a75ba6dbe7ac17c2cee2d79adb78a916a0515ceb2af42301a",
+      "bytes": 3753,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1010,6 +1010,20 @@
       "sha256": "79be5b2369a35f4ef918ab3083c3ede6a4928dcb7f0ccc9358cc5bc9ccc8f028",
       "bytes": 6042,
       "fragility": "high",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "tools:runtime/harmonyos/tools/workspace-tools.bash",
+      "layer": "tools",
+      "kind": "file",
+      "source": "runtime/harmonyos/tools/workspace-tools.bash",
+      "role": "guest tools shipped inside the HAP",
+      "sha256": "27f181ce6d390dad69d087b2252092227dd8e9386297b6340ab4f3a26e6b2130",
+      "bytes": 2885,
+      "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
         "G0"
@@ -1769,7 +1783,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "4b1e190a06857ed6f2f7d51e9cd907a07fb7b5852266139812846f373fd89ce9",
+      "sha256": "882c579d223f8210aa30fb75818c65e698f19fc824c855e37be091fa086a24cd",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

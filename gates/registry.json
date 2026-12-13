@@ -84,6 +84,12 @@
           "timeout": 120
         },
         {
+          "id": "workspace-tools",
+          "command": "python3 tests/contract/workspace-tools.py",
+          "covers": "managed Bash pnpm defaults and pinned TypeScript compiler integrity",
+          "timeout": 120
+        },
+        {
           "id": "host-regressions",
           "command": "python3 scripts/adaptation/host_regressions.py",
           "covers": "/bin/bash routing, padded status parsing, probe done/ok checks",
@@ -182,6 +188,16 @@
           "id": "capability-parity-gate",
           "command": "python3 tests/bench/capability-parity-regression.py --output .build/capability-parity-gate.json",
           "covers": "recovery/voice/ollama/ptc/liveshare/account/addon",
+          "timeout": 1200
+        },
+        {
+          "id": "workspace-tools-session",
+          "command": "python3 tests/smoke/emulator-workspace-tools.py \"$MH_EMULATOR\" .build/gate-evidence/workspace-tools-session.json",
+          "covers": "local git clone, offline pnpm import, TypeScript state and Node tests",
+          "requires": [
+            "MH_EMULATOR env",
+            "dedicated loopback profile"
+          ],
           "timeout": 1200
         },
         {
@@ -791,6 +807,13 @@
         {
           "id": "emulator-workspace-dependencies",
           "command": "python3 tests/smoke/emulator-workspace-dependencies.py <target> <output> [scenario flags]",
+          "covers": "smoke acceptance",
+          "requires": [],
+          "timeout": 1800
+        },
+        {
+          "id": "emulator-workspace-tools",
+          "command": "python3 tests/smoke/emulator-workspace-tools.py <target> <output> [scenario flags]",
           "covers": "smoke acceptance",
           "requires": [],
           "timeout": 1800

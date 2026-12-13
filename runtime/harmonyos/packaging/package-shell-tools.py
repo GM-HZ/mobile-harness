@@ -20,6 +20,7 @@ ALIASES = {
     "usr/bin/python": "usr/bin/python3.12",
     "usr/bin/python3": "usr/bin/python3.12",
     "usr/libexec/git-core/git-remote-https": "usr/libexec/git-core/git-remote-http",
+    "usr/libexec/git-core/git-upload-pack": "usr/bin/git",
 }
 DATA_PREFIXES = ("usr/lib/python3.12/", "usr/share/git-core/templates/")
 CA_CERT = "etc/ssl/certs/ca-certificates.crt"

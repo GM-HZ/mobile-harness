@@ -12,3 +12,4 @@
 - 受管 Shell 的用户目录与工作目录分离。PRoot 占位目录要重复绑定，不覆盖可用目录，见[移动文件合同](../../../docs/architecture/seams/mobile-files.md)。
 - DSH 升级时同步原生挂载目录和 ArkTS 解包目录，核对 N-API 依赖的 musl 文件和哈希。Host 与工作区 Node 的 ABI 和输入分开核验。
 - 空闲回收入口限普通 Host，载入 DSH 前取走全局引用，不传给工作区或受限配置。保留自适应老生代上限。
+- 保持 workspace-tools.bash 限于非流式受管 Bash，避免改变 LSP 与 MCP 的协议流。新增 Git 子命令绑定同步打包脚本与 guest-tools.inc。

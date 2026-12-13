@@ -198,6 +198,21 @@ def lsp_payload(modules, pinned, patch):
     return dict(directory="lsp-" + key, packages=packages)
 
 
+def workspace_compiler_manifest(compiler, directory):
+    """Check the installed compiler without scanning for old LSP versions."""
+    install = directory + "/node_modules/typescript/"
+    paths = [compiler / "bin/tsc", compiler / "package.json"]
+    paths.extend(path for path in sorted((compiler / "lib").rglob("*"))
+                 if path.is_file() and path.suffix in (".js", ".json", ".ts"))
+    if not (compiler / "lib/lib.es2022.full.d.ts").is_file():
+        raise ValueError("The pinned TypeScript package has no standard library")
+    rows = [install + "bin/tsc"]
+    for path in paths:
+        checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+        rows.append(checksum + "  " + install + path.relative_to(compiler).as_posix())
+    return ("\n".join(rows) + "\n").encode()
+
+
 def mobile_bundle(bundle, modules, pinned, on_demand):
     files = {name: (bundle / name).read_bytes() for name in ("package.json", "cordis.patch.yml")}
     if on_demand:
@@ -217,6 +232,7 @@ def mobile_bundle(bundle, modules, pinned, on_demand):
         files["cordis.patch.yml"] = patch.encode()
         files["prepare.mjs"] = (bundle / "prepare.mjs").read_bytes()
         files["delivery.json"] = json.dumps(lock).encode()
+        files["workspace-tsc.sha256"] = workspace_compiler_manifest(modules / "typescript", lock["directory"])
     return files
 
 

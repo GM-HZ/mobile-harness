@@ -494,6 +494,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
 #endif
             setenv("GIT_EXEC_PATH", "/usr/libexec/git-core", 1);
             setenv("GIT_TEMPLATE_DIR", "/usr/share/git-core/templates", 1);
+            if (!streaming) setenv("BASH_ENV", "/usr/share/mobile-harness/workspace-tools.bash", 1);
             if (streaming) {
                 for (char *const *item = shell->environment; *item; ++item) {
                     if (putenv(*item) != 0) _exit(49);

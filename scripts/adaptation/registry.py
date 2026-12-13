@@ -75,6 +75,7 @@ def main():
            "command": "python3 tests/bench/capability-parity-regression.py --output .build/capability-parity-gate.json",
            "covers": "recovery/voice/ollama/ptc/liveshare/account/addon", "timeout": 1200}]
     for gate, script, flags, covers in [
+        ("workspace-tools-session", "workspace-tools", "", "local git clone, offline pnpm import, TypeScript state and Node tests"),
         ("mobile-files-session", "mobile-files", "", "directory picker project, glob, grep and approved Bash attachment read"),
         ("entry-performance", "entry-performance", "", "plugin inventory, automation latency under load and protected entries"),
         ("extensions-session", "extensions", "", "web_fetch body, Skills, MCP stdio, local npx, HTTP, real tool results and restart"),
@@ -201,6 +202,8 @@ def main():
                 {"id": "anchor-coverage", "command": "python3 scripts/adaptation/anchor_scan.py --check",
                  "covers": "every replacePinned anchor is indexed in adaptation/anchors.full.json",
                  "timeout": 120},
+                {"id": "workspace-tools", "command": "python3 tests/contract/workspace-tools.py",
+                 "covers": "managed Bash pnpm defaults and pinned TypeScript compiler integrity", "timeout": 120},
                 {"id": "host-regressions", "command": "python3 scripts/adaptation/host_regressions.py",
                  "covers": "/bin/bash routing, padded status parsing, probe done/ok checks", "timeout": 120},
                 {"id": "forge-account-fixture",

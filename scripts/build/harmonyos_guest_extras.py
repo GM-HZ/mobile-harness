@@ -159,6 +159,9 @@ def stage_guest_extras(root, stage, raw):
 
     signed_tools = stage_native_layers(root, stage, raw, lock, cache)
     data[SIGNED_TOOLS] = (json.dumps(signed_tools, sort_keys=True) + "\n").encode()
+    data["usr/share/mobile-harness/workspace-tools.bash"] = (
+        root / "runtime/harmonyos/tools/workspace-tools.bash"
+    ).read_bytes()
     migration = raw / "jq-upgrade.json"
     if "jq" in signed_tools:
         data["usr/share/licenses/jq/COPYING"] = (

@@ -123,3 +123,15 @@
 | 保留 | history drawer attachments transfer background exec-copy guest-tools native-extensions unsigned-libs approval ptc skill plugins plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | lsp office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.5.17 · DSH 0.3.0-rc.1
+
+按真实项目检查工具可用性，保留受管命令的权限边界和 Node 默认测试隔离。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | exec guest-tools lsp | 复用已有 Git、pnpm 和完整 TypeScript。工作区启动脚本不用于流式协议。 | G1 `workspace-tools`，G2 `workspace-tools-session`（`emulator-workspace-tools`），真机单列默认测试、子进程、TS2322 与离线包实际导入。 |
+| 保留 | home http mcp variants ci startup images libraries inspector recovery settings host node-build account | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | sessions context history drawer attachments transfer background exec-copy native-extensions unsigned-libs approval ptc skill plugins | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | plugin-list office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
