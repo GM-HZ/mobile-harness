@@ -1,14 +1,14 @@
 # Gate scoreboard
 
-Generated 2026-12-13 16:11 from 200 ledger runs (of 468 recorded).
+Generated 2026-12-13 16:31 from 200 ledger runs (of 477 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 38 | 38 | 0 | 0 | dbb64330b572 PASS 2026-12-13T16:10:31+0800 |
-| G1 | 17 | 67 | 66 | 0 | 1 | dbb64330b572 PASS 2026-12-13T16:10:36+0800 |
-| G2 | 80 | 35 | 29 | 0 | 6 | db5385c13d72 PASS 2026-12-13T16:07:56+0800 |
-| G3 | 7 | 83 | 73 | 0 | 10 | db5385c13d72 PASS 2026-12-13T16:06:27+0800 |
-| G4 | 8 | 15 | 15 | 0 | 0 | db5385c13d72 PASS 2026-12-13T15:59:46+0800 |
+| G0 | 3 | 35 | 35 | 0 | 0 | ebfb4cb30e27 PASS 2026-12-13T16:30:13+0800 |
+| G1 | 18 | 62 | 61 | 0 | 1 | ebfb4cb30e27 PASS 2026-12-13T16:30:19+0800 |
+| G2 | 82 | 37 | 31 | 0 | 6 | ebfb4cb30e27 PASS 2026-12-13T16:31:28+0800 |
+| G3 | 7 | 86 | 76 | 0 | 10 | dbb64330b572 PASS 2026-12-13T16:18:07+0800 |
+| G4 | 8 | 15 | 15 | 0 | 0 | dbb64330b572 PASS 2026-12-13T16:11:10+0800 |
 
 ## Recent failures
 
@@ -26,7 +26,7 @@ Generated 2026-12-13 16:11 from 200 ledger runs (of 468 recorded).
 ## Gate registry snapshot
 
 - G0 (static/consistency): 3 entries
-- G1 (host contracts): 17 entries
-- G2 (emulator capability): 80 entries
+- G1 (host contracts): 18 entries
+- G2 (emulator capability): 82 entries
 - G3 (real-device lab): 7 entries
 - G4 (build/release): 8 entries
