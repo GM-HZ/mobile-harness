@@ -31,9 +31,31 @@ export class BackgroundKeeper {
   private activeHandler?: ActiveHandler;
   private powerLock?: runningLock.RunningLock;
   private notificationId: number = 1001;
+  private suspended: boolean = false;
+  private cancelled: boolean = false;
+  private retried: boolean = false;
+  private generation: number = 0;
+  private changed?: (userCancelled: boolean) => void;
+
+  observe(listener: (userCancelled: boolean) => void): void {
+    this.changed = listener;
+  }
+
+  isActive(): boolean {
+    return this.started && !this.userStopped && !this.cancelled && !this.suspended;
+  }
+
+  isSuspended(): boolean {
+    return this.started && !this.cancelled && this.suspended;
+  }
 
   start(context: common.UIAbilityContext): Promise<boolean> {
     this.userStopped = false;
+    this.retried = false;
+    return this.enqueueStart(context);
+  }
+
+  private enqueueStart(context: common.UIAbilityContext): Promise<boolean> {
     const start = this.transition.then(() => this.begin(context));
     this.transition = start.then(() => {});
     return start;
@@ -41,7 +63,9 @@ export class BackgroundKeeper {
 
   private async begin(context: common.UIAbilityContext): Promise<boolean> {
     if (this.userStopped) return false;
-    if (this.started) return true;
+    if (this.started) return this.isActive();
+    this.suspended = false;
+    this.cancelled = false;
     try {
       const info: wantAgent.WantAgentInfo = {
         wants: [{ bundleName: context.abilityInfo.bundleName, abilityName: context.abilityInfo.name }],
@@ -55,11 +79,12 @@ export class BackgroundKeeper {
       this.started = true;
       if (this.userStopped) return false;
       this.registerEvents(context);
+      this.changed?.(false);
       await this.acquirePowerLock();
-      if (this.userStopped || this.retryTimer >= 0) return false;
+      if (this.userStopped || this.cancelled) return false;
       this.startHeartbeat(context);
       await this.publishNotification(context);
-      if (this.userStopped || this.retryTimer >= 0) return false;
+      if (this.userStopped || this.cancelled) return false;
       this.refreshTimer = setInterval(() => { this.refresh(context); }, 60000);
       hilog.info(0xD005, 'DSHClient', 'background continuous task started');
       return true;
@@ -83,6 +108,8 @@ export class BackgroundKeeper {
   private async release(context: common.UIAbilityContext, stopTask: boolean): Promise<void> {
     if (!this.started) return;
     this.started = false;
+    this.generation++;
+    this.changed?.(false);
     this.unregisterEvents();
     if (this.refreshTimer >= 0) {
       clearInterval(this.refreshTimer);
@@ -160,21 +187,40 @@ export class BackgroundKeeper {
   }
 
   private refresh(context: common.UIAbilityContext): void {
+    if (!this.isActive()) return;
     backgroundTaskManager.updateBackgroundRunning(context, ['dataTransfer']).catch((error: Error) => {
       hilog.warn(0xD005, 'DSHClient', 'background task refresh failed: %{public}s', String(error));
     });
   }
 
   private registerEvents(context: common.UIAbilityContext): void {
+    const generation = ++this.generation;
     this.cancelHandler = (info) => {
+      if (this.generation !== generation || this.cancelled || this.userStopped) return;
+      this.cancelled = true;
       hilog.warn(0xD005, 'DSHClient', 'background task cancelled reason=%{public}d detail=%{public}d',
         info.reason, info.detailedReason ?? -1);
-      this.scheduleRetry(context);
+      const userCancelled = info.reason === backgroundTaskManager.ContinuousTaskCancelReason.USER_CANCEL ||
+        info.reason === backgroundTaskManager.ContinuousTaskCancelReason.USER_CANCEL_REMOVE_NOTIFICATION ||
+        info.detailedReason === backgroundTaskManager.ContinuousTaskDetailedCancelReason.USER_CANCEL_REMOVE_NOTIFICATION;
+      // A policy rejection or an explicit stop must never start a retry loop.
+      this.transition = this.transition.then(() => this.release(context, false));
+      this.changed?.(userCancelled);
+      if (!userCancelled && !this.retried && info.detailedReason === undefined &&
+        info.reason === backgroundTaskManager.ContinuousTaskCancelReason.SYSTEM_CANCEL) {
+        this.scheduleRetry(context);
+      }
     };
     this.suspendHandler = (info) => {
+      if (this.generation !== generation || this.cancelled || this.userStopped) return;
+      this.suspended = true;
+      this.changed?.(false);
       hilog.warn(0xD005, 'DSHClient', 'background task suspended reason=%{public}d', info.suspendReason);
     };
     this.activeHandler = () => {
+      if (this.generation !== generation || this.cancelled || this.userStopped) return;
+      this.suspended = false;
+      this.changed?.(false);
       hilog.info(0xD005, 'DSHClient', 'background task active');
     };
     backgroundTaskManager.on('continuousTaskCancel', this.cancelHandler);
@@ -193,19 +239,18 @@ export class BackgroundKeeper {
 
   private scheduleRetry(context: common.UIAbilityContext): void {
     if (this.retryTimer >= 0 || this.userStopped || !this.started) return;
-    // The OS already stopped the task. Drop this generation's timers, listeners
-    // and power lock before starting another one, even when the retry fails.
-    this.transition = this.transition.then(() => this.release(context, false));
+    this.retried = true;
     this.retryTimer = setTimeout(() => {
       this.retryTimer = -1;
       if (this.userStopped) return;
       hilog.info(0xD005, 'DSHClient', 'background task retry');
-      void this.start(context);
+      void this.enqueueStart(context);
     }, 3000);
   }
 
   private startHeartbeat(context: common.UIAbilityContext): void {
     const write = () => {
+      if (!this.isActive()) return;
       try {
         const path = context.filesDir + '/background-heartbeat.json';
         const body = JSON.stringify({ at: Date.now(), pid: 0 }) + '\n';

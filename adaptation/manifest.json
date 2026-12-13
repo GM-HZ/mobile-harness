@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "3ccf28d91333afbd230531e93c427e40f5591a0d",
+  "generatedFrom": "ab97945e5b3fc6d263de8841618941eb4f09bcf5",
   "layers": [
     "host",
     "web",
@@ -1035,8 +1035,8 @@
       "kind": "file",
       "source": "packages/bundles/mobile/dsh-client.patch.yml",
       "role": "profile/bundle overlays",
-      "sha256": "888199f461db29799e6b1ce0b3767eb40fa93c04f330b84823566fbef562b1b3",
-      "bytes": 453,
+      "sha256": "1abb38879ac1a5ab2bf3f297f81a2a9b3ca1dca962fe9296ec67c1576789b154",
+      "bytes": 606,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1721,7 +1721,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "7d55df00bee2d4f6749f41fd608ea7c62013e6e4130418467fa97f2d0cee37c5",
+      "sha256": "eb3e78e9067f36601697d3c51d5915ffb73862d0c6d72b23d2b9d8be25d32e6a",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

@@ -18,3 +18,8 @@
 # Both mobile exporters above are off. Do not mount their unused SDK.
 - id: otel
   disabled: true
+# The embedded client talks to the Host over loopback even without an uplink.
+- id: connection
+  config:
+    recovery:
+      followBrowserNetwork: false

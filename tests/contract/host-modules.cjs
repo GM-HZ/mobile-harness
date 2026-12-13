@@ -79,3 +79,8 @@ if (process.argv[3] === '--trace') {
     assert.deepEqual([...(trace.get(entry.anchor) ?? [])], [entry.layerModule], entry.file + '#' + entry.index);
   }
 }
+
+// Isolate the synthetic browser's offline state from the module hook tests.
+require('node:child_process').execFileSync(process.execPath, [
+  '--jitless', path.join(__dirname, 'loopback-recovery.cjs'), process.argv[2],
+], { stdio: 'inherit', timeout: 10000 });

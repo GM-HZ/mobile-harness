@@ -98,6 +98,7 @@ def exercise(device, folder, sid, evidence):
         require(not any(r["type"] == "turn/end" for r in rows), "turn-already-completed")
         coding["wait_page"](device, "FOREGROUND")
         signals = lifecycle_signals(device, initial)
+        observed = {k: set() for k in signals}
         device.hdc("shell", "uitest", "uiInput", "keyEvent", "Home")
         try:
             coding["wait_page"](device, "BACKGROUND")
@@ -109,6 +110,9 @@ def exercise(device, folder, sid, evidence):
                 time.sleep(max(0, started + t - time.monotonic()))
                 coding["wait_page"](device, "BACKGROUND")
                 evidence["backgroundSamplesSec"].append(round(time.monotonic() - started, 1))
+                if t in (3, 10, 28):
+                    for k, events in lifecycle_signals(device, initial).items():
+                        observed[k].update(events)
             digest = device.app("sha256sum " + folder + "/pages.cjs").split()[0]
             evidence["ranBeforeResume"] = digest == hashlib.sha256(coding["FIXED"].encode()).hexdigest()
             memory(device, evidence, "background")
@@ -123,7 +127,8 @@ def exercise(device, folder, sid, evidence):
         evidence["resumeWithBridgeMs"] = round((time.monotonic() - start) * 1000)
         require(device.ready() and host(device) == initial, "host-not-retained")
         evidence["hostRetained"] = True
-        observed = lifecycle_signals(device, initial)
+        for k, events in lifecycle_signals(device, initial).items():
+            observed[k].update(events)
         counts = signal_delta(signals, observed)
         evidence["webTrim"] = {"requested": counts.pop("webTrim"), "failed": counts.pop("webTrimFailed")}
         evidence["turnDelay"] = counts

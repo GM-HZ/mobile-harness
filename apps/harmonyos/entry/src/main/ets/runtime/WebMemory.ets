@@ -7,6 +7,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 export class WebMemory {
   private pending: number = -1;
   private lastTrim: number = 0;
+  private generation: number = 0;
 
   private ready: () => boolean;
 
@@ -15,18 +16,23 @@ export class WebMemory {
   }
 
   cancel(): void {
+    this.generation++;
     if (this.pending >= 0) clearTimeout(this.pending);
     this.pending = -1;
   }
 
   background(): void {
     if (this.pending >= 0 || !this.ready() || Date.now() - this.lastTrim < 60000) return;
+    const generation = ++this.generation;
+    const started = Date.now();
     this.pending = setTimeout(() => {
+      if (generation !== this.generation) return;
       this.pending = -1;
-      // Only request a full cache trim after a sustained switch. Keep the
-      // active document and never manufacture a system memory-level event.
+      // A suspended timer can fire just before onForeground. Discard it.
+      const elapsed = Date.now() - started;
+      if (elapsed < 0 || elapsed > 4000) return;
       this.trim(true);
-    }, 5000);
+    }, 2500);
   }
 
   pressure(level: AbilityConstant.MemoryLevel): void {

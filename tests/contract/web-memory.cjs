@@ -12,7 +12,7 @@ const trims = [];
 const MemoryLevel = { MEMORY_LEVEL_UI_HIDDEN:3, MEMORY_LEVEL_CRITICAL:2, MEMORY_LEVEL_BACKGROUND_CRITICAL:6 };
 const WebMemory = vm.runInNewContext(stripTypeScriptTypes(source) + '\nWebMemory', {
   AbilityConstant: {MemoryLevel}, Date: {now: () => now}, hilog: {info() {}, warn() {}},
-  setTimeout(fn, ms) { assert.equal(ms, 5000); scheduled = fn; return 1; },
+  setTimeout(fn, ms) { assert.equal(ms, 2500); scheduled = fn; return 1; },
   clearTimeout() { scheduled = undefined; },
   webview: {
     PressureLevel: {MEMORY_PRESSURE_LEVEL_MODERATE:1, MEMORY_PRESSURE_LEVEL_CRITICAL:2},
@@ -22,7 +22,7 @@ const WebMemory = vm.runInNewContext(stripTypeScriptTypes(source) + '\nWebMemory
     }},
   },
 });
-const run = () => { const callback = scheduled; scheduled = undefined; callback(); };
+const run = (elapsed = 2500) => { now += elapsed; const callback = scheduled; scheduled = undefined; callback(); };
 const policy = new WebMemory(() => ready);
 policy.background();
 policy.pressure(2);
@@ -30,8 +30,14 @@ assert.ok(!scheduled && !trims.length);
 ready = true;
 policy.background();
 assert.ok(scheduled);
+const cancelled = scheduled;
 policy.cancel();
 assert.ok(!scheduled);
+policy.background();
+cancelled();
+assert.deepEqual(trims, []);
+run(11024); // The timer resumed only 14 ms before the foreground callback on Mate 60.
+assert.deepEqual(trims, []);
 policy.background();
 ready = false;
 run();

@@ -24,7 +24,7 @@
 | sessions | 会话持久化 | ✅ | 普通包 | 升级后旧会话可打开，续聊上下文正确，重启后仍可读。持久化失败不得覆盖已有会话。 | device-lab-daily host-contracts 人工 |
 | context | 长对话 | 🔶 | 普通包 | 摘要和溢出恢复保留当前输入，重启可续聊。 | emulator-compaction emulator-compaction-overflow |
 | history | DeepSeek 官网历史 | 🔶 | 普通包 | 上游设置入口及导入规则。无手机专属引导、重导去重和后台同步承诺。保留已导入会话。 | 人工 |
-| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。历史验证桌面 35 分钟心跳与 60 秒锁屏，通知停止按钮待验。持续后台 5 秒后请求 ArkWeb 回收可释放的缓存。常驻关闭时仅活跃轮次请求短时执行，分开记录后台完成与返回后完成。 | host-regressions device-lab-daily emulator-background-schedule 人工 |
+| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。历史验证桌面 35 分钟心跳与 60 秒锁屏，通知停止按钮待验。持续后台 2.5 秒后请求 ArkWeb 回收可释放的缓存。常驻未生效时仅活跃轮次请求短时执行，系统挂起可回退，用户停止不自动拉起，分开记录后台完成与返回后完成。 | host-regressions device-lab-daily emulator-background-schedule 人工 |
 | drawer | 侧栏和窄屏操作 | 🔶 | 普通包 | 抽屉遮罩、收起后点击和减少动效可用，系统返回按弹层、侧栏、右面板、聊天根页逐层处理。 | host-regressions host-contracts extensions-discover 人工 |
 | home | 用户目录与项目隔离 | ✅ | 普通包 | [桌面路径](seams/mobile-files.md)与既有用户目录一致，项目 .dsh 隔离，Host、Bash 和 MCP 能读取各自授权的文件。 | mobile-files mobile-files-session extensions-session |
 | attachments | 对话文件与草稿 | 🔶 | 普通包 | 原件有回执且存在才交给工具，本地未发送附件按会话隔离，重启、撤销和缺失文件均可处理。 | mobile-files mobile-files-session 人工 |

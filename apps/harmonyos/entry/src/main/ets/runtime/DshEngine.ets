@@ -13,6 +13,10 @@ import { backgroundKeeper } from './BackgroundKeeper';
 import { isAppGalleryBuild, readAppGalleryLink } from './PrivacyConsent';
 import { migrateSignedJq } from './SignedJqMigration';
 
+interface BackgroundPreference {
+  enabled: boolean;
+}
+
 interface LayerChunk {
   file: string;
   sha256: string;
@@ -51,7 +55,7 @@ class DshEngine {
   }
 
   needsTurnDelay(context: common.UIAbilityContext): boolean {
-    if (!this.session || this.session.safe || this.failed || this.backgroundPreference) return false;
+    if (!this.session || this.session.safe || this.failed || backgroundKeeper.isActive()) return false;
     try {
       return !isAppGalleryBuild(context) && fileIo.accessSync(context.filesDir + '/alpine/tmp/mh-active-turn');
     } catch (_) {
@@ -60,6 +64,16 @@ class DshEngine {
   }
 
   attach(context: common.UIAbilityContext, listener: EngineListener): () => void {
+    if (!this.running && !isAppGalleryBuild(context)) {
+      this.loadBackgroundPreference(context);
+      backgroundKeeper.observe((userCancelled: boolean) => {
+        if (userCancelled) {
+          void this.setBackgroundEnabled(context, false);
+        } else if (this.session) {
+          this.publish(this.status, this.session, this.progress, this.failed);
+        }
+      });
+    }
     this.listeners.add(listener);
     listener(this.status, this.session, this.progress, this.failed);
     if (!this.running) {
@@ -220,7 +234,7 @@ class DshEngine {
           this.nativePoll = setInterval(checkNative, 1000);
           session.safe = mode === 'safe';
           this.publish('', session, { phase: '加载界面', percent: 90 });
-          if (!appGallery && this.backgroundPreference) void backgroundKeeper.start(context);
+          if (!appGallery && mode === 'normal' && this.backgroundPreference) void backgroundKeeper.start(context);
           hilog.info(0xD005, 'DSHClient', 'native loopback ready ms=%{public}d mode=%{public}s',
             Date.now() - started, mode);
         } else if (!ready && !recoveryShown && Date.now() - nativeStarted > 120000) {
@@ -259,7 +273,7 @@ class DshEngine {
     try {
       const path = context.filesDir + '/background-enabled.json';
       const text = fileIo.readTextSync(path);
-      this.backgroundPreference = text.includes('"enabled":true');
+      this.backgroundPreference = (JSON.parse(text) as BackgroundPreference).enabled === true;
     } catch (error) {
       this.backgroundPreference = false;
     }
@@ -269,10 +283,18 @@ class DshEngine {
     return this.backgroundPreference;
   }
 
+  backgroundDescription(): string {
+    if (!this.backgroundPreference) return '切到后台后，系统可能暂停任务';
+    if (backgroundKeeper.isActive()) return '后台任务运行中，系统仍可能限制运行时间';
+    if (backgroundKeeper.isSuspended()) return '系统已暂停后台任务，返回后请检查任务进度';
+    return '常驻尚未生效，切后台时会为正在执行的对话申请短时保护';
+  }
+
   async setBackgroundEnabled(context: common.UIAbilityContext, enabled: boolean): Promise<void> {
+    if (enabled && (isAppGalleryBuild(context) || this.session?.safe || this.failed)) return;
     this.backgroundPreference = enabled;
     // The stop action can arrive from the notification while the settings page is visible.
-    if (this.session) this.publish(this.status, this.session);
+    if (this.session) this.publish(this.status, this.session, this.progress, this.failed);
     try {
       const path = context.filesDir + '/background-enabled.json';
       const file = fileIo.openSync(path,

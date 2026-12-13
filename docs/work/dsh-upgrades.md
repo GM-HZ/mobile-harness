@@ -63,3 +63,13 @@
 | 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp forge liveshare voice remote | 保留命令、插件、授权与隔离。 | G2、G3 按既有套件验收。 |
 | 保留 | variants appgallery terminal desktop jit device-lab ci | 保留发行范围与无 JIT 边界。 | 本地 G4，不上传。 |
 | 冻结 | local-inference | 继续冻结。 | 不运行包含本地推理的组合套件。 |
+
+## 0.5.12 · DSH 0.3.0-rc.1
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | background recovery settings | 按系统状态保护活跃轮次，恢复常驻偏好并尊重停止，断网保留回环重连。 | [合同](../architecture/seams/host-startup-lsp.md)、G1 生命周期与实际连接模块、G3 daily。 |
+| 保留 | host node-build startup account http sessions context history drawer home attachments images transfer | 不改鉴权、数据位置或编辑行为。 | G1 和 G2，G3 云端任务及重启续聊。 |
+| 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp office forge liveshare voice remote | 工具与权限不变。 | G2、G3。 |
+| 保留 | variants appgallery terminal desktop jit device-lab ci | 保留发行差异和上游锁定。 | G4 本地演练。 |
+| 冻结 | local-inference | 不启用。 | 不执行包含推理的组合套件。 |

@@ -83,6 +83,7 @@ struct Index {
   @State splashVisible: boolean = true;
   @State splashOpacity: number = 1;
   @State backgroundEnabled: boolean = false;
+  @State backgroundDescription: string = '';
   @State restartError: string = '';
   @State restarting: boolean = false;
   private controller: webview.WebviewController = new webview.WebviewController();
@@ -133,6 +134,7 @@ struct Index {
         this.splashVisible = false;
       }
       this.backgroundEnabled = dshEngine.isBackgroundEnabled();
+      this.backgroundDescription = dshEngine.backgroundDescription();
       if (!session) {
         this.clearPageDeadline();
         this.launchUrl = '';
@@ -725,10 +727,11 @@ struct Index {
             Row({ space: 12 }) {
               Column({ space: 5 }) {
                 Text('后台常驻').fontSize(15).fontWeight(FontWeight.Medium).fontColor(SHELL_INK)
-                Text(this.backgroundEnabled ? '已请求后台常驻，运行状态以系统通知为准' : '切到后台后，系统可能暂停任务')
+                Text(this.backgroundDescription)
                   .fontSize(13).fontColor(SHELL_SECONDARY)
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
               Toggle({ type: ToggleType.Switch, isOn: this.backgroundEnabled })
+                .enabled(!this.safe || this.backgroundEnabled)
                 .selectedColor(SHELL_BLUE).accessibilityText('后台常驻')
                 .onChange((isOn: boolean) => {
                   this.backgroundEnabled = isOn;
