@@ -105,8 +105,10 @@ def stage_workspace_dependencies(root, raw, *, self_build: bool = False, native_
             )
         pending_layer.replace(layer)
 
+    digest = hashlib.sha256()
     with layer.open("rb") as contents:
-        digest = hashlib.file_digest(contents, "sha256").hexdigest()
+        for block in iter(lambda: contents.read(1024 * 1024), b""):
+            digest.update(block)
     # site.py resolves a .pth entry relative to the distro site-packages directory.
     (raw / "workspace-python.pth").write_text("../../../../" + site.rstrip("/") + "\n")
     descriptor = {
@@ -118,4 +120,4 @@ def stage_workspace_dependencies(root, raw, *, self_build: bool = False, native_
         "pythonDistributions": {**packages, "pip": PIP_WHEEL.split("-")[1]},
     }
     (raw / "dsh-harmony-workspace-deps.json").write_text(json.dumps(descriptor) + "\n")
-    (raw / "workspace-python-id.txt").write_text(digest)
+    (raw / "workspace-python-id.txt").write_text(digest.hexdigest())
