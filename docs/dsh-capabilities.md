@@ -1,10 +1,12 @@
 # 鸿蒙 DSH 能力与验收边界
 
-当前应用 0.4.69，运行时为鸿蒙原生 Node 24.14.1 和官方 npm DSH `0.2.2-rc.5`。锁文件固定 331 个 RC.5 组件，HAP 包含适用的 330 个，macOS 专用可选组件由平台条件排除。Linux 工具按需通过 Alpine／PRoot 执行。
+当前支持范围见[能力矩阵](architecture/feature-roadmap.md)，最新适配记录见 [0.5.9 验收](work/2026-12-13-059-dsh-030.md)。
+
+以下为 0.4.69 及更早版本的验收记录。当时的运行时为鸿蒙原生 Node 24.14.1 和官方 npm DSH `0.2.2-rc.5`。锁文件固定 331 个 RC.5 组件，HAP 包含适用的 330 个，macOS 专用可选组件由平台条件排除。Linux 工具按需通过 Alpine／PRoot 执行。
 
 Git 子模块固定官方 RC.5 标签提交 `9c2670d3bce5275e0d1610272958121af87787bb`，与 npm 精确版本配套。[官方发布说明](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5)
 
-## 当前验收
+## 0.4 系列验收
 
 0.4.58 修复溢出恢复时当前用户输入进入摘要的情况。模拟器直连公网 DeepSeek Flash，实际收到 HTTP 400 后只压缩先前历史，在同一回合返回准确结果。原历史保持完整，重启后仍可续接。重复溢出、手动及阈值压缩一起通过回归。 [实测记录](evidence/emulator-live-overflow-0.4.58.json)
 

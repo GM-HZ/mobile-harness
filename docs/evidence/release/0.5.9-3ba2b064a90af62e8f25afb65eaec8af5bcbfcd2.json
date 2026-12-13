@@ -1,0 +1,56 @@
+{
+  "version": "0.5.9",
+  "commit": "3ba2b064a90af62e8f25afb65eaec8af5bcbfcd2",
+  "generatedAt": "2026-12-13T10:21:06+0800",
+  "artifacts": {
+    "store": {
+      "file": "store116-unsigned.hap",
+      "sha256": "ee72608acf1c1d718c4d032695d46c691cc9b9d109eb8eeab9404c71d128d710",
+      "bytes": 580993105,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "self116-signed.hap",
+      "sha256": "a2532733d072e0fb1e4251c461292e67111e161f5109352508a8f966abbc9306",
+      "bytes": 534268912,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "appgallery116.app",
+      "sha256": "50b3819b6cc3f8781e00f60b2cd50463e1f91c045baf6781cf8cd2e44fec339c",
+      "bytes": 123409028,
+      "maxBytes": 300000000
+    }
+  },
+  "checks": [
+    {
+      "command": "scripts/adaptation/store_build_check.py --hap .build/059/store116-unsigned.hap",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 store shape OK: store116-unsigned.hap (224 entries)"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant store --hap .build/059/store116-unsigned.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: store <- store116-unsigned.hap"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant self --hap .build/059/self116-signed.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: self <- self116-signed.hap"
+    },
+    {
+      "command": "AppGallery variant check on appgallery116.app",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: appgallery <- appgallery.hap"
+    }
+  ],
+  "rsiScoreboard": {
+    "path": "docs/evidence/release/rsi-ea247ce21a7f3d454acd288d960740f97ee7e74733e6ea8e67ecabb8a7b71bc1.md",
+    "sha256": "ea247ce21a7f3d454acd288d960740f97ee7e74733e6ea8e67ecabb8a7b71bc1"
+  },
+  "ok": true
+}

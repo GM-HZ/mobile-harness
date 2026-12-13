@@ -1,0 +1,176 @@
+{
+  "pinned": "0.2.2-rc.5",
+  "target": "0.3.0-rc.1",
+  "newerThanPinned": true,
+  "startedAt": "2026-12-13T10:25:11+0800",
+  "packages": {
+    "@deepseek-ai/dsh-app-boot": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-app-boot.tgz",
+      "bytes": 294887
+    },
+    "@deepseek-ai/dsh-bash-local": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-bash-local.tgz",
+      "bytes": 25432
+    },
+    "@deepseek-ai/dsh-bash-sandbox": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-bash-sandbox.tgz",
+      "bytes": 19178
+    },
+    "@deepseek-ai/dsh-client-ui-settings-general": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-client-ui-settings-general.tgz",
+      "bytes": 141362
+    },
+    "@deepseek-ai/dsh-experimental-forge-github": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-experimental-forge-github.tgz",
+      "bytes": 147620
+    },
+    "@deepseek-ai/dsh-session-persistence-jsonl": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-session-persistence-jsonl.tgz",
+      "bytes": 288198
+    },
+    "@deepseek-ai/dsh-tool-fs-search": {
+      "locked": "0.3.0-rc.1",
+      "version": "0.3.0-rc.1",
+      "tarball": "@deepseek-ai__dsh-tool-fs-search.tgz",
+      "bytes": 73423
+    },
+    "@deepseek-ai/node-addon-system-linux-arm64": {
+      "locked": "0.1.2",
+      "version": "0.1.2",
+      "tarball": "@deepseek-ai__node-addon-system-linux-arm64.tgz",
+      "bytes": 36806
+    },
+    "@vscode/ripgrep-linux-arm64": {
+      "locked": "1.18.0",
+      "version": "1.18.0",
+      "tarball": "@vscode__ripgrep-linux-arm64.tgz",
+      "bytes": 2095071
+    }
+  },
+  "anchors": [
+    {
+      "id": "bash-local-patch",
+      "package": "@deepseek-ai/dsh-bash-local",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "kind": "patch",
+      "note": "package patch; patch_rehearsal verifies application"
+    },
+    {
+      "id": "bash-sandbox-patch",
+      "package": "@deepseek-ai/dsh-bash-sandbox",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "kind": "patch",
+      "note": "package patch; patch_rehearsal verifies application"
+    },
+    {
+      "id": "bash-workspace-unavailable",
+      "package": "@deepseek-ai/dsh-bash-sandbox",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "kind": "patch",
+      "note": "package patch; patch_rehearsal verifies application"
+    },
+    {
+      "id": "session-persistence-patch",
+      "package": "@deepseek-ai/dsh-session-persistence-jsonl",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "kind": "patch",
+      "note": "package patch; patch_rehearsal verifies application"
+    },
+    {
+      "id": "settings-client-apply",
+      "package": "@deepseek-ai/dsh-client-ui-settings-general",
+      "member": "package/lib/client.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "native-system-addon",
+      "package": "@deepseek-ai/node-addon-system-linux-arm64",
+      "member": "package/bin/musl/system.node",
+      "version": "0.1.2",
+      "ok": true,
+      "kind": "exists"
+    },
+    {
+      "id": "ripgrep-binary",
+      "package": "@vscode/ripgrep-linux-arm64",
+      "member": "package/bin/rg",
+      "version": "1.18.0",
+      "ok": true,
+      "kind": "exists"
+    },
+    {
+      "id": "forge-github-guest-runner",
+      "package": "@deepseek-ai/dsh-experimental-forge-github",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "kind": "patch",
+      "note": "package patch; patch_rehearsal verifies application"
+    },
+    {
+      "id": "appgallery-profile-settings",
+      "package": "@deepseek-ai/dsh-app-boot",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "appgallery-search-workdir",
+      "package": "@deepseek-ai/dsh-tool-fs-search",
+      "member": "package/lib/index.js",
+      "version": "0.3.0-rc.1",
+      "ok": true,
+      "expected": 1,
+      "actual": 1
+    }
+  ],
+  "affected": [
+    "diagnostics:runtime/harmonyos/diagnostics/dsh-probe.cjs",
+    "patches:patches/TARGETS.md",
+    "patches:patches/bash-local-shell-path.patch",
+    "patches:patches/bash-sandbox-shell-path.patch",
+    "patches:patches/forge-github-guest-runner.patch",
+    "patches:patches/installation-plugin-meta.patch",
+    "patches:patches/installation-scope.patch",
+    "patches:patches/series.json",
+    "patches:patches/session-persistence-eacces-fallback.patch",
+    "patches:patches/settings-client-recovery.patch",
+    "patches:patches/targets.json"
+  ],
+  "fullAnchorRows": [],
+  "fullAnchors": {
+    "checked": 43,
+    "ambiguous": 0,
+    "drift": 0,
+    "skipped": 0,
+    "note": "unambiguous literal anchors verified against target package tarballs; ambiguous anchors are layer-indexed but not drift-verified",
+    "driftRows": []
+  },
+  "failures": 0,
+  "ok": true
+}
