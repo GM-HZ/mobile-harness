@@ -52,7 +52,7 @@ tsc 优先项目 TypeScript。self 可复用与当前 LSP 归档匹配的完整 
 
 工作区 Node 在读不到本进程常驻内存时仍返回 V8 的堆和外部内存字节数。缺失的 `rss` 和 `arrayBuffers` 须判空。单独查询 `process.memoryUsage.rss()` 保留系统错误。Host 不加载这个适配，原生计数成功时保持原对象。
 
-Mate 60 上，工作区 Node 用 socket pair 连接标准流时，子进程在执行程序前返回 EACCES。DSH 没有在工作区进程内部选择 libuv 标准流的扩展点。随包的 `guest-stdio.cjs` 仅为受管 Alpine Node 24.14.1 的三条标准流分配带 close-on-exec 的单向管道。沿用 Node 的启动器、参数、cwd、环境和错误。同步接口由短时 Worker 读写，限制输出、传递超时和退出码，不落盘。无管道、额外描述符、IPC、开启 Node 权限模型的进程均走原接口。不会重试命令。Host、签名和系统权限不变。
+Mate 60 上，工作区 Node 用 socket pair 连接标准流时，子进程在执行程序前返回 EACCES。DSH 没有在工作区进程内部选择 libuv 标准流的扩展点。随包的 `guest-stdio.cjs` 仅为受管 Alpine Node 24.14.1 的三条标准流分配带 close-on-exec 的单向管道。沿用 Node 的启动器、参数、cwd、环境和错误。同步接口由独立入口的短时 Worker 读写，限制输出、传递超时和退出码，不落盘。无管道、额外描述符、IPC、开启 Node 权限模型的进程均走原接口。不会重试命令。Host、签名和系统权限不变。
 
 升级 Guest Node 必须重新核对 `process_wrap`、`spawn_sync` 与 Koffi 的装配和参数。上游提供标准管道选择或系统允许原生实现后，先跑同一组真机对照，再删除该适配。
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "77a96538ca7cc7ba9c5e8ea5e3bdcfc63b94a3c5",
+  "generatedFrom": "22e4d1e880975e93ef1490a204aea9a6349b5004",
   "layers": [
     "host",
     "web",
@@ -358,8 +358,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/AGENTS.md",
       "role": "upstream capability shim",
-      "sha256": "d07fbb7a76d56822ef6a9ad58c94157892205fd842041b97fa6c63926ddcab44",
-      "bytes": 1587,
+      "sha256": "fa283948913261da192ec6b234ca569e62f7d990c33ae56965ccbfb3b683a960",
+      "bytes": 1670,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -535,13 +535,28 @@
       ]
     },
     {
+      "id": "compat:runtime/harmonyos/compat/guest-stdio-worker.cjs",
+      "layer": "compat",
+      "kind": "file",
+      "source": "runtime/harmonyos/compat/guest-stdio-worker.cjs",
+      "role": "upstream capability shim",
+      "sha256": "cb35f1b58f410fd435817cefd075abca7406347aefc2276d4bdd7c2aed63d327",
+      "bytes": 894,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
       "id": "compat:runtime/harmonyos/compat/guest-stdio.cjs",
       "layer": "compat",
       "kind": "file",
       "source": "runtime/harmonyos/compat/guest-stdio.cjs",
       "role": "upstream capability shim",
-      "sha256": "cf4dd450d0462299e4d2c2ce04d835d3b4bdfac19956b9884e8caa94bb0b9830",
-      "bytes": 5866,
+      "sha256": "1493473007011321cd04ae63adce0a78f7a12c66dc4a5e83f5d8314dbf05ad68",
+      "bytes": 5337,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1862,7 +1877,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "6ef1c683d62515a1f3b93c73bfa95953b2e4c2c6e136019a73266f19aba6f8b6",
+      "sha256": "01237ee14652c7271beb0dedbf6b4ad24a1f5489c0c5bd1c38668b52b6a68d4c",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

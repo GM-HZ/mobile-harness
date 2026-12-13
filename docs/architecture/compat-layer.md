@@ -41,6 +41,11 @@ Decision: keep-compat. Gates: `capability-parity-gate`, `emulator-liveshare-rela
 Only the pinned, managed Alpine Node uses POSIX pipes for the three standard streams. The [workspace contract](seams/mobile-files.md) documents the device restriction, failure handling and retirement criteria. No IPC emulation or test isolation override.
 Decision: keep-compat. Gates: `compat-contracts`, `workspace-tools-session`.
 
+### guest-stdio-worker.cjs
+
+Dedicated synchronous worker entry. Node preloads the stdio adapter before it loads a worker's main module. Keeping their filenames distinct prevents a module cache hit from skipping the request.
+Decision: keep-compat. Gates: `compat-contracts`, `workspace-tools-session`.
+
 ### dsh-harmony-forge.cjs
 
 Forge/GitHub runner account bridge used by the host web server. Decision:

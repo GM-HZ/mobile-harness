@@ -47,6 +47,21 @@
       "priority": "P1"
     },
     {
+      "file": "guest-stdio-worker.cjs",
+      "consumers": [
+        "runtime/harmonyos/compat/guest-stdio.cjs",
+        "apps/harmonyos/entry/src/main/ets/runtime/DshEngine.ets"
+      ],
+      "upstream": "Alpine Node 24.14.1 synchronous pipe worker",
+      "decision": "keep-compat",
+      "gates": [
+        "compat-contracts",
+        "workspace-tools-session"
+      ],
+      "gateNote": "Worker entry must execute even when the stdio adapter is preloaded by NODE_OPTIONS.",
+      "priority": "P1"
+    },
+    {
       "file": "dsh-harmony-forge.cjs",
       "consumers": [
         "packages/dsh-host/dsh-native-web.cjs"

@@ -119,7 +119,10 @@ check('forge-command-guard', async () => {});
 
 def main():
     subprocess.run(["node", str(ROOT / "tests/contract/guest-memory-usage.cjs")], check=True)
-    subprocess.run(["node", str(ROOT / "tests/contract/guest-stdio.cjs")], check=True)
+    # Require the adapter during worker bootstrap, matching the packaged guest.
+    subprocess.run(["node", str(ROOT / "tests/contract/guest-stdio.cjs")], check=True,
+                   env={**os.environ, "NODE_OPTIONS": '--require="' + str(COMPAT / "guest-stdio.cjs") + '"'},
+                   timeout=20)
     result = subprocess.run(["node", "-e", FIXTURE], capture_output=True, text=True,
                             env={**os.environ, "MH_COMPAT": str(COMPAT)})
     output = result.stdout + result.stderr

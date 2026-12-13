@@ -101,7 +101,7 @@ function spawnSync(options) {
   const { Worker, MessageChannel, receiveMessageOnPort } = require('node:worker_threads');
   const { port1, port2 } = new MessageChannel();
   const state = new Int32Array(new SharedArrayBuffer(4));
-  const worker = new Worker(__filename, {
+  const worker = new Worker(require.resolve('./guest-stdio-worker.cjs'), {
     execArgv: [], workerData: { options, port: port2, state }, transferList: [port2],
   });
   worker.on('error', () => {}); // See the bounded startup / heartbeat check below.
@@ -135,20 +135,4 @@ function install() {
   };
 }
 
-if (require.main === module) {
-  const { options, port, state } = require('node:worker_threads').workerData;
-  const pulse = setInterval(() => Atomics.add(state, 0, 1), 2000);
-  function finish(result) {
-    clearInterval(pulse);
-    port.postMessage(result);
-    Atomics.store(state, 0, -1);
-    Atomics.notify(state, 0);
-  }
-  try {
-    if (process.platform === 'linux' && process.arch === 'arm64') install();
-    runChild(options, finish);
-  } catch (e) {
-    finish({ error: e.errno || -errno.EIO, status: null, signal: null, pid: 0, output: null });
-  }
-}
-module.exports = { install, wrapSpawn, spawnSync };
+module.exports = { install, wrapSpawn, runChild };

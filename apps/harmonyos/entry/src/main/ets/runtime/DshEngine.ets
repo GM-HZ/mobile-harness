@@ -476,7 +476,8 @@ class DshEngine {
       this.publish('正在准备本地服务…', undefined, { phase: '启动服务', percent: 66 });
       this.prepareTimezone(root);
 
-      for (const name of ['fetch-shim.cjs', 'fetch-shim-boot.cjs', 'guest-stdio.cjs', 'dsh-client.cjs', 'dsh-boot-cache.cjs',
+      for (const name of ['fetch-shim.cjs', 'fetch-shim-boot.cjs', 'guest-stdio.cjs', 'guest-stdio-worker.cjs',
+        'dsh-client.cjs', 'dsh-boot-cache.cjs',
         'dsh-client.patch.yml', 'dsh-seccomp-probe.cjs']) {
         this.copyGuest(context, name, root + '/' + name);
       }
