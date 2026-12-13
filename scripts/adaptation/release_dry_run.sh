@@ -13,8 +13,8 @@ if [[ $# -gt 1 || ${1:-} == --* ]]; then
 fi
 build_version=$(python3 -c 'import json; print(json.load(open("apps/harmonyos/AppScope/app.json5"))["app"]["versionName"])')
 version="${1:-$build_version}"
-if [[ $store_only == 1 && $version != "$build_version" ]]; then
-  echo 'Store preview version must match AppScope/app.json5.' >&2
+if [[ $version != "$build_version" ]]; then
+  echo 'Candidate version must match AppScope/app.json5.' >&2
   exit 2
 fi
 unsigned_hap=".build/artifacts/harmonyos/dsh-mh-harmonyos-arm64-v$build_version-unsigned.hap"
@@ -27,7 +27,7 @@ cp "$unsigned_hap" "$output/store.hap"
 if [[ $store_only == 1 ]]; then
   python3 scripts/adaptation/release_evidence.py --store "$output/store.hap" \
     --version "$version" --store-only --require-self-build-metadata
-  python3 scripts/adaptation/release_gate.py --version "$version" --store-only
+  python3 scripts/adaptation/release_gate.py --version "$version" --artifacts-dir "$output" --store-only
   exit 0
 fi
 echo "== self build"
@@ -43,4 +43,4 @@ python3 scripts/adaptation/release_evidence.py --store "$output/store.hap" \
   --self "$output/self.hap" --appgallery "$output/appgallery.app" --version "$version" \
   --require-self-build-metadata
 echo "== release gate"
-python3 scripts/adaptation/release_gate.py --version "$version" --require-appgallery
+python3 scripts/adaptation/release_gate.py --version "$version" --artifacts-dir "$output" --require-appgallery

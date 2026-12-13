@@ -16,7 +16,7 @@ function MobileHarnessNavigationRow(title, description, action, destination) {
 					}),
 				],
 			}),
-			react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives.Button, {
+			react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives_client.Button, {
 				variant: "outline",
 				size: "sm",
 				onClick: () => window.location.assign(destination),

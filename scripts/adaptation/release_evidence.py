@@ -10,6 +10,7 @@ the RSI ledger.
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -37,23 +38,31 @@ def run_check(arguments):
             "output": (result.stdout + result.stderr).strip()[-1200:]}
 
 
-def store_version_check(package, version):
+def gallery_bundle():
+    return os.environ.get("HARMONY_APPGALLERY_BUNDLE") or "org.mobileharness.dshmh"
+
+
+def package_version_check(package, version, variant):
     profile = json.loads((ROOT / "apps/harmonyos/AppScope/app.json5").read_text())["app"]
     expected = {key: profile[key] for key in ("bundleName", "versionName", "versionCode")}
+    if variant == "appgallery":
+        expected["bundleName"] = gallery_bundle()
     try:
         with ZipFile(package) as archive:
             packaged = json.loads(archive.read("module.json"))["app"]
         actual = {key: packaged.get(key) for key in expected}
         passed = actual == expected and version == expected["versionName"]
+        if variant == "appgallery":
+            passed = passed and expected["bundleName"] != profile["bundleName"]
         output = f"{actual}, expected {expected} for release {version}"
-    except (BadZipFile, OSError, ValueError, KeyError) as error:
+    except (BadZipFile, OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         passed = False
         output = str(error)
-    return {"command": "Store package release metadata", "exit": int(not passed),
+    return {"command": f"{variant} package release metadata", "exit": int(not passed),
             "passed": passed, "output": output}
 
 
-def appgallery_check(package):
+def appgallery_check(package, version):
     with TemporaryDirectory() as directory, ZipFile(package) as archive:
         entries = [entry for entry in archive.infolist() if entry.filename.endswith(".hap")]
         if len(entries) != 1:
@@ -62,8 +71,9 @@ def appgallery_check(package):
         with archive.open(entries[0]) as source, hap.open("wb") as output:
             shutil.copyfileobj(source, output)
         result = run_check(["scripts/adaptation/variant_check.py", "--variant", "appgallery", "--hap", str(hap)])
+        identity = package_version_check(hap, version, "appgallery")
     result["command"] = "AppGallery variant check on " + package.name
-    return result
+    return [result, identity]
 
 
 def archive_scoreboard(staging):
@@ -120,14 +130,14 @@ def main():
         run_check(["scripts/adaptation/variant_check.py", "--variant", "store", "--hap", str(args.store),
                    *metadata_check]),
     ]
-    if args.store_only:
-        checks.append(store_version_check(args.store, version))
-    else:
+    checks.append(package_version_check(args.store, version, "store"))
+    if not args.store_only:
+        checks.append(package_version_check(args.self_hap, version, "self"))
         checks.append(run_check(["scripts/adaptation/variant_check.py", "--variant", "self", "--hap",
                                  str(args.self_hap), *metadata_check]))
     if args.appgallery:
         try:
-            checks.append(appgallery_check(args.appgallery))
+            checks.extend(appgallery_check(args.appgallery, version))
         except (BadZipFile, ValueError, OSError) as error:
             checks.append({"command": "AppGallery variant check", "exit": 1, "passed": False,
                            "output": str(error)})

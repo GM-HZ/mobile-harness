@@ -44,7 +44,7 @@
       "path": "lib/client.js",
       "marker": "registerMobileHarnessRecovery(ctx);",
       "removed": null,
-      "reason": "Register mobile navigation rows for recovery, GitHub and legal notices.",
+      "reason": "Render recovery, GitHub and legal notices with the pinned client Button binding.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"

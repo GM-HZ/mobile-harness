@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "ab97945e5b3fc6d263de8841618941eb4f09bcf5",
+  "generatedFrom": "b08769960fe931546b50e56cf6455523139e3855",
   "layers": [
     "host",
     "web",
@@ -313,8 +313,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/web/settings-recovery.js",
       "role": "web client injection",
-      "sha256": "e4a9d6f0fa75770c3074677f2e43b6aa47a14ef595b918b0770ac11f827302e1",
-      "bytes": 2554,
+      "sha256": "a4d2543a3139fb546890edb6d65c2c1c7c0795b794c192c2ceff295f5a8fd3f9",
+      "bytes": 2561,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1239,8 +1239,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "df5da6f14c34d604e20a5e145e4b4c1c3e28d166c1ed7280da7dbd5b120e99ee",
-      "bytes": 2468,
+      "sha256": "a19b4012e527086fcc2b9a9200c8fa2361b4334404d95f9bc6c4c2ae97fea60f",
+      "bytes": 2666,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1267,8 +1267,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "569aa7ded88b3c4e04f6668a11df1efb5fd2c80eb3b1b524da4b30e42b0e2547",
-      "bytes": 7041,
+      "sha256": "ee380bd321b171b113373fbfef6fd3bfefc533931fdcb8b124998c7f19d532dd",
+      "bytes": 7082,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1565,8 +1565,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "60fdb8c60a7f17c7224b20f1b328b0e9f9e91773ce620c57a9d1f575a23ed4e8",
-      "bytes": 7081,
+      "sha256": "a4745fd7955cd2b748a7444c24dcbdd378c080ebaabc179a9fa8799d8aec952a",
+      "bytes": 7090,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1609,8 +1609,8 @@
       "kind": "file",
       "source": "patches/settings-client-recovery.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "23050c91ff46ed478b12cf49d9017f11c920ffd2dc7d824a7e8935c188f3accd",
-      "bytes": 50573,
+      "sha256": "d8bc243f71345d114e3feeec68cd85e0218df75182e0cf4ba21caf8e904fac1c",
+      "bytes": 50580,
       "fragility": "low",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-client-ui-settings-general",
@@ -1643,8 +1643,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "214b61b95f04c596629f8027155a7b3ee666df79491fff26c497214049864cd8",
-      "bytes": 9245,
+      "sha256": "5325702efa5dab386fae8472703b801f52030569f2b128b6b9dc0f4e2133cbb0",
+      "bytes": 9254,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1721,7 +1721,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "eb3e78e9067f36601697d3c51d5915ffb73862d0c6d72b23d2b9d8be25d32e6a",
+      "sha256": "2d58084e16df863be5ea1a0322dd5cfc39143e5851641a804abbb9df868518ba",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

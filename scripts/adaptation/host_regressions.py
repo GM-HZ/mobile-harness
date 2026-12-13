@@ -207,6 +207,10 @@ def main():
         "webTrim": 1, "webTrimFailed": 0, "granted": 0, "released": 0, "already expired": 0, "unavailable": 0
     }:
         failures.append("daily lifecycle events must tolerate log rotation and ignore other processes")
+    release = subprocess.run([sys.executable, str(ROOT / "tests/contract/release-metadata.py")],
+                             capture_output=True, text=True, timeout=20)
+    if release.returncode:
+        failures.append("release candidate identity: " + release.stderr.strip())
     if not daily_checks_visible_text():
         failures.append("daily recall must compare only visible text exactly and reject tool calls")
     if "program === 'bash' || program === '/bin/bash'" not in host:

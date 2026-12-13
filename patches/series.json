@@ -29,7 +29,7 @@
       "package": "@deepseek-ai/dsh-client-ui-settings-general",
       "path": "lib/client.js",
       "marker": "registerMobileHarnessRecovery(ctx);",
-      "reason": "Register mobile navigation rows for recovery, GitHub and legal notices."
+      "reason": "Render recovery, GitHub and legal notices with the pinned client Button binding."
     },
     {
       "file": "forge-github-guest-runner.patch",

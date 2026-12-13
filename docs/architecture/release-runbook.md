@@ -95,3 +95,9 @@ The recovery UI test requires an unlocked screen.
 从 build 85 开始，打包层把锁文件中内容相同的 DSH Zod 4.6.6 放在 `dsh/node_modules/@deepseek-ai/node_modules/zod`，保留外层 4.6.7。打包阶段过滤仅限 macOS 的调用方。G1 的 `host-regressions` 检查 ESM、CommonJS、版本分离、迁移中断和链接保护。普通包和 AppGallery 都携带来自锁文件的 `dsh-zod-owners.json`。
 
 验收时检查核心分块和可选层中两处 Zod 根目录的版本、许可证及路径。覆盖安装后，旧独立副本会比共享版本先被 Node 发现。仅在应用自有发行目录内迁移符合条件的副本到缓存，再异步清理。中断时下次启动重试。核对启动时间线中的模块数、回环就绪和认证结果，分别测量首次解包和进程重启。用真机复验 Cloud 账号、审批、命令和编辑，专用模拟器复验插件安装、恢复和回滚。
+
+## Verifying the candidate files
+
+The joint dry run checks the application ID, version name and version code inside every HAP, including the single HAP in the AppGallery archive. It uses the ordinary AppScope version for the dry run. Keep the independent AppGallery ID in `HARMONY_APPGALLERY_BUNDLE` if overriding the default. Separate AppGallery submission builds may use their channel-specific version outside this rehearsal.
+
+To recheck the exact files, pass `--artifacts-dir <directory>` to `scripts/adaptation/release_gate.py` with the matching version, commit and scope. The folder must contain the recorded filenames. The gate recomputes sizes and hashes, rejects symlinks and requires identity results for each artifact. A historical report alone cannot identify bytes currently on disk. Verify clean install on an isolated target and use a data-preserving upgrade on Mate 60.

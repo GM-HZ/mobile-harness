@@ -73,3 +73,14 @@
 | 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp office forge liveshare voice remote | 工具与权限不变。 | G2、G3。 |
 | 保留 | variants appgallery terminal desktop jit device-lab ci | 保留发行差异和上游锁定。 | G4 本地演练。 |
 | 冻结 | local-inference | 不启用。 | 不执行包含推理的组合套件。 |
+
+## 0.5.13 · DSH 0.3.0-rc.1
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | recovery settings | 纠正通用设置的客户端按钮引用，恢复原有三个移动入口。 | G1 host-modules 和真机点按。 |
+| 调整 | variants ci | 联合演练逐包核对版本、构建号和包名，按签收目录复算摘要。 | G1 版本混用、G4 [候选包复核](../architecture/release-runbook.md)。 |
+| 保留 | host node-build startup account http sessions context history drawer home attachments images transfer background | 冻结运行时，核对全新安装及保留数据升级。 | G1、G2 与 Mate 60 G3。 |
+| 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp office forge liveshare voice remote | 不改变运行时权限。 | G2、G3。 |
+| 保留 | appgallery terminal desktop jit device-lab | 保留独立包名、设备与运行范围。 | 本地 G4。 |
+| 冻结 | local-inference | 保持冻结。 | 不运行含本地推理的组合套件。 |
