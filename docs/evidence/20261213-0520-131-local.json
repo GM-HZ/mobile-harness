@@ -1,0 +1,294 @@
+{
+  "source": "35fa234a2dd35990af1366a8e70fe230788d6374",
+  "testedCommit": "35fa234a2dd35990af1366a8e70fe230788d6374",
+  "version": "0.5.20",
+  "build": 131,
+  "variant": "self",
+  "localInference": "frozen",
+  "signing": {
+    "profileType": "debug",
+    "deviceBound": true,
+    "codeSigned": true
+  },
+  "G0G1": [
+    {
+      "id": "adaptation-verify",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.6,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "manifest-fresh",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-syntax",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.8,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "upstream-anchors",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-inventory",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-contracts",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.6,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "guidance-docs",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "remote-hosts-contract",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workflow-check",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "anchor-coverage",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workspace-tools",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.7,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-regressions",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 2.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-targets",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G1Extra": [
+    {
+      "id": "host-modules",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "mobile-files",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "installation-meta",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.9,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-rehearsal",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 2.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-contracts",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G2": {
+    "self": [
+      {
+        "id": "workspace-tools-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 39.1,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 5.5,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "extensions-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 30.5,
+        "attempts": 1,
+        "flake": false
+      }
+    ]
+  },
+  "artifacts": {
+    "store": {
+      "file": "store131-unsigned.hap",
+      "bytes": 560534464,
+      "sha256": "afb10f7d7efee4038756683d5b5c1babf64b80d7bb5aeb39a464aa4e0443fdaf"
+    },
+    "self": {
+      "file": "self131-signed.hap",
+      "bytes": 513811689,
+      "sha256": "630a29df426ac00c304f251b275b0be81dfb8b5c0e2abe08a4731ce82866f58a"
+    },
+    "appgallery": {
+      "file": "appgallery131.app",
+      "bytes": 123390405,
+      "sha256": "4a3ecbb2d4b098cbabfcea510b29061ae4b286d696c4e7122078ffc4049f87f6"
+    }
+  },
+  "G4": {
+    "ok": true,
+    "checks": [
+      {
+        "command": "scripts/adaptation/store_build_check.py --hap .build/stable/131/store131-unsigned.hap",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "scripts/adaptation/variant_check.py --variant store --hap .build/stable/131/store131-unsigned.hap --require-self-build-metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "store package release metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "self package release metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "scripts/adaptation/variant_check.py --variant self --hap .build/stable/131/self131-signed.hap --require-self-build-metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "AppGallery variant check on appgallery131.app",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "appgallery package release metadata",
+        "exit": 0,
+        "passed": true
+      }
+    ]
+  },
+  "G3": {
+    "status": "deferred",
+    "reason": "用户指定三个版本整合后在 Mate 60 上一次验收"
+  },
+  "additional": {
+    "ok": true,
+    "model": "loopback",
+    "XLSX_XML_OK": true,
+    "PYTHON_CHECKS_DONE": true,
+    "GIT_CLONE_OK": true,
+    "PNPM_IMPORT_OK": true,
+    "MEMORY_HEAP_OK": true,
+    "SPAWN=OK": true,
+    "ASYNC_SPAWN=OK": true,
+    "NODE_DEFAULT_OK": true,
+    "NODE_SINGLE_OK": true,
+    "memorySource": "v8",
+    "PIL.Image": "verified",
+    "lxml.etree": "verified",
+    "openpyxl": "verified",
+    "numpy": "verified",
+    "pandas": "verified",
+    "compiler": "not installed"
+  },
+  "notes": {
+    "scope": "Dedicated emulator. V8 fallback returned three independent heap counters. Direct RSS remains unavailable. Both real child process modes and default tests passed here. Mate 60 result is deferred to integrated candidate."
+  }
+}
