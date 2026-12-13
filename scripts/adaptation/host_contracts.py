@@ -57,14 +57,20 @@ def main():
     with open_layer(layer) as members:
         # Assert the final phone layout independently of the pruning expressions.
         from runpy import run_path
-        native = run_path(str(ROOT / "scripts/build/harmonyos_dsh.py"))["NATIVE_MODULES"]
-        missing = [name for name in native if "dsh/node_modules/" + name not in members]
+        packaging = run_path(str(ROOT / "scripts/build/harmonyos_dsh.py"))
+        # G4 checks the actual signed-library slots. Keep npm metadata but
+        # forbid ZIP entries at both mount points, even in the optional ZIP.
+        bound = set(packaging["IMAGE_BINDINGS"])
+        native = set(packaging["NATIVE_MODULES"]) - bound
+        required = native | {name.split("/lib/")[0] + "/package.json" for name in bound}
+        missing = sorted(name for name in required if "dsh/node_modules/" + name not in members)
+        conflicts = sorted(name for name in bound if "dsh/node_modules/" + name in members)
         desktop = [name for name in members if name.endswith((".dll", ".exe")) or
                    ("/@img/sharp-" in name and "-linux-arm64/lib/" in name and
                     (".so." in name or name.endswith(".node")))]
-        checked.append({"id": "mobile-native-layout", "ok": not missing and not desktop})
-        if missing or desktop:
-            failures.append(f"DSH native layout: missing {missing}, unexpected {desktop}")
+        checked.append({"id": "mobile-native-layout", "ok": not (missing or desktop or conflicts)})
+        if missing or desktop or conflicts:
+            failures.append(f"DSH native layout: missing {missing}, unexpected {desktop}, binding conflicts {conflicts}")
         settings = members[SETTINGS].read(SETTINGS).decode()
         voice = "dsh/node_modules/@deepseek-ai/dsh-experimental-voice-input-bundle/cordis.patch.yml"
         voice_config = members[voice].read(voice).decode()
