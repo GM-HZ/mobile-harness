@@ -40,7 +40,7 @@
 | ptc | PTC 与 Workflow | 🔶 | 普通包 | 受限 worker 保持文件边界、审批归属、回调和退出清理。链接能力测试仅覆盖环境前提。 | host-modules emulator-ptc-boundary emulator-ptc-approval emulator-workflow |
 | inspector | 调试工具 | 🔶 | 普通包 | 按授权开放 Inspector 代理，停用后连接和入口撤回。 | nightly-inspector-availability nightly-inspector |
 | skill | Skill | 🔶 | 普通包 | 内置、项目和插件提供的技能按[优先级](seams/extensions.md)发现，热更新、隔离、撤回可验证。 | extensions-session extensions-market |
-| plugins | 插件与 pnpm | 🔶 | 普通包 | 保留来源和信任确认、显式超时及取消。核对纯 JS 包安装、升级、回滚、卸载和配置还原，公网另验。 | extensions-market extensions-discover nightly-plugin-git-update 人工 |
+| plugins | 插件与 pnpm | 🔶 | 普通包 | 保留来源和信任确认、显式超时及取消。核对纯 JS 包安装、升级、回滚、卸载和配置还原。社区 dshmarket 另验包管理、联网目录和加载后的云对话。 | extensions-market extensions-discover nightly-plugin-git-update 人工 |
 | plugin-list | 插件列表与自动化 | ✅ | 普通包 | [安装元数据与响应](seams/extensions.md)匹配实时状态，保留受保护项，核对并发查询预算。 | installation-meta entry-performance |
 | mcp | MCP | 🔶 | 普通包 | Node、Python 3 stdio、本地已安装包的 npx 入口与 Streamable HTTP。验证注册、调用和撤回，无通用 npx 下载或 uvx。 | extensions-session nightly-mcp-stdio |
 | lsp | 代码导航 | 🔶 | 普通包 | [LSP](seams/host-startup-lsp.md) 默认关闭。self 首次启用下载锁定包并可复用，Store、lab 随包。仅按需 TS 服务省略 Python 扩展映射。验证 TS 和 Python 跳转及启用状态恢复。 | device-lab-lsp nightly-lsp-bundle |

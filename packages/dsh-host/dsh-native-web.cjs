@@ -492,6 +492,7 @@ async function main() {
   const agentPresetUrl = paths('dsh-agent-preset/lib/index.js');
   const proxyUrl = paths('dsh-http-proxy/lib/index.js');
   const undiciUrl = pathToFileURL(path.join(dsh, 'undici/index.js')).href;
+  const marketRoot = pathToFileURL(path.join(home, 'profiles/web/node_modules/dshmarket/lib') + '/').href;
   const creatorUrl = paths('dsh-creation-recommendations/lib/index.js');
   const speechUrl = paths('dsh-experimental-speech-to-text-sensevoice/lib/index.js');
   const speechEntry = path.join(dsh, '@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/worker.js');
@@ -655,6 +656,10 @@ async function main() {
     load(url, context, nextLoad) {
       const start = performance.now();
       const result = nextLoad(url, context);
+      if (!restrictedMode && url.startsWith(marketRoot)) {
+        const { marketModule } = require(path.join(root, 'dsh-harmony-package.cjs'));
+        return marketModule(marketRoot, url, result, undiciUrl, typeof WebAssembly === 'undefined');
+      }
       if (url === httpParserUrl && typeof WebAssembly === 'undefined') {
         const source = typeof result.source === 'string' ? result.source : Buffer.from(result.source).toString();
         mark('http-parser-portable', { runtime: 'llhttp-js' });

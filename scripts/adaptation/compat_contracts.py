@@ -47,6 +47,69 @@ check('forge-command-guard', async () => {});
     assert.equal(typeof module.createPackageRunner, 'function');
     assert.equal(typeof module.createRegistryOrigins, 'function');
   });
+  check('community-market', () => {
+    const { marketModule } = require(path.join(base, 'dsh-harmony-package.cjs'));
+    const entry = `if (configuredDesktop || (configured === undefined && officialElectron)) {
+      const profileName = configured ?? launched.name;
+      const runtime = createOfficialDesktopRuntime(() => hostCtx.get('pluginManager'), profileName, profileDirectory);
+      return runtime;
+    }`;
+    const net = `import { Agent, EnvHttpProxyAgent, fetch as undiciFetch } from 'undici';
+releaseHostUndiciDispatcher();
+export async function marketFetch(url, given) { return undiciFetch(url, given); }`;
+    const root = 'file:///app/profiles/web/node_modules/dshmarket/lib/';
+    const host = 'file:///app/node_modules/undici/index.js';
+    const adapt = (file, source, jitless = true) =>
+      marketModule(root, file, { source: Buffer.from(source) }, host, jitless).source.toString();
+    const code = adapt(root + 'index.js?reload=1', entry);
+    const run = new Function('configured', 'launched', 'hostCtx', 'createOfficialDesktopRuntime',
+      'const configuredDesktop=false, officialElectron=false, profileDirectory=launched.dir;' + code);
+    const ctx = { get: key => key === 'pluginManager' ? 42 : null };
+    const start = (name, configured) => run(configured, { name, dir: '/current' }, ctx,
+      (lookup, profile, dir) => [lookup(), profile, dir]);
+    assert.deepEqual(start('web'), [42, 'web', '/current']);
+    assert.deepEqual(start('web', 'web'), [42, 'web', '/current']);
+    assert.equal(start('web', 'other'), undefined);
+    assert.equal(start('other'), undefined);
+    const routed = adapt(root + 'net.js', net);
+    assert.ok(routed.includes(host) && !routed.includes('releaseHostUndiciDispatcher();'));
+    assert.ok(routed.includes('return undiciFetch(url, given)'));
+    assert.equal(adapt(root + 'net.js', net, false), net);
+    for (const [name, src] of [['index.js', entry], ['net.js', net]]) {
+      assert.equal(adapt(root.replace('web/', 'mobile-recovery/') + name, src), src);
+      assert.equal(adapt(root.replace('dshmarket/', 'another/') + name, src), src);
+      assert.equal(adapt(root + name, src + src), src + src);
+      assert.equal(adapt(root + name, 'upstream changed'), 'upstream changed');
+    }
+  });
+  // A failed log sink must not release the profile lock while pnpm can still write.
+  {
+    const { createPackageRunner } = require(path.join(base, 'dsh-harmony-package.cjs'));
+    const { EventEmitter } = require('node:events');
+    const { PassThrough } = require('node:stream');
+    const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'mh-runner-')));
+    const child = Object.assign(new EventEmitter(), {
+      exitCode: null, signalCode: null, stdout: new PassThrough(), stderr: new PassThrough(),
+      kill(signal) {
+        setImmediate(() => {
+          this.signalCode = signal;
+          this.stderr.end();
+          this.emit('exit', null, signal);
+        });
+      },
+    });
+    try {
+      const run = createPackageRunner(path.dirname(path.dirname(dir)), path.dirname(dir), () => child);
+      const task = run('pnpm', ['add', 'example'], {cwd: dir, stdin: 'ignore', stdout: {file: dir}});
+      const failure = await task.catch(error => error);
+      check('package-io-reap', () => {
+        assert.equal(failure.code, 'EISDIR');
+        assert.equal(child.signalCode, 'SIGTERM');
+      });
+    } finally {
+      fs.rmdirSync(dir);
+    }
+  }
   check('mcp-local-cli', () => {
     const { mcpCommand } = require(path.join(base, 'dsh-harmony-package.cjs'));
     const cwd = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'mh-mcp-')));

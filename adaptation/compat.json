@@ -134,9 +134,11 @@
         "emulator-plugin-market",
         "emulator-plugin-public-graph",
         "extensions-market",
-        "extensions-session"
+        "extensions-session",
+        "compat-contracts",
+        "host-contracts"
       ],
-      "gateNote": "plugin lifecycle and cwd-local MCP command resolution",
+      "gateNote": "Profile lifecycle, dshmarket manager + HTTP dispatch, log failure cleanup and cwd-local MCP",
       "priority": "P2"
     },
     {

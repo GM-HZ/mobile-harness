@@ -69,6 +69,7 @@ convergence is package-patching the client upload patches. Gates:
 
 Package-manager (pnpm) bridge used by the plugin market/install path. Decision:
 keep-compat. Gates: `emulator-plugin-market`, `emulator-plugin-public-graph`.
+The web profile adapter routes the known dshmarket entry points to the existing PluginManager and no-WASM client. Check isolation and child exit on log failure with `compat-contracts`, and manager APIs with `host-contracts`.
 The same module resolves local Node MCP commands within the selected working directory.
 See [the extension contract](seams/extensions.md) and gates `extensions-market`, `extensions-session`.
 

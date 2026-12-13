@@ -177,6 +177,17 @@ def main():
         checked.append({"id": "appgallery-native-host", "ok": ok})
         if not ok:
             failures.append("AppGallery contract: isolated Host, restricted overlay, valid profile and search hooks")
+        host = (ROOT / "packages/dsh-host/dsh-native-web.cjs").read_text()
+        manager = "dsh/node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js"
+        api = members[manager].read(manager).decode()
+        ok = all(marker in api for marker in ("installBundle(spec, options) {", "async cancelInstall(requestId)",
+                                             "removeBundle(name) {", "async updateBundle(name, version, options)"))
+        ok = ok and all(marker in host for marker in (
+            "profiles/web/node_modules/dshmarket/lib", "if (!restrictedMode && url.startsWith(marketRoot))",
+            "marketModule(marketRoot, url, result, undiciUrl, typeof WebAssembly === 'undefined')"))
+        if not ok:
+            failures.append("community market lost profile isolation or PluginManager lifecycle")
+        checked.append({"id": "community-market-bridge", "ok": ok})
         session = members[SESSION].read(SESSION).decode()
         boot = (ROOT / "packages/dsh-host/dsh-client.cjs").read_text()
         replacement = "globalThis.__dshClientRenameNoReplace(tmp, finalPath)"

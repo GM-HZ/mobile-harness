@@ -114,6 +114,21 @@
       "risk": "medium",
       "gate": "G1 host-contracts + G2 mobile-files-session",
       "status": "in-progress"
+    },
+    {
+      "id": "community-market-web",
+      "manifest": "compat:runtime/harmonyos/compat/dsh-harmony-package.cjs",
+      "upstream": [
+        "dshmarket",
+        "@deepseek-ai/dsh-plugin-manager",
+        "undici"
+      ],
+      "current": "Web-profile ESM entry selects the existing manager and jitless HTTP client only for the known dshmarket module shapes.",
+      "target": "Remove each substitution when dshmarket accepts the Host manager and portable HTTP provider independently of desktop profile detection.",
+      "priority": "P1",
+      "risk": "medium",
+      "gate": "G1 compat-contracts + host-contracts, G2 extensions-market, G3 Mate 60 market",
+      "status": "in-progress"
     }
   ]
 }

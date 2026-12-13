@@ -140,7 +140,13 @@ function createPackageRunner(root, home, launch) {
       child.once('error', reject);
       child.once('exit', (exitCode, signal) => resolve({ exitCode, signal }));
     });
-    const result = Promise.all([exit, stdout.done, stderr.done]).then(([status]) => ({
+    // Keep the package operation (and its lock) alive until the writer exits.
+    // In particular a full disk can reject the log pipeline before pnpm exits.
+    const result = Promise.all([exit, stdout.done, stderr.done]).catch(async error => {
+      kill();
+      await exit.catch(() => {});
+      throw error;
+    }).then(([status]) => ({
       ...status, ...output, failed: status.exitCode !== 0,
       timedOut, isCanceled: options.cancelSignal?.aborted ?? false,
       shortMessage: output.stderr.trim(),
@@ -216,4 +222,32 @@ function createRegistryOrigins(home, mark) {
   };
 }
 
-module.exports = { mcpCommand, createPackageRunner, createRegistryOrigins };
+// dshmarket is user-installed. Only adapt its known web profile entry points,
+// never edit the profile, pin a desktop profile or publish fake CLI commands.
+function marketModule(root, url, result, undiciUrl, jitless) {
+  const file = url.split(/[?#]/, 1)[0];
+  const entry = file === root + 'index.js';
+  if ((!entry && (!jitless || file !== root + 'net.js')) || result.source == null) return result;
+  const source = typeof result.source === 'string' ? result.source : Buffer.from(result.source).toString();
+  const unique = text => source.includes(text) && source.indexOf(text) === source.lastIndexOf(text);
+  if (entry) {
+    const condition = 'if (configuredDesktop || (configured === undefined && officialElectron)) {';
+    if (!unique(condition) || !unique('const profileName = configured ?? launched.name;') ||
+        !unique("createOfficialDesktopRuntime(() => hostCtx.get('pluginManager'), profileName, profileDirectory")) {
+      return result;
+    }
+    // The plugin's manager branch already implements cancellation, version
+    // checks and rollback. Keep its lazy lookup and the real launch directory.
+    return { ...result, source: source.replace(condition,
+      "if ((launched?.name === 'web' && (configured ?? 'web') === 'web') || configuredDesktop || (configured === undefined && officialElectron)) {") };
+  }
+  const client = "import { Agent, EnvHttpProxyAgent, fetch as undiciFetch } from 'undici';";
+  const release = 'releaseHostUndiciDispatcher();';
+  if (!unique(client) || !unique(release) || !unique('export async function marketFetch(url, given)')) return result;
+  // The bundled client has our portable llhttp parser. With the same Agent
+  // class the plugin's private dispatcher cleanup would clear the Host's own.
+  return { ...result, source: source.replace(client, () =>
+    client.replace("'undici'", () => JSON.stringify(undiciUrl))).replace(release, '') };
+}
+
+module.exports = { mcpCommand, createPackageRunner, createRegistryOrigins, marketModule };

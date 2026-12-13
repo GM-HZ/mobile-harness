@@ -185,3 +185,16 @@
 | 保留 | node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugins plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.5.22 · DSH 0.3.0-rc.1
+
+修复普通包社区市场已安装但无法发现包管理器或获取目录的问题。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | plugins http | [社区市场](../architecture/seams/extensions.md#社区市场)复用受管插件管理服务及随包客户端。输出失败等待进程退出。 | G1 `compat-contracts`、`host-contracts`，G2 `extensions-market`，真机社区目录及云对话另验。 |
+| 保留 | guest-tools variants exec libraries startup home context lsp | 维持原有配置和受管工作区边界。 | 按能力矩阵核对。 |
+| 保留 | mcp approval sessions host ci images inspector recovery settings | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

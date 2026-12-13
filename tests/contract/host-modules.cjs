@@ -42,7 +42,7 @@ const transforms = new vm.Script(helpers + urls + `
 
 for (const appGallery of [false, true]) {
   const [api, modules] = transforms.runInNewContext({
-    observe, performance, path, pathToFileURL, dsh, root, appGallery, restrictedMode: appGallery,
+    observe, performance, path, pathToFileURL, dsh, root, home: '/app/home', appGallery, restrictedMode: appGallery,
     booting: false, ptcEnabled: !appGallery, mark() {}, Buffer, WebAssembly: undefined,
     httpParserUrl: pathToFileURL(path.join(dsh, 'undici/lib/dispatcher/client-h1.js')).href,
     mcpStdioUrl: pathToFileURL(path.join(dsh, '@modelcontextprotocol/client/dist/stdio.mjs')).href,
