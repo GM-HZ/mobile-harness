@@ -1,0 +1,74 @@
+{
+  "commit": "befea3e671a259023137b0069fa7b3e4a06f326d",
+  "base": "ab5c8e8dee03dffc618dc9596e2ab6739611a478",
+  "scope": "upgrade checklist, decisions and offline validation",
+  "versionChecks": [
+    "patches: added ['voice-local-default.patch'], removed ['history-zip-client.patch', 'history-zip-preference.patch', 'history-zip-reuse.patch']",
+    "gates: added ['host-modules'], removed ['emulator-chat-import', 'emulator-chat-import-ui', 'history-zip-offline', 'history-zip-onboarding']",
+    "Upgrade checklist OK: 0.5.9 · DSH 0.3.0-rc.1, 43 features",
+    "新增 1、调整 17、上游接管 1、移除 3、保留 23、冻结 1"
+  ],
+  "previousFeatureCount": 45,
+  "currentFeatureCount": 43,
+  "decisions": {
+    "新增": 1,
+    "调整": 17,
+    "上游接管": 1,
+    "移除": 3,
+    "保留": 23,
+    "冻结": 1
+  },
+  "agentContextReplay": {
+    "index_reaches_both_rules": true,
+    "verify_arguments_parse": true,
+    "accept_valid_selection": true,
+    "reject_unknown_id_among_valid": true,
+    "reject_missing_module_heading": true,
+    "reject_body_as_heading": true,
+    "reject_misdirected_index": true,
+    "reject_dead_link": true,
+    "reject_missing_ledger_flag": true,
+    "reject_deleted_feature": true,
+    "reject_unrecorded_feature": true,
+    "reject_unknown_feature_gate": true,
+    "reject_missing_decision": true,
+    "reject_repeated_decision": true,
+    "reject_silent_thaw": true,
+    "reject_stale_upgrade_version": true
+  },
+  "simulatedNextUpgrade": [
+    "PASS valid next version with explicit removal and addition",
+    "PASS rewritten prior decision",
+    "PASS declared unchanged despite scope change",
+    "PASS reuse retired id",
+    "PASS silent thaw across versions",
+    "PASS gate registration missing from log",
+    "PASS gate registration named in log"
+  ],
+  "passedGates": {
+    "G0": [
+      "adaptation-verify",
+      "manifest-fresh"
+    ],
+    "G1": [
+      "host-syntax",
+      "upstream-anchors",
+      "compat-inventory",
+      "compat-contracts",
+      "guidance-docs",
+      "remote-hosts-contract",
+      "workflow-check",
+      "anchor-coverage",
+      "host-regressions",
+      "patch-targets",
+      "host-modules",
+      "mobile-files",
+      "installation-meta",
+      "patch-rehearsal",
+      "host-contracts"
+    ]
+  },
+  "unchangedSignedSelfSha256": "ae071795c04e58a09797a4d85d4849118b135cfd1fc0089599e39131b1e80efb",
+  "priorAcceptance": "docs/evidence/device-lab/20261213-059-117-dsh-030.json",
+  "deviceRerun": false
+}
