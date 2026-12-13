@@ -1,18 +1,17 @@
 # Gate scoreboard
 
-Generated 2026-12-13 21:29 from 200 ledger runs (of 562 recorded).
+Generated 2026-12-13 23:38 from 200 ledger runs (of 567 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 27 | 27 | 0 | 0 | 12050059ac99 PASS 2026-12-13T21:18:45+0800 |
-| G1 | 18 | 54 | 52 | 0 | 2 | 12050059ac99 PASS 2026-12-13T21:18:48+0800 |
-| G2 | 82 | 45 | 35 | 0 | 10 | 12050059ac99 PASS 2026-12-13T21:29:08+0800 |
-| G3 | 7 | 81 | 73 | 0 | 8 | 12050059ac99 PASS 2026-12-13T21:27:16+0800 |
+| G0 | 3 | 28 | 27 | 0 | 1 | 8f04633ff030 PASS 2026-12-13T23:22:45+0800 |
+| G1 | 18 | 56 | 53 | 0 | 3 | 8f04633ff030 PASS 2026-12-13T23:22:48+0800 |
+| G2 | 82 | 46 | 36 | 0 | 10 | 8f04633ff030 PASS 2026-12-13T23:32:41+0800 |
+| G3 | 7 | 78 | 70 | 0 | 8 | 12050059ac99 PASS 2026-12-13T21:27:16+0800 |
 | G4 | 8 | 20 | 20 | 0 | 0 | 7b74f4511abc PASS 2026-12-13T19:10:40+0800 |
 
 ## Recent failures
 
-- `4ace440c439f` G2 2026-12-13T17:34:00+0800 — failures=1
 - `a72c508bc752` G2 2026-12-13T17:45:02+0800 — failures=2
 - `22e4d1e88097` G2 2026-12-13T18:23:17+0800 — failures=1
 - `d9111f87d505` G3 2026-12-13T18:33:03+0800 — failures=1
@@ -22,6 +21,7 @@ Generated 2026-12-13 21:29 from 200 ledger runs (of 562 recorded).
 - `4b23d2e9b360` G3 2026-12-13T18:59:08+0800 — failures=1
 - `7b74f4511abc` G2 2026-12-13T19:12:08+0800 — failures=2
 - `12050059ac99` G3 2026-12-13T21:21:39+0800 — failures=1
+- `e2e08f5cc9fb` G0,G1 2026-12-13T23:14:06+0800 — failures=1
 
 ## Gate registry snapshot
 

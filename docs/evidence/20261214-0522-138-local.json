@@ -1,0 +1,461 @@
+{
+  "version": "0.5.22",
+  "build": 138,
+  "source": "8f04633ff0309f3b24572a5a4d3b6a8380a8c67c",
+  "branch": "codex/harmonyos-0.5.22-market-stability",
+  "localInference": "frozen",
+  "status": "incomplete",
+  "artifacts": {
+    "store": {
+      "file": "store138-unsigned.hap",
+      "sha256": "6c00f8c70da5b3487a52494bdf6f747c857211cab1a6dfe9325413fbd5e0e7ad",
+      "bytes": 560535422,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "self138-signed.hap",
+      "sha256": "554dac4617bf2aa6eeb881622c8f0d4785bef7f3e3944b0b9b10d5dfaeb47e88",
+      "bytes": 577132355,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "appgallery138.app",
+      "sha256": "3329a5e78c48d3456bc2fe07276f2cb1140115ade2619641be05f911516a4c99",
+      "bytes": 123390919,
+      "maxBytes": 300000000
+    }
+  },
+  "G0G1": [
+    {
+      "id": "adaptation-verify",
+      "tier": "G0",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.1,
+      "flake": false
+    },
+    {
+      "id": "manifest-fresh",
+      "tier": "G0",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.3,
+      "flake": false
+    },
+    {
+      "id": "host-syntax",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.8,
+      "flake": false
+    },
+    {
+      "id": "upstream-anchors",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.1,
+      "flake": false
+    },
+    {
+      "id": "compat-inventory",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.0,
+      "flake": false
+    },
+    {
+      "id": "compat-contracts",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.3,
+      "flake": false
+    },
+    {
+      "id": "guidance-docs",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.0,
+      "flake": false
+    },
+    {
+      "id": "remote-hosts-contract",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.1,
+      "flake": false
+    },
+    {
+      "id": "workflow-check",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.0,
+      "flake": false
+    },
+    {
+      "id": "anchor-coverage",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.3,
+      "flake": false
+    },
+    {
+      "id": "workspace-tools",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 1.6,
+      "flake": false
+    },
+    {
+      "id": "host-regressions",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 1.0,
+      "flake": false
+    },
+    {
+      "id": "patch-targets",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.0,
+      "flake": false
+    }
+  ],
+  "G1Additional": [
+    {
+      "id": "host-modules",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.4,
+      "flake": false
+    },
+    {
+      "id": "mobile-files",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.2,
+      "flake": false
+    },
+    {
+      "id": "installation-meta",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.6,
+      "flake": false
+    },
+    {
+      "id": "patch-rehearsal",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 1.6,
+      "flake": false
+    },
+    {
+      "id": "host-contracts",
+      "tier": "G1",
+      "passed": true,
+      "attempts": 1,
+      "durationSeconds": 0.3,
+      "flake": false
+    }
+  ],
+  "G2": {
+    "self": [
+      {
+        "id": "workspace-tools-session",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 47.5,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 6.1,
+        "flake": false
+      },
+      {
+        "id": "extensions-session",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 31.2,
+        "flake": false
+      },
+      {
+        "id": "extensions-market",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 253.6,
+        "flake": false
+      },
+      {
+        "id": "extensions-discover",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 32.6,
+        "flake": false
+      },
+      {
+        "id": "mobile-images",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 0.9,
+        "flake": false
+      },
+      {
+        "id": "nightly-native-addon",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 8.8,
+        "flake": false
+      },
+      {
+        "id": "startup-warm-budget",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 5.5,
+        "flake": false
+      },
+      {
+        "id": "nightly-ptc-link-fixture",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 0.9,
+        "flake": false
+      },
+      {
+        "id": "nightly-recovery",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 31.4,
+        "flake": false
+      }
+    ],
+    "store": [
+      {
+        "id": "entry-performance",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 1.5,
+        "flake": false
+      },
+      {
+        "id": "nightly-plugin-git-update",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 59.3,
+        "flake": false
+      },
+      {
+        "id": "nightly-mcp-stdio",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 5.7,
+        "flake": false
+      },
+      {
+        "id": "nightly-inspector-availability",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 7.8,
+        "flake": false
+      },
+      {
+        "id": "nightly-lsp-bundle",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 14.9,
+        "flake": false
+      },
+      {
+        "id": "nightly-inspector",
+        "tier": "G2",
+        "passed": true,
+        "attempts": 1,
+        "durationSeconds": 10.0,
+        "flake": false
+      }
+    ],
+    "unsignedSelfSHA256": "702613fb7ee88105cdc45a44dc04eb627ce8c17a7fb4a873d4ec324d5a50fe53"
+  },
+  "G3": {
+    "device": "Mate 60",
+    "installedBuild": 137,
+    "screenLocked": true,
+    "upgraded": false,
+    "marketVerified": false,
+    "notRun": [
+      "verify",
+      "exec",
+      "overlay",
+      "coding",
+      "daily",
+      "lsp",
+      "office"
+    ]
+  },
+  "G4": {
+    "passedLocal": true,
+    "checks": 7,
+    "releaseEvidence": "0.5.22-8f04633ff0309f3b24572a5a4d3b6a8380a8c67c.json",
+    "distributionPassed": false,
+    "reasons": [
+      "FAIL self HAP must be a non-debug build",
+      "FAIL self HAP needs a release profile",
+      "FAIL self HAP profile must not be device-bound"
+    ]
+  },
+  "preflight": {
+    "failed": "guidance-docs",
+    "reason": "table separator missing column",
+    "corrected": true
+  },
+  "communityMarket": {
+    "package": "dshmarket",
+    "version": "1.88.1",
+    "integrity": "sha512-OFog5T8jn+Nf8WjiLTBHBfR2QuIgLSOe1Opn3ywA8IeiquKKjNixdESzt9g6kxo5JD7MVYvD0efK9SdPpfUBsQ==",
+    "hostBaseline": {
+      "jitless": true,
+      "systemPathOnly": true,
+      "pnpm": false,
+      "fetchError": "WebAssembly is not defined"
+    },
+    "hostRecheck": {
+      "jitless": true,
+      "rounds": 3,
+      "checks": [
+        "disconnect",
+        "timeout",
+        "abort",
+        "manual redirect",
+        "market retry",
+        "Host retry",
+        "global dispatcher preserved"
+      ],
+      "http": {
+        "jitless": true,
+        "patched": true,
+        "checks": [
+          "host-shim-before-web-fetch",
+          "chunked-trailers-large-body-repeated-keepalive",
+          "gzip",
+          "redirect",
+          "head",
+          "empty",
+          "post",
+          "http-error-body",
+          "cancel-body-and-reuse",
+          "malformed-framing-rejected",
+          "explicit-forward-proxy-dispatcher",
+          "explicit-connect-proxy-dispatcher"
+        ]
+      }
+    },
+    "emulator": {
+      "store": {
+        "responses": {
+          "status": {
+            "code": 200,
+            "ms": 10,
+            "networkError": false,
+            "pnpmMissing": false,
+            "version": "1.88.1",
+            "pnpm": true,
+            "desktopHost": true
+          },
+          "registry": {
+            "code": 200,
+            "ms": 666,
+            "networkError": false,
+            "pnpmMissing": false,
+            "items": 15523,
+            "flags": {}
+          },
+          "updates?force=1": {
+            "code": 200,
+            "ms": 478,
+            "networkError": false,
+            "pnpmMissing": false
+          }
+        },
+        "ui": {
+          "discover": true,
+          "themes": true,
+          "visibleControls": 77,
+          "errors": false
+        }
+      },
+      "self": {
+        "responses": {
+          "status": {
+            "code": 200,
+            "ms": 9,
+            "networkError": false,
+            "pnpmMissing": false,
+            "version": "1.88.1",
+            "pnpm": true,
+            "desktopHost": true
+          },
+          "registry": {
+            "code": 200,
+            "ms": 936,
+            "networkError": false,
+            "pnpmMissing": false,
+            "items": 15523,
+            "flags": {}
+          },
+          "updates?force=1": {
+            "code": 200,
+            "ms": 822,
+            "networkError": false,
+            "pnpmMissing": false
+          }
+        },
+        "ui": {
+          "discover": true,
+          "themes": true,
+          "visibleControls": 78,
+          "errors": false
+        }
+      },
+      "moduleDigestsMatched": true,
+      "removed": true,
+      "mcpCountAtEnd": 0,
+      "stopped": true
+    },
+    "packageLogFailure": {
+      "error": "EISDIR",
+      "observedExitBeforeReject": true
+    }
+  }
+}
