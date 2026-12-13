@@ -1,7 +1,8 @@
 --- a/@modelcontextprotocol/client/dist/index.mjs
 +++ b/@modelcontextprotocol/client/dist/index.mjs
-@@ -2871,3 +2871,38 @@
- }
+@@ -2872,2 +2872,37 @@
+-/**
+-* stdio era negotiation on a DISPOSABLE SIBLING: stdio servers built on SDKs
 +// Harmony stdio pays a full guest startup for each pipe. Let ProbeWindow
 +// hand a live pipe to Protocol.connect, including legacy MethodNotFound.
 +// A pre-initialize exit is the one case that needs another process.
@@ -37,9 +38,9 @@
 +		if (exited && !restart) onclose?.call(transport);
 +	}
 +}
- /**
- * stdio era negotiation on a DISPOSABLE SIBLING: stdio servers built on SDKs
-@@ -2883,2 +2918,3 @@
- */
- async function negotiateStdioViaSibling(negotiation, sessionTransport, params, deps) {
++/**
++* stdio era negotiation on a DISPOSABLE SIBLING: stdio servers built on SDKs
+@@ -2884,1 +2919,2 @@
+-async function negotiateStdioViaSibling(negotiation, sessionTransport, params, deps) {
++async function negotiateStdioViaSibling(negotiation, sessionTransport, params, deps) {
 +	if (typeof globalThis.__harmonyMcpSpawn === "function" && negotiation.kind === "auto") return negotiateHarmonyStdio(negotiation, sessionTransport, deps);

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "7c09b5a193ebbc9b544403550143089b0cbe0759",
+  "generatedFrom": "6a69cf0896e1f1bebb9eaac8b4f7f4ec38fe676b",
   "layers": [
     "host",
     "web",
@@ -1466,8 +1466,8 @@
       "kind": "file",
       "source": "patches/mobile-mcp-stdio.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "3618f271a591eec6f76cd04c9d2bb5d6f2918dae58b5b8606211f008dfa03b83",
-      "bytes": 1695,
+      "sha256": "6a4be42c6ffc1036b6b1ce6f6718b6e5301494e3ca868fc17cbdd346527c0d67",
+      "bytes": 1859,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
