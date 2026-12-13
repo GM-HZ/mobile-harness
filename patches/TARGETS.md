@@ -29,6 +29,7 @@ build can use it.
 | `plugin-timeout-message.patch` | `@deepseek-ai/dsh-client-ui-plugin-manager` · `lib/client.js` | `/^pnpm view timed out after` | Use the localized timeout message for registry inspection and installation timeouts. | Reports an unreachable network when the package runner timed out | G1 patch-rehearsal, mobile-files |
 | `voice-local-default.patch` | `@deepseek-ai/dsh-experimental-voice-input-bundle` · `cordis.patch.yml` | `defaultProvider: sensevoice-local` | Preserve on-device recognition by default, respect explicit user selection | A sign-in could change where recordings go | G1 patch-rehearsal and host-contracts |
 | `mobile-mcp-stdio.patch` | `@modelcontextprotocol/client` · `dist/index.mjs` | `negotiateHarmonyStdio` | Keep a responding auto-negotiation pipe on Harmony | Two guest starts can exhaust the single probe deadline | G1 host-modules, G2 extensions-session, G3 Mate 60 MCP |
+| `mobile-mcp-budget.patch` | `@deepseek-ai/dsh-mcp-client` · `lib/index.js` | `if (localStartup) deadline` | Bound local startup and listing separately within one deadline | Slow cold starts fail before protocol discovery | G1 host-modules, G2 extensions-session, G3 Mate 60 MCP |
 
 Each row corresponds to a section in `docs/architecture/seams/` or a compat
 decision; if upstream changes the anchor, `scripts/adaptation/bump.py` and the

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "6a69cf0896e1f1bebb9eaac8b4f7f4ec38fe676b",
+  "generatedFrom": "b3cb11e5dd56189f43c361160d757fa83b23a091",
   "layers": [
     "host",
     "web",
@@ -1239,8 +1239,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "ac488927a20a511007b35cc93f60bf2318541ceb4b62662ad5089f4a642b9c59",
-      "bytes": 2936,
+      "sha256": "daa983c73a2634ff330e23105fd7f4b30f79b22f454bb528397b6f446d534ff8",
+      "bytes": 3061,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1267,8 +1267,8 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "69365aa6d6c9cda5210ee7f92274337fab1e6ba70dbb02e55c3b1454a1631ba9",
-      "bytes": 7357,
+      "sha256": "cc0bd6404170a4362aeb43ab147093a7357db702ef9ab5e688fbe65c3026a750",
+      "bytes": 7640,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1461,13 +1461,30 @@
       ]
     },
     {
+      "id": "patches:patches/mobile-mcp-budget.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/mobile-mcp-budget.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "e3c3db0d0633f3b6de96403a8bf87912dc81f0cee3ecea53def6867574f9b4f6",
+      "bytes": 826,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-mcp-client",
+        "dsh-mcp-client/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
       "id": "patches:patches/mobile-mcp-stdio.patch",
       "layer": "patches",
       "kind": "file",
       "source": "patches/mobile-mcp-stdio.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "6a4be42c6ffc1036b6b1ce6f6718b6e5301494e3ca868fc17cbdd346527c0d67",
-      "bytes": 1859,
+      "sha256": "ac16e574971944271e17a86a0e2acaf6193c2b06a1b61edc099000bcb205ea09",
+      "bytes": 2094,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1579,8 +1596,8 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "f781a7e4b563f154fc5a2d2dc6df980520ffa8882291411968dfd12b8b196db3",
-      "bytes": 7480,
+      "sha256": "55327df8b34b4fe7e9a635e74730411c1902c81026133a8a2ed0234086f8b508",
+      "bytes": 7900,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1657,8 +1674,8 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "9f610dd671c2eea59ba68ee6104aff1d081f1c8ffb5cc2b9826e9986df30e4eb",
-      "bytes": 9748,
+      "sha256": "bd4a084a3db72d0a304d3e76abff875cbe0f709a76682132c68ae51856e29236",
+      "bytes": 10272,
       "fragility": "high",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-app-boot",
@@ -1735,7 +1752,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "ad1a41d57a5649b3238bfc668efe28bdead36b5f6a7ef0c70534d5d93563fb31",
+      "sha256": "dbfd915630154b7d0f3e6983268bfc368e085dda76bd40ef82ccbe1e15d223d0",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

@@ -1,6 +1,6 @@
 --- a/@modelcontextprotocol/client/dist/index.mjs
 +++ b/@modelcontextprotocol/client/dist/index.mjs
-@@ -2872,2 +2872,37 @@
+@@ -2872,2 +2872,42 @@
 -/**
 -* stdio era negotiation on a DISPOSABLE SIBLING: stdio servers built on SDKs
 +// Harmony stdio pays a full guest startup for each pipe. Let ProbeWindow
@@ -31,6 +31,11 @@
 +		}
 +		if (cancelled) throw callerCloseAbortError();
 +		return result;
++	} catch (error) {
++		// The bridge can reject a command before spawn. With no child
++		// attached, no later close event can complete the generation.
++		if (!cancelled && transport._process === void 0) exited = true;
++		throw error;
 +	} finally {
 +		disarmSpentCloseGuard(transport);
 +		transport.close = close;
@@ -40,7 +45,7 @@
 +}
 +/**
 +* stdio era negotiation on a DISPOSABLE SIBLING: stdio servers built on SDKs
-@@ -2884,1 +2919,2 @@
+@@ -2884,1 +2924,2 @@
 -async function negotiateStdioViaSibling(negotiation, sessionTransport, params, deps) {
 +async function negotiateStdioViaSibling(negotiation, sessionTransport, params, deps) {
 +	if (typeof globalThis.__harmonyMcpSpawn === "function" && negotiation.kind === "auto") return negotiateHarmonyStdio(negotiation, sessionTransport, deps);

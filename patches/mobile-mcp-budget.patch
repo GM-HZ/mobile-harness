@@ -1,0 +1,14 @@
+--- a/@deepseek-ai/dsh-mcp-client/lib/index.js
++++ b/@deepseek-ai/dsh-mcp-client/lib/index.js
+@@ -2634,1 +2634,6 @@
+-	const remaining = () => spec.timeoutMs - (Date.now() - startedAt);
++	// Match the local service's startup budget, bounded for interactive use.
++	// Explicit probe timeouts and HTTP retain the upstream whole-probe deadline.
++	const localStartup = typeof globalThis.__harmonyMcpSpawn === "function" && config.transport === "stdio"
++		&& options.timeoutMs === void 0 && config.startupTimeoutMs !== void 0;
++	let deadline = startedAt + (localStartup ? Math.min(config.startupTimeoutMs, 30000) : spec.timeoutMs);
++	const remaining = () => deadline - Date.now();
+@@ -2677,1 +2682,2 @@
+-		stage = "list";
++		stage = "list";
++		if (localStartup) deadline = Math.min(deadline, Date.now() + DEFAULT_PROBE_TIMEOUT_MS);

@@ -277,6 +277,18 @@
       "gates": [
         "G1 patch-rehearsal"
       ]
+    },
+    {
+      "file": "mobile-mcp-budget.patch",
+      "package": "@deepseek-ai/dsh-mcp-client",
+      "path": "lib/index.js",
+      "marker": "if (localStartup) deadline = Math.min(deadline, Date.now() + DEFAULT_PROBE_TIMEOUT_MS);",
+      "removed": null,
+      "reason": "Bound default Harmony stdio probes by the configured service start budget (max 30s); tool listing gets at most 10s within it. Preserve explicit timeouts and HTTP.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
     }
   ]
 }

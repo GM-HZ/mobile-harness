@@ -134,7 +134,7 @@ def verify(device, stack, evidence):
             script = "mcp-stdio.cjs" if launcher == "node" else "node_modules/@mh/echo/server.cjs"
             starts = device.app(f"cat {folder}/{script}.starts")
             summary["starts"] = starts.count("1")
-            assert starts == "1", summary
+            assert starts == "1" and result["durationMs"] < 10_000, summary
     session.withdrawn(*tools)
     evidence["closedProbes"] = len(servers)
 

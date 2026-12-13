@@ -101,7 +101,7 @@
 
 ## 0.5.15 · DSH 0.3.0-rc.1
 
-维持上游版本和默认探测时限，新增补丁 `mobile-mcp-stdio.patch` 修复本地 MCP 首连。
+维持上游版本。新增 `mobile-mcp-stdio.patch` 复用进程，`mobile-mcp-budget.patch` 让本地默认探测遵循启动设置，整次最多 30 秒，列工具最多 10 秒。
 
 | 处置 | ID | 依据与行为 | 核验或缺口 |
 | --- | --- | --- | --- |
