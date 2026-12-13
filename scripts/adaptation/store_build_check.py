@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FORBIDDEN = ("mh-exec", "mh-install", "libguest_mh_exec_shim", "libguest_lib_", "libguest_ext_")
+FORBIDDEN = ("mh-exec", "mh-install", "libguest_mh_exec_shim", "libguest_lib_", "libguest_ext_", "libguest_py_")
 
 
 def main():

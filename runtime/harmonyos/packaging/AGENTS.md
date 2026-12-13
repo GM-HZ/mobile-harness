@@ -20,3 +20,4 @@
 - 普通 HAP 仅在 `--package` 下选择 `HARMONY_HAP_BUILD_MODE=release`。显式指定签名配置，默认仅生成未签名 Release。检查 [G4 实物和签名](../../../docs/architecture/release-runbook.md#local-release-haps)。
 - Sharp 和 libvips 原生文件只由包内库提供，DSH ZIP 不得覆盖其挂载位置。首轮云对话使用的 openai 库须随核心层解包。
 - self 的工作区 tsc 清单从锁定的完整 TypeScript 生成，交付前检查标准库与损坏缓存。升级 carrier 路径同步 workspace-tools.bash。
+- self 的锁定 wheel 共享库在构建期生成 guest-python.inc，保留原始轮子路径和许可。Store 切换清理该命名空间，G4 同时检查 self 编译表与 HAP 实物。

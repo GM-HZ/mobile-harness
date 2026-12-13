@@ -118,6 +118,12 @@ static void close_pair(int pair[2]) {
     if (pair[1] >= 0) close(pair[1]);
 }
 
+// Keep binding strings live through fork without reserving several megabytes
+// on each launcher thread. Both normal completion and early errors release them.
+static void free_binding_storage(char **storage) {
+    free(*storage);
+}
+
 static void run_proot(const char *stage, const char *directory, char *out, size_t size, struct ShellLaunch *shell) {
     Dl_info self;
     if (!dladdr((void *)run_proot, &self) || !self.dli_fname) {
@@ -295,6 +301,9 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
 #endif
 #include "guest-tools.inc"
 #include "guest-libs.inc"
+#if defined(MH_SELF_BUILD)
+#include "guest-python.inc"
+#endif
     };
     enum { packaged_count = sizeof(packaged) / sizeof(*packaged) };
     /* Host subprocesses keep native file URLs/cwd, while legacy Bash/MCP keep
@@ -311,8 +320,7 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
         snprintf(host_root, sizeof(host_root), "%s/dsh-subprocess-root", directory);
         guest[5] = host_root;
     }
-    char bind_options[packaged_count][1150];
-    char host_bind_options[packaged_count][4096];
+    char *binding_storage __attribute__((cleanup(free_binding_storage))) = NULL;
     char dsh_binding[1150];
     char *bound_guest[packaged_count * 4 + max_top_bindings * 2 + sizeof(guest) / sizeof(*guest) + 16];
     int bound_count = 0;
@@ -376,15 +384,33 @@ static void run_proot(const char *stage, const char *directory, char *out, size_
             bound_guest[bound_count++] = dsh_binding;
         }
         size_t bindings = dsh_test ? packaged_count : node_test ? 9 : 4;
+        size_t capacity = 0;
         for (size_t n = 0; n < bindings; ++n) {
-            snprintf(bind_options[n], sizeof(bind_options[n]), "%s/%s:%s", native, packaged[n].name, packaged[n].guest);
-            bound_guest[bound_count++] = "-b";
-            bound_guest[bound_count++] = bind_options[n];
-            if (shell) {
-                snprintf(host_bind_options[n], sizeof(host_bind_options[n]), "%s/%s:%s%s",
-                         native, packaged[n].name, root, packaged[n].guest);
+            // native/name:guest plus NUL, repeated for the native path alias.
+            size_t length = strlen(native) + strlen(packaged[n].name) + strlen(packaged[n].guest) + 3;
+            capacity += length;
+            if (shell) capacity += length + strlen(root);
+        }
+        binding_storage = malloc(capacity);
+        if (!binding_storage) {
+            snprintf(out, size, "cannot allocate guest paths");
+            close(fd);
+            return;
+        }
+        char *next = binding_storage;
+        for (size_t n = 0; n < bindings; ++n) {
+            for (int alias = 0; alias < (shell ? 2 : 1); ++alias) {
+                int length = snprintf(next, capacity, "%s/%s:%s%s", native, packaged[n].name,
+                                      alias ? root : "", packaged[n].guest);
+                if (length < 0 || (size_t)length >= capacity) {
+                    snprintf(out, size, "invalid guest path length");
+                    close(fd);
+                    return;
+                }
                 bound_guest[bound_count++] = "-b";
-                bound_guest[bound_count++] = host_bind_options[n];
+                bound_guest[bound_count++] = next;
+                next += length + 1;
+                capacity -= (size_t)length + 1;
             }
         }
         if (dsh_test) {

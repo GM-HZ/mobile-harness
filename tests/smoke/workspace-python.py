@@ -37,6 +37,26 @@ def frame():
     return pandas.read_csv(BytesIO(b"value\n42\n")).iloc[0, 0] == 42
 
 
+def docx():
+    from docx import Document
+    stream = BytesIO()
+    doc = Document()
+    doc.add_paragraph("测试 42")
+    doc.save(stream)
+    stream.seek(0)
+    return Document(stream).paragraphs[0].text == "测试 42"
+
+
+def presentation():
+    from pptx import Presentation
+    stream = BytesIO()
+    slides = Presentation()
+    slides.slides.add_slide(slides.slide_layouts[0]).shapes.title.text = "测试 42"
+    slides.save(stream)
+    stream.seek(0)
+    return Presentation(stream).slides[0].shapes.title.text == "测试 42"
+
+
 def package_checks():
     import xlsxwriter
     with xlsxwriter.Workbook("case.xlsx") as book:
@@ -47,7 +67,7 @@ def package_checks():
         assert root.findtext('.//{*}c[@r="A1"]/{*}v') == "42"
     print("XLSX_XML_OK", flush=True)
     for name, check in (("PIL.Image", png), ("lxml.etree", xml), ("openpyxl", spreadsheet),
-                        ("numpy", array), ("pandas", frame)):
+                        ("numpy", array), ("pandas", frame), ("docx", docx), ("pptx", presentation)):
         try:
             result = "verified" if check() else "wrong-result"
         except (ImportError, OSError) as exc:

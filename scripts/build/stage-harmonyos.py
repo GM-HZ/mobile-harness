@@ -242,7 +242,10 @@ def main():
         env={**os.environ, "HARMONY_STAGE": str(STAGE)}, check=True
     )
     stage_guest_extras(ROOT, STAGE, RAW)
-    stage_workspace_dependencies(ROOT, RAW)
+    stage_workspace_dependencies(
+        ROOT, RAW, self_build=SELF_BUILD, native_dir=STAGE / "entry/libs/arm64-v8a",
+        bindings=CPP / "guest-python.inc",
+    )
     # Exact native launcher overlay paths, rather than a second manually kept
     # executable list. Harmony's signed loader can execute these while POSIX
     # X_OK returns false for the app UID on owner-executable package libraries.

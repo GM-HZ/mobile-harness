@@ -24,7 +24,8 @@
     ],
     "absent": ["resources/rawfile/dsh-harmony-remote-ssh.cjs", "resources/rawfile/dsh-layer.zip"],
     "minimum": {
-      "libguest_lib_": 8
+      "libguest_lib_": 8,
+      "libguest_py_": 107
     },
     "flag": {
       "selfBuild": true,

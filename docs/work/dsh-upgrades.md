@@ -171,3 +171,15 @@
 | 保留 | recovery settings node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | plugins plugin-list office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.5.21 · DSH 0.3.0-rc.1
+
+复用随包签名库机制恢复锁定 Python 依赖，保持 Store、self 和 AppGallery 隔离。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | guest-tools variants exec libraries | self 原生 wheel 绑定按锁生成，保留文件布局和许可，Store 清理生成库。按真实读写和计算任务验收。 | G1 `workspace-tools`，G2 `workspace-tools-session`，G3 七项与 Mate 60 项目，G4 变体和签名库清单。 |
+| 保留 | home mcp context approval sessions host lsp http ci startup images inspector recovery settings | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugins plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

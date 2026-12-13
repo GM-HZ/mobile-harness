@@ -104,6 +104,7 @@ def run(root):
 
 
 if __name__ == "__main__":
+    subprocess.run([sys.executable, str(ROOT / "tests/contract/workspace-python-packaging.py")], check=True)
     with TemporaryDirectory(prefix="mh-workspace-tools-") as directory:
         run(Path(directory))
     print("Verified workspace pnpm and tsc entrypoints")

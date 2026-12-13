@@ -38,9 +38,9 @@ def verify(device, stack, evidence):
     assert ("MEMORY_SOURCE=v8" in text) != ("MEMORY_SOURCE=native" in text)
     evidence["memorySource"] = "v8" if "MEMORY_SOURCE=v8" in text else "native"
     assert ("TSC_DIAGNOSTIC_OK" in text) != ("TSC_NOT_INSTALLED" in text), text
-    for key in ("PIL.Image", "lxml.etree", "openpyxl", "numpy", "pandas"):
+    for key in ("PIL.Image", "lxml.etree", "openpyxl", "numpy", "pandas", "docx", "pptx"):
         result, = [line.split("=", 1)[1] for line in text.splitlines() if line.startswith(key + "=")]
-        assert result in ("verified", "ImportError", "OSError"), (key, result)
+        assert result == "verified", (key, result)
         evidence[key] = result
     evidence["compiler"] = "TS2322" if "TSC_DIAGNOSTIC_OK" in text else "not installed"
 

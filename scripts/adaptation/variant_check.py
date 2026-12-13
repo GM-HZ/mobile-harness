@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -17,6 +18,40 @@ def load(name):
     if not path.is_file():
         path = VARIANTS / (name + ".json")
     return json.loads(path.read_text())
+
+
+def check_python(archive):
+    """Compare installed wheel locations with the compiled table and HAP libraries."""
+    raw = "resources/rawfile/"
+    lib = "libs/arm64-v8a/"
+    try:
+        payload = archive.read(raw + "workspace-python-v1.zip")
+        if hashlib.sha256(payload).hexdigest().encode() != archive.read(raw + "workspace-python-id.txt"):
+            return "Python workspace layer identity mismatch"
+        site = json.loads(archive.read(raw + "dsh-harmony-workspace-deps.json"))["pythonPackages"]
+        if archive.read(raw + "workspace-python.pth").decode().strip() != "../../../.." + site:
+            return "Python site directory mismatch"
+        table = archive.read(lib + "libpoc.so")
+        expected = set()
+        with zipfile.ZipFile(io.BytesIO(payload)) as wheels:
+            for item in wheels.infolist():
+                if not re.search(r"\.so(?:\..+)?$", Path(item.filename).name):
+                    continue
+                target = "/" + item.filename
+                name = "libguest_py_" + hashlib.sha256(target.encode()).hexdigest()[:16] + ".so"
+                if (item.file_size or not target.startswith(site + "/") or
+                        target.encode() + b"\0" not in table or name.encode() + b"\0" not in table):
+                    return "Python binding mismatch: " + name
+                expected.add(lib + name)
+                with archive.open(lib + name) as stream:
+                    header = stream.read(24)
+                if header[:7] != b"\x7fELF\x02\x01\x01" or header[16:20] != b"\x03\0\xb7\0":
+                    return "Invalid Python native library: " + name
+        present = {n for n in archive.namelist() if n.startswith(lib + "libguest_py_")}
+        if not expected or present != expected:
+            return "Python bindings and wheel libraries differ"
+    except (KeyError, ValueError, zipfile.BadZipFile):
+        return "missing or unreadable Python workspace layer"
 
 
 def check_ptc(archive):
@@ -176,6 +211,10 @@ def main():
                 failures.append(problem)
         if "lspDelivery" in variant["hap"]:
             problem = check_delivery(archive, variant["hap"]["lspDelivery"], variant["hap"].get("officeDelivery"))
+            if problem:
+                failures.append(problem)
+        if "libguest_py_" in variant["hap"].get("minimum", {}):
+            problem = check_python(archive)
             if problem:
                 failures.append(problem)
         maximum = variant["hap"].get("maxBytes")

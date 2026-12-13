@@ -55,3 +55,9 @@ tsc 优先项目 TypeScript。self 可复用与当前 LSP 归档匹配的完整 
 工作区 Node 在读不到本进程常驻内存时仍返回 V8 的堆和外部内存字节数。缺失的 `rss` 和 `arrayBuffers` 须判空。单独查询 `process.memoryUsage.rss()` 保留系统错误。Host 不加载这个适配，原生计数成功时保持原对象。
 
 进程启动分别看 `spawnSync` 的实际值、`spawn` 的双流和非零退出码、默认 `node --test` 的独立结果。只有用户主动选择时才使用 `node --test --test-isolation=none`，这个模式共享进程状态，不用于替代隔离测试或重试失败任务。
+
+## 工作区 Python 依赖
+
+`office-wheels.json` 固定上游的 14 个发行包及下载摘要。self 在构建机核验 AArch64 共享库，把 wheel 中 107 个扩展和依赖库放进 HAP 原生库目录。ZIP 保留同路径的空占位，生成 `guest-python.inc`，沿用现有签名库绑定。self 和 Store 使用独立的 site 目录，切换时以 ZIP 摘要判定解包，Store 清理 self 的生成物。AppGallery 不装配 guest。没有引入新的第三方包，原许可和来源随 wheel 保留。
+
+G1 `workspace-tools` 离线检查错误架构、变体切换、可重复构建。G4 复核最终 HAP 的 ZIP 身份、编译期表、路径和库头。G2 `workspace-tools-session` 使用真实包处理 PNG、XML、XLSX、数组、CSV、DOCX 和 PPTX。真机独立记录每项。工作区里新安装的本地扩展不在这份清单内，不能推断其可加载。
