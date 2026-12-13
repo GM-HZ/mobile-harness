@@ -37,14 +37,18 @@ def lifecycle_signals(device, pid):
     # Never persist raw logs, wall clock timestamps or process identifiers.
     messages = {key: "turn delay " + key for key in ("granted", "released", "already expired", "unavailable")}
     messages.update(webTrim="web cache trim requested", webTrimFailed="web cache trim unavailable")
-    counts = {key: 0 for key in messages}
+    seen = {key: set() for key in messages}
     for line in device.hdc("shell", "hilog -x -T DSHClient").splitlines():
         parts = line.split()
         if len(parts) > 3 and parts[2] == pid:
             for key, marker in messages.items():
                 if marker in line:
-                    counts[key] += 1
-    return counts
+                    seen[key].add(tuple(parts[:2]))
+    return seen
+
+
+def signal_delta(before, after):
+    return {key: len(events - before[key]) for key, events in after.items()}
 
 
 def host(device):
@@ -120,7 +124,7 @@ def exercise(device, folder, sid, evidence):
         require(device.ready() and host(device) == initial, "host-not-retained")
         evidence["hostRetained"] = True
         observed = lifecycle_signals(device, initial)
-        counts = {k: max(0, observed[k] - n) for k, n in signals.items()}
+        counts = signal_delta(signals, observed)
         evidence["webTrim"] = {"requested": counts.pop("webTrim"), "failed": counts.pop("webTrimFailed")}
         evidence["turnDelay"] = counts
 

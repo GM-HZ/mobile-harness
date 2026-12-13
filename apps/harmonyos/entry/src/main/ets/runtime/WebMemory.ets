@@ -20,11 +20,13 @@ export class WebMemory {
   }
 
   background(): void {
-    if (this.pending >= 0 || !this.ready() || Date.now() - this.lastTrim < 30000) return;
+    if (this.pending >= 0 || !this.ready() || Date.now() - this.lastTrim < 60000) return;
     this.pending = setTimeout(() => {
       this.pending = -1;
-      this.trim(false);
-    }, 2500);
+      // Only request a full cache trim after a sustained switch. Keep the
+      // active document and never manufacture a system memory-level event.
+      this.trim(true);
+    }, 5000);
   }
 
   pressure(level: AbilityConstant.MemoryLevel): void {

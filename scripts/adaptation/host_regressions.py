@@ -188,6 +188,25 @@ def main():
     probe = PROBE.read_text()
     device_lab = DEVICE_LAB.read_text()
     failures = []
+    # Rotation can drop a previous event while a new one appears. Counts alone miss it.
+    daily = runpy.run_path(str(PROBE.with_name("mate60-daily.py")))
+    class RotatingLog:
+        def __init__(self):
+            self.stamp = 0
+
+        def hdc(self, *args):
+            self.stamp += 1
+            return (f"12-13 12:00:0{self.stamp} 42 DSHClient web cache trim requested\n"
+                    "12-13 12:00:00 42 DSHClient turn delay granted\n"
+                    "12-13 12:00:01 45 DSHClient web cache trim unavailable")
+
+    device = RotatingLog()
+    earlier = daily["lifecycle_signals"](device, "42")
+    later = daily["lifecycle_signals"](device, "42")
+    if "signal_delta" not in daily or daily["signal_delta"](earlier, later) != {
+        "webTrim": 1, "webTrimFailed": 0, "granted": 0, "released": 0, "already expired": 0, "unavailable": 0
+    }:
+        failures.append("daily lifecycle events must tolerate log rotation and ignore other processes")
     if not daily_checks_visible_text():
         failures.append("daily recall must compare only visible text exactly and reject tool calls")
     if "program === 'bash' || program === '/bin/bash'" not in host:

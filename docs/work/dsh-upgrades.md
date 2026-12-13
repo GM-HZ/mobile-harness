@@ -57,7 +57,7 @@
 
 | 处置 | ID | 依据与行为 | 核验或缺口 |
 | --- | --- | --- | --- |
-| 调整 | background | 延迟请求 ArkWeb 回收，快速切回取消，保持短时与常驻权限不变。 | 核对缓存请求、分进程 PSS、后台写入与恢复。 |
+| 调整 | background | build 120 持续后台 5 秒后请求 ArkWeb 完整缓存回收，快速切回取消，保持短时与常驻权限不变。 | 核对缓存请求、分进程 PSS、后台写入与恢复。 |
 | 调整 | office | 已完成的转换不应长期占用进程。空闲释放，后续请求共享重连。 | G1 并发及释放、G3 实际 PDF 和子进程退出。 |
 | 保留 | host node-build startup recovery settings account http sessions context history drawer home attachments images transfer | 保持运行时、账号、导入与文件兼容。 | G1、G2、G3，未涉及的 UI 专项沿用上版。 |
 | 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp forge liveshare voice remote | 保留命令、插件、授权与隔离。 | G2、G3 按既有套件验收。 |

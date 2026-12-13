@@ -12,7 +12,7 @@ const trims = [];
 const MemoryLevel = { MEMORY_LEVEL_UI_HIDDEN:3, MEMORY_LEVEL_CRITICAL:2, MEMORY_LEVEL_BACKGROUND_CRITICAL:6 };
 const WebMemory = vm.runInNewContext(stripTypeScriptTypes(source) + '\nWebMemory', {
   AbilityConstant: {MemoryLevel}, Date: {now: () => now}, hilog: {info() {}, warn() {}},
-  setTimeout(fn, ms) { assert.equal(ms, 2500); scheduled = fn; return 1; },
+  setTimeout(fn, ms) { assert.equal(ms, 5000); scheduled = fn; return 1; },
   clearTimeout() { scheduled = undefined; },
   webview: {
     PressureLevel: {MEMORY_PRESSURE_LEVEL_MODERATE:1, MEMORY_PRESSURE_LEVEL_CRITICAL:2},
@@ -43,11 +43,15 @@ run();
 policy.background();
 assert.ok(!scheduled);
 policy.pressure(6);
-assert.deepEqual(trims, [1,2]);
+assert.deepEqual(trims, [2,2]);
 now += 31000;
 policy.background();
+assert.ok(!scheduled);
+now += 30000;
+policy.background();
+assert.ok(scheduled);
 policy.pressure(1);
 assert.ok(!scheduled);
 fail = true;
 policy.pressure(2);
-assert.deepEqual(trims, [1,2,1]);
+assert.deepEqual(trims, [2,2,1]);
