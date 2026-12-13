@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "ab5c8e8dee03dffc618dc9596e2ab6739611a478",
+  "generatedFrom": "3ba2b064a90af62e8f25afb65eaec8af5bcbfcd2",
   "layers": [
     "host",
     "web",
@@ -793,8 +793,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "6b69ab6a229295570c3b42b990b3c9b8cffc0cb1d91efcb640d99266fd19d26c",
-      "bytes": 3060,
+      "sha256": "f8831fbe51c0bd5f0721c00906a6a9b87ec5de5cbabd4aff57e31174d5d2b60b",
+      "bytes": 3248,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1706,7 +1706,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "4b39110f82846a71b4e2679dbb81e55bd1d0d82da7da95dffa29898b1edb278b",
+      "sha256": "46b2b50554bdeb57ebbe39297a5a903039e6c6cca9557d70c7fe75888f549e67",
       "files": 34,
       "fragility": "medium",
       "upstreamTouchpoints": [],

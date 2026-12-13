@@ -55,6 +55,16 @@ def main():
     failures = []
     checked = []
     with open_layer(layer) as members:
+        # Assert the final phone layout independently of the pruning expressions.
+        from runpy import run_path
+        native = run_path(str(ROOT / "scripts/build/harmonyos_dsh.py"))["NATIVE_MODULES"]
+        missing = [name for name in native if "dsh/node_modules/" + name not in members]
+        desktop = [name for name in members if name.endswith((".dll", ".exe")) or
+                   ("/@img/sharp-" in name and "-linux-arm64/lib/" in name and
+                    (".so." in name or name.endswith(".node")))]
+        checked.append({"id": "mobile-native-layout", "ok": not missing and not desktop})
+        if missing or desktop:
+            failures.append(f"DSH native layout: missing {missing}, unexpected {desktop}")
         settings = members[SETTINGS].read(SETTINGS).decode()
         voice = "dsh/node_modules/@deepseek-ai/dsh-experimental-voice-input-bundle/cordis.patch.yml"
         voice_config = members[voice].read(voice).decode()

@@ -31,6 +31,15 @@ PRUNE_PATTERNS = (
     re.compile(r"\.d\.ts$"),
     re.compile(r"/(?:test|tests|__tests__|spec)/"),
     re.compile(r"node_modules/node-pty/prebuilds/"),
+    # npm may include glibc and Windows optional payloads even on musl. Keep
+    # the package metadata, JS interfaces, notices and all guest musl bindings.
+    re.compile(r"node_modules/@img/sharp-(?:libvips-)?linux-arm64/lib/.*\.(?:node|so(?:\.\d+)*)$"),
+    re.compile(r"node_modules/node-addon-require-builtin-linux-arm64-gnu/prebuilt/.*\.node$"),
+    re.compile(r"node_modules/@deepseek-ai/node-addon-system-linux-arm64/bin/glibc/.*\.node$"),
+    re.compile(r"node_modules/@koromix/koffi-linux-arm64/linux_arm64/.*\.node$"),
+    re.compile(r"node_modules/@deepseek-ai/dsh-cua-windows/native/bin/.*\.(?:exe|dll|pdb)$"),
+    re.compile(r"node_modules/node-pty/third_party/conpty/.*\.(?:exe|dll|lib|pdb)$"),
+    re.compile(r"node_modules/@deepseek-ai/libreoffice-kit/frame-forwarding/prebuilds/.*\.(?:node|lib|dll)$"),
     # The Kit publishes a glibc-only Linux package without a libc constraint.
     # It cannot be loaded by the OHOS host or the musl workspace.
     re.compile(r"node_modules/@deepseek-ai/libreoffice-kit-linux-[^/]+-glibc/"),
@@ -275,7 +284,7 @@ def stage_dsh(root, raw, inputs, *, on_demand=False, office_on_demand=False):
     if office_on_demand:
         bundle_files.extend(office / name for name in ("assets.json", "prepare.cjs", "arkweb.cjs", "browser.js"))
         application["mobileOffice"] = json.loads((office / "assets.json").read_text())
-    key = hashlib.sha256(binding.read_bytes() + bytes([on_demand, office_on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
+    key = hashlib.sha256(binding.read_bytes() + bytes([on_demand, office_on_demand, os.environ.get("HARMONY_DSH_PRUNE") != "0"]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
     pinned = json.loads(lock.read_text())["packages"]
     owners = scoped_zod_owners(pinned)
     for package, source in json.loads((manifest / "lsp-sources.json").read_text()).items():
