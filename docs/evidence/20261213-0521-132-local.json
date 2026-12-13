@@ -1,0 +1,443 @@
+{
+  "source": "a72c508bc752ac1749743e38938996dbd3054b52",
+  "testedCommit": "a72c508bc752ac1749743e38938996dbd3054b52",
+  "version": "0.5.21",
+  "build": 132,
+  "variant": "self",
+  "localInference": "frozen",
+  "signing": {
+    "profileType": "debug",
+    "deviceBound": true,
+    "codeSigned": true
+  },
+  "G0G1": [
+    {
+      "id": "adaptation-verify",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "manifest-fresh",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-syntax",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.9,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "upstream-anchors",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-inventory",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-contracts",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.2,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "guidance-docs",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "remote-hosts-contract",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workflow-check",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "anchor-coverage",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workspace-tools",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-regressions",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-targets",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G1Extra": [
+    {
+      "id": "host-modules",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "mobile-files",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.2,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "installation-meta",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.9,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-rehearsal",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 2.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-contracts",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G2": {
+    "self": [
+      {
+        "id": "workspace-tools-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 41.9,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 5.3,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "extensions-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 28.7,
+        "attempts": 1,
+        "flake": false
+      }
+    ],
+    "cold": [
+      {
+        "id": "workspace-tools-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 40.0,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 5.7,
+        "attempts": 1,
+        "flake": false
+      }
+    ],
+    "reinstall": [
+      {
+        "id": "workspace-tools-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 39.8,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 5.7,
+        "attempts": 1,
+        "flake": false
+      }
+    ]
+  },
+  "artifacts": {
+    "store": {
+      "file": "store132-unsigned.hap",
+      "bytes": 560535144,
+      "sha256": "f3466cb405fbc43c10b3afcb6309f4d7744889a09cc2b1f1d744cf19a365fc99"
+    },
+    "self": {
+      "file": "self132-signed.hap",
+      "bytes": 568464548,
+      "sha256": "b6e87510b48c0e49db63d507ac75fed0ac3f97bf90693e14c2dd601d24fb39c6"
+    },
+    "appgallery": {
+      "file": "appgallery132.app",
+      "bytes": 123390407,
+      "sha256": "7c82d0812eea6453874c24ff47802de4f9ae85271488770703f061bb75ad7a82"
+    }
+  },
+  "G4": {
+    "ok": true,
+    "checks": [
+      {
+        "command": "scripts/adaptation/store_build_check.py --hap .build/stable/132/store132-unsigned.hap",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "scripts/adaptation/variant_check.py --variant store --hap .build/stable/132/store132-unsigned.hap --require-self-build-metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "store package release metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "self package release metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "scripts/adaptation/variant_check.py --variant self --hap .build/stable/132/self132-signed.hap --require-self-build-metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "AppGallery variant check on appgallery132.app",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "appgallery package release metadata",
+        "exit": 0,
+        "passed": true
+      }
+    ]
+  },
+  "G3": {
+    "status": "blocked",
+    "device": "Mate 60",
+    "reason": "HDC USB Offline",
+    "installed": false,
+    "notRun": [
+      "verify",
+      "exec",
+      "overlay",
+      "coding",
+      "daily",
+      "lsp",
+      "office"
+    ],
+    "specialNotRun": [
+      "workspace paths and approvals",
+      "Node memory and child processes",
+      "Python operations"
+    ]
+  },
+  "additional": {
+    "emulator": {
+      "firstG2": [
+        {
+          "id": "workspace-tools-session",
+          "exit": 1,
+          "passed": false,
+          "durationSeconds": 39.6
+        },
+        {
+          "id": "mobile-files-session",
+          "exit": 1,
+          "passed": false,
+          "durationSeconds": 3.1
+        },
+        {
+          "id": "extensions-session",
+          "exit": 0,
+          "passed": true,
+          "durationSeconds": 27.5
+        }
+      ],
+      "initialErrors": [
+        "Bash exited without a valid command status",
+        "glob subprocess failed before reporting an outcome"
+      ],
+      "retest": {
+        "files": {
+          "ok": true,
+          "model": "loopback",
+          "profileRejected": true,
+          "projectPicker": true,
+          "projectGlob": true,
+          "projectGrep": true,
+          "localContextCount": 1,
+          "packageInventory": true,
+          "uploadBytes": 26,
+          "homeAlias": true,
+          "projectIsolated": true,
+          "attachmentRead": true,
+          "toolReply": true
+        },
+        "tools": {
+          "ok": true,
+          "model": "loopback",
+          "XLSX_XML_OK": true,
+          "PYTHON_CHECKS_DONE": true,
+          "GIT_CLONE_OK": true,
+          "PNPM_IMPORT_OK": true,
+          "MEMORY_HEAP_OK": true,
+          "SPAWN=OK": true,
+          "ASYNC_SPAWN=OK": true,
+          "NODE_DEFAULT_OK": true,
+          "NODE_SINGLE_OK": true,
+          "memorySource": "v8",
+          "PIL.Image": "verified",
+          "lxml.etree": "verified",
+          "openpyxl": "verified",
+          "numpy": "verified",
+          "pandas": "verified",
+          "docx": "verified",
+          "pptx": "verified",
+          "compiler": "not installed"
+        },
+        "legacyUpgrade": {
+          "sourceBuild": 132,
+          "registeredInRecoveryProfile": true,
+          "realCommand": true,
+          "preview": true,
+          "copy": true,
+          "projectDsh": true,
+          "rollbackAfterRestart": true,
+          "sourceAndCopyPreserved": true,
+          "emulatorOnly": true
+        }
+      }
+    },
+    "packaging": {
+      "sizes": {
+        "129": {
+          "fileBytes": 513795379,
+          "compressedPython": 41828648,
+          "libraries": 0,
+          "nativeBytes": 0
+        },
+        "130": {
+          "fileBytes": 513811707,
+          "compressedPython": 41828648,
+          "libraries": 0,
+          "nativeBytes": 0
+        },
+        "131": {
+          "fileBytes": 513811689,
+          "compressedPython": 41828648,
+          "libraries": 0,
+          "nativeBytes": 0
+        },
+        "132": {
+          "fileBytes": 568464548,
+          "compressedPython": 11932724,
+          "libraries": 107,
+          "nativeBytes": 83125704
+        }
+      },
+      "byteIdenticalAfterReleasePackaging": 0,
+      "matchingExecutableSegments": 67,
+      "unchangedAtSigning": 107,
+      "matchingCodeSections": 107,
+      "comparison": "Original wheel bytes match staging. Final HAP packing modifies ELF metadata. Compared executable sections by name, address, length and SHA-256 against the original locked files."
+    }
+  },
+  "notes": {
+    "firstBuild": "0d396d0 failed before packaging on the SDK Python version. Replaced file_digest with streaming SHA-256 and tested the older SDK Python.",
+    "firstGate": "No code change between the first G2 failure and the reruns. Cause of the missing exit status is unconfirmed.",
+    "boundaries": "No user projects moved. No general-purpose install of native wheels. Native signing applies only to the locked self set. Local debug package only."
+  }
+}
