@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import struct
 import sys
 import zipfile
 from pathlib import Path
@@ -18,6 +19,28 @@ def load(name):
     if not path.is_file():
         path = VARIANTS / (name + ".json")
     return json.loads(path.read_text())
+
+
+def valid_wheel_elf(data):
+    """Stripping a repaired musl wheel can move PT_LOAD offsets off-page."""
+    if (len(data) < 64 or data[:7] != b"\x7fELF\x02\x01\x01"
+            or data[16:20] != b"\x03\0\xb7\0"):
+        return False
+    start, = struct.unpack_from("<Q", data, 32)
+    stride, count = struct.unpack_from("<HH", data, 54)
+    if stride != 56 or start + count * stride > len(data):
+        return False
+    loadable = False
+    for index in range(count):
+        kind, _, offset, address, _, size, memory, align = struct.unpack_from(
+            "<II6Q", data, start + index * stride)
+        if kind != 1:
+            continue
+        if (size > memory or offset + size > len(data) or (address - offset) % 4096
+                or (align > 1 and (align & (align - 1) or (address - offset) % align))):
+            return False
+        loadable = True
+    return loadable
 
 
 def check_python(archive):
@@ -43,10 +66,8 @@ def check_python(archive):
                         target.encode() + b"\0" not in table or name.encode() + b"\0" not in table):
                     return "Python binding mismatch: " + name
                 expected.add(lib + name)
-                with archive.open(lib + name) as stream:
-                    header = stream.read(24)
-                if header[:7] != b"\x7fELF\x02\x01\x01" or header[16:20] != b"\x03\0\xb7\0":
-                    return "Invalid Python native library: " + name
+                if not valid_wheel_elf(archive.read(lib + name)):
+                    return "Invalid Python native library or load segment alignment: " + name
         present = {n for n in archive.namelist() if n.startswith(lib + "libguest_py_")}
         if not expected or present != expected:
             return "Python bindings and wheel libraries differ"

@@ -14,6 +14,7 @@
         "strip": true,
         "exclude": [
           "**/libnode.so",
+          "**/libguest_py_*.so",
           "**/libguest_gcc.so",
           "**/libguest_readline.so",
           "**/libguest_ncurses.so"

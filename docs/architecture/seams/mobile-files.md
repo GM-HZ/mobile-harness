@@ -62,4 +62,4 @@ Mate 60 上，工作区 Node 用 socket pair 连接标准流时，子进程在�
 
 `office-wheels.json` 固定上游的 14 个发行包及下载摘要。self 在构建机核验 AArch64 共享库，把 wheel 中 107 个扩展和依赖库放进 HAP 原生库目录。ZIP 保留同路径的空占位，生成 `guest-python.inc`，沿用现有签名库绑定。self 和 Store 使用独立的 site 目录，切换时以 ZIP 摘要判定解包，Store 清理 self 的生成物。启动时逐字节核对包内脚本和路径描述文件。`.pth` 中的摘要始终等长，须与当前 site 一致才能使用对应的签名库。AppGallery 不装配 guest。没有引入新的第三方包，原许可和来源随 wheel 保留。
 
-G1 `workspace-tools` 离线检查错误架构、变体切换、可重复构建。G4 复核最终 HAP 的 ZIP 身份、编译期表、路径和库头。G2 `workspace-tools-session` 使用真实包处理 PNG、XML、XLSX、数组、CSV、DOCX 和 PPTX。真机独立记录每项。工作区里新安装的本地扩展不在这份清单内，不能推断其可加载。
+G1 `workspace-tools` 离线检查错误架构、变体切换、可重复构建。Hvigor 对已处理的 wheel 再次 strip 会改变加载段偏移，必须保留原件。G4 复核最终 HAP 的 ZIP 身份、编译期表、路径、ELF 加载段范围和对齐。G2 `workspace-tools-session` 使用真实包处理 PNG、XML、XLSX、数组、CSV、DOCX 和 PPTX。真机独立记录每项。工作区里新安装的本地扩展不在这份清单内，不能推断其可加载。

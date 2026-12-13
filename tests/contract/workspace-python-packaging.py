@@ -4,11 +4,15 @@ import json
 from pathlib import Path
 import re
 import sys
+import struct
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/build"))
 from harmonyos_workspace_deps import stage_workspace_dependencies
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/adaptation"))
+from variant_check import valid_wheel_elf
 
 
 def stage_fixture(root, payloads):
@@ -47,6 +51,14 @@ def verify(root):
     stale.write_bytes(b"older wheel binding")
     header = b"\x7fELF\x02\x01\x01".ljust(16, b"\0") + b"\x03\0\xb7\0\x01\0\0\0"
     header = header.ljust(64, b"\0")
+    elf = bytearray(header.ljust(120, b"\0"))
+    struct.pack_into("<Q", elf, 32, 64)
+    struct.pack_into("<HH", elf, 54, 56, 1)
+    struct.pack_into("<II6Q", elf, 64, 1, 5, 0, 65536, 0, len(elf), len(elf), 65536)
+    assert valid_wheel_elf(elf)
+    assert not valid_wheel_elf(elf[:-1])
+    struct.pack_into("<Q", elf, 80, 65537)
+    assert not valid_wheel_elf(elf), "a moved segment must fail even with an intact ELF header"
     libs = {
         "sample/core.cpython-312-aarch64-linux-musl.so": header + b"$ORIGIN/../sample.libs",
         "sample.libs/libsample.so.1.2": header + b"vendored library with versioned filename",
