@@ -2,6 +2,9 @@
 # Local G4 dry run for the current commit.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+# Always use the requested output layout. Never copy stale debug artifacts.
+hap_mode=${HARMONY_HAP_BUILD_MODE:-debug}
+unset HARMONY_HAP_BUILD_MODE
 store_only=0
 if [[ ${1:-} == --store-only ]]; then
   store_only=1
@@ -17,13 +20,20 @@ if [[ $version != "$build_version" ]]; then
   echo 'Candidate version must match AppScope/app.json5.' >&2
   exit 2
 fi
-unsigned_hap=".build/artifacts/harmonyos/dsh-mh-harmonyos-arm64-v$build_version-unsigned.hap"
+hap_dir=.build/artifacts/harmonyos
+hap_name="dsh-mh-harmonyos-arm64-v$build_version-unsigned.hap"
+store_hap="$hap_dir/$hap_name"
+self_hap="$store_hap"
+if [[ $hap_mode == release ]]; then
+  store_hap="$hap_dir/release/store/$hap_name"
+  self_hap="$hap_dir/release/self/$hap_name"
+fi
 output=".build/release-check/$version"
 mkdir -p "$output"
 echo "== store build"
-HARMONY_UNSIGNED=1 HARMONY_SELF_BUILD=0 HARMONY_APPGALLERY_BUILD=0 \
+HARMONY_HAP_BUILD_MODE="$hap_mode" HARMONY_UNSIGNED=1 HARMONY_SELF_BUILD=0 HARMONY_APPGALLERY_BUILD=0 \
   HARMONY_EXPERIMENTAL_HOST_PROCESS=0 ./build.sh --package
-cp "$unsigned_hap" "$output/store.hap"
+cp "$store_hap" "$output/store.hap"
 if [[ $store_only == 1 ]]; then
   python3 scripts/adaptation/release_evidence.py --store "$output/store.hap" \
     --version "$version" --store-only --require-self-build-metadata
@@ -31,8 +41,8 @@ if [[ $store_only == 1 ]]; then
   exit 0
 fi
 echo "== self build"
-HARMONY_UNSIGNED=1 HARMONY_SELF_BUILD=1 ./build.sh --package
-cp "$unsigned_hap" "$output/self.hap"
+HARMONY_HAP_BUILD_MODE="$hap_mode" HARMONY_UNSIGNED=1 HARMONY_SELF_BUILD=1 ./build.sh --package
+cp "$self_hap" "$output/self.hap"
 echo "== AppGallery build"
 HARMONY_UNSIGNED=1 HARMONY_SELF_BUILD=0 \
   HARMONY_APPGALLERY_BUNDLE="${HARMONY_APPGALLERY_BUNDLE:-org.mobileharness.dshmh}" \

@@ -143,7 +143,8 @@ def switches():
         "HARMONY_GUEST_LIB_GROUPS": "signed native library/extension groups (common,media,extensions)",
         "HARMONY_LSP_DELIVERY": "self language servers: bundled or on-demand",
         "HARMONY_OFFICE_DELIVERY": "self Office conversion assets: bundled or on-demand",
-        "HARMONY_UNSIGNED": "unsigned emulator build",
+        "HARMONY_HAP_BUILD_MODE": "normal --package build mode: debug (default) or release",
+        "HARMONY_UNSIGNED": "unsigned local build",
         "HARMONY_SIGNING_PROFILE": "real-device signing profile",
         "HARMONY_EXPERIMENTAL_HOST_PROCESS": "experimental host-process build",
     }

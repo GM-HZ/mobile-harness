@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/adaptation"))
 import release_evidence as release
 import release_gate as gate
+from distribution_check import check_profile, check_signed_self
 
 
 def test():
@@ -31,6 +32,20 @@ def test():
         assert passed("appgallery", bundleName=release.gallery_bundle())
         assert not passed("appgallery")
         assert not passed("appgallery", bundleName=release.gallery_bundle(), versionCode=1)
+        # A valid local package and even a successful SDK verification can
+        # still describe a debug-only or device-bound build.
+        distribution = {**app, "debug": False}
+        profile = {"type": "release", "bundle-info": {"bundle-name": app["bundleName"]},
+                   "validity": {"not-before": 1, "not-after": 100}}
+        assert not check_profile(distribution, profile, 50)
+        for invalid in ({"type": "debug"}, {"debug-info": {"device-ids": ["fixture"]}},
+                        {"bundle-info": {"bundle-name": "other"}}, {"validity": {}}, {"debug-info": None}):
+            assert check_profile(distribution, {**profile, **invalid}, 50)
+        for now in (0, 100):
+            assert check_profile(distribution, profile, now)
+        assert check_profile({**app, "debug": True}, profile, 50)
+        assert check_profile({}, {}, 50)
+        assert check_signed_self(hap)
         hap.write_bytes(b"AB")
         file = {"file": hap.name, "bytes": 2, "sha256": hashlib.sha256(b"AB").hexdigest()}
         assert not gate.check_artifact("self", file, hap.parent)

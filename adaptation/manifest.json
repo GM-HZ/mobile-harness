@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "b08769960fe931546b50e56cf6455523139e3855",
+  "generatedFrom": "61879943b084a139ec3a94d330199c8fc7b4b538",
   "layers": [
     "host",
     "web",
@@ -808,8 +808,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/packaging/AGENTS.md",
       "role": "build and packaging scripts",
-      "sha256": "f8831fbe51c0bd5f0721c00906a6a9b87ec5de5cbabd4aff57e31174d5d2b60b",
-      "bytes": 3248,
+      "sha256": "2b4f0306a4fa2ce4e3013df11d83e28c5a366e56559bcd539e08f1f7728f3521",
+      "bytes": 3638,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1721,7 +1721,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "2d58084e16df863be5ea1a0322dd5cfc39143e5851641a804abbb9df868518ba",
+      "sha256": "5507e11c4dec16e21f4bf1816bfaffc11a7305bdeaa5f1e5017d4bb80bc68ae3",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],
@@ -1802,11 +1802,28 @@
       ]
     },
     {
+      "id": "switch:HARMONY_HAP_BUILD_MODE",
+      "layer": "variant",
+      "kind": "switch",
+      "source": "HARMONY_HAP_BUILD_MODE",
+      "role": "normal --package build mode: debug (default) or release",
+      "places": [
+        "runtime/harmonyos/packaging/AGENTS.md",
+        "scripts/adaptation/inventory.py",
+        "scripts/adaptation/release_dry_run.sh",
+        "scripts/build/harmonyos.sh"
+      ],
+      "gates": [
+        "G0",
+        "G4"
+      ]
+    },
+    {
       "id": "switch:HARMONY_UNSIGNED",
       "layer": "variant",
       "kind": "switch",
       "source": "HARMONY_UNSIGNED",
-      "role": "unsigned emulator build",
+      "role": "unsigned local build",
       "places": [
         ".github/workflows/gate-nightly.yml",
         ".github/workflows/gate-release.yml",
@@ -1814,6 +1831,7 @@
         "scripts/adaptation/inventory.py",
         "scripts/adaptation/registry.py",
         "scripts/adaptation/release_dry_run.sh",
+        "scripts/build/harmonyos.sh",
         "scripts/build/stage-harmonyos.py"
       ],
       "gates": [
@@ -1829,6 +1847,7 @@
       "role": "real-device signing profile",
       "places": [
         "scripts/adaptation/inventory.py",
+        "scripts/build/harmonyos.sh",
         "scripts/build/stage-harmonyos.py"
       ],
       "gates": [

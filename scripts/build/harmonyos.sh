@@ -8,6 +8,19 @@ if [[ $# -gt 1 || ( -n $mode && $mode != --prepare-only && $mode != --package &&
   echo 'Usage: ./build.sh [--prepare-only | --package | --appgallery]' >&2
   exit 2
 fi
+hap_mode=${HARMONY_HAP_BUILD_MODE:-debug}
+case "$hap_mode" in
+  debug) ;;
+  release)
+    if [[ $mode != --package || ${HARMONY_APPGALLERY_BUILD:-0} == 1 || ${HARMONY_EXPERIMENTAL_HOST_PROCESS:-0} == 1 ]]; then
+      echo 'Release HAP mode requires a normal --package build.' >&2
+      exit 2
+    fi
+    # Never select the project debug profile implicitly for a release HAP.
+    if [[ -z ${HARMONY_SIGNING_PROFILE:-} ]]; then export HARMONY_UNSIGNED=1; fi
+    ;;
+  *) echo 'HARMONY_HAP_BUILD_MODE must be debug or release.' >&2; exit 2 ;;
+esac
 stage="$project/.build/stage/harmonyos"
 if [[ ${HARMONY_EXPERIMENTAL_HOST_PROCESS:-0} == 1 ]]; then
   stage="$project/.build/stage/harmonyos-process-probe"
@@ -59,11 +72,16 @@ fi
 output=entry/build/default/outputs/default
 rm -f "$output/entry-default-signed.hap" "$output/entry-default-unsigned.hap"
 "${hvigor[@]}" \
-  --mode module -p module=entry@default -p product=default -p buildMode=debug assembleHap --no-daemon
+  --mode module -p module=entry@default -p product=default -p "buildMode=$hap_mode" assembleHap --no-daemon
 
 if [[ $mode == --package ]]; then
   version=$(python3 -c 'import json; print(json.load(open("AppScope/app.json5"))["app"]["versionName"])')
   artifacts="$project/.build/artifacts/${stage##*/}"
+  if [[ $hap_mode == release ]]; then
+    variant=store
+    if [[ ${HARMONY_SELF_BUILD:-0} == 1 ]]; then variant=self; fi
+    artifacts="$artifacts/release/$variant"
+  fi
   mkdir -p "$artifacts"
   test -s "$output/entry-default-unsigned.hap"
   for kind in unsigned signed; do

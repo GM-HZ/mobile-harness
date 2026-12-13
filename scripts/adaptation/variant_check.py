@@ -71,6 +71,11 @@ def check_delivery(archive, delivery, office):
     """Check the actual split across every core chunk and the optional ZIP."""
     raw = "resources/rawfile/"
     scope = "dsh/node_modules/@mobile-harness/lsp/"
+    sdk = "dsh/node_modules/openai/"
+    for library in ("libguest_sharp.so", "libguest_vips.so"):
+        path = "libs/arm64-v8a/" + library
+        if path not in archive.namelist() or archive.getinfo(path).file_size <= 0:
+            return "Missing packaged image binding: " + library
     server = ("dsh/node_modules/pyright/", "dsh/node_modules/typescript-language-server/",
               "toolchains/lsp/node_modules/typescript/")
     members = set()
@@ -80,7 +85,13 @@ def check_delivery(archive, delivery, office):
         chunks = json.loads(archive.read(raw + "dsh-chunks.json"))["chunks"]
         for name in [x["file"] for x in chunks] + ["dsh-layer-optional.zip"]:
             with zipfile.ZipFile(io.BytesIO(archive.read(raw + name))) as layer:
-                members.update(layer.namelist())
+                names = layer.namelist()
+                if name == "dsh-layer-optional.zip" and any(key.startswith(sdk) for key in names):
+                    return "First cloud turn SDK must be present before optional extraction"
+                if any(key.startswith("dsh/node_modules/@img/sharp-") and
+                       (key.endswith(".node") or "/lib/libvips-cpp.so" in key) for key in names):
+                    return "DSH layer must not overwrite packaged image bindings"
+                members.update(names)
                 for key in ("dsh/package.json", "dsh/mh-office.cjs", KIT + "worker.js",
                             KIT + "mh-arkweb.cjs", KIT + "mh-worker.js"):
                     if key in layer.namelist():
@@ -90,6 +101,8 @@ def check_delivery(archive, delivery, office):
                         files[key] = layer.read(scope + key)
         if json.loads(archive.read(raw + "dsh-self-build.json")).get("officeDelivery") != office:
             return "Office UI variant mismatch"
+        if not {sdk + file for file in ("package.json", "index.js", "index.mjs")} <= members:
+            return "Incomplete first cloud turn SDK"
         problem = check_office(members, carrier, office)
         if problem:
             return problem

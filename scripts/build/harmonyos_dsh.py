@@ -9,14 +9,20 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+# The guest runtime binds these from the HAP. An early tool call can create
+# non-writable mount points before the optional ZIP arrives. Never extract
+# the same bytes over those paths. Still verify both pinned inputs below.
+IMAGE_BINDINGS = (
+    "@img/sharp-linuxmusl-arm64/lib/sharp-linuxmusl-arm64-0.35.5.node",
+    "@img/sharp-libvips-linuxmusl-arm64/lib/libvips-cpp.so.8.18.7",
+)
 NATIVE_MODULES = (
+    *IMAGE_BINDINGS,
     "node-addon-require-builtin-linux-arm64-musl/prebuilt/linux-arm64-musl-napi-v9.node",
     "@deepseek-ai/node-addon-system-linux-arm64/bin/musl/system.node",
     "@deepseek-ai/node-addon-system-linux-arm64/bin/landlock-run",
     "@vscode/ripgrep-linux-arm64/bin/rg",
     "@koromix/koffi-linux-arm64/musl_arm64/koffi.node",
-    "@img/sharp-linuxmusl-arm64/lib/sharp-linuxmusl-arm64-0.35.5.node",
-    "@img/sharp-libvips-linuxmusl-arm64/lib/libvips-cpp.so.8.18.7",
 )
 ARCHIVE = "dsh-layer.zip"
 OPTIONAL_ARCHIVE = "dsh-layer-optional.zip"
@@ -59,7 +65,7 @@ OPTIONAL_PATTERNS = (
     re.compile(r"dsh-experimental-inspector/"),
     re.compile(r"node_modules/pyright/"),
     re.compile(r"toolchains/lsp/node_modules/typescript/"),
-    re.compile(r"node_modules/openai/"),
+    # pi-ai uses openai for the first cloud turn, before optional extraction.
     re.compile(r"node_modules/@opentelemetry/"),
     re.compile(r"node_modules/@smithy/"),
     re.compile(r"node_modules/@aws-sdk/"),
@@ -398,6 +404,8 @@ def stage_dsh(root, raw, inputs, *, on_demand=False, office_on_demand=False):
                     if path.is_symlink():
                         raise ValueError(f"Unexpected npm symlink: {path}")
                     if path.is_file():
+                        if path.relative_to(modules).as_posix() in IMAGE_BINDINGS:
+                            continue
                         name = "dsh/" + path.relative_to(cache).as_posix()
                         if on_demand and name.startswith(("dsh/node_modules/pyright/",
                                                           "dsh/node_modules/typescript-language-server/")):

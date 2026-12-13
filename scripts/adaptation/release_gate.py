@@ -44,10 +44,14 @@ def main():
     parser.add_argument("--version", required=True)
     parser.add_argument("--artifacts-dir", type=Path, help="Recompute hashes of the actual candidate files")
     parser.add_argument("--commit", default=None)
+    parser.add_argument("--require-release-self", action="store_true",
+                        help="Verify a distribution-signed, non-debug self HAP with the local SDK")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--require-appgallery", action="store_true")
     scope.add_argument("--store-only", action="store_true")
     args = parser.parse_args()
+    if args.require_release_self and (args.store_only or not args.artifacts_dir):
+        parser.error("--require-release-self needs --artifacts-dir and a self candidate")
     commit = args.commit or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     path = EVIDENCE / f"{args.version}-{commit}.json"
     if not path.is_file():
@@ -96,6 +100,9 @@ def main():
         for label in artifacts:
             if label not in labels or f"{label} package release metadata" not in commands:
                 failures.append(f"{label} missing package identity check")
+    if args.require_release_self and not failures:
+        from distribution_check import check_signed_self
+        failures.extend(check_signed_self(args.artifacts_dir / artifacts["self"]["file"]))
     if failures:
         for failure in failures:
             print("FAIL", failure, file=sys.stderr)

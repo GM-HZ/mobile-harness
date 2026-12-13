@@ -1,6 +1,7 @@
 """Probe the optional diagnostic Inspector Worker; availability is not full CDP acceptance."""
 import argparse
 import hashlib
+import time
 import json
 from pathlib import Path
 import runpy
@@ -24,14 +25,43 @@ def request(emulator, path, authenticated):
     except urllib.error.HTTPError as error: return error.code, error.read()
 
 
+LOCKFILE = PROFILE + '/pnpm-lock.yaml'
+
+
+def snapshot_profile(emulator):
+    # On first boot the optional Inspector isn't available until extraction.
+    for _ in range(90):
+        if emulator.app('test -s alpine/.dsh-0.3.0-rc.1/.validated-unpack-v2-dsh-layer-optional.zip && printf READY') == 'READY':
+            break
+        time.sleep(1)
+    else:
+        raise AssertionError('Optional Inspector payload did not finish extracting')
+    original = {}
+    for path in (PROFILE + '/package.json', 'mobile-harness-boot.json'):
+        original[path] = agent['read_bytes'](emulator, path)
+        json.loads(original[path])
+    # A pristine profile hasn't necessarily run pnpm yet.
+    if emulator.app('test -f ' + LOCKFILE + ' && printf PRESENT') == 'PRESENT':
+        original[LOCKFILE] = agent['read_bytes'](emulator, LOCKFILE)
+    else:
+        assert emulator.app('test ! -e ' + LOCKFILE + ' && printf ABSENT') == 'ABSENT'
+    return original
+
+
+def restore_profile(emulator, original, remote):
+    for index, (path, body) in enumerate(original.items()):
+        lsp['restore_bytes'](emulator, path, body, remote + str(index))
+    if LOCKFILE not in original:
+        emulator.app('rm -f ' + LOCKFILE)
+        assert emulator.app('test ! -e ' + LOCKFILE + ' && printf ABSENT') == 'ABSENT'
+
+
 def run(emulator, output):
     evidence = {'bundle': NAME, 'fullDiagnosticCdpVerified': False}; originals = {}; remote = '/data/local/tmp/mh-inspector-' + uuid.uuid4().hex
     try:
         emulator.ready('normal')
         assert not emulator.rpc('credentials/describe', {'refs': ['DEEPSEEK_API_KEY']})['DEEPSEEK_API_KEY']['configured']
-        for path in [PROFILE + '/package.json', PROFILE + '/pnpm-lock.yaml', 'mobile-harness-boot.json']:
-            originals[path] = agent['read_bytes'](emulator, path)
-            if path.endswith('.json'): json.loads(originals[path])
+        originals = snapshot_profile(emulator)
         manifest = json.loads(originals[PROFILE + '/package.json'])
         bundles = manifest['dsh']['profile']['bundles']
         assert NAME not in bundles, 'Do not alter an already user-configured Inspector'
@@ -67,7 +97,7 @@ def run(emulator, output):
         try:
             if originals:
                 emulator.stop()
-                for index, (path, body) in enumerate(originals.items()): lsp['restore_bytes'](emulator, path, body, remote + str(index))
+                restore_profile(emulator, originals, remote)
                 emulator.start(); evidence['restoredReadyMs'] = emulator.ready('normal')
                 evidence['configurationHashesRestored'] = {path: hashlib.sha256(agent['read_bytes'](emulator, path)).hexdigest() for path in originals}
                 assert evidence['configurationHashesRestored'] == {path: hashlib.sha256(body).hexdigest() for path, body in originals.items()}

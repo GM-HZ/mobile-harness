@@ -84,3 +84,17 @@
 | 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp office forge liveshare voice remote | 不改变运行时权限。 | G2、G3。 |
 | 保留 | appgallery terminal desktop jit device-lab | 保留独立包名、设备与运行范围。 | 本地 G4。 |
 | 冻结 | local-inference | 保持冻结。 | 不运行含本地推理的组合套件。 |
+
+## 0.5.14 · DSH 0.3.0-rc.1
+
+从 build 122 的首次安装失败复现，阻断候选的三处原因纳入门禁。无能力删减和新增。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | variants ci | 按变体隔离 Release HAP 路径，正式签名前复核 SDK 和签名类型。 | G1、G4，当前仅本地调试签名。 |
+| 调整 | startup images libraries | 避免解压覆盖图片库的绑定位置，首轮云对话依赖进入核心层。 | G2 首次安装、G3、G4。 |
+| 调整 | inspector | 首次配置可能没有 pnpm 锁文件，快照和恢复须能保留原来的缺失状态。 | G2 Inspector 和原生探针。 |
+| 保留 | recovery settings host node-build account http sessions context history drawer home attachments transfer background | 延续设置各入口和日常体验。 | G1、G3。 |
+| 保留 | exec exec-copy guest-tools native-extensions unsigned-libs approval ptc skill plugins plugin-list mcp lsp office forge liveshare voice remote | 不改变运行时权限。 | G2、G3。 |
+| 保留 | appgallery terminal desktop jit device-lab | 保留独立包名、设备与运行范围。 | 本地 G4。 |
+| 冻结 | local-inference | 继续冻结。 | 不构建或测试本地推理。 |

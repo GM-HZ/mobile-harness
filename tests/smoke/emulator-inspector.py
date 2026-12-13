@@ -80,8 +80,7 @@ def run(emulator, output, verify_panel):
         emulator.ready('normal')
         evidence['defaultCatalog'] = catalog(emulator, False)
         assert request(emulator, BOOTSTRAP, True)[0] == 404
-        for path in [PROFILE+'/package.json', PROFILE+'/pnpm-lock.yaml', 'mobile-harness-boot.json']:
-            originals[path] = agent['read_bytes'](emulator, path)
+        originals = probe['snapshot_profile'](emulator)
         for enabled in [True, False]:
             result = emulator.rpc('pluginManager/setBundleEnabled', {'name': NAME, 'enabled': enabled})
             assert result['application'] in ['applied', 'restart-required'], result
@@ -112,8 +111,7 @@ def run(emulator, output, verify_panel):
         try:
             if originals:
                 emulator.stop()
-                for index, (path, body) in enumerate(originals.items()):
-                    lsp['restore_bytes'](emulator, path, body, remote + str(index))
+                probe['restore_profile'](emulator, originals, remote)
                 emulator.start()
                 evidence['restoredReadyMs'] = emulator.ready('normal')
                 for path, body in originals.items():

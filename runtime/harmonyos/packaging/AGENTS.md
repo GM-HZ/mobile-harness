@@ -17,3 +17,5 @@
 - `libdshimage.so` 和 `dsh-native-image.cjs` 属于共享 Host 资源。各变体都要检查两者入包，AppGallery 的原生搜索和限制配置仍须隔离。
 - Host Node 从已锁定子模块用 `node24/build.sh` 在隔离目录构建。核验签名、导出和目标依赖后更新输入摘要，保留独立的 Alpine Node。构建索引使用符合 DSH 最低版本的 `HARMONY_BUILD_NODE`，不替换 DevEco 的 Hvigor Node。
 - 普通版的 npm 装配层必须保留七个锁定的 Alpine 原生输入，排除 Windows 可执行文件和 glibc 版图像库。调试用未裁剪构建与发布构建分别缓存。
+- 普通 HAP 仅在 `--package` 下选择 `HARMONY_HAP_BUILD_MODE=release`。显式指定签名配置，默认仅生成未签名 Release。检查 [G4 实物和签名](../../../docs/architecture/release-runbook.md#local-release-haps)。
+- Sharp 和 libvips 原生文件只由包内库提供，DSH ZIP 不得覆盖其挂载位置。首轮云对话使用的 openai 库须随核心层解包。
