@@ -33,7 +33,8 @@ def verify(device, stack, evidence):
     search_file = "picker-" + name + ".txt"
     search_marker = "MH_PICKER_" + name
     assert device.app(f"printf '%s\\n' {search_marker} > {folder}/{search_file} && printf OK") == "OK"
-    session.invoke("glob", {"pattern": search_file}, search_file)
+    paths = session.invoke("glob", {"pattern": search_file}, search_file)
+    assert "CHILD_EXIT" not in paths and "CHILD_SIGNAL" not in paths
     evidence["projectGlob"] = True
     grep = session.invoke("grep", {"pattern": search_marker, "include": search_file}, "Line 1: " + search_marker)
     assert search_file in grep

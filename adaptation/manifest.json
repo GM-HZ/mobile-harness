@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "93686bfd2beae988a4033755d73cdae286a6b2dc",
+  "generatedFrom": "2193194640a3b854105347569d6f8499f8ea9283",
   "layers": [
     "host",
     "web",
@@ -993,8 +993,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/tools/mh-exec.py",
       "role": "guest tools shipped inside the HAP",
-      "sha256": "6b04333f190a01e3c56bbcdf3cfc5d82998895448d6ef4d9974588a6f7532d6b",
-      "bytes": 11037,
+      "sha256": "947b68b4a4012989dad38e387ce3395e058342fb452fad30f9184887210e2d8d",
+      "bytes": 11202,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1769,7 +1769,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "8aafeb393a6651f696a9a1434446b7e82042d65b9c0c43834ca6aae27a7d9dac",
+      "sha256": "4b1e190a06857ed6f2f7d51e9cd907a07fb7b5852266139812846f373fd89ce9",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

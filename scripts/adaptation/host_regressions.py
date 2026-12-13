@@ -19,6 +19,7 @@ rediscover on hardware:
 8. A failed model turn must be reported before the polling deadline.
 9. Only a byte-identical copy may select a packaged command in a self build.
 """
+import io
 import json
 from pathlib import Path
 import runpy
@@ -143,6 +144,11 @@ def coding_approval_contract():
 
 def signed_command_copy_contract():
     tool = runpy.run_path(str(ROOT / "runtime/harmonyos/tools/mh-exec.py"))
+    for status, code, message in [(0, 0, "CHILD_EXIT 0"), (127 << 8, 127, "CHILD_EXIT 127"),
+                                  (15, 1, "CHILD_SIGNAL 15")]:
+        with patch("sys.stdout", io.StringIO()) as output, patch("sys.stderr", io.StringIO()) as diagnostics:
+            if tool["report_exit"](status) != code or output.getvalue() or diagnostics.getvalue() != message + "\n":
+                return False
     dispatch = tool.get("exec_packaged_copy")
     if not dispatch:
         return False

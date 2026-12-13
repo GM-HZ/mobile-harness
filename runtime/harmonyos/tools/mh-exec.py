@@ -243,10 +243,15 @@ def main():
             # A launched program exits the child itself. Reaching here means it could not run.
             os._exit(126)
     _, status = os.waitpid(pid, 0)
+    return report_exit(status)
+
+
+def report_exit(status):
+    # stdout belongs to the command, including JSON lines and raw bytes.
     if os.WIFEXITED(status):
-        print("CHILD_EXIT %d" % os.WEXITSTATUS(status))
+        print("CHILD_EXIT %d" % os.WEXITSTATUS(status), file=sys.stderr)
         return os.WEXITSTATUS(status)
-    print("CHILD_SIGNAL %d" % os.WTERMSIG(status))
+    print("CHILD_SIGNAL %d" % os.WTERMSIG(status), file=sys.stderr)
     return 1
 
 

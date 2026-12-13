@@ -30,7 +30,7 @@
 | attachments | 对话文件与草稿 | 🔶 | 普通包 | 原件有回执且存在才交给工具，本地未发送附件按会话隔离，重启、撤销和缺失文件均可处理。 | mobile-files mobile-files-session 人工 |
 | images | 图片上传与发送 | 🔶 | 全部 | 核对原件、缩放、透明图片和损坏样本的上传回执及发送状态。相册格式须按设备验证。 | mobile-images appgallery-images 人工 |
 | transfer | 手机文件流转 | 🔶 | 手机 | [系统选择器和分享](seams/mobile-files.md)仅处理授权 URI，确认归属后添加，取消后清临时副本。 | 人工 |
-| exec | 包内签名程序与脚本 | ✅ | 普通包 | [Mate 60](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) 验证包内 Node 运行工作区 JS、Python 原生库和签名 jq，按变体核对结果与退出码。 | mate60-proot-exec |
+| exec | 包内签名程序与脚本 | ✅ | 普通包 | [Mate 60](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) 验证包内 Node 运行工作区 JS、Python 原生库和签名 jq，按变体核对结果与退出码，命令数据和退出诊断分流。 | host-regressions mate60-proot-exec |
 | exec-copy | 工作区原生文件 | 🔶 | self | [改名副本](../evidence/device-lab/20261212-main-self-build80-mate60-g3.json)按签名原件、调用名和参数的原断言验收。其他原生文件需单验。[历史复验](../evidence/device-lab/20261127-v1.0.0-mate60-self-g3-exec.json) | mate60-proot-exec |
 | guest-tools | 工具安装 | 🔶 | self | 固定版本 jq 的包校验、签名执行和实际输出。其他工具逐项验证。 | mate60-proot-exec |
 | libraries | 动态库覆盖 | ✅ | self、lab | [工具锁](../guest-tools-lock.json)的 libraries 与 HARMONY_GUEST_LIB_GROUPS 一致，原生命令能加载所需库。 | mate60-proot-exec variant-self-check |

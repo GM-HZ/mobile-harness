@@ -24,3 +24,4 @@
 - G1 `host-modules` 使用装包版本的连接控制器模拟离线，验证回环初连和单次重连。常驻授权与短时回退由 `host-regressions` 执行。
 - G4 对所有候选包逐个核对版本名、构建号和包名。审查实物时传 `--artifacts-dir` 重新计算摘要，历史证据单验不代表实物已复核。G1 覆盖混包和同大小内容变化。
 - 本机 G4 和公开分发签名分开记录。拟分发的 self 包还要按[发行构建说明](../docs/architecture/release-runbook.md#local-release-haps)校验同一文件的签名、有效期和设备限制。不得存档签名材料或设备标识。
+- Host 回归核对 self 子进程诊断只走标准错误。真机用 glob 和 grep 检查文件名及逐行 JSON，拒绝附加状态行。
