@@ -75,6 +75,8 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
    把每个字面量锚点映射到装配层模块；`anchors.full.json` 同时是 bump 全量校验的输入。
    重复出现的锚点标记 `layerAmbiguous`，只做存在性覆盖、不做 drift 判定。
 
+普通 Host 在系统上下文扩展点加载 `dsh-harmony-environment.cjs`。工作区依赖仍由 `dsh-native-web.cjs` 的 `patchWorkspaceDependencies` 映射 Alpine 路径并说明包的可用性，装配层对应 `@deepseek-ai/dsh-tool-workspace-dependencies/lib/index.js`，见[本机会话合同](seams/mobile-files.md)。
+
 ## 6. 上游 bump 流程
 
 按[升级规范](upstream-upgrade.md)固定上一版输入，对照特性边界，逐项登记去向。基于旧锁排练目标版本，验收按变体覆盖 G0–G4。新增、缩减、移除和上游接管的依据随版本留存。

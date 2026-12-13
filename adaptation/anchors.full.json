@@ -37,7 +37,7 @@
       "index": 3,
       "function": "resolvePrimaryRuntime",
       "module": null,
-      "anchor": "This does not change PATH or package-manager settings.",
+      "anchor": "Use these libraries for Office files unless the user or workspace instructions select another environment. When Node.js and pnpm paths are returned, run pnpm with that Node executable and pnpm script path. This does not change PATH or package-manager settings.",
       "dynamic": false,
       "layerModule": "dsh/node_modules/@deepseek-ai/dsh-tool-workspace-dependencies/lib/index.js",
       "layerCount": 1

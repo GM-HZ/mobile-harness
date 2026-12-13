@@ -35,6 +35,15 @@ class Peer(BaseHTTPRequestHandler):
         delta = {"role": "assistant", "content": "Done."}
         if names and last["role"] == "user":
             self.server.tools = names
+            # Retain counts only. Never persist prompts or tool arguments.
+            self.server.local_contexts = sum(
+                json.dumps(message.get("content"), ensure_ascii=False).count("鸿蒙本机的 DSH Host")
+                for message in messages if message["role"] in ("system", "developer", "user")
+            )
+            self.server.inventory_description = any(
+                tool["function"]["name"] == "load_workspace_dependencies" and
+                "inventory only" in tool["function"].get("description", "") for tool in request.get("tools", [])
+            )
             name, args = self.server.expected
             if name in names:
                 finish = "tool_calls"

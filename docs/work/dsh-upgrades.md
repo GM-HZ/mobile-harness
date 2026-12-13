@@ -135,3 +135,15 @@
 | 保留 | sessions context history drawer attachments transfer background exec-copy native-extensions unsigned-libs approval ptc skill plugins | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | plugin-list office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.5.18 · DSH 0.3.0-rc.1
+
+注入当前会话适用的鸿蒙环境说明，明确已安装、已验证、条件性和未知能力。保留上游字段、权限和目录校验。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | context guest-tools host | 普通本机 Agent 使用 DSH 公共上下文接口。依赖描述修正，保留原有版本及路径。 | G1 host-contracts，G2 mobile-files-session、workspace-tools-session，真机云端问答及表格、图片、XML 操作实测。 |
+| 保留 | exec lsp home http mcp variants ci startup images libraries inspector recovery settings node-build | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | account sessions history drawer attachments transfer background exec-copy native-extensions unsigned-libs approval ptc skill plugins | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | plugin-list office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

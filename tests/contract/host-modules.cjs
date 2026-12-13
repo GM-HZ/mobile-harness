@@ -104,5 +104,5 @@ if (typeof WebAssembly === 'undefined') {
 for (const file of ['loopback-recovery.cjs', 'settings-navigation.cjs', 'mcp-stdio.mjs']) {
   require('node:child_process').execFileSync(process.execPath, [
     '--jitless', path.join(__dirname, file), process.argv[2],
-  ], { stdio: 'inherit', timeout: 10000 });
+  ], { stdio: process.argv[3] === '--trace' ? ['ignore', 2, 2] : 'inherit', timeout: 10000 });
 }

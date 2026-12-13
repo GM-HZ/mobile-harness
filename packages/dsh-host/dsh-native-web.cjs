@@ -89,8 +89,9 @@ function patchWorkspaceDependencies(source) {
     return guest;
   }
 `);
-  return replacePinned(patched, 'This does not change PATH or package-manager settings.',
-    'In Mobile Harness these paths are inside Alpine. Use them through Bash, with the usual approval for execution. This does not change PATH or package-manager settings.');
+  return replacePinned(patched,
+    'Use these libraries for Office files unless the user or workspace instructions select another environment. When Node.js and pnpm paths are returned, run pnpm with that Node executable and pnpm script path. This does not change PATH or package-manager settings.',
+    'The bundled versions are inventory only. They do not prove imports or operations work. In Mobile Harness these are Alpine paths. Use approved Bash to check just the needed operation. Prefer the project environment, or managed Bash pnpm for local pure JS dependencies. This tool does not install anything or change PATH.');
 }
 function adaptMinimalPreset(config) {
   if (config.id !== 'minimal') return config;
@@ -876,6 +877,7 @@ async function main() {
       '- id: subprocess\n  disabled: true\n- insert:\n    - id: harmony-subprocess\n      name: ' +
       JSON.stringify(path.join(root, 'dsh-harmony-subprocess.mjs')) +
       '\n    - id: harmony-activity\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-activity.cjs')) +
+      '\n    - id: harmony-environment\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-environment.cjs')) +
       '\n' + fileSystemOverlay), { mode: 0o600 });
   const profileName = appGallery
     ? (safeMode ? 'mobile-appgallery-recovery' : 'mobile-appgallery')

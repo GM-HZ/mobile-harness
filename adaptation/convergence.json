@@ -101,6 +101,19 @@
       "risk": "high",
       "gate": "G1 upstream-anchors + host-contracts; G2 emulator-appgallery-images + emulator-appgallery-search",
       "status": "in-progress"
+    },
+    {
+      "id": "workspace-package-inventory",
+      "manifest": "host:packages/dsh-host/dsh-native-web.cjs",
+      "upstream": [
+        "@deepseek-ai/dsh-tool-workspace-dependencies"
+      ],
+      "current": "Existing workspace provider description and Alpine path adapter",
+      "target": "Remove the runtime description replacement when upstream accepts provider-specific instructions about path and package availability.",
+      "priority": "P1",
+      "risk": "medium",
+      "gate": "G1 host-contracts + G2 mobile-files-session",
+      "status": "in-progress"
     }
   ]
 }

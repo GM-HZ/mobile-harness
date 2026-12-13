@@ -26,3 +26,4 @@
 - 本机 G4 和公开分发签名分开记录。拟分发的 self 包还要按[发行构建说明](../docs/architecture/release-runbook.md#local-release-haps)校验同一文件的签名、有效期和设备限制。不得存档签名材料或设备标识。
 - Host 回归核对 self 子进程诊断只走标准错误。真机用 glob 和 grep 检查文件名及逐行 JSON，拒绝附加状态行。
 - workspace-tools 的 G1 验证命令优先级、离线布局与编译器校验。G2 workspace-tools-session 检查包加载、Git 克隆与默认 Node 测试，Mate 60 独立记录各结果。
+- G1 host-contracts 验证本机环境上下文的作用域和清单描述，G2 mobile-files-session 核对模型请求，workspace-tools-session 逐项记录 Python 能力。

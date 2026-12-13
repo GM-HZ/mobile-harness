@@ -119,6 +119,13 @@ def main():
         forge_module = "dsh/node_modules/@deepseek-ai/dsh-experimental-forge-github/lib/index.js"
         forge = members[forge_module].read(forge_module).decode()
         host = (ROOT / "packages/dsh-host/dsh-native-web.cjs").read_text()
+        dependencies = "dsh/node_modules/@deepseek-ai/dsh-tool-workspace-dependencies/lib/index.js"
+        source = members[dependencies].read(dependencies).decode()
+        context = subprocess.run(["node", str(ROOT / "tests/contract/runtime-context.cjs"), "--assembled"],
+                                 input=source, text=True, capture_output=True, timeout=30)
+        checked.append({"id": "workspace-package-inventory", "ok": context.returncode == 0})
+        if context.returncode:
+            failures.append("workspace runtime context: " + context.stderr[:240])
         forge_marker = "globalThis.__harmonyGhRunner ?? ghRunner(resolved)"
         ok = forge_marker in forge and "__harmonyGhRunner" in host and "const execa = globalThis.__harmonyGh;" not in host
         checked.append({"id": "forge-guest-runner", "ok": ok})

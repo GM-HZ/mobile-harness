@@ -22,7 +22,7 @@
 | account | 账号与云模型 | 🔶 | 全部 | 登录态保留，模型目录、账号授权与会话选模一致，沿用用户的默认模型和推理设置。 | emulator-account device-lab-coding 人工 |
 | http | 网络与网页 | 🔶 | 普通包 | 无 JIT 的 HTTP/1 保留代理、请求体和错误语义，先于网页兼容层初始化随包调度器。 | host-modules extensions-session emulator-web-tools |
 | sessions | 会话持久化 | ✅ | 普通包 | 升级后旧会话可打开，续聊上下文正确，重启后仍可读。持久化失败不得覆盖已有会话。 | device-lab-daily host-contracts 人工 |
-| context | 长对话 | 🔶 | 普通包 | 摘要和溢出恢复保留当前输入，重启可续聊。 | emulator-compaction emulator-compaction-overflow |
+| context | 长对话 | 🔶 | 普通包 | 摘要和溢出恢复保留当前输入，重启可续聊。[本机环境说明](seams/mobile-files.md)仅向本机 Agent 提供目录范围和已验证用法，未知能力保留验证空间。 | emulator-compaction emulator-compaction-overflow host-contracts mobile-files-session |
 | history | DeepSeek 官网历史 | 🔶 | 普通包 | 上游设置入口及导入规则。无手机专属引导、重导去重和后台同步承诺。保留已导入会话。 | 人工 |
 | background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。历史验证桌面 35 分钟心跳与 60 秒锁屏，通知停止按钮待验。持续后台 2.5 秒后请求 ArkWeb 回收可释放的缓存。常驻未生效时仅活跃轮次请求短时执行，系统挂起可回退，用户停止不自动拉起，分开记录后台完成与返回后完成。 | host-regressions device-lab-daily emulator-background-schedule 人工 |
 | drawer | 侧栏和窄屏操作 | 🔶 | 普通包 | 抽屉遮罩、收起后点击和减少动效可用，系统返回按弹层、侧栏、右面板、聊天根页逐层处理。 | host-regressions host-contracts extensions-discover 人工 |
@@ -32,7 +32,7 @@
 | transfer | 手机文件流转 | 🔶 | 手机 | [系统选择器和分享](seams/mobile-files.md)仅处理授权 URI，确认归属后添加，取消后清临时副本。 | 人工 |
 | exec | 包内签名程序与脚本 | ✅ | 普通包 | [Mate 60](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) 验证包内 Node 运行工作区 JS、Python 原生库和签名 jq，按变体核对结果与退出码，命令数据和退出诊断分流。 | host-regressions mate60-proot-exec |
 | exec-copy | 工作区原生文件 | 🔶 | self | [改名副本](../evidence/device-lab/20261212-main-self-build80-mate60-g3.json)按签名原件、调用名和参数的原断言验收。其他原生文件需单验。[历史复验](../evidence/device-lab/20261127-v1.0.0-mate60-self-g3-exec.json) | mate60-proot-exec |
-| guest-tools | 工具安装 | 🔶 | self | 固定版本 jq 的包校验、签名执行和实际输出。受管 Bash 复核本地 Git 克隆、离线 pnpm 导入和项目或已安装 LSP 的 tsc。Mate 60 的 Node 子进程和默认隔离测试仍有失败，不能由模拟器外推。 | workspace-tools workspace-tools-session mate60-proot-exec |
+| guest-tools | 工具安装 | 🔶 | self | 固定版本 jq 的包校验、签名执行和实际输出。Python 清单记录已安装版本，按实际任务验证读写和原生依赖。受管 Bash 复核本地 Git 克隆、离线 pnpm 导入和项目或已安装 LSP 的 tsc。Mate 60 的 Node 子进程和默认隔离测试仍有失败，不能由模拟器外推。 | workspace-tools workspace-tools-session mate60-proot-exec |
 | libraries | 动态库覆盖 | ✅ | self、lab | [工具锁](../guest-tools-lock.json)的 libraries 与 HARMONY_GUEST_LIB_GROUPS 一致，原生命令能加载所需库。 | mate60-proot-exec variant-self-check |
 | native-extensions | 签名原生扩展 | ✅ | self、lab | 构建期 extensions 清单和 [overlay](seams/native-overlay.md) 可用，实际调用 Node 扩展并核对返回值。 | mate60-proot-exec nightly-native-addon |
 | unsigned-libs | 任意未签名共享库 | ❌ | 全部 | 运行时任意 .so 加载不在支持范围。签名扩展的验收只适用于随包内容。 | — |

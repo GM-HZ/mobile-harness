@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "ee1397f799fa23b1b835fdbba22a039d02a179f3",
+  "generatedFrom": "a2d8397809108ababf5bdb1a104444104a8cff8a",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "87d34c103438842f3d9dd4c9a64407f81a5ae055c90ef26dd023d44f68fec7b5",
-      "bytes": 3118,
+      "sha256": "d4da65e02090762377210cc0e2ba2a3d2af64250bb8f3306e22ca6ca7e8aa205",
+      "bytes": 3313,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -73,6 +73,21 @@
         "@deepseek-ai/dsh-terminal",
         "dsh-terminal/lib/index.js"
       ],
+      "gates": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
+      "id": "host:packages/dsh-host/dsh-harmony-environment.cjs",
+      "layer": "host",
+      "kind": "file",
+      "source": "packages/dsh-host/dsh-harmony-environment.cjs",
+      "role": "runtime overlay copied into the guest root",
+      "sha256": "9bb9e29bac7858974eb8c75cf0717c26bb806bd54e4c3901a829e9e0ed5ea55b",
+      "bytes": 1871,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
       "gates": [
         "G0",
         "G1"
@@ -270,8 +285,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "aad56cebef352eda60eb29515ddd6dd59beb1b21afa3914f8e5863c53e382578",
-      "bytes": 54469,
+      "sha256": "9556b2a5b0ddf9673b250d60c519992b2582686c932f55512c8db742e4a367c0",
+      "bytes": 54954,
       "fragility": "high",
       "upstreamTouchpoints": [
         "...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],",
@@ -279,7 +294,7 @@
         "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
         "@deepseek-ai/dsh-terminal-bash",
         "@deepseek-ai/dsh-tool-bash-persistent",
-        "This does not change PATH or package-manager settings.",
+        "Use these libraries for Office files unless the user or workspace instructions select another environment. When Node.js and pnpm paths are returned, run pnpm with that Node executable and pnpm script path. This does not change PATH or package-manager settings.",
         "case \"context-overflow\": {\\n\\t\\t\\t\\tthis.ctx.get(\"toolResultPruner\")?.pruneSession(agent.session);\\n\\t\\t\\t\\tconst measurement = this.ctx.tokenMeter.measure(agent.session);\\n\\t\\t\\t\\tconst range = selectCompactableRange(agent.session, measurement, 0);",
         "console.log(`dsh inspector: ${handle.endpoint.devtoolsFrontendUrl}`);",
         "dsh-agent-preset/lib/index.js",
@@ -1783,7 +1798,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "882c579d223f8210aa30fb75818c65e698f19fc824c855e37be091fa086a24cd",
+      "sha256": "98c1ee890227c431cd5564f4375c2598e2ba241913f66707f62cc90772ec04c8",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

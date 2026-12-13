@@ -39,6 +39,12 @@ def verify(device, stack, evidence):
     grep = session.invoke("grep", {"pattern": search_marker, "include": search_file}, "Line 1: " + search_marker)
     assert search_file in grep
     evidence["projectGrep"] = True
+    assert session.peer.local_contexts == 1, session.peer.local_contexts
+    evidence["localContextCount"] = session.peer.local_contexts
+    inventory = session.invoke("load_workspace_dependencies", {}, "pythonDistributions")
+    assert "Pillow" in inventory and "lxml" in inventory and session.peer.inventory_description
+    assert session.peer.local_contexts == 1
+    evidence["packageInventory"] = True
     body = ("MH_BYTES_" + name).encode()
     digest = sha256(body).hexdigest()
     filename = "报表 12月.txt"

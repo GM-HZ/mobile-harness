@@ -180,6 +180,7 @@ class DshEngine {
       const appGalleryPatch = root + '/appgallery.patch.yml';
       if (fileIo.accessSync(appGalleryPatch)) fileIo.unlinkSync(appGalleryPatch);
       this.copyGuest(context, 'dsh-harmony-activity.cjs', root + '/dsh-harmony-activity.cjs');
+      this.copyGuest(context, 'dsh-harmony-environment.cjs', root + '/dsh-harmony-environment.cjs');
       this.copyGuest(context, 'dsh-harmony-subprocess.mjs', root + '/dsh-harmony-subprocess.mjs');
       this.copyGuest(context, 'dsh-harmony-bash-pipe.mjs', root + '/dsh-harmony-bash-pipe.mjs');
       this.copyGuest(context, 'dsh-harmony-fs.mjs', root + '/dsh-harmony-fs.mjs');

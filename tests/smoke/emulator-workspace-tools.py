@@ -15,10 +15,13 @@ def verify(device, stack, evidence):
     assert device.app(f"mkdir {folder} && printf OK") == "OK"
     stack.callback(device.app, f"rm -rf {folder}")
     script = Path(__file__).with_name("workspace-tools.bash")
+    python = script.with_name("workspace-python.py")
+    body = base64.b64encode(python.read_bytes()).decode()
+    assert device.app(f"echo {body} | base64 -d > {folder}/check.py && printf OK") == "OK"
     body = base64.b64encode(script.read_bytes()).decode()
     assert device.app(f"echo {body} | base64 -d > {folder}/check.sh && printf OK") == "OK"
     session = stack.enter_context(local_session(device, name))
-    command = "bash ./check.sh"
+    command = "python3 -I check.py && bash ./check.sh"
     args = {"command": command, "description": "Check a disposable local project", "timeoutMs": 120000,
             "sandbox_permissions": "danger-full-access", "justification": "仅验证本次模拟器临时项目中的离线包、克隆和测试。"}
     session.peer.expected = "bash", args
@@ -29,10 +32,14 @@ def verify(device, stack, evidence):
     assert json.loads(calls[0]["arguments"]) == args
     text = toolkit["texts"](results)
     assert not results[0]["isError"], text
-    for marker in ("GIT_CLONE_OK", "PNPM_IMPORT_OK", "SPAWN=OK", "NODE_DEFAULT_OK", "NODE_SINGLE_OK"):
+    for marker in ("XLSX_XML_OK", "PYTHON_CHECKS_DONE", "GIT_CLONE_OK", "PNPM_IMPORT_OK", "SPAWN=OK", "NODE_DEFAULT_OK", "NODE_SINGLE_OK"):
         assert marker in text and marker in session.peer.returned, text
         evidence[marker] = True
     assert ("TSC_DIAGNOSTIC_OK" in text) != ("TSC_NOT_INSTALLED" in text), text
+    for key in ("PIL.Image", "lxml.etree", "openpyxl", "numpy", "pandas"):
+        result, = [line.split("=", 1)[1] for line in text.splitlines() if line.startswith(key + "=")]
+        assert result in ("verified", "ImportError", "OSError"), (key, result)
+        evidence[key] = result
     evidence["compiler"] = "TS2322" if "TSC_DIAGNOSTIC_OK" in text else "not installed"
 
 

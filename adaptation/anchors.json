@@ -70,6 +70,13 @@
       "pattern": "\tconst workdir = exec.agent === void 0 ? process.cwd() : await ctx.workingDirectory.ensure(exec.agent, exec.signal);",
       "count": 1,
       "contract": "docs/architecture/seams/appgallery-native-host.md"
+    },
+    {
+      "id": "workspace-package-inventory",
+      "file": "dsh/node_modules/@deepseek-ai/dsh-tool-workspace-dependencies/lib/index.js",
+      "pattern": "Use these libraries for Office files unless the user or workspace instructions select another environment. When Node.js and pnpm paths are returned, run pnpm with that Node executable and pnpm script path. This does not change PATH or package-manager settings.",
+      "count": 1,
+      "contract": "docs/architecture/seams/mobile-files.md"
     }
   ]
 }
