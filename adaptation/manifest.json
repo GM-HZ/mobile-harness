@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "4ace440c439fa2f292371d0c09f47ffb66d64308",
+  "generatedFrom": "7c575f82ab8348bd787aab68bfba466736b5eb25",
   "layers": [
     "host",
     "web",
@@ -373,8 +373,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/AGENTS.md",
       "role": "upstream capability shim",
-      "sha256": "491b17a07ebc073a00ab282b57f86a63984a532a206dd518e0df6c79adaab656",
-      "bytes": 1222,
+      "sha256": "994cf655ee29448b4f504b27e7e260cc73ee7804b167aff3c38c96393b520f57",
+      "bytes": 1411,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -540,8 +540,8 @@
       "kind": "file",
       "source": "runtime/harmonyos/compat/fetch-shim-boot.cjs",
       "role": "upstream capability shim",
-      "sha256": "75807f994f3dd96d936964645ecedf0ff8c893c52d53c9cde9c5e1603ea9936e",
-      "bytes": 155,
+      "sha256": "905544c2152854991eb06f7c29c433b2962e19491bb6845a4e60f064f8b2eefd",
+      "bytes": 1038,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1862,7 +1862,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "6f3a4a96431aaeecddd3c0dace362801e4940a52125c30a73f8b483471f1b82d",
+      "sha256": "b3bef7a3b0799c71716f9162e998d3177477c3eb1abe18058007459dc00977e8",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

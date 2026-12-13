@@ -20,13 +20,15 @@
       "consumers": [
         "packages/dsh-host/dsh-harmony-subprocess.mjs"
       ],
-      "upstream": "outbound fetch on HarmonyOS (no native fetch shim)",
+      "upstream": "Guest Node fetch and process.memoryUsage",
       "decision": "keep-compat",
       "gates": [
         "capability-parity-gate",
-        "emulator-liveshare-relay"
+        "emulator-liveshare-relay",
+        "compat-contracts",
+        "workspace-tools-session"
       ],
-      "gateNote": "network features depend on the shim",
+      "gateNote": "Guest fetch bootstrap and V8 heap accounting on devices without readable process RSS.",
       "priority": "P2"
     },
     {
@@ -185,7 +187,7 @@
           "@deepseek-ai/dsh-tool-document",
           "@deepseek-ai/dsh-skill-office"
         ],
-        "note": "office-kit is already the upstream provider; our worker only adapts the phone runtime \u2014 keep compat."
+        "note": "office-kit is already the upstream provider; our worker only adapts the phone runtime — keep compat."
       }
     }
   ]

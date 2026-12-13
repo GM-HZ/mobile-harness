@@ -32,9 +32,11 @@ def verify(device, stack, evidence):
     assert json.loads(calls[0]["arguments"]) == args
     text = toolkit["texts"](results)
     assert not results[0]["isError"], text
-    for marker in ("XLSX_XML_OK", "PYTHON_CHECKS_DONE", "GIT_CLONE_OK", "PNPM_IMPORT_OK", "SPAWN=OK", "NODE_DEFAULT_OK", "NODE_SINGLE_OK"):
+    for marker in ("XLSX_XML_OK", "PYTHON_CHECKS_DONE", "GIT_CLONE_OK", "PNPM_IMPORT_OK", "MEMORY_HEAP_OK", "SPAWN=OK", "ASYNC_SPAWN=OK", "NODE_DEFAULT_OK", "NODE_SINGLE_OK"):
         assert marker in text and marker in session.peer.returned, text
         evidence[marker] = True
+    assert ("MEMORY_SOURCE=v8" in text) != ("MEMORY_SOURCE=native" in text)
+    evidence["memorySource"] = "v8" if "MEMORY_SOURCE=v8" in text else "native"
     assert ("TSC_DIAGNOSTIC_OK" in text) != ("TSC_NOT_INSTALLED" in text), text
     for key in ("PIL.Image", "lxml.etree", "openpyxl", "numpy", "pandas"):
         result, = [line.split("=", 1)[1] for line in text.splitlines() if line.startswith(key + "=")]

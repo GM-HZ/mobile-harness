@@ -159,3 +159,15 @@
 | 保留 | history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugins plugin-list office forge | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.5.20 · DSH 0.3.0-rc.1
+
+保留受管 Node 可验证的内存统计，拆开进程、管道和隔离测试。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | guest-tools exec | 仅在 RSS 无权读取或缺失时返回可测量的 V8 字节数。保留标准启动行为和真实失败，未改变隔离、签名和权限。 | G1 `compat-contracts`，G2 `workspace-tools-session`，Mate 60 整合候选专项。 |
+| 保留 | home mcp context approval sessions host lsp http variants ci startup images libraries inspector | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | recovery settings node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | plugins plugin-list office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

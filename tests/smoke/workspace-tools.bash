@@ -34,8 +34,36 @@ else
     echo TSC_NOT_INSTALLED
 fi
 
+node - <<'JS'
+const assert = require('node:assert/strict');
+const m = process.memoryUsage();
+assert.ok(m.heapTotal >= m.heapUsed && m.heapUsed > 0 && m.external >= 0);
+if (m.rss === null) {
+  assert.equal(m.arrayBuffers, null);
+  assert.throws(() => process.memoryUsage.rss(), e =>
+    e.syscall === 'uv_resident_set_memory' && ['ENOENT', 'EACCES', 'EPERM'].includes(e.code));
+  console.log('MEMORY_SOURCE=v8');
+} else {
+  assert.ok(m.rss > 0 && m.arrayBuffers >= 0);
+  console.log('MEMORY_SOURCE=native');
+}
+console.log('MEMORY_HEAP_OK');
+JS
+
 echo 'require("node:test")("local",()=>require("node:assert/strict").equal(require("mh-local-lib"),42))' > project.test.cjs
 node -e 'const p=require("node:child_process").spawnSync("/bin/node",["-p","40+2"],{encoding:"utf8",timeout:5000}); console.log("SPAWN="+(p.error?.code || (p.status===0 && p.stdout.trim()==="42" ? "OK" : "FAILED")))'
+node - <<'JS'
+const { spawn } = require('node:child_process');
+const child = spawn('/bin/node', ['-e', 'console.log("OUT");console.error("ERR");process.exitCode=37'], { timeout: 10000 });
+let out = '', err = '', failure;
+child.stdout?.on('data', b => { out += b; });
+child.stderr?.on('data', b => { err += b; });
+child.on('error', e => { failure = e.code; });
+child.on('close', code => {
+  const match = code === 37 && out.trim() === 'OUT' && err.trim().split('\n').includes('ERR');
+  console.log('ASYNC_SPAWN=' + (failure || (match ? 'OK' : 'FAILED')));
+});
+JS
 if node --test project.test.cjs > test.log 2>&1; then echo NODE_DEFAULT_OK; else echo "NODE_DEFAULT_EXIT=$?"; fi
 node --test --test-isolation=none project.test.cjs > single.log 2>&1
 grep -q 'pass 1' single.log

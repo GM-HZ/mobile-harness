@@ -33,6 +33,7 @@ Decision: keep-compat. Gate: `capability-parity-gate`.
 ### fetch-shim-boot.cjs
 
 Preloads the dshm `fetch-shim.cjs` for guest Node processes and pnpm.
+Managed guest processes keep Node's memory counters when available. If reading the resident set fails because process statistics are missing or access is denied, `process.memoryUsage()` returns the three V8 counters, with `rss` and `arrayBuffers` set to `null`. The direct RSS API retains its original error. DSH has no provider hook inside a workspace Node process. Cover both cases in `compat-contracts` and `workspace-tools-session`.
 Decision: keep-compat. Gates: `capability-parity-gate`, `emulator-liveshare-relay`.
 
 ### dsh-harmony-forge.cjs
