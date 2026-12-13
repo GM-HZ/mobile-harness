@@ -1,0 +1,74 @@
+{
+  "version": "0.5.18",
+  "commit": "c7b7afefb4d4b4651bc66682ad4cb97de8a34a5a",
+  "generatedAt": "2026-12-13T16:42:23+0800",
+  "artifacts": {
+    "store": {
+      "file": "store129-unsigned.hap",
+      "sha256": "e3f30293834719dc8decaa2cf52b567bbefe9173d21d359d9995d87d88cc79e8",
+      "bytes": 560517895,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "self129-signed.hap",
+      "sha256": "5beb85354790dcbfdeba36b0d2ec35ae4298c3cea3ae6505f464959f64b86137",
+      "bytes": 513795379,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "appgallery129.app",
+      "sha256": "b897d3c02192dc4eaa6baebead94764636cec7ebd1d10b623cfc8cd123949107",
+      "bytes": 123390378,
+      "maxBytes": 300000000
+    }
+  },
+  "checks": [
+    {
+      "command": "scripts/adaptation/store_build_check.py --hap .build/stable/129/store129-unsigned.hap",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 store shape OK: store129-unsigned.hap (226 entries)"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant store --hap .build/stable/129/store129-unsigned.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: store <- store129-unsigned.hap"
+    },
+    {
+      "command": "store package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.18', 'versionCode': 129}, expected {'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.18', 'versionCode': 129} for release 0.5.18"
+    },
+    {
+      "command": "self package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.18', 'versionCode': 129}, expected {'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.18', 'versionCode': 129} for release 0.5.18"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant self --hap .build/stable/129/self129-signed.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: self <- self129-signed.hap"
+    },
+    {
+      "command": "AppGallery variant check on appgallery129.app",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: appgallery <- appgallery.hap"
+    },
+    {
+      "command": "appgallery package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.mobileharness.dshmh', 'versionName': '0.5.18', 'versionCode': 129}, expected {'bundleName': 'org.mobileharness.dshmh', 'versionName': '0.5.18', 'versionCode': 129} for release 0.5.18"
+    }
+  ],
+  "rsiScoreboard": {
+    "path": "docs/evidence/release/rsi-cba1b2f27a158646c6ee60778fd3e2391e9a99d10d2576a8cfc831254c1dd21d.md",
+    "sha256": "cba1b2f27a158646c6ee60778fd3e2391e9a99d10d2576a8cfc831254c1dd21d"
+  },
+  "ok": true
+}
