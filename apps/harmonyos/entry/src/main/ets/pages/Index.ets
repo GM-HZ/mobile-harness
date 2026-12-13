@@ -3,6 +3,7 @@ import { abilityAccessCtrl, common } from '@kit.AbilityKit';
 import { url, util } from '@kit.ArkTS';
 import { webview } from '@kit.ArkWeb';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { WEB_BACK } from '../runtime/WebBack';
 import { BrowserSession, EngineProgress, dshEngine } from '../runtime/DshEngine';
 import { OfficeViews, officeOnDemand } from './OfficeViews';
 import { ForgeAccount } from './ForgeAccount';
@@ -96,6 +97,8 @@ struct Index {
   private loginFlow: LoginFlow = 'unbound';
   private relayOrigin: string = '';
   private detachEngine?: () => void;
+  private backPending: boolean = false;
+  private backGeneration: number = 0;
 
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
@@ -169,6 +172,11 @@ struct Index {
     } catch (_) {
       this.pageFailed(view);
     }
+  }
+
+  onPageHide(): void {
+    ++this.backGeneration;
+    this.backPending = false;
   }
 
   aboutToDisappear(): void {
@@ -373,9 +381,42 @@ struct Index {
       if (!this.restarting) this.returnFromRecovery();
       return true;
     }
-    if (!this.loginVisible) return false;
-    this.closeLogin();
+    if (this.loginVisible) {
+      this.closeLogin();
+      return true;
+    }
+    if (this.forgeAccountOpen) {
+      this.forgeAccountOpen = false;
+      return true;
+    }
+    const view = this.controller;
+    if (!this.detachEngine || !this.launchUrl || this.appGallery || !this.filesAllowed(view)) return false;
+    if (!this.backPending) void this.dismissWebLayer(view);
     return true;
+  }
+
+  private async dismissWebLayer(view: webview.WebviewController): Promise<void> {
+    const generation = ++this.backGeneration;
+    this.backPending = true;
+    const reset = setTimeout(() => {
+      if (generation === this.backGeneration) {
+        this.backPending = false;
+        ++this.backGeneration;
+      }
+    }, 1500);
+    try {
+      const result = await view.runJavaScript(WEB_BACK);
+      if ((result === 'root' || result === '"root"') && generation === this.backGeneration &&
+        this.detachEngine && this.filesAllowed(view)) {
+        const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+        await context.moveAbilityToBackground();
+      }
+    } catch (_) {
+      hilog.warn(0xD005, 'DSHClient', 'web back unavailable');
+    } finally {
+      clearTimeout(reset);
+      if (generation === this.backGeneration) this.backPending = false;
+    }
   }
 
   private acceptPrivacy(): void {

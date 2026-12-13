@@ -11,3 +11,4 @@
 - `MH_OFFICE_ARKWEB` 仅用于按需版。保持 Host 与该版 Office 进程无 JIT，保留 broker 配额与回收。
 - 受管 Shell 的用户目录与工作目录分离。PRoot 占位目录要重复绑定，不覆盖可用目录，见[移动文件合同](../../../docs/architecture/seams/mobile-files.md)。
 - DSH 升级时同步原生挂载目录和 ArkTS 解包目录，核对 N-API 依赖的 musl 文件和哈希。Host 与工作区 Node 的 ABI 和输入分开核验。
+- 空闲回收入口限普通 Host，载入 DSH 前取走全局引用，不传给工作区或受限配置。保留自适应老生代上限。

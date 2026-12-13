@@ -33,6 +33,19 @@ def memory(device, evidence, stage):
     require(any(r["role"] == "host" for r in samples), "missing-host-pss")
 
 
+def delay_signals(device, pid):
+    # Never persist raw logs, wall clock timestamps or process identifiers.
+    messages = ("granted", "released", "already expired", "unavailable")
+    counts = {key: 0 for key in messages}
+    for line in device.hdc("shell", "hilog -x -T DSHClient").splitlines():
+        parts = line.split()
+        if len(parts) > 3 and parts[2] == pid:
+            for key in messages:
+                if "turn delay " + key in line:
+                    counts[key] += 1
+    return counts
+
+
 def host(device):
     group = processes(device)
     return next(pid for pid, (parent, _, name) in group.items() if name == lab["BUNDLE"] and parent not in group)
@@ -79,6 +92,7 @@ def exercise(device, folder, sid, evidence):
             return
         require(not any(r["type"] == "turn/end" for r in rows), "turn-already-completed")
         coding["wait_page"](device, "FOREGROUND")
+        signals = delay_signals(device, initial)
         device.hdc("shell", "uitest", "uiInput", "keyEvent", "Home")
         try:
             coding["wait_page"](device, "BACKGROUND")
@@ -104,6 +118,8 @@ def exercise(device, folder, sid, evidence):
         evidence["resumeWithBridgeMs"] = round((time.monotonic() - start) * 1000)
         require(device.ready() and host(device) == initial, "host-not-retained")
         evidence["hostRetained"] = True
+        observed = delay_signals(device, initial)
+        evidence["turnDelay"] = {k: max(0, observed[k] - n) for k, n in signals.items()}
 
     evidence["stage"] = "edit"
     calls, results, rows = probe["prompt"](device, sid,

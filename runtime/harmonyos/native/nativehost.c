@@ -51,6 +51,7 @@ static int RunHost(void) {
 #ifndef MOBILE_HARNESS_APPGALLERY
         // Bound young-generation copying space, leaving the old-space limit adaptive.
         "--max-semi-space-size=4",
+        safe_mode ? "--no-expose-gc" : "--expose-gc-as=__mhCollectIdle",
 #endif
         entry, safe_mode ? "safe" : "normal", NULL};
     int code = start((int)(sizeof(argv) / sizeof(argv[0])) - 1, argv);

@@ -36,3 +36,17 @@
 | 保留 | skill mcp remote variants device-lab ci | 扩展与交付边界不变，远程主机仍属实验。 | 回环扩展和本地交付检查通过，远程主机真机、CI runner 未验。 |
 | 冻结 | local-inference | 延续用户指定的本地推理冻结。self 和语音识别继续维护。 | 未调用本地模型，未跑包含该路径的组合套件。 |
 | 保留 | unsigned-libs terminal desktop jit | 延续不支持、延期和无 JIT 边界。 | 无新增支持承诺。 |
+
+## 0.5.10 · DSH 0.3.0-rc.1
+
+沿用 build 117 的 DSH 和 Node 锁定输入。仅调整三项既有行为，见[日常使用合同](../architecture/seams/host-startup-lsp.md#普通包的日常使用)。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | host | 空闲期按堆增长回收启动及大任务临时对象。 | 同机同阶段采集应用总 PSS，独立列出 Host 及启动延迟。 |
+| 调整 | background | 未开启常驻时，为进行中的轮次申请有界短时任务。 | 断开转发后切桌面 30 秒，分报后台完成、回前台续跑和重启。 |
+| 调整 | drawer | 系统返回逐层关闭面板并保留对话。 | G1 回调合同和真机按键。 |
+| 保留 | node-build startup recovery settings account http sessions context history home attachments images transfer | 沿用启动、账号、导入与文件合同。 | G1、G2、真机日常任务，专项边界沿用上一版。 |
+| 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp office forge liveshare voice remote | 保留工作区、授权、扩展和按需资源边界。 | G2、G3 按既有套件验收，未覆盖项单列。 |
+| 保留 | variants appgallery terminal desktop jit device-lab ci | 变体与交付边界不变。 | 本地构建演练，未做商店上传。 |
+| 冻结 | local-inference | 延续本地推理冻结。 | 不运行包含该路径的组合套件。 |

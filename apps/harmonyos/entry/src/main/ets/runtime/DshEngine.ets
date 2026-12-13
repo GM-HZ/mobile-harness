@@ -45,6 +45,15 @@ class DshEngine {
   private running: boolean = false;
   private nativePoll: number = -1;
 
+  needsTurnDelay(context: common.UIAbilityContext): boolean {
+    if (!this.session || this.session.safe || this.failed || this.backgroundPreference) return false;
+    try {
+      return !isAppGalleryBuild(context) && fileIo.accessSync(context.filesDir + '/alpine/tmp/mh-active-turn');
+    } catch (_) {
+      return false;
+    }
+  }
+
   attach(context: common.UIAbilityContext, listener: EngineListener): () => void {
     this.listeners.add(listener);
     listener(this.status, this.session, this.progress, this.failed);
@@ -151,6 +160,7 @@ class DshEngine {
     } else {
       const appGalleryPatch = root + '/appgallery.patch.yml';
       if (fileIo.accessSync(appGalleryPatch)) fileIo.unlinkSync(appGalleryPatch);
+      this.copyGuest(context, 'dsh-harmony-activity.cjs', root + '/dsh-harmony-activity.cjs');
       this.copyGuest(context, 'dsh-harmony-subprocess.mjs', root + '/dsh-harmony-subprocess.mjs');
       this.copyGuest(context, 'dsh-harmony-bash-pipe.mjs', root + '/dsh-harmony-bash-pipe.mjs');
       this.copyGuest(context, 'dsh-harmony-fs.mjs', root + '/dsh-harmony-fs.mjs');

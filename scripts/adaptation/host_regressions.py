@@ -228,6 +228,7 @@ def main():
     for name, source in (("archive-unpack-cache", engine_path), ("late-host", engine_path),
                          ("zod-upgrade", engine_path),
                          ("background-keeper", engine_path.parent / "BackgroundKeeper.ets"),
+                         ("mobile-stability", engine_path.parent.parent / "pages/Index.ets"),
                          ("page-reconnect", engine_path.parent.parent / "pages/Index.ets")):
         contract = subprocess.run(["node", str(ROOT / f"tests/contract/{name}.cjs"), str(source)],
                                   capture_output=True, text=True, timeout=30)

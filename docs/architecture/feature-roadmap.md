@@ -14,7 +14,7 @@
 
 | ID | 能力 | 状态 | 适用范围 | 升级后须核对的行为与边界 | 验收入口 |
 | --- | --- | --- | --- | --- | --- |
-| host | Host 与工作区 | ✅ | 全部 | 原生 Node 运行 DSH。普通包保留独立 Alpine Node。核对实际版本、扩展加载和无 JIT 启动。 | host-modules nightly-native-addon device-lab-verify |
+| host | Host 与工作区 | ✅ | 全部 | 原生 Node 运行 DSH。普通包保留独立 Alpine Node。核对实际版本、扩展加载、无 JIT 启动与普通 Host 的空闲回收。 | host-regressions host-modules nightly-native-addon device-lab-verify |
 | node-build | 原生 Node 构建 | 🔶 | 构建 | [构建输入](../work/2026-12-13-059-dsh-030.md)与源码、许可及库摘要一致。新编译库单独验签和真机复验。 | adaptation-verify release-evidence 人工 |
 | startup | 启动与解包 | ✅ | 普通包 | [索引及分层](seams/host-startup-lsp.md)与当前包匹配，升级和切换变体不复用错误层。分报回环就绪与聊天可用。 | startup-warm-budget host-regressions device-lab-verify 人工 |
 | recovery | 启动恢复 | ✅ | 普通包 | 坏插件触发安全启动，恢复页能禁用或回滚，原配置和会话可读。 | nightly-recovery 人工 |
@@ -24,8 +24,8 @@
 | sessions | 会话持久化 | ✅ | 普通包 | 升级后旧会话可打开，续聊上下文正确，重启后仍可读。持久化失败不得覆盖已有会话。 | device-lab-daily host-contracts 人工 |
 | context | 长对话 | 🔶 | 普通包 | 摘要和溢出恢复保留当前输入，重启可续聊。 | emulator-compaction emulator-compaction-overflow |
 | history | DeepSeek 官网历史 | 🔶 | 普通包 | 上游设置入口及导入规则。无手机专属引导、重导去重和后台同步承诺。保留已导入会话。 | 人工 |
-| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。曾验证 35 分钟后台和锁屏，通知停止按钮待验。分开记录后台完成与返回后完成。 | device-lab-daily emulator-background-schedule 人工 |
-| drawer | 侧栏和窄屏操作 | 🔶 | 普通包 | 抽屉遮罩、收起后点击和减少动效可用，单独验证系统返回路径。 | host-contracts extensions-discover 人工 |
+| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。曾验证 35 分钟后台和锁屏，通知停止按钮待验。常驻关闭时仅活跃轮次请求短时执行，分开记录后台完成与返回后完成。 | host-regressions device-lab-daily emulator-background-schedule 人工 |
+| drawer | 侧栏和窄屏操作 | 🔶 | 普通包 | 抽屉遮罩、收起后点击和减少动效可用，系统返回按弹层、侧栏、右面板、聊天根页逐层处理。 | host-regressions host-contracts extensions-discover 人工 |
 | home | 用户目录与项目隔离 | ✅ | 普通包 | [桌面路径](seams/mobile-files.md)与既有用户目录一致，项目 .dsh 隔离，Host、Bash 和 MCP 能读取各自授权的文件。 | mobile-files mobile-files-session extensions-session |
 | attachments | 对话文件与草稿 | 🔶 | 普通包 | 原件有回执且存在才交给工具，本地未发送附件按会话隔离，重启、撤销和缺失文件均可处理。 | mobile-files mobile-files-session 人工 |
 | images | 图片上传与发送 | 🔶 | 全部 | 核对原件、缩放、透明图片和损坏样本的上传回执及发送状态。相册格式须按设备验证。 | mobile-images appgallery-images 人工 |

@@ -19,6 +19,7 @@ const root = __dirname;
 const appGalleryPatch = path.join(root, 'appgallery.patch.yml');
 const appGallery = fs.existsSync(appGalleryPatch);
 const restrictedMode = safeMode || appGallery;
+if (!restrictedMode) require('./dsh-harmony-activity.cjs');
 const dsh = path.join(root, '.dsh-0.3.0-rc.1/dsh/node_modules');
 const cli = path.join(dsh, '@deepseek-ai/dsh/lib/bin.js');
 const home = path.join(root, 'native-benchmark-home');
@@ -873,7 +874,9 @@ async function main() {
       '\n    root: !!js undefined\n- id: skill-office\n  config:\n    pythonEnvironment: workspace-dependencies\n' +
       '- id: preset-minimal\n  disabled: false\n' +
       '- id: subprocess\n  disabled: true\n- insert:\n    - id: harmony-subprocess\n      name: ' +
-      JSON.stringify(path.join(root, 'dsh-harmony-subprocess.mjs')) + '\n' + fileSystemOverlay), { mode: 0o600 });
+      JSON.stringify(path.join(root, 'dsh-harmony-subprocess.mjs')) +
+      '\n    - id: harmony-activity\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-activity.cjs')) +
+      '\n' + fileSystemOverlay), { mode: 0o600 });
   const profileName = appGallery
     ? (safeMode ? 'mobile-appgallery-recovery' : 'mobile-appgallery')
     : (safeMode ? 'mobile-recovery' : 'web');
