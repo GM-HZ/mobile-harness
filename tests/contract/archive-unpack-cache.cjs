@@ -109,3 +109,40 @@ main().catch(error => {
   console.error(error);
   process.exitCode = 1;
 });
+
+// The .pth points at a hash-named site. Its length is invariant across builds.
+const copy = engine.match(/^  private copyGuest\b[^{]*\{([\s\S]*?)^  }$/m);
+assert.ok(copy);
+let disk;
+let writes = 0;
+let shortRead = false;
+const copyIO = {
+  OpenMode: { ...modes, READ_ONLY: 8, NOFOLLOW: 16 },
+  lstatSync() { if (!disk) throw new Error('missing'); return { size: disk.length, isFile: () => true }; },
+  statSync() { return this.lstatSync(); },
+  openSync(name, mode) { return { fd: mode }; },
+  closeSync() {},
+  readSync(fd, buffer) {
+    new Uint8Array(buffer).set(disk);
+    return disk.length - Number(shortRead);
+  },
+  writeSync(fd, buffer) {
+    writes++;
+    disk = Buffer.from(buffer);
+    return disk.length;
+  },
+};
+const copyGuest = vm.runInNewContext(
+  `(function(context, asset, path) {${copy[1]}})`, { fileIo: copyIO }, { filename: enginePath });
+function pointAt(id) {
+  const bytes = Uint8Array.from(Buffer.from('../' + id.repeat(64) + '/site-packages\n'));
+  copyGuest({ resourceManager: { getRawFileContentSync: () => bytes } }, 'workspace-python.pth', '/site.pth');
+  assert.ok(disk.equals(bytes), 'equal length must not preserve a stale guest asset');
+}
+for (const id of ['a', 'b', 'b', 'a']) pointAt(id);
+assert.equal(writes, 3);
+shortRead = true;
+pointAt('a');
+assert.equal(writes, 4);
+copyIO.writeSync = () => 0;
+assert.throws(() => pointAt('b'), /Incomplete guest asset/);

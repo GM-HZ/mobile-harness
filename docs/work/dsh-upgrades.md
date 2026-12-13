@@ -178,9 +178,9 @@
 
 | 处置 | ID | 依据与行为 | 核验或缺口 |
 | --- | --- | --- | --- |
-| 调整 | guest-tools variants exec libraries | 受管 Node 标准流改用单向管道，同步 Worker 入口与预加载模块分离，默认测试继续启用进程隔离。self 原生 wheel 绑定按锁生成，保留文件布局和许可，Store 清理生成库。按真实读写和计算任务验收。 | G1 `workspace-tools`，G2 `workspace-tools-session`，G3 七项与 Mate 60 项目，G4 变体和签名库清单。 |
+| 调整 | guest-tools variants exec libraries startup | 启动核对散件完整内容，防止旧 .pth 指向未绑定的库。受管 Node 标准流改用单向管道，同步 Worker 入口与预加载模块分离，默认测试继续启用进程隔离。self 原生 wheel 绑定按锁生成，保留文件布局和许可，Store 清理生成库。按真实读写和计算任务验收。 | G1 `workspace-tools`，G2 `workspace-tools-session`，G3 七项与 Mate 60 项目，G4 变体和签名库清单。 |
 | 调整 | home context | 删除旧项目迁移命令和注册，普通本机切换目录按 DSH 文件系统解析后校验受管根。 | G1 `mobile-files`、`host-contracts`，G2 `mobile-files-session`。 |
-| 保留 | mcp approval sessions host lsp http ci startup images inspector recovery settings | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | mcp approval sessions host lsp http ci images inspector recovery settings | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugins plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

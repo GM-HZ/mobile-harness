@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "22e4d1e880975e93ef1490a204aea9a6349b5004",
+  "generatedFrom": "d9111f87d50525d203624bb03f24790efc3c29a1",
   "layers": [
     "host",
     "web",
@@ -1877,7 +1877,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "01237ee14652c7271beb0dedbf6b4ad24a1f5489c0c5bd1c38668b52b6a68d4c",
+      "sha256": "6c794c2d19d27af54d9d8ecb68e27b0396505191fa7eac082c33fca363cfcef2",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

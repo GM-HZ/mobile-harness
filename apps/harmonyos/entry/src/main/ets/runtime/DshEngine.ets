@@ -761,13 +761,32 @@ class DshEngine {
   private copyGuest(context: common.UIAbilityContext, asset: string, path: string): void {
     const bytes = context.resourceManager.getRawFileContentSync(asset);
     try {
-      if (fileIo.statSync(path).size === bytes.length) return;
+      // A new site digest or a changed script can have the same length.
+      const stat = fileIo.lstatSync(path);
+      if (stat.isFile() && stat.size === bytes.length) {
+        const current = fileIo.openSync(path, fileIo.OpenMode.READ_ONLY | fileIo.OpenMode.NOFOLLOW);
+        try {
+          const saved = new Uint8Array(bytes.length);
+          if (fileIo.readSync(current.fd, saved.buffer) === bytes.length) {
+            let i = 0;
+            while (i < bytes.length && saved[i] === bytes[i]) i++;
+            if (i === bytes.length) return;
+          }
+        } finally {
+          fileIo.closeSync(current.fd);
+        }
+      }
     } catch (error) {
-      // Missing target: write it below.
+      // Missing or unreadable targets cannot establish a cache hit.
     }
-    const file = fileIo.openSync(path, fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
-    try { fileIo.writeSync(file.fd, bytes.buffer); }
-    finally { fileIo.closeSync(file.fd); }
+    const file = fileIo.openSync(path, fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE |
+      fileIo.OpenMode.TRUNC | fileIo.OpenMode.NOFOLLOW);
+    try {
+      const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      if (fileIo.writeSync(file.fd, data) !== bytes.length) throw new Error('Incomplete guest asset: ' + asset);
+    } finally {
+      fileIo.closeSync(file.fd);
+    }
   }
 }
 export const dshEngine = new DshEngine();
