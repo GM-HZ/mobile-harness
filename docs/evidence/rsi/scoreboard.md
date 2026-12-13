@@ -1,14 +1,14 @@
 # Gate scoreboard
 
-Generated 2026-12-13 11:45 from 200 ledger runs (of 384 recorded).
+Generated 2026-12-13 11:56 from 200 ledger runs (of 393 recorded).
 
 | Tier | Registry entries | Runs | First-pass | Flake-pass | Fail | Last run |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| G0 | 3 | 49 | 48 | 0 | 1 | 6c8b2e0804a5 PASS 2026-12-13T11:35:53+0800 |
-| G1 | 17 | 81 | 80 | 0 | 1 | 6c8b2e0804a5 PASS 2026-12-13T11:35:55+0800 |
-| G2 | 80 | 34 | 31 | 0 | 3 | 6c8b2e0804a5 PASS 2026-12-13T11:45:24+0800 |
-| G3 | 7 | 71 | 63 | 1 | 7 | 6c8b2e0804a5 PASS 2026-12-13T11:43:23+0800 |
-| G4 | 8 | 14 | 14 | 0 | 0 | fa45ad5233e3 PASS 2026-12-13T11:11:18+0800 |
+| G0 | 3 | 49 | 48 | 0 | 1 | 6ffa7ec88e4e PASS 2026-12-13T11:47:33+0800 |
+| G1 | 17 | 81 | 80 | 0 | 1 | 6ffa7ec88e4e PASS 2026-12-13T11:47:37+0800 |
+| G2 | 80 | 34 | 31 | 0 | 3 | 6ffa7ec88e4e PASS 2026-12-13T11:55:52+0800 |
+| G3 | 7 | 71 | 63 | 1 | 7 | 6ffa7ec88e4e PASS 2026-12-13T11:54:31+0800 |
+| G4 | 8 | 14 | 14 | 0 | 0 | 6ffa7ec88e4e PASS 2026-12-13T11:48:07+0800 |
 
 ## Recent failures
 
