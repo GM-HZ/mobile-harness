@@ -1,0 +1,369 @@
+{
+  "source": "7b74f4511abc8c1ba1e664c1868bf29555689221",
+  "testedCommit": "7b74f4511abc8c1ba1e664c1868bf29555689221",
+  "version": "0.5.21",
+  "build": 137,
+  "variant": "self",
+  "localInference": "frozen",
+  "signing": {
+    "profileType": "debug",
+    "deviceBound": true,
+    "codeSigned": true
+  },
+  "G0G1": [
+    {
+      "id": "adaptation-verify",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "manifest-fresh",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-syntax",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.9,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "upstream-anchors",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-inventory",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-contracts",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "guidance-docs",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "remote-hosts-contract",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workflow-check",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "anchor-coverage",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workspace-tools",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.7,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-regressions",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-targets",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G1Extra": [
+    {
+      "id": "host-modules",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.6,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "mobile-files",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.6,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "installation-meta",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.8,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-rehearsal",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 3.5,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-contracts",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.5,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G2": {
+    "self": [
+      {
+        "id": "workspace-tools-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 70.8,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 6.3,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "extensions-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 32.8,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-recovery",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 33.2,
+        "attempts": 1,
+        "flake": false
+      }
+    ],
+    "store": [
+      {
+        "id": "nightly-lsp-bundle",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 15.9,
+        "attempts": 1,
+        "flake": false
+      }
+    ]
+  },
+  "artifacts": {
+    "store": {
+      "file": "store137-unsigned.hap",
+      "bytes": 560532626,
+      "sha256": "950c5722b3f78f9eb7a3c67a8270f482ea99e1f0bcdbfb4c7b3a7b0a5967d132"
+    },
+    "self": {
+      "file": "self137-signed.hap",
+      "bytes": 577128205,
+      "sha256": "3d31a2e3f005ebeb90a10cbc1fbf3e2c6494cff2326ca875e40d54e361c22760"
+    },
+    "appgallery": {
+      "file": "appgallery137.app",
+      "bytes": 123390750,
+      "sha256": "7fb0b307ac9954e9047c89acb4f735068444eb65a2d6dbfd355c410887251a75"
+    }
+  },
+  "G4": {
+    "ok": true,
+    "checks": [
+      {
+        "command": "scripts/adaptation/store_build_check.py --hap .build/stable/137/store137-unsigned.hap",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "scripts/adaptation/variant_check.py --variant store --hap .build/stable/137/store137-unsigned.hap --require-self-build-metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "store package release metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "self package release metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "scripts/adaptation/variant_check.py --variant self --hap .build/stable/137/self137-signed.hap --require-self-build-metadata",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "AppGallery variant check on appgallery137.app",
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "command": "appgallery package release metadata",
+        "exit": 0,
+        "passed": true
+      }
+    ]
+  },
+  "G3": {
+    "status": "blocked",
+    "passed": false,
+    "reason": "Mate 60 上次唤醒后确认锁屏，尚未安装本候选。build 136 的 6/7 结果单列，不能代替 137。",
+    "notRun": [
+      "verify",
+      "exec",
+      "overlay",
+      "coding",
+      "daily",
+      "lsp",
+      "office"
+    ],
+    "pendingProjects": [
+      "paths",
+      "node",
+      "discovery",
+      "python"
+    ]
+  },
+  "notes": {
+    "previousDeviceEvidence": "docs/evidence/device-lab/20261213-0521-136-mobile.json",
+    "firstG2": [
+      {
+        "id": "workspace-tools-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 44.0
+      },
+      {
+        "id": "mobile-files-session",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 7.5
+      },
+      {
+        "id": "extensions-session",
+        "exit": 1,
+        "passed": false,
+        "skipped": false,
+        "durationSeconds": 11.6
+      },
+      {
+        "id": "nightly-recovery",
+        "exit": 1,
+        "passed": false,
+        "skipped": false,
+        "durationSeconds": 38.5
+      }
+    ],
+    "firstG2Failure": [
+      "Four test-only MCP configurations identified by exact names, loopback URL, commands and fixture environment on the dedicated emulator. Removed only these entries.",
+      "RemoteDisconnected after rollback. The profile restoration and manifest hash were verified."
+    ],
+    "wheelAudit": {
+      "135": {
+        "rawBytes": 91707416,
+        "packagedBytes": 83125704,
+        "byteIdentical": 0,
+        "invalidLoadLayouts": 40
+      },
+      "137": {
+        "rawBytes": 91707416,
+        "packagedBytes": 91707416,
+        "byteIdentical": 107,
+        "invalidLoadLayouts": 0
+      }
+    },
+    "typeScriptLaunch": {
+      "onDemandCliOnly": true,
+      "hostStdioEnvironmentOptIn": true,
+      "wheelLibraries": 107,
+      "stdlibExtensions": 75,
+      "aliasesPerBinding": 2,
+      "originalTimeoutMs": 60000,
+      "isolatedPredicateTests": "passed"
+    },
+    "candidateBoundToDevice": true,
+    "emulatorCleanup": "Four test-only services present after recovery were removed after verifying ownership. A subsequent check found zero configured services on the dedicated emulator."
+  }
+}

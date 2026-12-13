@@ -1,0 +1,74 @@
+{
+  "version": "0.5.21",
+  "commit": "4b23d2e9b360699b1892aecdc7c2286cc9bd1490",
+  "generatedAt": "2026-12-13T18:46:00+0800",
+  "artifacts": {
+    "store": {
+      "file": "store136-unsigned.hap",
+      "sha256": "cc959556a1ad8489c9960accbcdb74e47a5e13ef74be0cd6889acb275cf61e66",
+      "bytes": 560531756,
+      "maxBytes": 790000000
+    },
+    "self": {
+      "file": "self136-signed.hap",
+      "sha256": "573d8c79bef8068711ecfeb7244e2e35150350ce7fbade680bf7501cf645aef8",
+      "bytes": 577120853,
+      "maxBytes": 800000000
+    },
+    "appgallery": {
+      "file": "appgallery136.app",
+      "sha256": "49be34dddcfd2b2f2484bfe8e4286f8f1f011a34b2f9405985924e8be857827b",
+      "bytes": 123390780,
+      "maxBytes": 300000000
+    }
+  },
+  "checks": [
+    {
+      "command": "scripts/adaptation/store_build_check.py --hap .build/stable/136/store136-unsigned.hap",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 store shape OK: store136-unsigned.hap (229 entries)"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant store --hap .build/stable/136/store136-unsigned.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: store <- store136-unsigned.hap"
+    },
+    {
+      "command": "store package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.21', 'versionCode': 136}, expected {'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.21', 'versionCode': 136} for release 0.5.21"
+    },
+    {
+      "command": "self package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.21', 'versionCode': 136}, expected {'bundleName': 'org.sayact.nodepoc', 'versionName': '0.5.21', 'versionCode': 136} for release 0.5.21"
+    },
+    {
+      "command": "scripts/adaptation/variant_check.py --variant self --hap .build/stable/136/self136-signed.hap --require-self-build-metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: self <- self136-signed.hap"
+    },
+    {
+      "command": "AppGallery variant check on appgallery136.app",
+      "exit": 0,
+      "passed": true,
+      "output": "G4 variant OK: appgallery <- appgallery.hap"
+    },
+    {
+      "command": "appgallery package release metadata",
+      "exit": 0,
+      "passed": true,
+      "output": "{'bundleName': 'org.mobileharness.dshmh', 'versionName': '0.5.21', 'versionCode': 136}, expected {'bundleName': 'org.mobileharness.dshmh', 'versionName': '0.5.21', 'versionCode': 136} for release 0.5.21"
+    }
+  ],
+  "rsiScoreboard": {
+    "path": "docs/evidence/release/rsi-5edcfa409c2121c2417db1845fabf41dbad1e8131a95ae4d76a045227e4fb5d0.md",
+    "sha256": "5edcfa409c2121c2417db1845fabf41dbad1e8131a95ae4d76a045227e4fb5d0"
+  },
+  "ok": true
+}
