@@ -1,9 +1,14 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+require('./workspace-policy.cjs');
+require('./workspace-migrate.cjs');
+const workspace = require('node:fs').realpathSync(__dirname);
+globalThis.__harmonyWorkspace = require('../../packages/dsh-host/dsh-harmony-workspace.cjs').createWorkspacePolicy(workspace);
 const plugin = require('../../packages/dsh-host/dsh-harmony-environment.cjs');
+delete globalThis.__harmonyWorkspace;
 
-const workspace = require('node:path').resolve(__dirname, '../../packages/dsh-host/workspace-native');
+
 const agent = { session: { id: 'fake-session-id' } };
 let cwd = workspace;
 let host;

@@ -1,0 +1,6 @@
+--- a/@deepseek-ai/dsh-api-workspace-controller/lib/index.js
++++ b/@deepseek-ai/dsh-api-workspace-controller/lib/index.js
+@@ -215 +215,2 @@
+-			try {
++			try {
++				globalThis.__harmonyWorkspace?.requireProject(request.path);

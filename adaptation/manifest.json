@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "a2d8397809108ababf5bdb1a104444104a8cff8a",
+  "generatedFrom": "5ee92b291b414925b7986a7ff08cfe81bc21de16",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "d4da65e02090762377210cc0e2ba2a3d2af64250bb8f3306e22ca6ca7e8aa205",
-      "bytes": 3313,
+      "sha256": "6767e9c42cfab60b8ceecc1735b1cc7052fa7660c6a7f0b1d6c33732148c8431",
+      "bytes": 3521,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -84,9 +84,9 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-environment.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "9bb9e29bac7858974eb8c75cf0717c26bb806bd54e4c3901a829e9e0ed5ea55b",
-      "bytes": 1871,
-      "fragility": "medium",
+      "sha256": "021a19371b008ebf7107b9964e865c814f6b917c53496b6578e74887f69bbeae",
+      "bytes": 1573,
+      "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
         "G0",
@@ -119,6 +119,21 @@
       "role": "runtime overlay copied into the guest root",
       "sha256": "7b0e598ad21c2430afed3021966ce64d010136722d9b019e2d152b03b5950fbb",
       "bytes": 1536,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
+      "id": "host:packages/dsh-host/dsh-harmony-migrate.cjs",
+      "layer": "host",
+      "kind": "file",
+      "source": "packages/dsh-host/dsh-harmony-migrate.cjs",
+      "role": "runtime overlay copied into the guest root",
+      "sha256": "9acad622f5912f82ab8c8ee58b925b1c9aa28473c84f5abfa1f5bce36c72b005",
+      "bytes": 11752,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -250,6 +265,21 @@
       ]
     },
     {
+      "id": "host:packages/dsh-host/dsh-harmony-workspace.cjs",
+      "layer": "host",
+      "kind": "file",
+      "source": "packages/dsh-host/dsh-harmony-workspace.cjs",
+      "role": "runtime overlay copied into the guest root",
+      "sha256": "e8d0fec02efef400c818a03439e6e3d9b0edce35168521aacf8d4cedfc8864e6",
+      "bytes": 2763,
+      "fragility": "medium",
+      "upstreamTouchpoints": [],
+      "gates": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
       "id": "host:packages/dsh-host/dsh-native-image.cjs",
       "layer": "host",
       "kind": "file",
@@ -285,8 +315,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "9556b2a5b0ddf9673b250d60c519992b2582686c932f55512c8db742e4a367c0",
-      "bytes": 54954,
+      "sha256": "4a74fd5ecde60e4007252cc324f82fbd4a3194b75140c160cdcd98c043e0a392",
+      "bytes": 54447,
       "fragility": "high",
       "upstreamTouchpoints": [
         "...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],",
@@ -1268,8 +1298,8 @@
       "kind": "file",
       "source": "patches/AGENTS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "a837c22fce0e5bdb134cb2868fd9d00f3481cf3dadaeb998b11e60f97010eca1",
-      "bytes": 3252,
+      "sha256": "77d6d7db2ecb799335d7ad162096f563005ef6e8e44b35f21d3f83ebd70658e8",
+      "bytes": 3305,
       "fragility": "low",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1296,10 +1326,11 @@
       "kind": "file",
       "source": "patches/TARGETS.md",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "9fa0bd18a20bf1065f311b3ef554da4ce6bf4de253d1fb2e29ac36c17bc0bb08",
-      "bytes": 8048,
+      "sha256": "5caeae6392220ca5640bb1e133b71b2771c045fa0ed02d0520b128ca478831a4",
+      "bytes": 8753,
       "fragility": "medium",
       "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-api-workspace-controller",
         "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-attachment-local",
         "@deepseek-ai/dsh-bash-local",
@@ -1310,8 +1341,7 @@
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-experimental-forge-github",
         "@deepseek-ai/dsh-experimental-voice-input-bundle",
-        "@deepseek-ai/dsh-fs-local",
-        "@deepseek-ai/dsh-home-paths"
+        "@deepseek-ai/dsh-fs-local"
       ],
       "gates": [
         "G0"
@@ -1444,8 +1474,8 @@
       "kind": "file",
       "source": "patches/mobile-directory-picker.patch",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "d9ac25a28e8b4f1679e378259519f1b5d0e6714d12013a7a7c139f2576ee5678",
-      "bytes": 445,
+      "sha256": "4ec7f746447d34d8a3ec8406357d204d1a270c89364604d41806c85215434259",
+      "bytes": 1743,
       "fragility": "medium",
       "upstreamTouchpoints": [
         "@deepseek-ai/dsh-host-directory-picker-browse",
@@ -1533,6 +1563,40 @@
       "bytes": 2094,
       "fragility": "low",
       "upstreamTouchpoints": [],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/mobile-workspace-create-rpc.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/mobile-workspace-create-rpc.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "7aa4d0d782828eb556839af537053a042596d52a9183d295096c7142bc27a6b3",
+      "bytes": 226,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "dsh-api-workspace-controller/lib/index.js"
+      ],
+      "gates": [
+        "G0"
+      ]
+    },
+    {
+      "id": "patches:patches/mobile-workspace-registration.patch",
+      "layer": "patches",
+      "kind": "file",
+      "source": "patches/mobile-workspace-registration.patch",
+      "role": "npm package patch series applied while assembling the DSH layer",
+      "sha256": "282dfbb5e2655b90054a0162fd37fdd04a38b06b9afed59c22cb3caabfdc052b",
+      "bytes": 704,
+      "fragility": "low",
+      "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-workspace",
+        "dsh-workspace/lib/index.js"
+      ],
       "gates": [
         "G0"
       ]
@@ -1642,10 +1706,11 @@
       "kind": "file",
       "source": "patches/series.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "3ead28ca9f98dfc021c4175a19989b8d4d08c7cd5bac4ad9d6fec13f5301e48e",
-      "bytes": 8322,
+      "sha256": "07e3f4911991f702cd7a20724672a591f61106f3993e451e45bb33802c7c5a0a",
+      "bytes": 8956,
       "fragility": "high",
       "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-api-workspace-controller",
         "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-attachment-local",
         "@deepseek-ai/dsh-bash-local",
@@ -1656,8 +1721,7 @@
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-experimental-forge-github",
         "@deepseek-ai/dsh-experimental-voice-input-bundle",
-        "@deepseek-ai/dsh-fs-local",
-        "@deepseek-ai/dsh-home-paths"
+        "@deepseek-ai/dsh-fs-local"
       ],
       "gates": [
         "G0"
@@ -1720,10 +1784,11 @@
       "kind": "file",
       "source": "patches/targets.json",
       "role": "npm package patch series applied while assembling the DSH layer",
-      "sha256": "2853b62d58d5969cea66a7ddf9628aa860d73516c1ed63d9531550932ff413a3",
-      "bytes": 10775,
+      "sha256": "b255868e1e109954c576db084a112dc68878d0a4a0318d5e23876b62bcffcf2f",
+      "bytes": 11617,
       "fragility": "high",
       "upstreamTouchpoints": [
+        "@deepseek-ai/dsh-api-workspace-controller",
         "@deepseek-ai/dsh-app-boot",
         "@deepseek-ai/dsh-attachment-local",
         "@deepseek-ai/dsh-bash-local",
@@ -1734,8 +1799,7 @@
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-experimental-forge-github",
         "@deepseek-ai/dsh-experimental-voice-input-bundle",
-        "@deepseek-ai/dsh-fs-local",
-        "@deepseek-ai/dsh-home-paths"
+        "@deepseek-ai/dsh-fs-local"
       ],
       "gates": [
         "G0"
@@ -1798,7 +1862,7 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "98c1ee890227c431cd5564f4375c2598e2ba241913f66707f62cc90772ec04c8",
+      "sha256": "6f3a4a96431aaeecddd3c0dace362801e4940a52125c30a73f8b483471f1b82d",
       "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],

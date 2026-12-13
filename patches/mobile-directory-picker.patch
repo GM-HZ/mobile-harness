@@ -1,8 +1,49 @@
 --- a/@deepseek-ai/dsh-host-directory-picker-browse/lib/index.js
 +++ b/@deepseek-ai/dsh-host-directory-picker-browse/lib/index.js
-@@ -166,1 +166,4 @@
+@@ -21 +21 @@
+-function ancestryCrumbs(target) {
++function ancestryCrumbs(target, floor) {
+@@ -31 +31 @@
+-		if (parent === current) return crumbs;
++		if (parent === current || current === floor) return crumbs;
+@@ -166 +166,2 @@
 -		const home = homedir();
-+		// The embedded Host starts in this workspace. Use it for both the
-+		// initial listing and the browser's Home breadcrumb.
-+		const harmonyRoot = process.env.HARMONY_NATIVE_WEB_ROOT;
-+		const home = harmonyRoot ? join(harmonyRoot, "workspace-native") : homedir();
++		const workspace = globalThis.__harmonyWorkspace;
++		let home = workspace?.root ?? (process.env.HARMONY_NATIVE_WEB_ROOT ? join(process.env.HARMONY_NATIVE_WEB_ROOT, "workspace-native") : homedir());
+@@ -168 +169 @@
+-		const target = resolve(path ?? home);
++		let target = resolve(path ?? home);
+@@ -172 +173,6 @@
+-		try {
++		try {
++			if (workspace) {
++				signal?.throwIfAborted();
++				home = workspace.requireDirectory(home);
++				target = path === void 0 ? home : workspace.requireDirectory(path);
++			}
+@@ -182 +188,10 @@
+-					if (!dirent.isDirectory() && !dirent.isSymbolicLink()) continue;
++					let isDirectory = dirent.isDirectory();
++					if (!isDirectory && !dirent.isSymbolicLink()) continue;
++					if (workspace && dirent.isSymbolicLink()) {
++						try {
++							workspace.requireDirectory(join(target, dirent.name));
++						} catch {
++							continue;
++						}
++						isDirectory = true;
++					}
+@@ -185 +200 @@
+-						isDirectory: dirent.isDirectory(),
++						isDirectory,
+@@ -214 +229 @@
+-			crumbs: ancestryCrumbs(target),
++			crumbs: ancestryCrumbs(target, workspace ? home : void 0),
+@@ -223 +238 @@
+-		const target = join(parent, name);
++		let target = join(parent, name);
+@@ -224 +239,3 @@
+-		try {
++		try {
++			const workspace = globalThis.__harmonyWorkspace;
++			if (workspace) target = join(workspace.requireDirectory(path), name);

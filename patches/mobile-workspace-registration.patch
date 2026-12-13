@@ -1,0 +1,17 @@
+--- a/@deepseek-ai/dsh-workspace/lib/index.js
++++ b/@deepseek-ai/dsh-workspace/lib/index.js
+@@ -479 +479,3 @@
+-	async create(path, title) {
++	async create(path, title) {
++		const workspace = globalThis.__harmonyWorkspace;
++		if (workspace) return await this.enqueueOperation(() => this.createCanonical(workspace.requireProject(path), title));
+@@ -505,2 +507,7 @@
+-			await mkdir(path, { recursive: true });
+-			const canonical = await realpathNormalize(path);
++			const workspace = globalThis.__harmonyWorkspace;
++			let canonical;
++			if (workspace) canonical = workspace.ensureDefault(path);
++			else {
++				await mkdir(path, { recursive: true });
++				canonical = await realpathNormalize(path);
++			}

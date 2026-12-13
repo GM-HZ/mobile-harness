@@ -24,6 +24,20 @@ def verify(device, stack, evidence):
     listing = device.rpc("directoryPicker/list", {"path": project})
     assert listing["path"] == project and listing["home"] == workspace_root
     assert [crumb["path"] for crumb in listing["crumbs"][-2:]] == [workspace_root, project]
+    assert len(initial["crumbs"]) == 1
+    outside = str(PurePosixPath(workspace_root).parent / "native-benchmark-home")
+    for method, args in [
+        ("directoryPicker/list", {"path": outside}),
+        ("directoryPicker/createDirectory", {"path": outside, "name": name}),
+        ("workspace/create", {"request": {"path": outside}}),
+    ]:
+        try:
+            device.rpc(method, args)
+        except RuntimeError as error:
+            assert str(error).startswith(method + ": ")
+        else:
+            raise AssertionError(f"{method} accepted a profile path")
+    evidence["profileRejected"] = True
     evidence["projectPicker"] = True
     profile = "alpine/native-benchmark-home/" + name
     assert device.app(f"test ! -e {profile} && printf GLOBAL > {profile} && printf OK") == "OK"

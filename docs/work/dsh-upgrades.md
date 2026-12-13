@@ -147,3 +147,15 @@
 | 保留 | account sessions history drawer attachments transfer background exec-copy native-extensions unsigned-libs approval ptc skill plugins | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | plugin-list office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.5.19 · DSH 0.3.0-rc.1
+
+统一项目选择、注册、命令执行目录和旧会话工作目录。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | home exec mcp context approval sessions | 选择器与注册共用受管目录检查。新增 `mobile-workspace-registration.patch`、`mobile-workspace-create-rpc.patch`。旧会话由用户预览并确认复制，全局配置不搬迁，单次审批保留。 | G1 `mobile-files`、`host-contracts`、`patch-rehearsal`，G2 `mobile-files-session`、`extensions-session`，三版整合验收。 |
+| 保留 | guest-tools host lsp http variants ci startup images libraries inspector recovery settings node-build account | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugins plugin-list office forge | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |

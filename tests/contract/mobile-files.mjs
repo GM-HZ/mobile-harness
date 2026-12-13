@@ -1,6 +1,6 @@
 // Exercise the actual patched npm classes with an isolated Harmony profile.
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, unlinkSync } from 'node:fs';
+import { realpathSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,7 +11,7 @@ if (!process.argv[2]) {
 }
 const base = resolve(process.argv[2], 'node_modules/@deepseek-ai');
 const load = name => import(pathToFileURL(join(base, 'dsh-' + name, 'lib/index.js')));
-const root = mkdtempSync(join(tmpdir(), 'mh-mobile-'));
+const root = realpathSync(mkdtempSync(join(tmpdir(), 'mh-mobile-')));
 try {
   const home = join(root, 'native-benchmark-home');
   const cwd = join(root, 'workspace-native');
@@ -25,6 +25,8 @@ try {
   const { Context } = await import(pathToFileURL(join(base, "cordis/lib/index.js")));
   const fs = new LocalFileSystem(new Context(), { cwd, diffBasisMaxBytes: 1024 });
   const picker = new BrowseDirectoryPicker(new Context(), { maxEntries: 10 }).capability();
+  const { createWorkspacePolicy } = await import('../../packages/dsh-host/dsh-harmony-workspace.cjs');
+  globalThis.__harmonyWorkspace = createWorkspacePolicy(cwd);
   const initial = await picker.list();
   assert.equal(initial.path, cwd);
   assert.equal(initial.home, cwd);
@@ -35,7 +37,44 @@ try {
   const child = await picker.list(project);
   assert.equal(child.home, cwd);
   assert.deepEqual(child.crumbs.slice(-2).map(crumb => crumb.path), [cwd, project]);
-  assert.equal((await picker.list(home)).path, home);
+  assert.deepEqual(initial.crumbs.map(crumb => crumb.path), [cwd]);
+  symlinkSync(home, join(cwd, 'escape'));
+  symlinkSync(project, join(cwd, 'shortcut'));
+  assert.ok(!(await picker.list()).entries.some(e => e.name === 'escape'));
+  for (const invalid of [home, join(cwd, 'escape')]) {
+    await assert.rejects(picker.list(invalid), { code: 'directory-unreadable' });
+    await assert.rejects(picker.createDirectory(invalid, 'new'), { code: 'directory-create-failed' });
+    assert.ok(!existsSync(join(home, 'new')));
+  }
+  const { WorkspaceRegistry } = await load('workspace');
+  const { WorkspaceCommands } = await load('api-workspace-controller');
+  const registry = Object.create(WorkspaceRegistry.prototype);
+  const history = { id: 'old' };
+  const state = { workspaceIds: [], archivedSessionIds: [] };
+  Object.assign(registry, {
+    enqueueOperation: op => Promise.resolve().then(op),
+    requireState: () => state,
+    createCanonical: (...args) => args,
+    entities: new Map([['old', history]]),
+    listStoredHeaders: async () => [],
+  });
+  Object.defineProperty(registry, 'ctx', { value: { get: () => ({ list: () => [] }) } });
+  assert.deepEqual(await registry.create(join(cwd, 'shortcut'), 'title'), [project, 'title']);
+  await assert.rejects(registry.create(home), /Harmony tool requires/);
+  const defaultPath = join(cwd, 'deepseek-harness', 'default-workspace');
+  assert.deepEqual(await registry.initializeDefault(async () => defaultPath), [defaultPath, 'default-workspace', true]);
+  await assert.rejects(registry.initializeDefault(async () => join(home, 'new')), /Harmony tool requires/);
+  assert.equal(existsSync(join(home, 'new')), false);
+
+  state.defaultWorkspaceId = 'old';
+  assert.equal(await registry.initializeDefault(async () => assert.fail('resolved an already initialized default')), history);
+  assert.equal(registry.get('old'), history);
+  const commands = new WorkspaceCommands({ workspaceRegistry: {
+    resolveByPath: () => assert.fail('Invalid path looked up before policy enforcement'),
+  }});
+  await assert.rejects(commands.create({ path: home }), /Harmony tool requires/);
+
+  delete globalThis.__harmonyWorkspace;
   const absolute = async path => (await fs.resolve(path, { cwd })).displayPath;
   assert.equal(resolveDshHome(), home);
   assert.equal(resolveDshHome('~/.dsh'), home);

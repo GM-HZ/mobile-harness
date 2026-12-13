@@ -220,7 +220,11 @@ function quoteShellArgument(value) {
 }
 function installProotSpawn(workspace) {
   const bridge = addon('libdshshell.so');
-  const allowedRoot = fs.realpathSync(workspace);
+  const policy = require('./dsh-harmony-workspace.cjs').createWorkspacePolicy(workspace);
+  const allowedRoot = policy.root;
+  // Host-owned, immutable for this normal profile. The workspace registry and picker
+  // consume the same checks as the command adapters. Never export these to the guest.
+  if (!restrictedMode) Object.defineProperty(globalThis, '__harmonyWorkspace', { value: policy });
   // A sparse root outside Alpine prevents PRoot's rootfs reverse-translation
   // rule from stripping native prefixes out of Git control files/file URLs.
   // Data remains in Alpine; native launcher bindings fill this empty anchor.
@@ -243,8 +247,7 @@ function installProotSpawn(workspace) {
         options.stdio.slice(1).some(mode => !['pipe', 'inherit'].includes(mode))) {
       throw new Error('Harmony subprocess supports standard input/output pipes; extra control descriptors are unavailable');
     }
-    const cwd = fs.realpathSync(options.cwd);
-    relativeInWorkspace(allowedRoot, cwd);
+    const cwd = policy.requireDirectory(options.cwd);
     const environment = Object.entries(options.env ?? {}).flatMap(([key, value]) => {
       if (value === undefined) return [];
       if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || /^(?:HARMONY_|PROOT_|LD_)/.test(key) ||
@@ -268,12 +271,7 @@ function installProotSpawn(workspace) {
   globalThis.__harmonyMcpSpawn = (program, args, options) => {
     if (safeMode) throw new Error('Local MCP servers are disabled in HarmonyOS recovery mode');
     if (typeof program !== 'string' || program.length === 0) throw new TypeError('Expected an MCP command');
-    const requested = options.cwd || allowedRoot;
-    const hostCwd = requested === '/workspace-native' || requested.startsWith('/workspace-native/')
-      ? path.join(allowedRoot, path.posix.relative('/workspace-native', requested))
-      : path.resolve(allowedRoot, requested);
-    const cwd = fs.realpathSync(hostCwd);
-    const guest = path.posix.join('/workspace-native', relativeInWorkspace(allowedRoot, cwd));
+    const { host: cwd, guest } = policy.command(options.cwd ?? allowedRoot, true);
     const environment = Object.entries(options.env ?? {}).map(([key, value]) => {
       if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) ||
           /^(?:HARMONY_|PROOT_|LD_)/.test(key) ||
@@ -289,8 +287,7 @@ function installProotSpawn(workspace) {
   globalThis.__harmonyProotSpawn = (program, args, options) => {
     if (program !== 'bash' && program !== '/bin/bash' && program !== ripgrep) return spawn(program, args, options);
     if (options.stdio.join(',') !== 'ignore,pipe,pipe') throw new Error('Harmony tools require captured output');
-    const cwd = fs.realpathSync(options.cwd);
-    const guest = path.posix.join('/workspace-native', relativeInWorkspace(allowedRoot, cwd));
+    const { host: cwd, guest } = policy.command(options.cwd);
     let command;
     if (program === ripgrep) {
       const separator = args.indexOf('--');
@@ -301,9 +298,7 @@ function installProotSpawn(workspace) {
         throw new Error('Unsupported Harmony ripgrep argument vector');
       }
       if (separator >= 0) {
-        const requested = fs.realpathSync(path.resolve(cwd, args[separator + 1]));
-        relativeInWorkspace(allowedRoot, requested);
-        flags.push('--', './' + (path.relative(cwd, requested) || '.'));
+        flags.push('--', policy.search(cwd, args[separator + 1]));
       }
       command = 'exec /bin/rg ' + flags.map(quoteShellArgument).join(' ');
     } else {
@@ -397,13 +392,6 @@ function installProotSpawn(workspace) {
     });
   };
   return launchGuest;
-}
-function relativeInWorkspace(root, target) {
-  const relative = path.relative(root, target);
-  if (relative === '..' || relative.startsWith('../') || path.isAbsolute(relative)) {
-    throw new Error('Harmony tool requires a path in the native DSH workspace. 请从工作区选择器的主目录打开项目。提高权限无法改变项目路径。');
-  }
-  return relative;
 }
 async function sortGlobPaths(paths, workdir, signal) {
   const entries = [];
@@ -878,6 +866,7 @@ async function main() {
       JSON.stringify(path.join(root, 'dsh-harmony-subprocess.mjs')) +
       '\n    - id: harmony-activity\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-activity.cjs')) +
       '\n    - id: harmony-environment\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-environment.cjs')) +
+      '\n    - id: harmony-migrate\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-migrate.cjs')) +
       '\n' + fileSystemOverlay), { mode: 0o600 });
   const profileName = appGallery
     ? (safeMode ? 'mobile-appgallery-recovery' : 'mobile-appgallery')

@@ -116,9 +116,23 @@
       "file": "mobile-directory-picker.patch",
       "package": "@deepseek-ai/dsh-host-directory-picker-browse",
       "path": "lib/index.js",
-      "marker": "harmonyRoot ? join(harmonyRoot, \"workspace-native\") : homedir()",
+      "marker": "crumbs: ancestryCrumbs(target, workspace ? home : void 0)",
       "removed": "const home = homedir();",
-      "reason": "Start embedded Harmony project browsing and its Home breadcrumb at the Host workspace while preserving explicit paths."
+      "reason": "Confine project navigation and new folders to the managed root in the normal Host."
+    },
+    {
+      "file": "mobile-workspace-registration.patch",
+      "package": "@deepseek-ai/dsh-workspace",
+      "path": "lib/index.js",
+      "marker": "if (workspace) canonical = workspace.ensureDefault(path);",
+      "reason": "Check canonical project registration and initialize missing default directories inside the managed root."
+    },
+    {
+      "file": "mobile-workspace-create-rpc.patch",
+      "package": "@deepseek-ai/dsh-api-workspace-controller",
+      "path": "lib/index.js",
+      "marker": "globalThis.__harmonyWorkspace?.requireProject(request.path);",
+      "reason": "Validate requested paths before reusing an existing workspace in the create RPC."
     },
     {
       "file": "mobile-home-paths.patch",

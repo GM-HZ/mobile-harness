@@ -1,7 +1,5 @@
 'use strict';
 
-const { isAbsolute, join, relative, sep } = require('node:path');
-
 const environment = '鸿蒙本机的 DSH Host 与 Alpine 工作区环境分开。self 版受管项目已验证非交互 Bash、glob、grep、web_fetch 和 pnpm 离线纯 JS 包。';
 const checks = [
   '文档转换先看 office 技能和 document_convert。LSP 需启用。Node 子进程可能受限，保留默认测试结果。',
@@ -21,15 +19,10 @@ function createEnvironmentContext(workspace) {
           const session = agent?.session;
           if (!session || ctx.workingDirectory.host(session) !== undefined) return '';
 
-          const cwd = ctx.workingDirectory.get(session);
-          let location = '当前会话目录归属未知。';
-          if (typeof cwd === 'string' && isAbsolute(cwd)) {
-            const offset = relative(workspace, cwd);
-            const outside = offset === '..' || offset.startsWith('..' + sep) || isAbsolute(offset);
-            location = outside
-              ? '当前目录在受管工作区之外。旧项目可打开，执行命令请先选主工作区内项目。'
-              : '当前目录位于受管工作区范围内。';
-          }
+          const kind = workspace.classify(ctx.workingDirectory.get(session));
+          const location = kind === 'inside' ? '当前目录位于受管工作区范围内。' :
+            kind === 'outside' ? '当前目录在受管工作区之外。旧项目可由用户预览迁移。' :
+              '当前会话目录归属未知。';
           return [environment, location, checks].join('\n');
         },
       });
@@ -37,4 +30,4 @@ function createEnvironmentContext(workspace) {
   };
 }
 
-module.exports = createEnvironmentContext(join(__dirname, 'workspace-native'));
+module.exports = createEnvironmentContext(globalThis.__harmonyWorkspace);
