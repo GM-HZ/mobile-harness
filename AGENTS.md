@@ -6,7 +6,7 @@
 
 - 修改前遵循目标目录沿途的 `AGENTS.md`，已加载的无需重读。改 `scripts/build/` 也看[打包规则](runtime/harmonyos/packaging/AGENTS.md)，改门禁脚本也看[门禁规则](gates/AGENTS.md)。
 - 判断能力状态或支持范围看[能力矩阵](docs/architecture/feature-roadmap.md)。选择适配层、改上游接触点或升级 DSH 看[框架](docs/architecture/framework.md)对应章节。落点不明先在 `docs/work/` 写方案。
-- 上游 npm 与子模块源码只读。优先扩展点，其次[包级补丁](patches/AGENTS.md)，最后才用[运行时补丁](packages/dsh-host/AGENTS.md)，须有锚点、G1 合同和迁移目标。升级须更新 `versions.lock.json`、排练 bump 并通过 G0–G4。
+- 上游 npm 与子模块源码只读。优先扩展点，其次[包级补丁](patches/AGENTS.md)，最后才用[运行时补丁](packages/dsh-host/AGENTS.md)，须有锚点、G1 合同和迁移目标。升级 DSH 或 Host Node、增减适配或交还上游时，按[升级规范](docs/architecture/upstream-upgrade.md)对照特性、记录变更，升级须更新 `versions.lock.json`、排练 bump 并通过 G0–G4。
 - 构建与发布遵循[变体和发布手册](docs/architecture/release-runbook.md)。Store 禁含 self/lab 的 `mh-exec`、shim 和 overlay 库。AppGallery 用独立包名与原生运行时。改 `HARMONY_SELF_BUILD` 同跑 `store_build_check.py` 和 `variant_check.py`。
 
 ## 权限与完成定义

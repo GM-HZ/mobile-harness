@@ -12,6 +12,7 @@ ROOT = Path.cwd().resolve()
 sys.path.insert(0, str(ROOT / "scripts/adaptation"))
 import device_lab
 import guidance_check
+import upgrade_check
 
 
 def check_mutation(name, transform):
@@ -53,6 +54,7 @@ def verify_example():
 
 def main():
     index = "docs/architecture/README.md"
+    matrix, history = upgrade_check.MATRIX, upgrade_check.HISTORY
     targets = {(ROOT / index).parent.joinpath(url).resolve()
                for url in re.findall(r"\]\(([^)]+)\)", (ROOT / index).read_text())}
     results = {
@@ -72,6 +74,20 @@ def main():
             lambda s: s + "\n[入口](missing-guide.md)\n") == 1,
         "reject_missing_ledger_flag": check_mutation("AGENTS.md",
             lambda s: s.replace("--record", "")) == 1,
+        "reject_deleted_feature": check_mutation(matrix,
+            lambda s: re.sub(r"^\| host \|.*\n", "", s, count=1, flags=re.M)) == 1,
+        "reject_unrecorded_feature": check_mutation(matrix, lambda s: s.replace(
+            "| host |", "| extra | 临时项 | 🔶 | self | 检查 | 人工 |\n| host |", 1)) == 1,
+        "reject_unknown_feature_gate": check_mutation(matrix,
+            lambda s: s.replace("| host-modules ", "| missing-gate host-modules ", 1)) == 1,
+        "reject_missing_decision": check_mutation(history,
+            lambda s: s.replace("| 移除 | zip-guide zip-target ", "| 移除 | zip-target ", 1)) == 1,
+        "reject_repeated_decision": check_mutation(history,
+            lambda s: s.replace("| 新增 | node-build |", "| 新增 | node-build node-build |", 1)) == 1,
+        "reject_silent_thaw": check_mutation(history,
+            lambda s: s.replace("| 冻结 | local-inference |", "| 保留 | local-inference |", 1)) == 1,
+        "reject_stale_upgrade_version": check_mutation("versions.lock.json",
+            lambda s: json.dumps({**json.loads(s), "dshRelease": "unrecorded"})) == 1,
     }
     print(json.dumps(results, indent=2))
     return 0 if all(results.values()) else 1

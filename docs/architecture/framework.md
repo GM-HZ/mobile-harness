@@ -24,6 +24,7 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 | 内容 | 家 |
 | --- | --- |
 | 上游版本与输入 hash | `versions.lock.json` + `docs/build-inputs.sha256` + `docs/guest-tools-lock.json` |
+| 用户行为、适用范围与验收入口 | [特性清单](feature-roadmap.md)，[逐版记录](../work/dsh-upgrades.md)保留历史决策 |
 | 适配面清单 | `adaptation/manifest.json`（自动生成） |
 | 锚点/补丁/目标 | `adaptation/anchors.json`、`adaptation/anchors.full.json`、`patches/series.json`、`patches/TARGETS.md`、`patches/targets.json` |
 | 收敛状态与迁移目标 | `adaptation/convergence.json` |
@@ -76,11 +77,7 @@ G  门禁/证据         gates/, scripts/adaptation/, docs/evidence
 
 ## 6. 上游 bump 流程
 
-1. `python3 scripts/adaptation/bump.py`（dry-run：拉 npm 包、逐条锚点、列受影响 manifest 条目）；
-2. 更新 `versions.lock.json`/lock/子模块 gitlink；
-3. 对目标版本排练 `patches/` 补丁（`patch_rehearsal`）；
-4. 构建 store、self、AppGallery，并跑发布演练。
-5. 按[版本交付与合并](../../AGENTS.md#版本交付与合并)在分支提交 G0–G4 证据与验收报告，等待用户明确指示合并。失败项按锚点定位到 manifest 条目。
+按[升级规范](upstream-upgrade.md)固定上一版输入，对照特性边界，逐项登记去向。基于旧锁排练目标版本，验收按变体覆盖 G0–G4。新增、缩减、移除和上游接管的依据随版本留存。
 
 ## 7. 门禁与证据模型
 

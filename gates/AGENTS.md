@@ -16,4 +16,5 @@
 - 移动文件合同需同时核对装配类和工具回传字节，见[专项验收](README.md#移动文件)。
 - `mobile-images` 在专用回环模拟器的普通包运行，与 AppGallery 共用图片验收，但分别记录变体结果。
 - G1 host-regressions 验证 daily 的正文提取，含额外文字、仅推理块或调用工具均不能通过精确复述。
+- G1 `guidance-docs` 离线核对[特性清单和逐版记录](../docs/architecture/upstream-upgrade.md)。升级时另用 `upgrade_check.py --base` 核对实际增删，改校验规则后跑 `python3 tests/bench/agent-context.py`。
 - 上游升级先暂存子模块指针，清单和 G0 按 Git 索引核验。对候选解包目录单跑 G1 `host-modules`，模块装载与真机启动分别留证。

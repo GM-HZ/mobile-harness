@@ -12,4 +12,4 @@
 
 ## 文档验证
 
-G1 的 `guidance-docs` 校验指令入口、章节与本地链接，`workflow-check` 校验 CI 接线。修改说明时还要核对命令的参数、前置条件及副作用。
+G1 的 `guidance-docs` 校验指令入口、章节、本地链接和[特性变更记录](architecture/upstream-upgrade.md#3-特性变更记录)，`workflow-check` 校验 CI 接线。修改说明时还要核对命令的参数、前置条件及副作用。

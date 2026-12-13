@@ -115,4 +115,6 @@ python3 gates/run.py --tier G2 --only entry-performance --record --fail-on-skip
 在已解出的普通包 DSH 层设置 `MH_DSH_ROOT`，用构建 Node 运行 G1 `mobile-files,patch-rehearsal`。将 `MH_EMULATOR` 指向专用回环模拟器，运行 G2 `mobile-images,mobile-files-session,extensions-session`。临时回环服务和单次审批只在模拟器使用。原生选择、分享和草稿恢复另按[移动文件合同](../docs/architecture/seams/mobile-files.md)实测。
 ## 上游装配合同
 
+升级先按[升级规范](../docs/architecture/upstream-upgrade.md)保留旧锁，逐项核对特性及增删记录。G1 `guidance-docs` 在浅克隆上也能检查清单。与旧提交对账需在有基线历史的仓库单独执行 `upgrade_check.py --base`。
+
 解包同一候选的核心层和可选层，把 `MH_DSH_ROOT` 指向含 `node_modules` 的 `dsh/`，`MH_DSH_LAYER` 指向含 `dsh-chunks.json` 的原始层。上游升级时先执行 `python3 scripts/adaptation/anchor_scan.py --map`。此时用装配后的 Host 钩子记录实际目标，并在归档里逐项检查唯一命中。执行 `python3 gates/run.py --tier G1 --only host-modules,host-contracts,installation-meta,mobile-files,patch-rehearsal --record --fail-on-skip`。其中 `host-modules` 逐个加载并解析改写结果，受限配置的编译检查不代表 AppGallery 包已通过运行验收。

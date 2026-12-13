@@ -1,0 +1,38 @@
+# DSH 升级变更记录
+
+[当前特性清单](../architecture/feature-roadmap.md#1-能力矩阵)定义行为和验收入口。[升级规范](../architecture/upstream-upgrade.md)说明如何追加记录。这里记录产品取舍和实测范围。同一次升级中，同一 ID 只出现一次。成组列出的 ID 共享处置，未覆盖的场景随版本报告保留。
+
+## 0.5.8 · DSH 0.2.2-rc.5
+
+以主线 `ab5c8e8`、build 115 为起点，回溯当时已有的行为和限制并首次编号。[主线证据](../evidence/device-lab/20261212-058-main-recheck.json)只覆盖当次实测。旧版 ZIP 三项来自该提交的 `docs/architecture/seams/history-zip.md`。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 基线 | host startup recovery settings account http sessions context background drawer | 原生 Host、云端对话、窄屏、恢复和前后台。 | 参照 build 115，后台完成与恢复连接分开统计。 |
+| 基线 | history zip-guide zip-target zip-reuse | 官网导入器另加账号引导后提示、默认工作区预选和相同归档重导复用。 | 仅旧实现承诺这些移动端附加行为。 |
+| 基线 | home attachments images transfer | 用户目录、草稿、图片和系统选择器。 | [附件及图片验证](../evidence/device-lab/20261212-058-115-attachments-plugins.json) |
+| 基线 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector | 普通工作区、签名执行、原生扩展、权限与调试边界。 | 各变体支持程度不同，任意未签名共享库不支持。 |
+| 基线 | skill plugins plugin-list mcp lsp office forge liveshare voice remote | 扩展、按需资源、语音与跨设备。 | 覆盖范围以既有合同和当次证据为限。 |
+| 基线 | variants appgallery local-inference terminal desktop jit device-lab ci | 发行变体、范围限制及交付流程。 | 本地模型推理已冻结，保留 self。 |
+
+## 0.5.9 · DSH 0.3.0-rc.1
+
+从 `ab5c8e8` 升级。用户确认适配新版、撤下自研 ZIP 逻辑、仅冻结本地模型推理。候选 `8cda1c5`，build 117。探针修正 `0d6a144`。[版本报告](2026-12-13-059-dsh-030.md)和[实测明细](../evidence/device-lab/20261213-059-117-dsh-030.json)记录 G0–G4、失败和复测。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 新增 | node-build | 上游提高运行时下限，补齐鸿蒙 Node 源码构建、平台差异和签名脚本。属于构建适配。 | 新增 G1 `host-modules`，另核对签名输入和设备 Node 版本。 |
+| 调整 | host startup http | 原生 Node 24.14.1 → 24.24.0，工作区 Node 不变。重建分层和索引，跟进无 JIT HTTP 入口。 | 装配合同和真机启动通过。空闲 PSS 单次高出 105.7 MiB，需复测。 |
+| 调整 | account | 探针读取模型目录改用 `models/catalog`，会话选模及账号边界保留。 | 初次 404，改后七项通过。没有新登录验收。 |
+| 上游接管 | history | 由 DSH 负责官网归档导入，保留既有会话。 | 普通包客户端和服务端与上游字节一致。本轮未操作 ZIP，未验证跨版重导。 |
+| 移除 | zip-guide zip-target zip-reuse | 按用户决定撤下移动端专属引导、工作区预选、重导复用。移除 `history-zip-client.patch`、`history-zip-preference.patch`、`history-zip-reuse.patch`。 | 同步移除 `history-zip-offline`、`history-zip-onboarding`、`emulator-chat-import`、`emulator-chat-import-ui`。保留旧会话和用户目录。回退需先用隔离副本核对旧版读取能力。 |
+| 调整 | voice | 增加 `voice-local-default.patch`，维持 SenseVoice 默认值，尊重显式选择。 | 补丁排练通过，本次未复验录音。 |
+| 调整 | ptc liveshare forge | 跟随工具注册和调用接口移动，保留共享授权隔离及随包命令桥。 | Host 合同通过，公网中继、真实私有 PR 未重测。 |
+| 调整 | plugins plugin-list drawer home attachments settings | 重定位插件查询、抽屉、路径、输入框和设置补丁。 | G2 发现页配置恢复复测通过，真机关闭设置后从侧栏按系统返回会离开前台。 |
+| 调整 | lsp office | 适配版本目录、交付清单和 Kit 入口，保留 self 按需、Store 和 lab 随包。 | self 真机首次安装、跳转与转换通过。随包 LSP 改用 Store 复验，lab 未实测。 |
+| 调整 | appgallery | 受限配置同步停用依赖插件和 MCP 管理的上游推荐。 | 本地包结构通过。未做云签名和真机验收。 |
+| 保留 | recovery sessions context background | 保留原会话、恢复与前后台合同。 | 320 条升级前时间的会话、87 个工作区目录，未逐 ID 比对。30 秒样本返回后才写入。长对话专项未跑。 |
+| 保留 | images transfer exec exec-copy guest-tools libraries native-extensions approval inspector | 保留图片、系统文件、签名工具、审批和调试边界。 | 普通包图片、Inspector 和真机执行、扩展、编程通过。未覆盖全部系统文件来源。 |
+| 保留 | skill mcp remote variants device-lab ci | 扩展与交付边界不变，远程主机仍属实验。 | 回环扩展和本地交付检查通过，远程主机真机、CI runner 未验。 |
+| 冻结 | local-inference | 延续用户指定的本地推理冻结。self 和语音识别继续维护。 | 未调用本地模型，未跑包含该路径的组合套件。 |
+| 保留 | unsigned-libs terminal desktop jit | 延续不支持、延期和无 JIT 边界。 | 无新增支持承诺。 |

@@ -191,7 +191,7 @@ def main():
                 {"id": "compat-contracts", "command": "python3 scripts/adaptation/compat_contracts.py",
                  "covers": "forge/package/liveshare/sharp public behavior contracts", "timeout": 120},
                 {"id": "guidance-docs", "command": "python3 scripts/adaptation/guidance_check.py",
-                 "covers": "AGENTS/framework/roadmap/module guidance files, sections and indexes",
+                 "covers": "guidance routes, DSH pins, feature coverage, upgrade decisions and registered gate IDs",
                  "timeout": 120},
                 {"id": "remote-hosts-contract", "command": "node tests/contract/remote-hosts.cjs",
                  "covers": "self/lab gate, HTTPS origin, same-origin token exchange and metadata-only persistence",

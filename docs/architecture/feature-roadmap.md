@@ -8,33 +8,55 @@
 
 ## 1. 能力矩阵
 
-| 能力 | 状态 | 说明 / 证据 |
-| --- | --- | --- |
-| 包内签名 ELF 与工作区脚本 | ✅ | Mate 60 已验证随包 Node 运行工作区 JS、Python 原生库和签名 jq。 [真机记录](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) |
-| 工作区原生文件直接执行（`./tool`） | 🔶 | self 对逐字节相同的核心命令副本复用包内签名原件，保留调用名和参数。Mate 60 已验证改名后的 Node 和 BusyBox，其他原生文件需单独验收。[主线对照与 G3 复验](../evidence/device-lab/20261212-main-self-build80-mate60-g3.json) · [历史复验](../evidence/device-lab/20261127-v1.0.0-mate60-self-g3-exec.json) |
-| 运行时下载静态/动态工具 | 🔶 | 已验证固定版本 jq 的包校验和随包签名执行路径。其他下载的原生工具仍须按各自路径验收。 |
-| 工作区限定执行（`workspace-write`） | 🔶 | Mate 60 应用内 Landlock 查询返回 `ENOSYS`，该模式仍缺可用的强制沙箱后端。文件工具可以在工作区内编辑。Bash 准备失败时保留拒绝结果并提示按命令申请单次授权。 [真机记录](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) |
-| 常用动态库覆盖 | ✅ | `patches/`? 不，`docs/guest-tools-lock.json` libraries + `HARMONY_GUEST_LIB_GROUPS` |
-| 构建期签名原生扩展（dlopen） | ✅ | `extensions[]` overlay；node 扩展 dlopen 实测 |
-| 运行时任意未签名 `.so` dlopen | ❌ | 只有构建期签名；需用户态 dlopen 加载器（大工程） |
-| Forge（真实账号/GitHub） | ✅ | 真实私有 PR 验收；launcher 走 packaged spawn |
-| LiveShare（relay/浏览器） | 🔶 | 本地/中继 fixture 通过；真机与公网 Relay 未验 |
-| LSP（代码智能） | 🔶 | 默认关闭。PluginManager 启用，self 首次启用下载锁定的 JS 语言服务，Store / lab 在可选层离线提供。见 [交付合同](seams/host-startup-lsp.md) |
-| 手机文件与目录 | 🔶 | [桌面路径、附件草稿与系统选择器](seams/mobile-files.md)。普通版与 AppGallery 共用原生图片处理。系统分享与相册格式需按设备验证。 |
-| DeepSeek 官网历史 | 🔶 | 沿用 DSH 原生设置入口与导入规则。手机端不附加引导、重导去重或后台同步。 |
-| 语音输入（SenseVoice） | 🔶 | 设备路径适配中；`emulator-voice-input` |
-| Office 预览/转换 | 🔶 | self 按需获取转换资源，Store/lab 随包。Mate 60 self 按需版已通过 ArkWeb 的 DOCX → PDF 真机验证，其他格式和随包版仍需分别验收。见[交付合同](seams/host-startup-lsp.md#office)、`device-lab-office` 和 `emulator-office*` |
-| Skill | 🔶 | 内置、项目和插件提供的技能。项目优先级、热更新和隔离见 `extensions-session`。 |
-| 包管理（pnpm/插件） | 🔶 | 官方市场、纯 JS 依赖、升级回滚、卸载和恢复。见 `extensions-market`、`extensions-discover` 和 `emulator-plugin-*`。 |
-| MCP | 🔶 | Node、Python 3、已安装包的 npx 兼容入口和 Streamable HTTP。无通用 npx 下载或 uvx。见[扩展合同](seams/extensions.md)。 |
-| PTY / 终端 | ⏸ 延期 | 平台无 `/dev/ptmx`；不作为当前目标 |
-| GUI/手机操控、容器/systemd/dbus | ⏸ 范围外 | 平台边界 |
-| Node JIT | ⏸ 当前 jitless | 构建默认 `--jitless`；可另评估 |
-| 远程主机 | 🔶 | self/lab 提供 HTTPS 直连实验入口。SSH 隧道、断线续接和真机待验 |
-| AppGallery 发布变体 | 🔶 | 独立包名与隐私入口、原生图片处理和搜索。发布演练校验原生包形状 |
-| 后台常驻（HarmonyOS 长时任务） | ✅ | 默认关闭，开启后申请通知权限；真机后台 35 分钟/锁屏通过；通知停止 action 待点击验证 |
-| 真机自动化门禁 | 🔶 | device_lab 协议就绪；需解锁/在线，脚本化调度待接 CI |
-| CI runner 实跑 | 🔶 | 4 个 workflow 已定义；本地等价验证完成，未在 runner 实跑 |
+每个 ID 代表一个需要独立做升级决定的行为或边界。按[升级规范](upstream-upgrade.md)逐项对照，去向见[逐版变更记录](../work/dsh-upgrades.md)。ID 永久保留其含义。
+
+✅ 有对应实测，🔶 仅覆盖所列范围或仍需专项验证，⏸ 暂停或范围外，❌ 不支持。状态描述历史上达到的边界。**验收入口只说明如何检查，候选是否通过以当次证据为准**。普通包指 self、Store、lab，AppGallery 单列差异。`人工` 表示还需对应操作或审查，`—` 表示本阶段无正向验收。带参数占位符的探针须按[门禁手册](../../gates/README.md)单跑，`mate60-proot-exec` 分别由真机 `exec` 和 `overlay` 套件调用。
+
+| ID | 能力 | 状态 | 适用范围 | 升级后须核对的行为与边界 | 验收入口 |
+| --- | --- | --- | --- | --- | --- |
+| host | Host 与工作区 | ✅ | 全部 | 原生 Node 运行 DSH。普通包保留独立 Alpine Node。核对实际版本、扩展加载和无 JIT 启动。 | host-modules nightly-native-addon device-lab-verify |
+| node-build | 原生 Node 构建 | 🔶 | 构建 | [构建输入](../work/2026-12-13-059-dsh-030.md)与源码、许可及库摘要一致。新编译库单独验签和真机复验。 | adaptation-verify release-evidence 人工 |
+| startup | 启动与解包 | ✅ | 普通包 | [索引及分层](seams/host-startup-lsp.md)与当前包匹配，升级和切换变体不复用错误层。分报回环就绪与聊天可用。 | startup-warm-budget host-regressions device-lab-verify 人工 |
+| recovery | 启动恢复 | ✅ | 普通包 | 坏插件触发安全启动，恢复页能禁用或回滚，原配置和会话可读。 | nightly-recovery 人工 |
+| settings | 设置与声明 | 🔶 | 全部 | [恢复和版权入口](seams/web-settings-injection.md)按变体展示，DeepSeek 许可可读。AppGallery 隐私入口独立。 | host-contracts 人工 |
+| account | 账号与云模型 | 🔶 | 全部 | 登录态保留，模型目录、账号授权与会话选模一致，沿用用户的默认模型和推理设置。 | emulator-account device-lab-coding 人工 |
+| http | 网络与网页 | 🔶 | 普通包 | 无 JIT 的 HTTP/1 保留代理、请求体和错误语义，网页工具按需加载转换器。 | host-modules emulator-web-tools |
+| sessions | 会话持久化 | ✅ | 普通包 | 升级后旧会话可打开，续聊上下文正确，重启后仍可读。持久化失败不得覆盖已有会话。 | device-lab-daily host-contracts 人工 |
+| context | 长对话 | 🔶 | 普通包 | 摘要和溢出恢复保留当前输入，重启可续聊。 | emulator-compaction emulator-compaction-overflow |
+| history | DeepSeek 官网历史 | 🔶 | 普通包 | 上游设置入口及导入规则。无手机专属引导、重导去重和后台同步承诺。保留已导入会话。 | 人工 |
+| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。曾验证 35 分钟后台和锁屏，通知停止按钮待验。分开记录后台完成与返回后完成。 | device-lab-daily emulator-background-schedule 人工 |
+| drawer | 侧栏和窄屏操作 | 🔶 | 普通包 | 抽屉遮罩、收起后点击和减少动效可用，单独验证系统返回路径。 | host-contracts extensions-discover 人工 |
+| home | 用户目录与项目隔离 | ✅ | 普通包 | [桌面路径](seams/mobile-files.md)与既有用户目录一致，项目 .dsh 隔离，Host、Bash 和 MCP 能读取各自授权的文件。 | mobile-files mobile-files-session extensions-session |
+| attachments | 对话文件与草稿 | 🔶 | 普通包 | 原件有回执且存在才交给工具，本地未发送附件按会话隔离，重启、撤销和缺失文件均可处理。 | mobile-files mobile-files-session 人工 |
+| images | 图片上传与发送 | 🔶 | 全部 | 核对原件、缩放、透明图片和损坏样本的上传回执及发送状态。相册格式须按设备验证。 | mobile-images appgallery-images 人工 |
+| transfer | 手机文件流转 | 🔶 | 手机 | [系统选择器和分享](seams/mobile-files.md)仅处理授权 URI，确认归属后添加，取消后清临时副本。 | 人工 |
+| exec | 包内签名程序与脚本 | ✅ | 普通包 | [Mate 60](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) 验证包内 Node 运行工作区 JS、Python 原生库和签名 jq，按变体核对结果与退出码。 | mate60-proot-exec |
+| exec-copy | 工作区原生文件 | 🔶 | self | [改名副本](../evidence/device-lab/20261212-main-self-build80-mate60-g3.json)按签名原件、调用名和参数的原断言验收。其他原生文件需单验。[历史复验](../evidence/device-lab/20261127-v1.0.0-mate60-self-g3-exec.json) | mate60-proot-exec |
+| guest-tools | 工具安装 | 🔶 | self | 固定版本 jq 的包校验、签名执行和实际输出。其他工具逐项验证。 | mate60-proot-exec |
+| libraries | 动态库覆盖 | ✅ | self、lab | [工具锁](../guest-tools-lock.json)的 libraries 与 HARMONY_GUEST_LIB_GROUPS 一致，原生命令能加载所需库。 | mate60-proot-exec variant-self-check |
+| native-extensions | 签名原生扩展 | ✅ | self、lab | 构建期 extensions 清单和 [overlay](seams/native-overlay.md) 可用，实际调用 Node 扩展并核对返回值。 | mate60-proot-exec nightly-native-addon |
+| unsigned-libs | 任意未签名共享库 | ❌ | 全部 | 运行时任意 .so 加载不在支持范围。签名扩展的验收只适用于随包内容。 | — |
+| approval | 工作区写入与审批 | 🔶 | 普通包 | Mate 60 的 Landlock 返回 ENOSYS。文件工具可编辑，缺强制沙箱时 Bash 默认拒绝，仅允许批准的命令执行一次。验证 Diff、拒绝、撤销。[记录](../evidence/device-lab/20261126-mate60-1.0.0-g3-recheck.json) | device-lab-coding |
+| ptc | PTC 与 Workflow | 🔶 | 普通包 | 受限 worker 保持文件边界、审批归属、回调和退出清理。链接能力测试仅覆盖环境前提。 | host-modules emulator-ptc-boundary emulator-ptc-approval emulator-workflow |
+| inspector | 调试工具 | 🔶 | 普通包 | 按授权开放 Inspector 代理，停用后连接和入口撤回。 | nightly-inspector-availability nightly-inspector |
+| skill | Skill | 🔶 | 普通包 | 内置、项目和插件提供的技能按[优先级](seams/extensions.md)发现，热更新、隔离、撤回可验证。 | extensions-session extensions-market |
+| plugins | 插件与 pnpm | 🔶 | 普通包 | 保留来源和信任确认、显式超时及取消。核对纯 JS 包安装、升级、回滚、卸载和配置还原，公网另验。 | extensions-market extensions-discover nightly-plugin-git-update 人工 |
+| plugin-list | 插件列表与自动化 | ✅ | 普通包 | [安装元数据与响应](seams/extensions.md)匹配实时状态，保留受保护项，核对并发查询预算。 | installation-meta entry-performance |
+| mcp | MCP | 🔶 | 普通包 | Node、Python 3 stdio、本地已安装包的 npx 入口与 Streamable HTTP。验证注册、调用和撤回，无通用 npx 下载或 uvx。 | extensions-session nightly-mcp-stdio |
+| lsp | 代码导航 | 🔶 | 普通包 | [LSP](seams/host-startup-lsp.md) 默认关闭。self 首次启用下载锁定包并可复用，Store、lab 随包。验证 TS 和 Python 跳转及启用状态恢复。 | device-lab-lsp nightly-lsp-bundle |
+| office | 文档转换 | 🔶 | 普通包 | [Office](seams/host-startup-lsp.md#office) 在 self 按需，Store、lab 随包。Mate 60 self 已验证实际 DOCX 转 PDF 和清理，其他格式及随包版单验。 | device-lab-office emulator-office |
+| forge | GitHub 与 Forge | ✅ | 普通包 | [账号及命令桥](seams/forge-upstream-seam.md)沿用随包启动器。曾通过真实私有 PR 验收，凭据与公网操作按授权另验。 | emulator-forge-account emulator-forge-github 人工 |
+| liveshare | LiveShare | 🔶 | 普通包 | [共享会话](seams/liveshare-upstream-seam.md)保持权限隔离。本地和中继夹具通过，真机与公网 Relay 待验。 | emulator-liveshare-browser emulator-liveshare-relay host-modules |
+| voice | 语音输入 | 🔶 | 普通包 | [SenseVoice](seams/speech-upstream-seam.md) 保留设备识别默认值，尊重显式选择，复验录音和回填。 | emulator-voice-input 人工 |
+| remote | 远程主机 | 🔶 | self、lab | HTTPS 同源直连，仅持久化元数据。SSH 隧道、断线续接和真机待验。 | remote-hosts-contract 人工 |
+| variants | 安装包与变体 | ✅ | 构建 | 按[变体定义](../../variants/)验包。Store 排除自建工具和 overlay，self 保留签名工具，lab 独立核对，记录体积和摘要。 | build-store-shape variant-store-check variant-self-check release-evidence |
+| appgallery | AppGallery 原生版 | 🔶 | AppGallery | [独立包名和受限配置](seams/appgallery-native-host.md)，隐私、原生图片和搜索按该变体验证。发布演练只能证明包结构。 | appgallery-images appgallery-search release-dry-run 人工 |
+| local-inference | 本地模型推理 | ⏸ | 冻结 | 不装模型、不运行推理或包含该路线的组合测试。self 和语音识别继续维护。 | — |
+| terminal | PTY 与终端 | ⏸ | 延期 | 平台无 /dev/ptmx，不承诺交互终端。 | — |
+| desktop | 桌面专属环境 | ⏸ | 范围外 | GUI 操控、容器、systemd、dbus 不在支持范围。 | — |
+| jit | Node JIT | ⏸ | 全部 | 保持无 JIT 运行。需要 JIT 的依赖须另行评估。 | host-modules |
+| device-lab | 真机自动化 | 🔶 | 验收 | USB 在线、解锁与空闲检查，手动调度七项真机验收。CI 调度待接入。 | device-lab-verify 人工 |
+| ci | CI 工作流 | 🔶 | 验收 | 本地核对工作流接线，runner 实跑另留证。 | workflow-check 人工 |
 
 ## 2. 新增功能的落点（按类型）
 
@@ -89,7 +111,7 @@
 
 | 优先级 | 事项 | 落点 |
 | --- | --- | --- |
-| P0 | ~~全量锚点扫描（host patch 全覆盖）~~ 已完成：44 literal 全映射/校验，15 ambiguous 仅存在性 | `anchors.full.json` + `anchor_scan.py` + bump |
+| P0 | 全量锚点扫描已接入。逐次核对歧义、漂移和跳过数，见[升级排练](upstream-upgrade.md) | `anchors.full.json` + `anchor_scan.py` + bump |
 | P0 | pinned PRoot 供应链（源码/构建脚本/版本） | `docs/build-inputs.sha256` + 新 build 脚本 |
 | P1 | CI 真跑（PR/nightly/release） | `.github/workflows/*` + self-hosted runner |
 | P1 | 真机门禁调度（解锁检测、异步队列） | `device_lab.py` + gate-device |

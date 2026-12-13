@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+import upgrade_check
+
 ROOT = Path(__file__).resolve().parents[2]
 MODULES = (
     "packages/dsh-host", "runtime/harmonyos/compat", "runtime/harmonyos/native",
@@ -14,21 +16,27 @@ SECTIONS = {
     "AGENTS.md": ["完成定义"],
     "docs/AGENTS.md": ["文档分层", "写作规则", "文档验证"],
     "docs/architecture/framework.md": ["分层", "所有权", "硬性不变量", "改动落点", "门禁", "已知边界"],
-    "docs/architecture/feature-roadmap.md": ["能力矩阵", "新增功能的落点", "待办优先级"],
+    upgrade_check.MATRIX: ["能力矩阵", "新增功能的落点", "待办优先级"],
+    upgrade_check.GUIDE: ["固定基线", "更新适配", "特性变更记录", "验收与回退"],
     **{f"{module}/AGENTS.md": ["规则"] for module in MODULES},
 }
 # Compare resolved repository paths, not link labels or incidental mentions.
 INDEXES = {
     "AGENTS.md": {
+        upgrade_check.GUIDE,
         "docs/architecture/framework.md", "docs/architecture/feature-roadmap.md",
         "runtime/harmonyos/packaging/AGENTS.md", "gates/AGENTS.md", "gates/README.md",
     },
     "docs/architecture/README.md": {
+        upgrade_check.GUIDE, upgrade_check.HISTORY,
         "AGENTS.md", "docs/AGENTS.md", "docs/architecture/framework.md",
         "docs/architecture/feature-roadmap.md", "docs/architecture/compat-layer.md",
         "docs/architecture/release-runbook.md", "docs/architecture/seams/README.md",
         "docs/work/2026-11-20-architecture-delivery.md",
     },
+    upgrade_check.GUIDE: {upgrade_check.MATRIX, upgrade_check.HISTORY, "gates/README.md"},
+    upgrade_check.MATRIX: {upgrade_check.GUIDE, upgrade_check.HISTORY},
+    upgrade_check.HISTORY: {upgrade_check.MATRIX, upgrade_check.GUIDE},
 }
 
 
@@ -80,7 +88,11 @@ def main():
     files = set(SECTIONS) | set(INDEXES) | {
         "gates/README.md", "docs/architecture/seams/README.md", "docs/architecture/release-runbook.md",
     }
-    tiers = json.loads((ROOT / "gates/registry.json").read_text())["tiers"]
+    registry = json.loads((ROOT / "gates/registry.json").read_text())
+    try:
+        upgrade_check.check(ROOT, registry)
+    except (ValueError, OSError, KeyError) as error:
+        failures.append(f"upgrade checklist: {error}")
     for name in sorted(files):
         path = ROOT / name
         if not path.is_file():
@@ -94,12 +106,12 @@ def main():
             if not any(section in heading for heading in headings):
                 failures.append(f"{name}: missing section {section!r}")
         failures.extend(check_links(ROOT, name, text))
-        failures.extend(check_gate_examples(name, text, tiers))
+        failures.extend(check_gate_examples(name, text, registry["tiers"]))
     if failures:
         for failure in failures:
             print("FAIL", failure, file=sys.stderr)
         return 1
-    print(f"G1 guidance docs OK: {len(files)} files, headings, local links and gate examples")
+    print(f"G1 guidance docs OK: {len(files)} files, links, gate examples and upgrade checklist")
     return 0
 
 
