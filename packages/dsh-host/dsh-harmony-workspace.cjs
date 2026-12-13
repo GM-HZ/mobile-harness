@@ -5,7 +5,7 @@ const path = require('node:path');
 const guestRoot = '/workspace-native';
 
 function outside() {
-  return new Error('Harmony tool requires a path in the native DSH workspace. 请从工作区主目录选择项目。旧会话可用 /workspace-migrate 预览迁移。提高权限无法改变项目路径。');
+  return new Error('Harmony tool requires a path in the native DSH workspace. 请从工作区主目录选择项目。提高权限无法改变项目路径。');
 }
 
 function within(root, target) {

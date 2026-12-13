@@ -119,6 +119,7 @@ check('forge-command-guard', async () => {});
 
 def main():
     subprocess.run(["node", str(ROOT / "tests/contract/guest-memory-usage.cjs")], check=True)
+    subprocess.run(["node", str(ROOT / "tests/contract/guest-stdio.cjs")], check=True)
     result = subprocess.run(["node", "-e", FIXTURE], capture_output=True, text=True,
                             env={**os.environ, "MH_COMPAT": str(COMPAT)})
     output = result.stdout + result.stderr

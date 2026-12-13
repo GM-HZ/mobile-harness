@@ -181,7 +181,6 @@ class DshEngine {
       if (fileIo.accessSync(appGalleryPatch)) fileIo.unlinkSync(appGalleryPatch);
       this.copyGuest(context, 'dsh-harmony-activity.cjs', root + '/dsh-harmony-activity.cjs');
       this.copyGuest(context, 'dsh-harmony-workspace.cjs', root + '/dsh-harmony-workspace.cjs');
-      this.copyGuest(context, 'dsh-harmony-migrate.cjs', root + '/dsh-harmony-migrate.cjs');
       this.copyGuest(context, 'dsh-harmony-environment.cjs', root + '/dsh-harmony-environment.cjs');
       this.copyGuest(context, 'dsh-harmony-subprocess.mjs', root + '/dsh-harmony-subprocess.mjs');
       this.copyGuest(context, 'dsh-harmony-bash-pipe.mjs', root + '/dsh-harmony-bash-pipe.mjs');
@@ -477,7 +476,7 @@ class DshEngine {
       this.publish('正在准备本地服务…', undefined, { phase: '启动服务', percent: 66 });
       this.prepareTimezone(root);
 
-      for (const name of ['fetch-shim.cjs', 'fetch-shim-boot.cjs', 'dsh-client.cjs', 'dsh-boot-cache.cjs',
+      for (const name of ['fetch-shim.cjs', 'fetch-shim-boot.cjs', 'guest-stdio.cjs', 'dsh-client.cjs', 'dsh-boot-cache.cjs',
         'dsh-client.patch.yml', 'dsh-seccomp-probe.cjs']) {
         this.copyGuest(context, name, root + '/' + name);
       }

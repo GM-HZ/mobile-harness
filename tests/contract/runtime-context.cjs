@@ -2,7 +2,6 @@
 
 const assert = require('node:assert/strict');
 require('./workspace-policy.cjs');
-require('./workspace-migrate.cjs');
 const workspace = require('node:fs').realpathSync(__dirname);
 globalThis.__harmonyWorkspace = require('../../packages/dsh-host/dsh-harmony-workspace.cjs').createWorkspacePolicy(workspace);
 const plugin = require('../../packages/dsh-host/dsh-harmony-environment.cjs');
@@ -13,10 +12,24 @@ const agent = { session: { id: 'fake-session-id' } };
 let cwd = workspace;
 let host;
 const entries = [];
+let access;
+let resolved = workspace;
+const resolutions = [];
 
 
-assert.deepEqual(plugin.inject, ['systemPrompt', 'workingDirectory']);
+assert.deepEqual(plugin.inject, ['systemPrompt', 'workingDirectory', 'fs']);
 plugin.apply({
+  on(name, handler) {
+    assert.equal(name, 'working-directory/access');
+    access = handler;
+  },
+  fs: {
+    async resolve(path, options) {
+      resolutions.push({ path, ...options });
+      return { displayPath: path, targetKey: resolved };
+    },
+    processPath(target) { return target.targetKey; },
+  },
   systemPrompt: {
     getContextOrder(name) {
       assert.equal(name, 'WORKING_DIRECTORY');
@@ -59,7 +72,7 @@ for (cwd of [workspace, workspace + '/fake-project-name']) {
 }
 for (cwd of [workspace + '-old/fake-project-name', workspace + '/../fake-home-dir']) {
   const text = entry.text({ agent });
-  assert.match(text, /在受管工作区之外.*旧项目/);
+  assert.match(text, /在受管工作区之外.*从工作区主目录选择项目/);
   assert.ok(text.length <= 270);
   assert.doesNotMatch(text, /fake-|workspace-native|\//);
 }
@@ -73,7 +86,43 @@ host = undefined;
 cwd = workspace;
 assert.match(entry.text({ agent }), /位于受管工作区范围内/);
 assert.equal(entries.length, 1);
-console.log('Verified the local Harmony runtime context and session scope');
+
+async function checkDirectoryAccess() {
+  const signal = new AbortController().signal;
+  const allow = () => 'upstream result';
+  const fail = () => assert.fail('Rejected directory access called the upstream handler');
+  assert.equal(await access({ agent, path: '.', signal }, allow), 'upstream result');
+  assert.deepEqual(resolutions, [{ path: '.', cwd: workspace, signal }]);
+
+  resolved = require('node:path').dirname(workspace);
+  await assert.rejects(access({ agent, path: '~/dev', signal }, fail), /native DSH workspace/);
+  resolved = __filename;
+  await assert.rejects(access({ agent, path: 'runtime-context.cjs', signal }, fail), /必须是文件夹/);
+  resolved = workspace;
+  const originalRejection = new Error('upstream policy refusal');
+  await assert.rejects(access({ agent, path: '.', signal }, () => { throw originalRejection; }),
+    error => error === originalRejection);
+
+  const before = resolutions.length;
+  assert.equal(await access({ agent, path: null, signal }, allow), 'upstream result');
+  assert.equal(await access({ agent, path: '', signal }, allow), 'upstream result');
+  host = { id: 'fake-remote-host', cwd: '/fake-remote-path' };
+  assert.equal(await access({ agent, path: '/fake-remote-path', signal }, allow), 'upstream result');
+  host = undefined;
+  assert.equal(resolutions.length, before);
+
+  const aborted = new Error('cancelled');
+  await assert.rejects(access({ agent, path: '.', signal: AbortSignal.abort(aborted) }, fail),
+    error => error === aborted);
+  assert.equal(resolutions.length, before);
+}
+
+checkDirectoryAccess().then(() => {
+  console.log('Verified the local Harmony runtime context, session scope and directory access');
+}, error => {
+  console.error(error);
+  process.exitCode = 1;
+});
 
 // Apply the actual boot adapter to the assembled tool without starting DSH.
 if (process.argv.includes('--assembled')) {

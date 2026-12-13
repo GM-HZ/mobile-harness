@@ -50,7 +50,7 @@ if (m.rss === null) {
 console.log('MEMORY_HEAP_OK');
 JS
 
-echo 'require("node:test")("local",()=>require("node:assert/strict").equal(require("mh-local-lib"),42))' > project.test.cjs
+echo 'require("node:fs").writeFileSync("test.context",process.env.NODE_TEST_CONTEXT || "none");require("node:test")("local",()=>require("node:assert/strict").equal(require("mh-local-lib"),42))' > project.test.cjs
 node -e 'const p=require("node:child_process").spawnSync("/bin/node",["-p","40+2"],{encoding:"utf8",timeout:5000}); console.log("SPAWN="+(p.error?.code || (p.status===0 && p.stdout.trim()==="42" ? "OK" : "FAILED")))'
 node - <<'JS'
 const { spawn } = require('node:child_process');
@@ -64,7 +64,13 @@ child.on('close', code => {
   console.log('ASYNC_SPAWN=' + (failure || (match ? 'OK' : 'FAILED')));
 });
 JS
-if node --test project.test.cjs > test.log 2>&1; then echo NODE_DEFAULT_OK; else echo "NODE_DEFAULT_EXIT=$?"; fi
+if node --test project.test.cjs > test.log 2>&1; then
+  grep -q 'pass 1' test.log
+  grep -qx 'child-v8' test.context
+  echo NODE_DEFAULT_OK
+else
+  echo "NODE_DEFAULT_EXIT=$?"
+fi
 node --test --test-isolation=none project.test.cjs > single.log 2>&1
 grep -q 'pass 1' single.log
 echo NODE_SINGLE_OK

@@ -866,7 +866,6 @@ async function main() {
       JSON.stringify(path.join(root, 'dsh-harmony-subprocess.mjs')) +
       '\n    - id: harmony-activity\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-activity.cjs')) +
       '\n    - id: harmony-environment\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-environment.cjs')) +
-      '\n    - id: harmony-migrate\n      name: ' + JSON.stringify(path.join(root, 'dsh-harmony-migrate.cjs')) +
       '\n' + fileSystemOverlay), { mode: 0o600 });
   const profileName = appGallery
     ? (safeMode ? 'mobile-appgallery-recovery' : 'mobile-appgallery')

@@ -9,8 +9,17 @@ const checks = [
 function createEnvironmentContext(workspace) {
   return {
     name: 'harmony-environment',
-    inject: ['systemPrompt', 'workingDirectory'],
+    inject: ['systemPrompt', 'workingDirectory', 'fs'],
     apply(ctx) {
+      ctx.on('working-directory/access', async ({ agent, path, signal }, next) => {
+        signal.throwIfAborted();
+        if (path && ctx.workingDirectory.host(agent.session) === undefined) {
+          const target = await ctx.fs.resolve(path, { cwd: ctx.workingDirectory.get(agent.session), signal });
+          signal.throwIfAborted();
+          workspace.requireProject(ctx.fs.processPath(target));
+        }
+        return next();
+      });
       ctx.systemPrompt.context({
         name: 'harmony:environment',
         order: ctx.systemPrompt.getContextOrder('WORKING_DIRECTORY') + 1,
@@ -21,7 +30,7 @@ function createEnvironmentContext(workspace) {
 
           const kind = workspace.classify(ctx.workingDirectory.get(session));
           const location = kind === 'inside' ? '当前目录位于受管工作区范围内。' :
-            kind === 'outside' ? '当前目录在受管工作区之外。旧项目可由用户预览迁移。' :
+            kind === 'outside' ? '当前目录在受管工作区之外。请从工作区主目录选择项目。' :
               '当前会话目录归属未知。';
           return [environment, location, checks].join('\n');
         },

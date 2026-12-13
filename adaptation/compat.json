@@ -32,6 +32,21 @@
       "priority": "P2"
     },
     {
+      "file": "guest-stdio.cjs",
+      "consumers": [
+        "runtime/harmonyos/compat/fetch-shim-boot.cjs",
+        "apps/harmonyos/entry/src/main/ets/runtime/DshEngine.ets"
+      ],
+      "upstream": "Alpine Node 24.14.1 child_process standard pipes",
+      "decision": "keep-compat",
+      "gates": [
+        "compat-contracts",
+        "workspace-tools-session"
+      ],
+      "gateNote": "Managed guest POSIX stdio only. Preserve spawn errors, exit codes and default test isolation.",
+      "priority": "P1"
+    },
+    {
       "file": "dsh-harmony-forge.cjs",
       "consumers": [
         "packages/dsh-host/dsh-native-web.cjs"

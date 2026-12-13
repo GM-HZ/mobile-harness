@@ -2,6 +2,10 @@ const installed = require('/fetch-shim.cjs').installFetchShim();
 if (!process.env.HARMONY_PROOT_MANAGED_SHELL) console.log('PHONE_FETCH_SHIM', installed);
 
 if (process.env.HARMONY_PROOT_MANAGED_SHELL === '1') {
+  if (process.platform === 'linux' && process.arch === 'arm64' &&
+      process.versions.node === '24.14.1' && !process.permission) {
+    require('/guest-stdio.cjs').install();
+  }
   const original = process.memoryUsage;
   function memoryUsage() {
     try {

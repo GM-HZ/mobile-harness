@@ -36,6 +36,11 @@ Preloads the dshm `fetch-shim.cjs` for guest Node processes and pnpm.
 Managed guest processes keep Node's memory counters when available. If reading the resident set fails because process statistics are missing or access is denied, `process.memoryUsage()` returns the three V8 counters, with `rss` and `arrayBuffers` set to `null`. The direct RSS API retains its original error. DSH has no provider hook inside a workspace Node process. Cover both cases in `compat-contracts` and `workspace-tools-session`.
 Decision: keep-compat. Gates: `capability-parity-gate`, `emulator-liveshare-relay`.
 
+### guest-stdio.cjs
+
+Only the pinned, managed Alpine Node uses POSIX pipes for the three standard streams. The [workspace contract](seams/mobile-files.md) documents the device restriction, failure handling and retirement criteria. No IPC emulation or test isolation override.
+Decision: keep-compat. Gates: `compat-contracts`, `workspace-tools-session`.
+
 ### dsh-harmony-forge.cjs
 
 Forge/GitHub runner account bridge used by the host web server. Decision:

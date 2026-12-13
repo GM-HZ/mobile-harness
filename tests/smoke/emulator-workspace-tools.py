@@ -33,7 +33,7 @@ def verify(device, stack, evidence):
     text = toolkit["texts"](results)
     assert not results[0]["isError"], text
     for marker in ("XLSX_XML_OK", "PYTHON_CHECKS_DONE", "GIT_CLONE_OK", "PNPM_IMPORT_OK", "MEMORY_HEAP_OK", "SPAWN=OK", "ASYNC_SPAWN=OK", "NODE_DEFAULT_OK", "NODE_SINGLE_OK"):
-        assert marker in text and marker in session.peer.returned, text
+        assert marker in text.splitlines() and marker in session.peer.returned.splitlines(), text
         evidence[marker] = True
     assert ("MEMORY_SOURCE=v8" in text) != ("MEMORY_SOURCE=native" in text)
     evidence["memorySource"] = "v8" if "MEMORY_SOURCE=v8" in text else "native"
