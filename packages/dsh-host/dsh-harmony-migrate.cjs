@@ -114,7 +114,7 @@ function createWorkspaceMigration(workspace) {
 
   const plugin = {
     name: 'harmony-workspace-migrate',
-    inject: ['commands', 'workingDirectory', 'workspaceRegistry'],
+    inject: ['commands', 'workingDirectory', 'workspaceRegistry', 'sessions'],
     allowsRollback(agent, path) {
       const grant = rollbackAccess.getStore();
       return grant?.active === true && grant.agent === agent && grant.path === path;
@@ -131,6 +131,13 @@ function createWorkspaceMigration(workspace) {
       });
       // DSH admits user commands through its owner-only commands/execute endpoint.
       // Agents and model tools do not get a separate migration entry point.
+      async function checkpoint(session) {
+        // A slash command can finish between ordinary turn checkpoints.
+        try {
+          if (await ctx.sessions.flush(session)) return;
+        } catch {}
+        throw new MigrationError('已切换目录，但未确认保存。重启后请核对当前工作目录。');
+      }
       ctx.commands.register({
         name: 'workspace-migrate',
         input: { hint: 'preview | confirm <确认码> | rollback' },
@@ -139,7 +146,8 @@ function createWorkspaceMigration(workspace) {
         recordInput: false,
         async handler({ agent, rawInput, signal }) {
           const session = agent?.session;
-          if (!session?.header?.cwd || agent.status === 'running' || ctx.workingDirectory.host(session) !== undefined) {
+          const principal = ctx.invocation?.peer?.principal;
+          if ((principal && principal.kind !== 'owner') || !session?.header?.cwd || agent.status === 'running' || ctx.workingDirectory.host(session) !== undefined) {
             return { kind: 'error', text: '此命令仅供本机所有者在当前本地会话运行。' };
           }
           if (active.has(session)) return { kind: 'error', text: '当前会话已有迁移请求。' };
@@ -167,6 +175,7 @@ function createWorkspaceMigration(workspace) {
                 grant.active = false;
               }
               previews.delete(session);
+              await checkpoint(session);
               return { kind: 'success', text: '已切回原目录，迁移副本仍保留。' };
             }
             if (!(action === 'preview' && token === undefined) && !(action === 'confirm' && token && !extra)) {
@@ -213,6 +222,7 @@ function createWorkspaceMigration(workspace) {
             const canonical = workspace.requireProject(target);
             if (canonical !== target) throw new MigrationError('目标目录发生变化。');
             await ctx.workingDirectory.set(agent, canonical, signal);
+            await checkpoint(session);
 
             return { kind: 'success', text: '副本校验通过，当前会话已切换。原项目仍保留。' };
           } catch (error) {

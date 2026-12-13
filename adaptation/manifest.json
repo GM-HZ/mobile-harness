@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "5ee92b291b414925b7986a7ff08cfe81bc21de16",
+  "generatedFrom": "4ace440c439fa2f292371d0c09f47ffb66d64308",
   "layers": [
     "host",
     "web",
@@ -132,8 +132,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-migrate.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "9acad622f5912f82ab8c8ee58b925b1c9aa28473c84f5abfa1f5bce36c72b005",
-      "bytes": 11752,
+      "sha256": "e777f6f868494bd547544b8e1d7d0f2cf23a07a8fcc1f5fc1904efa2ce5440e9",
+      "bytes": 12280,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -270,8 +270,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-workspace.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "e8d0fec02efef400c818a03439e6e3d9b0edce35168521aacf8d4cedfc8864e6",
-      "bytes": 2763,
+      "sha256": "a6c94b218d1098801bcf33f3c7725922fd7f5e188543371731d9c68a2a18f5c0",
+      "bytes": 2883,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -315,8 +315,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-native-web.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "4a74fd5ecde60e4007252cc324f82fbd4a3194b75140c160cdcd98c043e0a392",
-      "bytes": 54447,
+      "sha256": "bd1025a8fe141cc4c02db8a7c448dd78dce077434a602fb96cd548cc614100f9",
+      "bytes": 54438,
       "fragility": "high",
       "upstreamTouchpoints": [
         "...initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? [],",

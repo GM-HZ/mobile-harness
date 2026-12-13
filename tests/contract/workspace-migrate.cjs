@@ -27,7 +27,11 @@ async function verify(fixture) {
   globalThis.__harmonyWorkspace = createWorkspacePolicy(root);
   const plugin = require('../../packages/dsh-host/dsh-harmony-migrate.cjs');
   delete globalThis.__harmonyWorkspace;
+  let checkpoints = 0;
+  const principal = { kind: 'owner' };
   plugin.apply({
+    invocation: { peer: { principal } },
+    sessions: { flush(value) { assert.equal(value, session); checkpoints++; return true; } },
     on(name, handler) { assert.equal(name, 'working-directory/access'); access = handler; },
     commands: { register(command) { definition = command; } },
     workspaceRegistry: { list: () => [project] },
@@ -55,6 +59,9 @@ async function verify(fixture) {
   assert.equal(check(null), true);
   assert.equal(check(root), true);
   assert.throws(() => check(source));
+  principal.kind = 'guest';
+  assert.equal((await invoke('preview')).kind, 'error');
+  principal.kind = 'owner';
   agent.status = 'running';
   assert.equal((await invoke('preview')).kind, 'error');
   agent.status = 'idle';
@@ -102,6 +109,7 @@ async function verify(fixture) {
   code = await preview();
   assert.equal((await invoke('confirm ' + code)).kind, 'success');
   assert.equal(cwds.get(session), target);
+  assert.equal(checkpoints, 1);
   assert.equal(readFileSync(join(target, '.dsh', 'project'), 'utf8'), 'local');
   assert.equal(readFileSync(join(target, 'document'), 'utf8'), 'changed');
   assert.equal(readFileSync(file, 'utf8'), 'changed');
@@ -109,6 +117,7 @@ async function verify(fixture) {
   assert.equal((await invoke('rollback', { session: other })).kind, 'error');
   assert.equal(plugin.allowsRollback(agent, source), false);
   assert.equal((await invoke('rollback')).kind, 'success');
+  assert.equal(checkpoints, 2);
   assert.equal(cwds.get(session), source);
   assert.equal(plugin.allowsRollback(agent, source), false);
   assert.equal(existsSync(join(target, 'document')), true);

@@ -24,6 +24,7 @@ try {
   }
   assert.deepEqual(policy.command(child), { host: child, guest: '/workspace-native/中文 项目' });
   assert.deepEqual(policy.command('/workspace-native/中文 项目', true), policy.command(child));
+  assert.deepEqual(policy.command('', true), policy.command(root));
   assert.deepEqual(policy.command('中文 项目', true), policy.command(child));
   assert.throws(() => policy.command('../dev', true));
   assert.throws(() => policy.command('/workspace-native/../dev', true));

@@ -43,6 +43,8 @@ function createWorkspacePolicy(directory) {
     return current;
   }
   function command(target, fromGuest = false) {
+    // dsh-mcp-client serializes an omitted cwd as the empty string.
+    if (fromGuest && target === '') target = root;
     if (typeof target !== 'string' || !target) throw outside();
     if (fromGuest && !path.isAbsolute(target)) target = path.resolve(root, target);
     if (fromGuest && (target === guestRoot || target.startsWith(guestRoot + '/'))) {

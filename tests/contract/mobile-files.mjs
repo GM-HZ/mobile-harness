@@ -47,7 +47,7 @@ try {
     assert.ok(!existsSync(join(home, 'new')));
   }
   const { WorkspaceRegistry } = await load('workspace');
-  const { WorkspaceCommands } = await load('api-workspace-controller');
+  const { WorkspaceController } = await load('api-workspace-controller');
   const registry = Object.create(WorkspaceRegistry.prototype);
   const history = { id: 'old' };
   const state = { workspaceIds: [], archivedSessionIds: [] };
@@ -69,10 +69,11 @@ try {
   state.defaultWorkspaceId = 'old';
   assert.equal(await registry.initializeDefault(async () => assert.fail('resolved an already initialized default')), history);
   assert.equal(registry.get('old'), history);
-  const commands = new WorkspaceCommands({ workspaceRegistry: {
-    resolveByPath: () => assert.fail('Invalid path looked up before policy enforcement'),
-  }});
-  await assert.rejects(commands.create({ path: home }), /Harmony tool requires/);
+  const ctx = new Context();
+  ctx.provide('workspaceRegistry', { archivedSessionIds: [], pinnedSessionIds: [], list: () => [], resolveByPath: () => assert.fail('looked up invalid path') });
+  ctx.provide('typert', { resources: { register() {} } });
+  const controller = new WorkspaceController(ctx, { documentsDirectory: cwd });
+  await assert.rejects(controller.create({ path: home }), /Harmony tool requires/);
 
   delete globalThis.__harmonyWorkspace;
   const absolute = async path => (await fs.resolve(path, { cwd })).displayPath;

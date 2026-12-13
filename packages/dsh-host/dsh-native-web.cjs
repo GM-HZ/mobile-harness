@@ -271,7 +271,7 @@ function installProotSpawn(workspace) {
   globalThis.__harmonyMcpSpawn = (program, args, options) => {
     if (safeMode) throw new Error('Local MCP servers are disabled in HarmonyOS recovery mode');
     if (typeof program !== 'string' || program.length === 0) throw new TypeError('Expected an MCP command');
-    const { host: cwd, guest } = policy.command(options.cwd ?? allowedRoot, true);
+    const { host: cwd, guest } = policy.command(options.cwd ?? '', true);
     const environment = Object.entries(options.env ?? {}).map(([key, value]) => {
       if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) ||
           /^(?:HARMONY_|PROOT_|LD_)/.test(key) ||
