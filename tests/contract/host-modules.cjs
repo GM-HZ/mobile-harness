@@ -81,7 +81,7 @@ if (process.argv[3] === '--trace') {
 }
 
 // Keep the browser and component test globals out of the module hook tests.
-for (const file of ['loopback-recovery.cjs', 'settings-navigation.cjs']) {
+for (const file of ['loopback-recovery.cjs', 'settings-navigation.cjs', 'mcp-stdio.mjs']) {
   require('node:child_process').execFileSync(process.execPath, [
     '--jitless', path.join(__dirname, file), process.argv[2],
   ], { stdio: 'inherit', timeout: 10000 });

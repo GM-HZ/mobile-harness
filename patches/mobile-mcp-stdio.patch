@@ -1,0 +1,45 @@
+--- a/@modelcontextprotocol/client/dist/index.mjs
++++ b/@modelcontextprotocol/client/dist/index.mjs
+@@ -2871,3 +2871,38 @@
+ }
++// Harmony stdio pays a full guest startup for each pipe. Let ProbeWindow
++// hand a live pipe to Protocol.connect, including legacy MethodNotFound.
++// A pre-initialize exit is the one case that needs another process.
++async function negotiateHarmonyStdio(negotiation, transport, deps) {
++	const { start, close, onclose } = transport;
++	let exited = false;
++	let cancelled = false;
++	let restart = false;
++	transport.onclose = () => { exited = true; };
++	transport.close = function() {
++		cancelled = true;
++		return close.call(this);
++	};
++	try {
++		const result = await negotiateEra(negotiation, {
++			...deps, transport, transportKind: "stdio", disposableProbe: true
++		});
++		if (exited && result.era === "legacy" && !cancelled) {
++			// The child has closed. Clear partial frames and undo the
++			// one-shot start pass-through before a fresh initialize.
++			await transport._dispose();
++			if (!cancelled) {
++				transport.start = start;
++				restart = true;
++			}
++		}
++		if (cancelled) throw callerCloseAbortError();
++		return result;
++	} finally {
++		disarmSpentCloseGuard(transport);
++		transport.close = close;
++		transport.onclose = onclose;
++		if (exited && !restart) onclose?.call(transport);
++	}
++}
+ /**
+ * stdio era negotiation on a DISPOSABLE SIBLING: stdio servers built on SDKs
+@@ -2883,2 +2918,3 @@
+ */
+ async function negotiateStdioViaSibling(negotiation, sessionTransport, params, deps) {
++	if (typeof globalThis.__harmonyMcpSpawn === "function" && negotiation.kind === "auto") return negotiateHarmonyStdio(negotiation, sessionTransport, deps);

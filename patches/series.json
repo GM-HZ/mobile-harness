@@ -162,6 +162,13 @@
       "removed": "defaultProvider: auto",
       "syntax": false,
       "reason": "Preserve local transcription on upgrade. Cloud transcription requires a deliberate user choice."
+    },
+    {
+      "file": "mobile-mcp-stdio.patch",
+      "package": "@modelcontextprotocol/client",
+      "path": "dist/index.mjs",
+      "marker": "return negotiateHarmonyStdio(negotiation, sessionTransport, deps);",
+      "reason": "Reuse the responding Harmony stdio child during auto negotiation. Restart only on pre-initialize exit, retaining the original timeout and cancellation."
     }
   ]
 }

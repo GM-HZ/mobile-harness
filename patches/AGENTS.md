@@ -2,6 +2,7 @@
 
 ## 规则
 
+- 升级 MCP SDK 时复核自动协商、探测结束后的 start 接管、关闭回调和旧服务提前退出。若上游可复用 stdio 子进程，移除 `mobile-mcp-stdio.patch` 后重跑 [MCP 合同](../docs/architecture/seams/extensions.md#stdio-首次连接)。
 - 补丁相对 `node_modules`，可用 `-p1` 应用。每份只做一件事，便于回滚。装配时由 `harmonyos_dsh.py` 按序应用一次并核对 marker，缓存键包含补丁哈希。运行时不重复改写。
 - 同步 `patches/series.json` 的 marker、removed 和 `patches/TARGETS.md`。被替换的运行时锚点登记到 `adaptation/anchors.json`，同步迁移状态。运行 `python3 scripts/adaptation/patch_targets.py` 生成 `patches/targets.json`。
 - 显式跑 `python3 scripts/adaptation/patch_rehearsal.py` 验证锁定的 tarball。实际构建后用 `anchors.py` 核对装配层 marker，跑对应 G2/G3。默认 G1 只检查索引与锚点，不包含补丁排练。

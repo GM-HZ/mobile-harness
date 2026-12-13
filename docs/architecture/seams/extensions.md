@@ -28,6 +28,14 @@
 
 `dsh-skill-filesystem`、`dsh-plugin-manager`、`dsh-plugin-market` 和 `dsh-mcp-manager` 仍负责发现、安装和生命周期。MCP SDK 的 `stdio.mjs` 固定使用 cross-spawn，无法靠配置给鸿蒙增加命令解析。[Host](../../../packages/dsh-host/dsh-native-web.cjs) 在既有 `__harmonyMcpSpawn` 中先校验工作目录和环境，再调用[包管理兼容层](../../../runtime/harmonyos/compat/dsh-harmony-package.cjs)的 `mcpCommand`。命令参数逐个引用，保留 SDK 的管道、进程退出和清理语义。上游提供可替换的 stdio launcher 后迁移，避免再改 SDK。升级需复核 `env` 隔离、命令入口、插件卸载和连接回收。
 
+## stdio 首次连接
+
+一次 `mcpManager/probe` 的连接与工具列表共用上游 10 秒，清理独立计时。服务的 `startupTimeoutMs` 不改变这项探测预算。区分 `connect` 和 `list`，后者表示已完成协商，未必执行过 `initialize`。
+
+`mobile-mcp-stdio.patch` 仅对有鸿蒙启动桥的 SDK 基类 stdio 自动协商生效。复用 SDK ProbeWindow 已启动的通道，新协议发现后直接列工具，存活的旧服务按原协议初始化。若发现阶段子进程已关闭且 SDK 判定走旧协议，清空读缓冲并恢复一次真正的启动。取消时禁止重启，退出通知交还会话。每个连接独立，不跨配置、探测或会话共享。HTTP、固定协议、命令映射、工作区检查、环境隔离和恢复模式不变。
+
+G1 `host-modules` 在装配层验证两代协议、提前退出和取消。G2 `extensions-session` 对能响应的 Node 和本地 npx 入口计数。真机使用真实发行的服务，验证首连、重复连接、重启后首连、工具名单和关闭，不向用户账号注入模拟数据。
+
 G1 `compat-contracts` 验证命令映射、精确版本、越界、链接和诊断。G2 的 `extensions-session` 检查项目技能、工具回传、冷重启和停用。`extensions-market` 用专用回环索引和 npm 仓库安装组合插件，核对取消、升级、激活失败回滚和卸载后的可用工具。`extensions-discover` 覆盖 ArkWeb 的展示和取消。全部使用专用模拟器，前提见[门禁手册](../../../gates/README.md)。真机不安装夹具。G3 的 Office 与 LSP 各自验证一条真实技能和插件路径。不能据此推断任意第三方包、远程认证或真机外部 MCP 已通过。
 
 ## 插件清单与侧栏切换

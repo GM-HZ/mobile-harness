@@ -121,9 +121,20 @@ def verify(device, stack, evidence):
         raw = "fixture_echo" if row["transport"] == "streamable-http" else "stdio_fixture_echo"
         tools[f"mcp__{key}__{raw}"] = "MH_MCP_HTTP_OK" if raw == "fixture_echo" else "MH_MCP_STDIO_OK"
     configure({**before, "servers": servers})
-    for key in servers:
+    evidence["probes"] = {}
+    for key, row in servers.items():
+        launcher = row.get("command", row["transport"])
         result = device.rpc("mcpManager/probe", {"name": key})
-        assert result["ok"] and result["closeConfirmed"] and len(result["toolNames"]) == 1, result
+        summary = {field: result.get(field) for field in ("ok", "stage", "durationMs", "closeConfirmed")}
+        summary["tools"] = len(result.get("toolNames", []))
+        evidence["probes"][launcher] = summary
+        print("MCP probe", launcher, summary, flush=True)
+        assert result["ok"] and result["closeConfirmed"] and len(result["toolNames"]) == 1, summary
+        if launcher in ("node", "npx"):
+            script = "mcp-stdio.cjs" if launcher == "node" else "node_modules/@mh/echo/server.cjs"
+            starts = device.app(f"cat {folder}/{script}.starts")
+            summary["starts"] = starts.count("1")
+            assert starts == "1", summary
     session.withdrawn(*tools)
     evidence["closedProbes"] = len(servers)
 

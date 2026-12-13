@@ -12,6 +12,7 @@ if (env.MH_HOME_PROBE) {
       readFileSync(env.HOME + '/.dsh/' + env.MH_HOME_PROBE, 'utf8') !== 'MCP_HOME' ||
       readFileSync(env.DSH_HOME + '/' + env.MH_HOME_PROBE, 'utf8') !== 'MCP_HOME') process.exit(4);
 }
+if (env.MH_HOME_PROBE) require('node:fs').appendFileSync(argv[1] + '.starts', '1');
 const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 input.on('line', line => {
   const request = JSON.parse(line);

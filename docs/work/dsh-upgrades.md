@@ -98,3 +98,16 @@
 | 保留 | exec exec-copy guest-tools native-extensions unsigned-libs approval ptc skill plugins plugin-list mcp lsp office forge liveshare voice remote | 不改变运行时权限。 | G2、G3。 |
 | 保留 | appgallery terminal desktop jit device-lab | 保留独立包名、设备与运行范围。 | 本地 G4。 |
 | 冻结 | local-inference | 继续冻结。 | 不构建或测试本地推理。 |
+
+## 0.5.15 · DSH 0.3.0-rc.1
+
+维持上游版本和默认探测时限，新增补丁 `mobile-mcp-stdio.patch` 修复本地 MCP 首连。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | mcp | 复用响应协议发现的 stdio 进程，保留旧服务提前退出后的初始化。 | G1、G2、Mate 60 首连与重启。 |
+| 保留 | variants ci startup images libraries inspector | 继续按原有门禁验证首次安装、变体和发行包。 | G1、G2、G4。正式签名待补。 |
+| 保留 | recovery settings host node-build account http sessions context history drawer home attachments transfer background | 延续设置各入口和日常体验。 | G1、G3。 |
+| 保留 | exec exec-copy guest-tools native-extensions unsigned-libs approval ptc skill plugins plugin-list lsp office forge liveshare voice remote | 不改变运行时权限。 | G2、G3。 |
+| 保留 | appgallery terminal desktop jit device-lab | 保留独立包名、设备与运行范围。 | 本地 G4。 |
+| 冻结 | local-inference | 继续冻结。 | 不构建或测试本地推理。 |
