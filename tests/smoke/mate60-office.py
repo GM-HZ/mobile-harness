@@ -48,7 +48,7 @@ def convert(device, default, evidence):
         probe['select_default_model'](device, session, default)
         before = len(timeline(device))
         assert 'office' in invoke(device, session, 'skill', {'name': 'office'}, evidence)
-        result = invoke(device, session, 'office_convert', {'input': native + '/input.docx', 'format': 'pdf'}, evidence)
+        result = invoke(device, session, 'document_convert', {'input': native + '/input.docx', 'format': 'pdf'}, evidence)
         evidence['stage'] = 'pdf'
         path = re.search(r': (/[^\n]+)\nCopy this temporary file', result)[1]
         assert path.startswith(probe['FILES'] + '/') and re.fullmatch(r'[A-Za-z0-9._/-]+', path) and '..' not in path

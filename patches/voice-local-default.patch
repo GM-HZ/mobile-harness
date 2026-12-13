@@ -1,0 +1,9 @@
+--- a/@deepseek-ai/dsh-experimental-voice-input-bundle/cordis.patch.yml
++++ b/@deepseek-ai/dsh-experimental-voice-input-bundle/cordis.patch.yml
+@@ -3,5 +3,5 @@
+       name: '@deepseek-ai/dsh-experimental-speech-to-text'
+       config:
+-        defaultProvider: auto
++        defaultProvider: sensevoice-local
+         autoOrder: [deepseek-asr, sensevoice-local]
+     - id: speech-to-text-sensevoice

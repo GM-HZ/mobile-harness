@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 import uuid
 
 forge = runpy.run_path(str(Path(__file__).with_name('emulator-forge-github.py')))
-ui = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import-ui.py')))
+ui = runpy.run_path(str(Path(__file__).with_name('arkweb-ui.py')))
 agent, support, lsp = (forge[name] for name in ('agent', 'support', 'lsp'))
 HOSTS = ('github.com', 'api.github.com')
 ACCOUNT = 'fixture-owner'
@@ -86,8 +86,6 @@ def open_account(device):
             tap(device, '关闭', 'Close')
         elif ui['find'](rows, {'预览版说明', 'Preview Notice'}, 'dialog'):
             tap(device, '继续', 'Continue')
-        elif ui['find'](rows, ui['WELCOME'], 'dialog'):
-            tap(device, '跳过', 'Skip')
         elif menu := ui['find'](rows, {'账号菜单', 'Account menu'}):
             ui['tap'](device, menu)
             break

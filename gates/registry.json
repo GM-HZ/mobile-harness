@@ -107,6 +107,18 @@
           "timeout": 120
         },
         {
+          "id": "host-modules",
+          "command": "\"${HARMONY_BUILD_NODE:-node}\" --jitless --experimental-vm-modules tests/contract/host-modules.cjs \"$MH_DSH_ROOT\"",
+          "covers": "apply the Host loader to pinned modules in regular and restricted mode, shared PTC ownership and jitless HTTP",
+          "requires": [
+            "MH_DSH_ROOT env",
+            "unpacked self or Store DSH tree",
+            "build Node"
+          ],
+          "optional": true,
+          "timeout": 120
+        },
+        {
           "id": "mobile-files",
           "command": "\"${HARMONY_BUILD_NODE:-node}\" --jitless --expose-internals tests/contract/mobile-files.mjs \"$MH_DSH_ROOT\"",
           "covers": "Harmony desktop home spellings and real, absent or invalid immutable file handles",
@@ -173,15 +185,6 @@
           "timeout": 1200
         },
         {
-          "id": "history-zip-offline",
-          "command": "python3 tests/smoke/emulator-chat-import.py \"$MH_EMULATOR\" .build/gate-evidence/history-zip.json --offline",
-          "covers": "owner ZIP import, malformed entries, attachment integrity, restart and exact replay without inference",
-          "requires": [
-            "MH_EMULATOR env"
-          ],
-          "timeout": 900
-        },
-        {
           "id": "mobile-files-session",
           "command": "python3 tests/smoke/emulator-mobile-files.py \"$MH_EMULATOR\" .build/gate-evidence/mobile-files-session.json",
           "covers": "same global DSH home, isolated project and real attachment read by Bash",
@@ -240,17 +243,6 @@
             "dedicated loopback profile"
           ],
           "timeout": 240
-        },
-        {
-          "id": "history-zip-onboarding",
-          "command": "python3 tests/smoke/emulator-chat-import-ui.py \"$MH_EMULATOR\" .build/gate-evidence/history-onboarding.json --first-run",
-          "covers": "preview, account, skippable full-screen history, restart and General Settings without a chat action",
-          "requires": [
-            "MH_EMULATOR env",
-            "clean signed-out device"
-          ],
-          "optional": true,
-          "timeout": 900
         },
         {
           "id": "nightly-native-addon",
@@ -397,20 +389,6 @@
         {
           "id": "emulator-builtin-binding",
           "command": "python3 tests/smoke/emulator-builtin-binding.py <target> <output> [scenario flags]",
-          "covers": "smoke acceptance",
-          "requires": [],
-          "timeout": 1800
-        },
-        {
-          "id": "emulator-chat-import-ui",
-          "command": "python3 tests/smoke/emulator-chat-import-ui.py <target> <output> [scenario flags]",
-          "covers": "smoke acceptance",
-          "requires": [],
-          "timeout": 1800
-        },
-        {
-          "id": "emulator-chat-import",
-          "command": "python3 tests/smoke/emulator-chat-import.py <target> <output> [scenario flags]",
           "covers": "smoke acceptance",
           "requires": [],
           "timeout": 1800

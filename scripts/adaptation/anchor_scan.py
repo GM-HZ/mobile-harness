@@ -7,12 +7,15 @@ fails the gate. `--layer` additionally verifies every literal anchor against an
 assembled DSH layer so a build/bump cannot silently lose an anchor.
 
     python3 scripts/adaptation/anchor_scan.py            # write index
+    MH_DSH_ROOT=<extracted/dsh> python3 scripts/adaptation/anchor_scan.py --map --layer <dsh-chunks.json>
     python3 scripts/adaptation/anchor_scan.py --check
     python3 scripts/adaptation/anchor_scan.py --layer <dsh-chunks.json|dsh-layer.zip>
 """
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -225,12 +228,23 @@ def layer_js_files(layer):
                 yield archive.read(name).decode("utf-8", "replace"), name
 
 
-def map_layer(entries, layer):
-    """No static mapping guess: find each literal anchor in the assembled layer."""
+def trace_host(dsh_root):
+    """Observe the load hook against the unpacked candidate without starting a profile."""
+    result = subprocess.check_output([
+        os.environ.get("HARMONY_BUILD_NODE") or "node", "--jitless", "--experimental-vm-modules",
+        str(ROOT / "tests/contract/host-modules.cjs"), dsh_root, "--trace"
+    ], cwd=ROOT, text=True)
+    return json.loads(result)
+
+
+def map_layer(entries, layer, trace=None):
+    """Check exact occurrences in the observed module, or globally without a trace."""
     literals = [entry for entry in entries if not entry["dynamic"] and entry["anchor"]]
     state = {id(entry): {"count": 0, "files": []} for entry in literals}
     for text, name in layer_js_files(layer):
         for entry in literals:
+            if trace is not None and trace.get(entry["anchor"]) != [name]:
+                continue
             count = text.count(entry["anchor"])
             if count:
                 row = state[id(entry)]
@@ -322,7 +336,8 @@ def main():
         if not layer:
             print("SKIP anchor mapping: assembled DSH layer not available", file=sys.stderr)
             return 2
-        stats = map_layer(entries, layer)
+        root = os.environ.get("MH_DSH_ROOT")
+        stats = map_layer(entries, layer, trace_host(root) if root else None)
         data = {"schema": 1, "source": "scripts/adaptation/anchor_scan.py",
                 "layer": layer.name, "stats": stats, "entries": entries}
         OUTPUT.write_text(json.dumps(data, indent=2) + "\n")

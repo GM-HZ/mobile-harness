@@ -5,7 +5,7 @@
     {
       "id": "bash-local-patch",
       "file": "dsh/node_modules/@deepseek-ai/dsh-bash-local/lib/index.js",
-      "replacement": "\"/bin/bash\",\n\t\t\t\"-c\",",
+      "replacement": "executable: \"/bin/bash\"",
       "patch": "patches/bash-local-shell-path.patch",
       "contract": "docs/architecture/seams/host-bash-hooks.md"
     },

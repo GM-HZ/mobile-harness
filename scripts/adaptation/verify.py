@@ -36,10 +36,13 @@ def tree_hash(directory):
 
 
 def gitlink(name):
-    result = subprocess.run(["git", "ls-tree", "HEAD", f"vendor/repos/{name}"], cwd=ROOT,
-                            check=True, stdout=subprocess.PIPE, text=True)
-    parts = result.stdout.split()
-    return parts[2] if len(parts) >= 3 else None
+    # Match scripts/vendor/verify.sh so a bump locks the staged candidate in one commit.
+    entry = subprocess.check_output(
+        ["git", "ls-files", "--stage", "--", f"vendor/repos/{name}"], cwd=ROOT, text=True
+    ).split()
+    if len(entry) != 4 or entry[0] != "160000" or entry[2] != "0":
+        raise ValueError(f"missing or unresolved submodule pin: {name}")
+    return entry[1]
 
 
 def main():

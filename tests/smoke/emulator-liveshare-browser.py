@@ -14,7 +14,7 @@ SMOKE = Path(__file__).resolve().parent
 relay = runpy.run_path(str(SMOKE/'emulator-liveshare-relay.py'))
 vision = runpy.run_path(str(SMOKE/'emulator-deepseek-vision.py'))
 DRIVER = SMOKE/'fixtures/liveshare-viewer-browser.js'
-PACKAGE = ('alpine/.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/'
+PACKAGE = ('alpine/.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/'
            'dsh-experimental-liveshare-protocol/lib/index.js')
 CARRIER_SCRIPT = """
 import fs from 'node:fs';

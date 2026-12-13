@@ -74,10 +74,6 @@ def main():
     g2 = [{"id": "capability-parity-gate",
            "command": "python3 tests/bench/capability-parity-regression.py --output .build/capability-parity-gate.json",
            "covers": "recovery/voice/ollama/ptc/liveshare/account/addon", "timeout": 1200}]
-    g2.append({"id": "history-zip-offline",
-               "command": 'python3 tests/smoke/emulator-chat-import.py "$MH_EMULATOR" .build/gate-evidence/history-zip.json --offline',
-               "covers": "owner ZIP import, malformed entries, attachment integrity, restart and exact replay without inference",
-               "requires": ["MH_EMULATOR env"], "timeout": 900})
     for gate, script, flags, covers in [
         ("mobile-files-session", "mobile-files", "", "same global DSH home, isolated project and real attachment read by Bash"),
         ("entry-performance", "entry-performance", "", "plugin inventory, automation latency under load and protected entries"),
@@ -92,10 +88,6 @@ def main():
                "command": 'python3 tests/smoke/emulator-appgallery-images.py "$MH_EMULATOR" --bundle org.sayact.nodepoc',
                "covers": "normal Host image receipts, native rescale, malformed and truncated inputs",
                "requires": ["MH_EMULATOR env", "dedicated loopback profile"], "timeout": 240})
-    g2.append({"id": "history-zip-onboarding",
-               "command": 'python3 tests/smoke/emulator-chat-import-ui.py "$MH_EMULATOR" .build/gate-evidence/history-onboarding.json --first-run',
-               "covers": "preview, account, skippable full-screen history, restart and General Settings without a chat action",
-               "requires": ["MH_EMULATOR env", "clean signed-out device"], "optional": True, "timeout": 900})
     g2.append({"id": "nightly-native-addon",
                "command": "python3 tests/smoke/emulator-native-addon-location.py \"$MH_EMULATOR\" .build/gate-evidence/native-addon.json",
                "covers": "native addon location + Inspector evaluation on the native Host",
@@ -218,6 +210,11 @@ def main():
                 {"id": "patch-targets", "command": "python3 scripts/adaptation/patch_targets.py --check",
                  "covers": "machine patch index matches series.json/anchors and TARGETS.md",
                  "timeout": 120},
+                {"id": "host-modules",
+                 "command": '"${HARMONY_BUILD_NODE:-node}" --jitless --experimental-vm-modules tests/contract/host-modules.cjs "$MH_DSH_ROOT"',
+                 "covers": "apply the Host loader to pinned modules in regular and restricted mode, shared PTC ownership and jitless HTTP",
+                 "requires": ["MH_DSH_ROOT env", "unpacked self or Store DSH tree", "build Node"],
+                 "optional": True, "timeout": 120},
                 {"id": "mobile-files",
                  "command": '"${HARMONY_BUILD_NODE:-node}" --jitless --expose-internals tests/contract/mobile-files.mjs "$MH_DSH_ROOT"',
                  "covers": "Harmony desktop home spellings and real, absent or invalid immutable file handles",

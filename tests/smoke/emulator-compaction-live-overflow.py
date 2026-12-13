@@ -12,7 +12,7 @@ import time
 import uuid
 import zipfile
 
-importer = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import.py')))
+importer = runpy.run_path(str(Path(__file__).with_name('session-fixture.py')))
 agent, support, lsp = (importer[key] for key in ('agent', 'support', 'lsp'))
 MODEL = importer['MODEL']
 ARCHIVE_REPEATS = 340_000
@@ -143,10 +143,8 @@ def run(device, output):
     assert 'Forwardport result:OK' in device.hdc('fport', *bridge)
     try:
         device.ready('normal')
-        importer['bundle'](device, False)
         files = [importer['PROFILE'] + '/' + leaf for leaf in ('package.json', 'pnpm-lock.yaml', 'cordis.patch.yml')]
         originals = {file: agent['read_bytes'](device, file) for file in files + ['mobile-harness-boot.json']}
-        importer['switch'](device, True)
         device.app('mkdir ' + folder)
         path = support['WORKSPACE'] + '/' + name
         workspace = device.rpc('workspace/create', {'request': {'path': path}})['workspace']['workspaceId']

@@ -1,6 +1,6 @@
 # Seam: liveshare upstream bundle vs our liveshare compat
 
-Status: **keep-compat** (no usable upstream injection point as of 0.2.2-rc.5).
+Status: **keep-compat** (no usable upstream injection point as of 0.3.0-rc.1).
 
 ## Upstream structure
 

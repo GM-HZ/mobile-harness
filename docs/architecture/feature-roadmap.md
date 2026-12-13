@@ -21,7 +21,7 @@
 | LiveShare（relay/浏览器） | 🔶 | 本地/中继 fixture 通过；真机与公网 Relay 未验 |
 | LSP（代码智能） | 🔶 | 默认关闭。PluginManager 启用，self 首次启用下载锁定的 JS 语言服务，Store / lab 在可选层离线提供。见 [交付合同](seams/host-startup-lsp.md) |
 | 手机文件与目录 | 🔶 | [桌面路径、附件草稿与系统选择器](seams/mobile-files.md)。普通版与 AppGallery 共用原生图片处理。系统分享与相册格式需按设备验证。 |
-| DeepSeek 官网历史 | 🔶 | [v3 ZIP 导入](seams/history-zip.md)优先默认工作区，精确重导复用会话。授权 API 自动同步待接入。 |
+| DeepSeek 官网历史 | 🔶 | 沿用 DSH 原生设置入口与导入规则。手机端不附加引导、重导去重或后台同步。 |
 | 语音输入（SenseVoice） | 🔶 | 设备路径适配中；`emulator-voice-input` |
 | Office 预览/转换 | 🔶 | self 按需获取转换资源，Store/lab 随包。Mate 60 self 按需版已通过 ArkWeb 的 DOCX → PDF 真机验证，其他格式和随包版仍需分别验收。见[交付合同](seams/host-startup-lsp.md#office)、`device-lab-office` 和 `emulator-office*` |
 | Skill | 🔶 | 内置、项目和插件提供的技能。项目优先级、热更新和隔离见 `extensions-session`。 |

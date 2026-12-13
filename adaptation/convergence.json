@@ -15,7 +15,7 @@
       "risk": "high",
       "gate": "G1 upstream-anchors + G2 capability gate",
       "status": "converged",
-      "note": "patches/bash-local-shell-path.patch + bash-sandbox patch replace the shell argv literal; dsh-client.cjs no longer registers source hooks. Validated by real patched build (G1 anchors/contracts, G2 nightly-recovery PASS 55.9s, exec probe all expected)."
+      "note": "The local Bash program descriptor and sandbox argv select /bin/bash; dsh-client.cjs no longer registers source hooks. Validated by real patched build (G1 anchors/contracts, G2 nightly-recovery PASS 55.9s, exec probe all expected)."
     },
     {
       "id": "session-persistence-link",
@@ -51,7 +51,7 @@
       "upstream": [
         "@deepseek-ai/dsh-experimental-forge-bundle",
         "@deepseek-ai/dsh-experimental-liveshare",
-        "@deepseek-ai/dsh-office",
+        "@deepseek-ai/dsh-office-kit",
         "@deepseek-ai/dsh-experimental-voice-input-bundle"
       ],
       "current": "feature adapters loaded by our host wiring (inventoried in adaptation/compat.json + docs/architecture/compat-layer.md)",
@@ -60,7 +60,7 @@
       "risk": "medium",
       "gate": "G1 host-syntax + G2 feature gates",
       "status": "in-progress",
-      "note": "10 modules inventoried; forge migrated to the upstream provider seam (guest runner injected by package patch; runtime source rewrite removed). Remaining candidates: liveshare, speech, sharp."
+      "note": "0.3 registry owns PTC state. Shared grants never inherit the standing agent state. The Creator uses dsh-doc upstream. Forge migrated to the upstream provider seam (guest runner injected by package patch; runtime source rewrite removed). Remaining candidates: liveshare, speech, sharp."
     },
     {
       "id": "native-overlay-bindings",

@@ -16,8 +16,8 @@ BINARYEN_SHA512 = ("4Usg7yEvwO3FMso3Oov6qkOOHSod1IEv+boKkh77kTljM+eNBouqCTbqWswG
 FEATURES = ["--enable-bulk-memory", "--enable-bulk-memory-opt",
             "--enable-sign-ext", "--enable-multivalue"]
 PORTABLE_ASSETS = {
-    "amaro.cjs": "efc9e1155df1dacbf1d0605e78140f09d7016e58dba227006e3d362310d3f839",
-    "instantiate.cjs": "cdcdd45f429279c4d966c2d2a6333c4ee06271065fff4f762a041e153be999a3",
+    "amaro.cjs": "46522eb46b68b3880dbbb43bc353b1d55a976df20c7ed413023a5880d552105b",
+    "instantiate.cjs": "5e2c731e459be9191e19c9195d97bb3157a618cdb06a9db6ae4134ff985f3277",
 }
 IMPORT_ADAPTER = """
 const bindings = imports.__wbindgen_placeholder__;

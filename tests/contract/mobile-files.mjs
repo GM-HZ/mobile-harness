@@ -21,7 +21,8 @@ try {
   const { resolveDshHome } = await load('home-paths');
   const { LocalFileSystem } = await load('fs-local');
   const { LocalAttachmentStore } = await load('attachment-local');
-  const fs = Object.create(LocalFileSystem.prototype);
+  const { Context } = await import(pathToFileURL(join(base, "cordis/lib/index.js")));
+  const fs = new LocalFileSystem(new Context(), { cwd, diffBasisMaxBytes: 1024 });
   const absolute = async path => (await fs.resolve(path, { cwd })).displayPath;
   assert.equal(resolveDshHome(), home);
   assert.equal(resolveDshHome('~/.dsh'), home);

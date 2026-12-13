@@ -25,9 +25,9 @@ LiveShare browser viewing across devices has passed emulator testing. Physical-d
 
 ## 版本与构建变体 / Release status and build variants
 
-当前基线为鸿蒙 `1.0.0` 候选，处于功能锁定期。运行时锁定 Node.js 24.14.1 和官方 npm DSH `0.2.2-rc.5`，DSH 源码子模块同步锁定官方 RC.5 标签。普通包保留既有 Office 和 HTTP/1 适配。
+当前适配候选为鸿蒙 `0.5.9`。Host 锁定 Node.js 24.24.0，DSH 的 npm 包与源码锁定 `0.3.0-rc.1`。普通包工作区继续使用 Alpine Node.js 24.14.1。构建输入与验收范围见[升级记录](docs/work/2026-12-13-059-dsh-030.md)。
 
-The current baseline is the HarmonyOS `1.0.0` release candidate under a feature freeze. The runtime pins Node.js 24.14.1 and the official DSH npm release `0.2.2-rc.5`. The DSH source submodule is pinned to the official RC.5 tag. The standard build retains the existing Office and HTTP/1 adapters.
+The HarmonyOS `0.5.9` candidate pins Host Node.js 24.24.0 and DSH `0.3.0-rc.1` for both npm and source. Standard builds retain Alpine Node.js 24.14.1 in the workspace.
 
 | 变体 / Variant | 中文 | English |
 | --- | --- | --- |

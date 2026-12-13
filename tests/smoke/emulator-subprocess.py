@@ -44,7 +44,7 @@ def build_addons(directory):
 def archive_fixture(destination, name, extension_probes):
     root = support['WORKSPACE'].rsplit('/', 1)[0]
     source = Path(__file__).with_name('fixtures').joinpath('subprocess-provider.mjs').read_text()
-    source = source.replace('__MH_DSH_PACKAGES__', json.dumps('file://' + root + '/.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/'))
+    source = source.replace('__MH_DSH_PACKAGES__', json.dumps('file://' + root + '/.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/'))
     source = source.replace('__MH_ROOT__', json.dumps(root)).replace('__MH_WORKSPACE__', json.dumps(support['WORKSPACE'] + '/' + name))
     source = source.replace('__MH_EXTENSION_PROBES__', json.dumps(extension_probes))
     addons = build_addons(destination.parent) if extension_probes else {}

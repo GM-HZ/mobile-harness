@@ -94,7 +94,7 @@ def run(emulator, output, artifacts, require_native=False):
             result, elapsed = invoke(emulator, sid, "skill", {"name": "office"})
             assert "office" in toolkit["texts"]([result])
             evidence["officeSkillLoaded"] = True
-            result, elapsed = invoke(emulator, sid, "office_convert", {"input": workspace + "/input.docx", "format": "pdf"})
+            result, elapsed = invoke(emulator, sid, "document_convert", {"input": workspace + "/input.docx", "format": "pdf"})
             pdf = artifacts / "document.pdf"
             record = file_result(emulator, result, pdf)
             assert pdf.read_bytes().startswith(b"%PDF-") and "1 page" in toolkit["texts"]([result])
@@ -102,7 +102,7 @@ def run(emulator, output, artifacts, require_native=False):
             print("document PDF passed", elapsed, flush=True)
 
             previous = sum(row["event"] == "office-operation-running" for row in trace(emulator))
-            result, elapsed = invoke(emulator, sid, "office_convert", {"input": workspace + "/input.docx", "format": "pdf"})
+            result, elapsed = invoke(emulator, sid, "document_convert", {"input": workspace + "/input.docx", "format": "pdf"})
             cached = file_result(emulator, result, artifacts / "cached.pdf")
             assert cached["sha256"] == record["sha256"]
             assert sum(row["event"] == "office-operation-running" for row in trace(emulator)) == previous
@@ -133,14 +133,14 @@ def run(emulator, output, artifacts, require_native=False):
                                                 "beforeCachedValue": 0, "afterCachedValue": 42, "promptElapsedMs": elapsed}
             print("workbook recalc passed", elapsed, flush=True)
 
-            result, elapsed = invoke(emulator, sid, "office_convert", {"input": workspace + "/input.pptx", "format": "pdf"})
+            result, elapsed = invoke(emulator, sid, "document_convert", {"input": workspace + "/input.pptx", "format": "pdf"})
             slides = artifacts / "slides.pdf"
             record = file_result(emulator, result, slides)
             assert slides.read_bytes().startswith(b"%PDF-")
             evidence["presentationPdf"] = {**record, "promptElapsedMs": elapsed}
             print("presentation PDF passed", elapsed, flush=True)
 
-            result, elapsed = invoke(emulator, sid, "office_convert", {"input": workspace + "/invalid.docx", "format": "pdf"}, True)
+            result, elapsed = invoke(emulator, sid, "document_convert", {"input": workspace + "/invalid.docx", "format": "pdf"}, True)
             text = toolkit["texts"]([result])
             assert "cannot convert" in text and "unavailable" not in text.lower(), text
             evidence["invalidDocumentRejected"] = text

@@ -6,7 +6,7 @@ rewrite is gone. Validated by a real build (layer marker), G1 `host-contracts`
 and G2 `nightly-recovery`; full forge flows still need a clean GitHub account
 fixture on the emulator (`emulator-forge-account`/`-github`).
 
-## Upstream structure (0.2.2-rc.5)
+## Upstream structure (0.3.0-rc.1)
 
 - `@deepseek-ai/dsh-experimental-forge` — provider-neutral change-request registry
   (`ctx.forge`, at most one provider per forge family, shared polling).

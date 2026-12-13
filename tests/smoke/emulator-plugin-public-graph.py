@@ -80,7 +80,7 @@ def plugin_files(name, workspace, native_mode):
         'exports': './index.mjs',
         'dsh': {'bundle': {'patch': './cordis.patch.yml'}},
         'dependencies': {name: DEPENDENCIES[name] for name in ('string-width', 'number-is-nan')},
-        'peerDependencies': {'@deepseek-ai/dsh-tools': '0.2.2-rc.5'},
+        'peerDependencies': {'@deepseek-ai/dsh-tools': '0.3.0-rc.1'},
         'optionalDependencies': {'is-odd': DEPENDENCIES['is-odd']},
     }
     if native_mode == 'direct':
@@ -214,7 +214,7 @@ def run(device, output, host_port, native_mode=None):
                                       {'value': '\x1b[32m手机😀\x1b[0mA'}, literal_unicode=True)
             value = json.loads(agent['toolkit']['texts']([reply]))
         peer = value.pop('dshToolsPeer')
-        assert peer.endswith('/.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js'), peer
+        assert peer.endswith('/.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js'), peer
         expected = {'width': 7, 'commonJsNaN': True, 'commonJsString': False, 'optionalOdd': True}
         if native_mode == 'direct':
             expected['nativeCrc32'] = 0xcbf43926

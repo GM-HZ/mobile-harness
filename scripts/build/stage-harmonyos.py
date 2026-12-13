@@ -110,7 +110,7 @@ def stage_ptc_worker():
     copy(ROOT / "vendor/repos/node/deps/amaro/LICENSE.md", RAW / "LICENSE.amaro.txt")
     path = "dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js"
     bundled = layer_member(path)
-    if hashlib.sha256(bundled).hexdigest() != "c01308c52fc52d5f13edd2b65008f3bbcf67bd753eb17af5e4bc023216eca6b4":
+    if hashlib.sha256(bundled).hexdigest() != "0756d51f047013623cddd65ab1f3a08d9b5057196d4d9b9a7285ab66653cbe40":
         raise SystemExit("Expected the locked DSH PTC bootstrap")
     entry = "runNodeMain(openInheritedControlChannel(), Number(process.argv[2]), process);"
     if bundled.decode("utf8").count(entry) != 1:
@@ -181,7 +181,7 @@ def stage_appgallery(inputs):
     appgallery.stage_appgallery_url(RAW, "HARMONY_APPGALLERY_SOURCE_URL", "appgallery-source-url")
     with TemporaryDirectory(prefix="prepare-appgallery-", dir=STAGE) as directory:
         full_layer = Path(directory)
-        stage_dsh(ROOT, full_layer, inputs / "entry/src/main/resources/rawfile/dsh-layer.zip")
+        stage_dsh(ROOT, full_layer, inputs)
         stage_http(ROOT, full_layer)
         for name in ("dsh-harmony-llhttp.cjs", "LICENSE.llhttp.txt", "LICENSE.undici.txt", "dsh-zod-owners.json"):
             copy(full_layer / name, RAW / name)
@@ -258,7 +258,7 @@ def main():
     office = os.environ.get("HARMONY_OFFICE_DELIVERY", "on-demand" if SELF_BUILD else "bundled")
     if office not in ("on-demand", "bundled") or (office == "on-demand" and not SELF_BUILD):
         raise ValueError("On-demand Office is restricted to self")
-    stage_dsh(ROOT, RAW, inputs / "entry/src/main/resources/rawfile/dsh-layer.zip",
+    stage_dsh(ROOT, RAW, inputs,
               on_demand=delivery == "on-demand", office_on_demand=office == "on-demand")
     stage_ptc_worker()
     stage_http(ROOT, RAW)

@@ -12,7 +12,7 @@ here = Path(__file__).parent
 probe = runpy.run_path(str(here / 'mate60-proot-exec.py'))
 lab = runpy.run_path(str(here.parents[1] / 'scripts/adaptation/device_lab.py'))
 NAME = '@mobile-harness/lsp'
-ROOT = 'alpine/.dsh-0.2.2-rc.5/'
+ROOT = 'alpine/.dsh-0.3.0-rc.1/'
 PORT = ('tcp:19687', 'tcp:19592')
 
 

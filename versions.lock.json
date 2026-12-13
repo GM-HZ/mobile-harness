@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "dshRelease": "0.2.2-rc.5",
+  "dshRelease": "0.3.0-rc.1",
   "npmLock": {
     "path": "runtime/harmonyos/dsh/package-lock.json",
-    "sha256": "a2ba4190e0ed9b63a991bfd1c5dc32891a5fc846430c2d373ea98c9a9f4ccf0d"
+    "sha256": "44c8fa693e381b1033e7b1da2d1d7e32bb2119bc951d4251585f64ec30d9f8f9"
   },
   "submodules": {
-    "dsh": "9c2670d3bce5275e0d1610272958121af87787bb",
-    "node": "d89bb1b482fa09245c4f2cbb3b5b6a70bea6deaf",
+    "dsh": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+    "node": "5ce7963b998f5e944b6f18def1dbe23e7e2e164d",
     "proot": "60485d2646c1e09105099772da4a20deda8d020d",
     "dshm": "1cb0db693ea5121f0dab0208b1144b4c1b8ee2c0",
     "termony": "2fe84795201dbe14a586819f7de641db6b6c18b7",
@@ -17,7 +17,7 @@
   },
   "buildInputs": {
     "path": "docs/build-inputs.sha256",
-    "sha256": "ddfe0f3c161d2edc93d4f714f21334445acf0a750b3e388f921587c50d304fcb",
+    "sha256": "5413ab6136d57fa47a5ec30c4fb93a35f4f19d9e8203442bd26b57f75cb87c92",
     "bytes": 16223
   },
   "guestToolsLock": {

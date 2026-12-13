@@ -1,6 +1,6 @@
 # 鸿蒙上的 Skill、插件与 MCP
 
-适用 DSH `0.2.2-rc.5` 的普通 Web profile。self 和普通 Store 沿用同一套插件机制。AppGallery 的[受限配置](../../../packages/bundles/mobile/appgallery.patch.yml)停用插件管理和 MCP 管理。恢复模式不启动本地 MCP。
+适用 DSH `0.3.0-rc.1` 的普通 Web profile。self 和普通 Store 沿用同一套插件机制。AppGallery 的[受限配置](../../../packages/bundles/mobile/appgallery.patch.yml)停用插件管理和 MCP 管理。恢复模式不启动本地 MCP。
 
 ## 手机使用
 

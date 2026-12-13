@@ -1,6 +1,8 @@
 --- a/@deepseek-ai/dsh-home-paths/lib/index.js
 +++ b/@deepseek-ai/dsh-home-paths/lib/index.js
-@@ -70,0 +71,4 @@
+@@ -70 +70,5 @@
+-function expandHomePath(path) {
++function expandHomePath(path) {
 +	// On Harmony the existing profile root is also the native OS home.
 +	const mobileHome = process.env.DSH_HOME;
 +	if (process.env.HARMONY_NATIVE_WEB_ROOT && mobileHome && mobileHome === homedir() &&

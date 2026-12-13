@@ -1,18 +1,18 @@
 {
-  "version": "0.2.3",
-  "integrity": "sha512-g81zHATxolq/HKRglfrSO2gQgj4RZ//nJo98BcTIs9l8GPU4STNcWwplx5CE6Iy/20lZFbwT9jvGw1Key9xZmg==",
-  "compressed": 48081773,
-  "expanded": 152408064,
+  "version": "0.2.4",
+  "integrity": "sha512-h/HvGe7e4J1aKo8pi1gI7tcaRt4kQoVTdNsutpFwC0PNDBWBLet/FKYLiuIG+gmpWXbixTT5HKesKE01xs/F7g==",
+  "compressed": 48081898,
+  "expanded": 152408576,
   "files": {
     "dsoffice.data": {
       "start": 1092608,
       "size": 23024619,
-      "sha256": "0bea03629341de18dc90bdfc1e67a2f3b791e31ef9fe22888c288226e8bd5b15"
+      "sha256": "5f5cf84d738229bc69c8bcf97f65afb2de9244907c2911054b293086ce478a3e"
     },
     "dsoffice.wasm": {
-      "start": 24560640,
+      "start": 24561152,
       "size": 127846009,
-      "sha256": "bb7d1121c7200020f0b6219e37655719cde0c63f905f9826c43c40bf5a7c17c8"
+      "sha256": "81cc5af68ba6b8a69fc74bfd072aa2e1d00df188610317371b7feb453269cdd5"
     }
   }
 }

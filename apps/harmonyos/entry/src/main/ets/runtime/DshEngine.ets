@@ -278,7 +278,7 @@ class DshEngine {
   extractOptional(context: common.UIAbilityContext): void {
     const root = context.filesDir + '/alpine';
     if (isAppGalleryBuild(context)) return;
-    const dshRelease = root + '/.dsh-0.2.2-rc.5';
+    const dshRelease = root + '/.dsh-0.3.0-rc.1';
     let identity = '';
     try {
       for (const byte of context.resourceManager.getRawFileContentSync('dsh-optional-runtime-id.txt')) {
@@ -402,7 +402,7 @@ class DshEngine {
       this.copyGuest(context, 'alpine-busybox', root + '/bin/sh');
       this.copyGuest(context, 'alpine-ld-musl', root + '/lib/ld-musl-aarch64.so.1');
       this.copyGuest(context, 'alpine-release', root + '/etc/alpine-release');
-      const dshRelease = root + '/.dsh-0.2.2-rc.5';
+      const dshRelease = root + '/.dsh-0.3.0-rc.1';
       if (!fileIo.accessSync(dshRelease)) fileIo.mkdirSync(dshRelease, true);
       // The layer is shipped as package-grouped chunks with a manifest. An
       // upgrade only re-extracts chunks whose identity changed; a first boot
@@ -473,7 +473,7 @@ class DshEngine {
 
   private async startAppGallery(context: common.UIAbilityContext, root: string,
                                 started: number, mode: string): Promise<void> {
-    const release = root + '/.dsh-0.2.2-rc.5';
+    const release = root + '/.dsh-0.3.0-rc.1';
     for (const directory of [release, root + '/tmp', root + '/etc']) {
       if (!fileIo.accessSync(directory)) fileIo.mkdirSync(directory, true);
     }
@@ -495,6 +495,7 @@ class DshEngine {
     const scope = release + '/dsh/node_modules/@deepseek-ai';
     const bytes = context.resourceManager.getRawFileContentSync('dsh-zod-owners.json');
     const owners = JSON.parse(util.TextDecoder.create('utf-8').decodeToString(bytes)) as string[];
+    if (owners.length === 0) return;
     let retired = '';
     try {
       for (const dir of [release, release + '/dsh', release + '/dsh/node_modules', scope,

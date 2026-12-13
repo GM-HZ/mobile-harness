@@ -19,7 +19,7 @@ const root = __dirname;
 const appGalleryPatch = path.join(root, 'appgallery.patch.yml');
 const appGallery = fs.existsSync(appGalleryPatch);
 const restrictedMode = safeMode || appGallery;
-const dsh = path.join(root, '.dsh-0.2.2-rc.5/dsh/node_modules');
+const dsh = path.join(root, '.dsh-0.3.0-rc.1/dsh/node_modules');
 const cli = path.join(dsh, '@deepseek-ai/dsh/lib/bin.js');
 const home = path.join(root, 'native-benchmark-home');
 const workspace = path.join(root, 'workspace-native');
@@ -159,8 +159,8 @@ function patchSharedPtcExecutor(source) {
       while (provider[symbols.original] !== undefined) provider = provider[symbols.original];
       policy = await globalThis.__harmonySharedPtc.restrict(provider, standingPolicy, shareGrant, args, callSignal);
     }`);
-  return replacePinned(patched, '...exec.agent === void 0 || policy?.mode !== standingPolicy?.mode ? {} : { stateOwner: exec.agent },',
-    '...exec.agent === void 0 || shareGrant !== void 0 || policy?.mode !== standingPolicy?.mode ? {} : { stateOwner: exec.agent },');
+  return replacePinned(patched, 'stateOwner = policy?.mode === standingPolicy?.mode ? exec.agent : void 0;',
+    'stateOwner = shareGrant === void 0 && policy?.mode === standingPolicy?.mode ? exec.agent : void 0;');
 }
 function patchLivesharePolicies(source) {
   let patched = replacePinned(source, 'noteViewerTurn(String(agent.session.id), turn, requests.length > 0);',
@@ -491,7 +491,7 @@ async function main() {
   const workflowUrl = paths('dsh-workflow-ptc/lib/index.js');
   const compactionUrl = paths('dsh-compaction-basic/lib/index.js');
   const ptcUrl = paths('dsh-ptc-runtime-node/lib/index.js');
-  const ptcExecutorUrl = paths('dsh-tool-executor-ptc/lib/index.js');
+  const ptcRegistryUrl = paths('dsh-tool-registry-ptc/lib/index.js');
   const officeUrl = paths('dsh-office-kit/lib/index.js');
   const inspectorUrl = paths('dsh-experimental-inspector/lib/index.js');
   const liveshareUrl = paths('dsh-experimental-liveshare/lib/index.js');
@@ -648,6 +648,9 @@ async function main() {
   let booting = true;
   registerHooks({
     resolve(specifier, context, nextResolve) {
+      if (!appGallery && context.parentURL === officeAdapter && specifier === '@deepseek-ai/libreoffice-kit') {
+        return { url: pathToFileURL(path.join(officeKit, 'index.js')).href, shortCircuit: true };
+      }
       if (!appGallery && context.parentURL === officeUrl && specifier === '@deepseek-ai/libreoffice-kit') {
         return { url: officeAdapter, shortCircuit: true };
       }
@@ -728,7 +731,7 @@ async function main() {
         return { ...result, source: replacePinned(patched, 'withoutManifestLink(read) : read;',
           'globalThis.__harmonyShareViewerUploads(withoutManifestLink(read)) : read;') };
       }
-      if (url === ptcExecutorUrl && !restrictedMode) {
+      if (url === ptcRegistryUrl && !restrictedMode) {
         const source = typeof result.source === 'string' ? result.source : Buffer.from(result.source).toString();
         return { ...result, source: patchSharedPtcExecutor(source) };
       }
@@ -769,12 +772,7 @@ async function main() {
       }
       if (url === creatorUrl) {
         const source = typeof result.source === 'string' ? result.source : Buffer.from(result.source).toString();
-        // RC.5 retired cordis-plugin-development while the shipped Creator still asks for it.
-        let patched = replacePinned(source, 'Read and use the cordis-plugin-development skill.',
-          'Load dsh-doc. Follow its plugin and Web UI references. Use the bundled slot reference and shipped package source when client inspection is unavailable.');
-        patched = replacePinned(patched, 'they supplement the cordis-plugin-development skill.',
-          'they supplement the dsh-doc skill and its plugin references.');
-        patched = replacePinned(patched, 'Build and export all runtime entry points before reporting ready.',
+        let patched = replacePinned(source, 'Build and export all runtime entry points before reporting ready.',
           'Export all runtime entry points before reporting ready. On HarmonyOS under workspace-write, shell execution may be unavailable. For dependency-free pages, use the shipped browser JavaScript template, write loadable JavaScript without JSX or TypeScript compilation, and read back the manifest, patch and exported modules using file tools. The parent performs installation and live activation checks. Report ready:false if the actual request requires a build or cannot be supported within the current permissions.');
         // A saved removal may require the Host to restart before the old module leaves memory.
         patched = replacePinned(patched, 'phase: result.application === "applied" ? "removed" : previous.phase',
@@ -892,7 +890,7 @@ async function main() {
   const { initializeProfileFromDefault, prepareProfile, runProfile } = await import(pathToFileURL(path.join(dsh, '@deepseek-ai/dsh/lib/profile-boot.js')).href);
   const { loadLayeredEnv, loadProfile } = await import(appBootUrl);
   mark('cli-imported');
-  const installAnchor = path.join(root, '.dsh-0.2.2-rc.5/dsh/package.json');
+  const installAnchor = path.join(root, '.dsh-0.3.0-rc.1/dsh/package.json');
   let profile;
   if (appGallery) {
     const manifest = path.join(home, 'profiles', profileName, 'package.json');

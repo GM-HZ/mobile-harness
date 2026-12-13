@@ -15,3 +15,4 @@
 - 更新暂存区原生源码和头文件时以内容决定是否复制。内容有变化时使用本次写入时间，避免回切旧源码后 Ninja 复用较新的目标文件。
 - 普通版插件展示索引用锁定的 DSH 读取器和最终安装布局生成，仅包含核心包的展示字段。AppGallery 必须排除。更新语言文件、图标路径或分层时跑 `installation-meta` 并与原始读取逐项比较。
 - `libdshimage.so` 和 `dsh-native-image.cjs` 属于共享 Host 资源。各变体都要检查两者入包，AppGallery 的原生搜索和限制配置仍须隔离。
+- Host Node 从已锁定子模块用 `node24/build.sh` 在隔离目录构建。核验签名、导出和目标依赖后更新输入摘要，保留独立的 Alpine Node。构建索引使用符合 DSH 最低版本的 `HARMONY_BUILD_NODE`，不替换 DevEco 的 Hvigor Node。

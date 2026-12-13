@@ -6,6 +6,20 @@
   disabled: true
 - id: mcp-manager
   disabled: true
+- id: mcp-account
+  disabled: true
+- id: action-cards
+  disabled: true
+- id: client-ui-action-cards
+  disabled: true
+- id: creation-recommendations
+  disabled: true
+- id: client-ui-creation-recommendations
+  disabled: true
+- id: plugin-recommendations
+  disabled: true
+- id: client-ui-plugin-recommendations
+  disabled: true
 - id: mcp-resources
   disabled: true
 - id: ui-settings-shell
@@ -16,7 +30,7 @@
   disabled: true
 - id: session-log-download
   disabled: true
-- id: office-to-pdf
+- id: office-kit
   disabled: true
 - id: workspace-dependencies
   disabled: true
@@ -29,6 +43,10 @@
 - id: tool-jobs
   disabled: true
 - id: tool-plugin-manager
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: tool-registry-ptc
   disabled: true
 - id: workflow-ptc
   disabled: true

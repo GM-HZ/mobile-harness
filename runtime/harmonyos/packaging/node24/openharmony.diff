@@ -1,0 +1,120 @@
+--- a/configure.py
++++ b/configure.py
+@@ -1859 +1859 @@
+-  if options.dest_os == 'android':
++  if options.dest_os in ('android', 'openharmony'):
+--- a/tools/gyp/pylib/gyp/input.py
++++ b/tools/gyp/pylib/gyp/input.py
+@@ -1253,0 +1254,5 @@
++    # Local build adapter: host generators run on macOS; target remains OHOS.
++    if (os.environ.get("MH_NODE_HOST_OS") == "mac"
++            and variables.get("_toolset") == "host"
++            and variables.get("OS") == "openharmony"):
++        variables["OS"] = "mac"
+--- a/deps/uv/src/unix/linux.c
++++ b/deps/uv/src/unix/linux.c
+@@ -456 +456 @@
+-#if defined(__ANDROID_API__)
++#if defined(__ANDROID_API__) || defined(__OHOS__)
+--- a/deps/v8/src/base/vector.h
++++ b/deps/v8/src/base/vector.h
+@@ -295,0 +296 @@
++#if defined(__cpp_lib_smart_ptr_for_overwrite) && __cpp_lib_smart_ptr_for_overwrite >= 202002L
+@@ -296,0 +298,4 @@
++#else
++    // C++20's array overload is specified as unique_ptr<T[]>(new T[size]).
++    return OwnedVector<T>(std::unique_ptr<T[]>(new T[size]), size);
++#endif
+--- a/deps/v8/src/wasm/wasm-objects.cc
++++ b/deps/v8/src/wasm/wasm-objects.cc
+@@ -5 +5 @@
+-#if V8_TARGET_OS_LINUX
++#if V8_TARGET_OS_LINUX && !defined(__APPLE__)
+@@ -1332 +1332 @@
+-#if V8_TARGET_OS_LINUX
++#if V8_TARGET_OS_LINUX && !defined(__APPLE__)
+@@ -1374 +1374 @@
+-#if V8_TARGET_OS_LINUX
++#if V8_TARGET_OS_LINUX && !defined(__APPLE__)
+@@ -1420 +1420 @@
+-#if V8_TARGET_OS_LINUX
++#if V8_TARGET_OS_LINUX && !defined(__APPLE__)
+--- a/src/util.h
++++ b/src/util.h
+@@ -736,0 +737 @@
++#if !defined(__OHOS__)
+@@ -741,0 +743 @@
++#endif  // !defined(__OHOS__)
+--- a/src/util-inl.h
++++ b/src/util-inl.h
+@@ -441,0 +442 @@
++#if !defined(__OHOS__)
+@@ -459,0 +461 @@
++#endif  // !defined(__OHOS__)
+--- a/src/encoding_binding.cc
++++ b/src/encoding_binding.cc
+@@ -179 +179 @@
+-    data_copy = std::make_unique_for_overwrite<char[]>(length);
++    data_copy.reset(new char[length]);
+--- a/src/node_buffer.cc
++++ b/src/node_buffer.cc
+@@ -587 +587 @@
+-    data_copy = std::make_unique_for_overwrite<char[]>(length);
++    data_copy.reset(new char[length]);
+--- a/src/node_builtins.h
++++ b/src/node_builtins.h
+@@ -131,0 +132,3 @@
++#if defined(__OHOS__)
++  [[nodiscard]] std::vector<std::string> GetBuiltinIds() const;
++#else
+@@ -134,0 +138 @@
++#endif
+--- a/src/node_builtins.cc
++++ b/src/node_builtins.cc
+@@ -62,0 +63,9 @@
++#if defined(__OHOS__)
++std::vector<std::string> BuiltinLoader::GetBuiltinIds() const {
++  auto source = source_.read();
++  std::vector<std::string> ids;
++  ids.reserve(source->size());
++  for (const auto& entry : *source) ids.push_back(entry.first);
++  return ids;
++}
++#else
+@@ -66,0 +76 @@
++#endif
+--- a/src/node_options-inl.h
++++ b/src/node_options-inl.h
+@@ -431,2 +431,2 @@
+-      std::ranges::for_each(std::ranges::subrange(f, l) | std::views::values,
+-                            [&](const auto& value) {
++      std::for_each(f, l, [&](const auto& pair) {
++                              const auto& value = pair.second;
+--- a/src/node_options.cc
++++ b/src/node_options.cc
+@@ -63 +63,10 @@
+-  auto entries = std::views::split(inspect_publish_uid_string, ","sv);
++  std::vector<std::string_view> entries;
++  std::string_view rest(inspect_publish_uid_string);
++  if (!rest.empty()) {
++    for (;;) {
++      size_t comma = rest.find(',');
++      entries.push_back(rest.substr(0, comma));
++      if (comma == std::string_view::npos) break;
++      rest.remove_prefix(comma + 1);
++    }
++  }
+--- a/src/tracing/agent_legacy.cc
++++ b/src/tracing/agent_legacy.cc
+@@ -266 +266,10 @@
+-  auto parts = std::views::split(categories, ","sv);
++  std::vector<std::string_view> parts;
++  std::string_view rest(categories);
++  if (!rest.empty()) {
++    for (;;) {
++      size_t comma = rest.find(',');
++      parts.push_back(rest.substr(0, comma));
++      if (comma == std::string_view::npos) break;
++      rest.remove_prefix(comma + 1);
++    }
++  }

@@ -11,10 +11,9 @@
 - `device-lab-lsp` 只在显式选择时运行。区分首次下载和缓存复用，真机前提与副作用见[门禁手册](README.md)。
 - `device-lab-office` 为显式选择的 self 真机门禁。只用默认云账号，首次转换会下载锁定资源。
 - `device-lab-daily` 限空闲的 Mate 60 self 显式执行。设备锁覆盖状态查询和套件执行，防止后台采样时其他门禁拉起应用。
-- G2 `history-zip-offline` 需要初始未启用历史导入的普通版回环模拟器，不要求云账号。分别记录文件导入、界面点按和模型续聊的结果。
-- G2 `history-zip-onboarding` 仅在未登录、无模型配置且导入功能未启用的专用回环模拟器上显式运行，起始页为新会话。
 - G2 `extensions-session`、`extensions-market`、`extensions-discover` 共用专用回环模拟器，串行运行。按[手册](README.md)区分模型回环、公开索引和真机证据。
 - `installation-meta` 在普通版解包目录上跑。G2 `entry-performance` 在专用回环模拟器完成解包后单独跑，读清单时并发读取自动化任务，保留首次安装和稳态的区别。
 - 移动文件合同需同时核对装配类和工具回传字节，见[专项验收](README.md#移动文件)。
 - `mobile-images` 在专用回环模拟器的普通包运行，与 AppGallery 共用图片验收，但分别记录变体结果。
 - G1 host-regressions 验证 daily 的正文提取，含额外文字、仅推理块或调用工具均不能通过精确复述。
+- 上游升级先暂存子模块指针，清单和 G0 按 Git 索引核验。对候选解包目录单跑 G1 `host-modules`，模块装载与真机启动分别留证。

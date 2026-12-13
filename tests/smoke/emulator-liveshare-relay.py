@@ -22,7 +22,7 @@ support, agent, lsp = (flow[name] for name in ['support', 'agent', 'lsp'])
 ws_module = runpy.run_path(str(Path(__file__).with_name('emulator-ptc-approval.py')))['ws_module']
 NAME = '@deepseek-ai/dsh-experimental-liveshare'
 HDC = os.environ.get('HARMONY_HDC', '/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/toolchains/hdc')
-PROTOCOL_PACKAGE = ('alpine/.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/'
+PROTOCOL_PACKAGE = ('alpine/.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/'
                     'dsh-experimental-liveshare-protocol/lib/index.js')
 CARRIER_SCRIPT = """
 import fs from 'node:fs';
@@ -175,7 +175,7 @@ def verify_guest_uploads(device, port, share, session, outside, html, evidence):
         {'data': base64.b64encode(blob).decode(), 'name': f'guest-{index}.png', 'mediaType': 'image/png'}
         for index, blob in enumerate(blobs)
     ]
-    protocol = ('alpine/.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/'
+    protocol = ('alpine/.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/'
                 'dsh-experimental-liveshare-protocol/lib/index.js')
     carrier = base64.b64encode(agent['read_bytes'](device, protocol)).decode()
     fixture = Path(__file__).with_name('fixtures')/'liveshare-viewer-upload.cjs'

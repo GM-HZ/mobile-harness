@@ -43,7 +43,7 @@
       "gateNote": "follows the upstream forge bundle surface",
       "priority": "P2",
       "seamEvidence": {
-        "evidence": "docs/evidence/upstream-seams/0.2.2-rc.5.json",
+        "evidence": "docs/evidence/upstream-seams/0.3.0-rc.1.json",
         "upstreamPackages": [
           "@deepseek-ai/dsh-experimental-forge",
           "@deepseek-ai/dsh-experimental-forge-github",
@@ -82,7 +82,7 @@
       "gateNote": "relay acceptance plus local fixture",
       "priority": "P2",
       "seamEvidence": {
-        "evidence": "docs/evidence/upstream-seams/0.2.2-rc.5.json",
+        "evidence": "docs/evidence/upstream-seams/0.3.0-rc.1.json",
         "upstreamPackages": [
           "@deepseek-ai/dsh-experimental-liveshare",
           "@deepseek-ai/dsh-experimental-liveshare-protocol"
@@ -135,7 +135,7 @@
       "gateNote": "images/attachments path",
       "priority": "P2",
       "seamEvidence": {
-        "evidence": "docs/evidence/upstream-seams/0.2.2-rc.5.json",
+        "evidence": "docs/evidence/upstream-seams/0.3.0-rc.1.json",
         "upstreamPackages": [
           "@deepseek-ai/dsh-compaction-image-offload"
         ],
@@ -155,7 +155,7 @@
       "gateNote": "device audio path",
       "priority": "P2",
       "seamEvidence": {
-        "evidence": "docs/evidence/upstream-seams/0.2.2-rc.5.json",
+        "evidence": "docs/evidence/upstream-seams/0.3.0-rc.1.json",
         "upstreamPackages": [
           "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
           "@deepseek-ai/dsh-experimental-voice-input-bundle"
@@ -179,13 +179,13 @@
       "gateNote": "office build/test pipeline",
       "priority": "P2",
       "seamEvidence": {
-        "evidence": "docs/evidence/upstream-seams/0.2.2-rc.5.json",
+        "evidence": "docs/evidence/upstream-seams/0.3.0-rc.1.json",
         "upstreamPackages": [
           "@deepseek-ai/dsh-office-kit",
-          "@deepseek-ai/dsh-tool-office",
+          "@deepseek-ai/dsh-tool-document",
           "@deepseek-ai/dsh-skill-office"
         ],
-        "note": "office-kit is already the upstream provider (79 hits); our worker only adapts the phone runtime \u2014 keep compat."
+        "note": "office-kit is already the upstream provider; our worker only adapts the phone runtime \u2014 keep compat."
       }
     }
   ]

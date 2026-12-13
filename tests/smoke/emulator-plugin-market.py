@@ -17,9 +17,10 @@ import time
 from urllib.parse import urlsplit
 import uuid
 
-flow = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import.py')))
-agent, support, lsp = (flow[key] for key in ['agent', 'support', 'lsp'])
-PROFILE = flow['PROFILE']
+lsp = runpy.run_path(str(Path(__file__).with_name('emulator-lsp-lifecycle.py')))
+agent = lsp['agent']
+support = agent['support']
+PROFILE = 'alpine/native-benchmark-home/profiles/web'
 BUNDLE = '@deepseek-ai/dsh-experimental-plugin-market-bundle'
 VERSIONS = ('1.0.0', '1.1.0', '1.2.0', '2.0.0')
 STAMP = '2024-01-01T00:00:00.000Z'
@@ -131,7 +132,7 @@ def populate(server, name, root, workspace, *, scenario=False):
     dep = register_release(server, settings, {'index.mjs': 'export const token = "OWNED_DEPENDENCY_LOADED";\n'})
     server.responses['/'+dependency] = json_body(registry_record(dependency, {'1.0.0': dep}, '1.0.0'))
 
-    module_path = 'file://' + root + '/.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js'
+    module_path = 'file://' + root + '/.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js'
     built = {}
     for version in VERSIONS:
         manifest = {'name': name, 'version': version, 'type': 'module', 'main': './index.mjs',

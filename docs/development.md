@@ -402,17 +402,6 @@ MH_TEST_DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" \
   python3 tests/smoke/emulator-titles-badge.py <loopback-target> .build/titles-badge.json
 ```
 
-## DeepSeek 会话导入
-
-在独立 Phone 模拟器安装 0.4.39，用合成的 v3 档案验证正式上传、错误处理、原图回读和真实模型续接。测试结束归档夹具会话、移除夹具工作区登记并恢复原配置。
-
-```sh
-MH_TEST_DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" \
-  python3 tests/smoke/emulator-chat-import.py <loopback-target> .build/chat-import.json
-MH_TEST_DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" \
-  python3 tests/smoke/emulator-chat-import-ui.py <loopback-target> .build/chat-import-ui.json
-```
-
 ## 插件市场与跨重启回滚
 
 在独立 Phone 模拟器安装 0.4.41。脚本用 HDC 反向映射自建索引与 npm 仓库，验证实际安装、依赖、升级、拒绝不兼容版本、激活失败后回滚与卸载。更新或回滚返回 `module-comparison` 时，按 DSH 要求重启并重新调用工具。第二个脚本点开 ArkWeb 安装确认并取消，验证未下载归档。均恢复原配置、锁文件和启动模式。
@@ -463,7 +452,7 @@ MH_TEST_DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" \
 
 ## 个性化推荐
 
-覆盖安装对应 HAP 后，按顺序在独立 Phone 模拟器运行两条命令。两个测试会临时启用同一 profile 的个性化推荐和 Inspector，退出时恢复原配置。第二条会批准 Creator 生成仅含计数器的本地页面，然后验证操作、撤销、重启和从原副本恢复。它同时核对恢复未触发新的模型回合。
+覆盖安装对应 HAP 后，按顺序在独立 Phone 模拟器运行两条命令。两个测试使用内置的 action-cards 设置和临时启用的 Inspector，退出时恢复原配置。第二条会批准 Creator 生成仅含计数器的本地页面，然后验证操作、撤销、重启和从原副本恢复。它同时核对恢复未触发新的模型回合。
 
 ```sh
 MH_TEST_DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" python3 tests/smoke/emulator-personalized-recommendations.py <loopback-target> .build/recommendation-cards.json

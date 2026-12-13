@@ -1,13 +1,13 @@
 # Seam: Bash and session persistence package patches
 
-- Upstream packages (npm `0.2.2-rc.5`, pinned by `runtime/harmonyos/dsh/package-lock.json`):
+- Upstream packages (npm `0.3.0-rc.1`, pinned by `runtime/harmonyos/dsh/package-lock.json`):
   - `@deepseek-ai/dsh-bash-local` (`lib/index.js`)
   - `@deepseek-ai/dsh-bash-sandbox` (`lib/index.js`)
   - `@deepseek-ai/dsh-session-persistence-jsonl` (`lib/index.js`)
 - Ownership: [package patches](../../../patches/AGENTS.md) applied during assembly. The Host supplies the native fallback and command bridge.
 - Upstream anchors before patching:
   - `await link(tmp, finalPath);` — exactly once in the session-persistence module;
-  - `"bash",\n\t\t\t"-c",` — exactly once in each bash module; replaced with the guest bash path literal.
+  - Local Bash supplies `executable: "bash"` in its program descriptor. Sandboxed Bash supplies `"bash"` before `"-c"` in the command array. Both patches select `/bin/bash`.
   - native bash launcher expects `args.length === 2 && args[0] === '-c'` (one non-interactive command).
 - Bash receives a non-interactive `-c` command, workspace cwd and inherited environment. A missing shell path can break command dispatch.
 - When publishing a session, only `EACCES` from `link` triggers the native no-replace fallback. Other errors propagate. An existing session must never be overwritten.

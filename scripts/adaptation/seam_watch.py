@@ -5,7 +5,7 @@ Fetches the pinned release of the packages behind our compat modules and reports
 where they expose provider/plugin seams we could migrate to (evidence for the
 `upstream-seam-candidate` decisions in adaptation/compat.json).
 
-    python3 scripts/adaptation/seam_watch.py [--version 0.2.2-rc.5]
+    python3 scripts/adaptation/seam_watch.py [--version 0.3.0-rc.1]
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ WATCH = {
     "liveshare": ["@deepseek-ai/dsh-experimental-liveshare", "@deepseek-ai/dsh-experimental-liveshare-protocol"],
     "speech": ["@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
                "@deepseek-ai/dsh-experimental-voice-input-bundle"],
-    "office": ["@deepseek-ai/dsh-office-kit", "@deepseek-ai/dsh-tool-office", "@deepseek-ai/dsh-skill-office"],
+    "office": ["@deepseek-ai/dsh-office-kit", "@deepseek-ai/dsh-tool-document", "@deepseek-ai/dsh-skill-office"],
     "image": ["@deepseek-ai/dsh-compaction-image-offload"],
 }
 KEYWORDS = ("provider", "registerProvider", "defineProvider", "ctx.set(", "Service", "bundle", "client")
@@ -77,7 +77,7 @@ def inspect(archive):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="0.2.2-rc.5")
+    parser.add_argument("--version", default="0.3.0-rc.1")
     args = parser.parse_args()
     report = {"version": args.version, "packages": {}, "candidates": []}
     for area, packages in WATCH.items():

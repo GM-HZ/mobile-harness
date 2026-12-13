@@ -70,7 +70,7 @@ def verify_python(emulator, output, expect_absent):
     name = 'mh-lsp-python-' + uuid.uuid4().hex[:10]
     path = support['WORKSPACE'] + '/' + name
     app = 'alpine/workspace-native/' + name
-    package = 'alpine/.dsh-0.2.2-rc.5/dsh/node_modules/pyright/package.json'
+    package = 'alpine/.dsh-0.3.0-rc.1/dsh/node_modules/pyright/package.json'
     sid = workspace = None
     created = False
     evidence = {}
@@ -144,9 +144,9 @@ def run(emulator, output):
         root = support['WORKSPACE'].rsplit('/', 1)[0]
         evidence['installedVersions'] = {}
         for package in ['@deepseek-ai/dsh-lsp', '@deepseek-ai/dsh-lsp-stdio', '@deepseek-ai/dsh-tool-lsp', 'typescript', 'typescript-language-server']:
-            data = json.loads(emulator.app('cat alpine/.dsh-0.2.2-rc.5/dsh/node_modules/' + package + '/package.json'))
+            data = json.loads(emulator.app('cat alpine/.dsh-0.3.0-rc.1/dsh/node_modules/' + package + '/package.json'))
             evidence['installedVersions'][package] = data['version']
-        assert evidence['installedVersions'] == {'@deepseek-ai/dsh-lsp': '0.2.2-rc.5', '@deepseek-ai/dsh-lsp-stdio': '0.2.2-rc.5', '@deepseek-ai/dsh-tool-lsp': '0.2.2-rc.5', 'typescript': '6.0.3', 'typescript-language-server': '5.0.0'}
+        assert evidence['installedVersions'] == {'@deepseek-ai/dsh-lsp': '0.3.0-rc.1', '@deepseek-ai/dsh-lsp-stdio': '0.3.0-rc.1', '@deepseek-ai/dsh-tool-lsp': '0.3.0-rc.1', 'typescript': '6.0.3', 'typescript-language-server': '5.0.0'}
         evidence['noServerBeforeFirstQuery'] = not live_helpers(emulator)
         assert evidence['noServerBeforeFirstQuery']
         emulator.app('mkdir -p ' + app); created = True
@@ -174,7 +174,7 @@ def run(emulator, output):
             text = query(emulator, sid, at('goToDefinition', 'consumer.ts', CONSUMER, 4, 'describe'), evidence, 'utf16AfterAstralCharacter')
             assert text == 'shapes.ts:10:17', text
             text = query(emulator, sid, at('goToDefinition', 'consumer.ts', CONSUMER, 3, 'PI'), evidence, 'standardLibrary')
-            assert root + '/.dsh-0.2.2-rc.5/toolchains/lsp/node_modules/typescript/lib/lib.es5.d.ts:' in text, text
+            assert root + '/.dsh-0.3.0-rc.1/toolchains/lsp/node_modules/typescript/lib/lib.es5.d.ts:' in text, text
             for line in text.splitlines():
                 file, number, column = line.rsplit(':', 2)
                 assert file.startswith(root + '/'), line

@@ -42,7 +42,7 @@ def run(emulator, output):
             args = {"input": path, "format": "pdf"}
             emulator.rpc("session/prompt", {"request": {
                 "sessionId": sid, "requestId": str(uuid.uuid4()), "mode": "queue",
-                "content": [{"type": "text", "text": "Call office_convert once with exactly " + json.dumps(args)
+                "content": [{"type": "text", "text": "Call document_convert once with exactly " + json.dumps(args)
                              + ". This is a controlled cancellation fixture. Do not retry or call other tools."}],
             }})
             end = time.monotonic() + 35
@@ -72,7 +72,7 @@ def run(emulator, output):
             evidence["gatewayCancellation"] = {"accepted": True, "observedInFlight": True, "turn": "aborted",
                                                "engineSettled": True, "scratchRemoved": True,
                                                "elapsedMs": round((time.monotonic() - started) * 1000)}
-            result, elapsed = office["invoke"](emulator, sid, "office_convert", args, preamble=(
+            result, elapsed = office["invoke"](emulator, sid, "document_convert", args, preamble=(
                 "The previous conversion was deliberately cancelled and that request is finished. "
                 "This is a NEW request to actually execute a new conversion now in this same session. "
                 "Do not summarize the previous call or report its cancelled result. "))

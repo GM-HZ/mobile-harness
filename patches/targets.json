@@ -18,9 +18,9 @@
       "file": "bash-local-shell-path.patch",
       "package": "@deepseek-ai/dsh-bash-local",
       "path": "lib/index.js",
-      "marker": "\"/bin/bash\",\n\t\t\t\"-c\",",
-      "removed": "\"bash\",\n\t\t\t\"-c\",",
-      "reason": "The guest shell is /bin/bash; patch the argv literal instead of rewriting the module at boot.",
+      "marker": "executable: \"/bin/bash\"",
+      "removed": "executable: \"bash\"",
+      "reason": "Declare the packaged guest Bash path in the program descriptor used by both execution and inspection.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"
@@ -44,7 +44,7 @@
       "path": "lib/client.js",
       "marker": "registerMobileHarnessRecovery(ctx);",
       "removed": null,
-      "reason": "Register the Mobile Harness recovery and open source notices rows in the General Settings client. Offer ZIP import once on first use and from General Settings.",
+      "reason": "Register mobile navigation rows for recovery, GitHub and legal notices.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"
@@ -141,42 +141,6 @@
       "marker": "await bridge.run(workerData, document",
       "removed": null,
       "reason": "Keep Kit input validation and font resolution in the jitless Office process. Run WASM only in an isolated ArkWeb worker.",
-      "documented": true,
-      "gates": [
-        "G1 patch-rehearsal"
-      ]
-    },
-    {
-      "file": "history-zip-reuse.patch",
-      "package": "@deepseek-ai/dsh-deepseek-chat-import",
-      "path": "lib/index.js",
-      "marker": "function mobileImportId(",
-      "removed": null,
-      "reason": "Reuse attached sessions for the same export in one workspace without replacing follow-ups.",
-      "documented": true,
-      "gates": [
-        "G1 patch-rehearsal"
-      ]
-    },
-    {
-      "file": "history-zip-client.patch",
-      "package": "@deepseek-ai/dsh-deepseek-chat-import",
-      "path": "lib/client.js",
-      "marker": "function MobileHistoryEntry(",
-      "removed": null,
-      "reason": "Reuse the owner dialog from onboarding and settings only. Select the registered default workspace by identity.",
-      "documented": true,
-      "gates": [
-        "G1 patch-rehearsal"
-      ]
-    },
-    {
-      "file": "history-zip-preference.patch",
-      "package": "@deepseek-ai/dsh-client-ui-settings-general",
-      "path": "lib/index.js",
-      "marker": "historyImportSeen: z.boolean().volatile()",
-      "removed": null,
-      "reason": "Remember the onboarding choice in the same durable scope as the preview notice.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"
@@ -285,6 +249,18 @@
       "marker": "/^pnpm view timed out after",
       "removed": null,
       "reason": "Use the localized timeout message for registry inspection and installation timeouts.",
+      "documented": true,
+      "gates": [
+        "G1 patch-rehearsal"
+      ]
+    },
+    {
+      "file": "voice-local-default.patch",
+      "package": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+      "path": "cordis.patch.yml",
+      "marker": "defaultProvider: sensevoice-local",
+      "removed": "defaultProvider: auto",
+      "reason": "Preserve local transcription on upgrade. Cloud transcription requires a deliberate user choice.",
       "documented": true,
       "gates": [
         "G1 patch-rehearsal"

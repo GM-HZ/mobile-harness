@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const terminal = path.join(root, '.dsh-0.2.2-rc.5/dsh/node_modules/@deepseek-ai/dsh-terminal/lib/index.js');
+const terminal = path.join(root, '.dsh-0.3.0-rc.1/dsh/node_modules/@deepseek-ai/dsh-terminal/lib/index.js');
 const { TerminalError } = await import(pathToFileURL(terminal).href);
 const MAX_CHARS = 128 * 1024;
 const fences = new WeakSet();

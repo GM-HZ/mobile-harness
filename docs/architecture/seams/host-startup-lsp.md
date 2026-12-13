@@ -2,7 +2,7 @@
 
 ## 安装范围
 
-依赖锁为 `runtime/harmonyos/dsh/package-lock.json`，DSH 版本为 `0.2.2-rc.5`。装配后以最终布局中的 package.json 和核心模块为输入，构建工具调用锁定的 `@deepseek-ai/dsh-app-boot` 的 `createRuntimeResolution`。不读用户 profile。生成的路径均相对安装目录。
+依赖锁为 `runtime/harmonyos/dsh/package-lock.json`，DSH 版本为 `0.3.0-rc.1`。装配后以最终布局中的 package.json 和核心模块为输入，构建工具调用锁定的 `@deepseek-ai/dsh-app-boot` 的 `createRuntimeResolution`。不读用户 profile。生成的路径均相对安装目录。
 
 - `installation-scope.patch` 只在当前安装锚点且无跳过的 bundle 时复用 `mh-installation.json`。可选层未装完时缺少的包触发原始扫描。用户 profile、链接目录、插件安装和热更新保留上游解析。非 SEA 目录规范化使用 Node 原生 realpath。
 - `index-host.mjs` 用构建机的 Node 解析静态 ESM 导入，不执行被索引的源码。仅记录核心层两个已知模块之间的无属性导入。普通 Host 仅在启动期间使用 `mh-esm.json`。Office 适配优先，其余导入仍走 Node，恢复模式不用静态导入表。AppGallery 裁剪不同，两个索引均排除。
@@ -43,13 +43,13 @@ G1 执行补丁排练、安装器错误与缓存合同、启动超时合同。G2
 `HARMONY_OFFICE_DELIVERY` 只允许 self 选用 `on-demand`，也可设为 `bundled` 离线打包。Store 和 lab 配置为 `bundled`，AppGallery 沿用独立裁剪。以当前 carrier 的 `package.json.mobileOffice` 为准。旧版解压的安装器或缓存文件不改变变体。
 
 1. 先检查进程配额。self 按需版用无 JIT 的 Office 进程，必须在独立的 ArkWeb Worker 验证共享内存并执行最小 WASM 函数得到 42。探测失败不下载，回到前台可重试。随包版沿用原生优先、备用 Worker 次之的探测顺序。
-2. self 保留引擎包装代码、清单和许可证。只在能力验证通过后检查两个文件。首次缺失或损坏时，应用提示下载大小，从固定的 npm HTTPS 地址取约 45.85 MiB 的 `@deepseek-ai/libreoffice-kit-wasm@0.2.3`，不上传文档。既有完整资源验证通过即可离线复用。此路径不接收用户自定义地址、安装脚本或原生程序。
+2. self 保留引擎包装代码、清单和许可证。只在能力验证通过后检查两个文件。首次缺失或损坏时，应用提示下载大小，从固定的 npm HTTPS 地址取约 45.85 MiB 的 `@deepseek-ai/libreoffice-kit-wasm@0.2.4`，不上传文档。既有完整资源验证通过即可离线复用。此路径不接收用户自定义地址、安装脚本或原生程序。
 3. 单进程并发请求共享一次安装。限时 180 秒，拒绝重定向和超长响应。先验证整包 SHA-512，再按签名清单中的固定区间流式提取 `dsoffice.data` 和 `dsoffice.wasm`，不使用 tar 内的路径。两个文件的长度和 SHA-256 全部正确后才逐文件原子替换，异常时清理临时目录。中断重试重新验证两者，再初始化 Worker。安装时需预留约 190 MiB 空间，另计转换临时文件。
 4. 升级需同时核对 npm lock 与 `packages/bundles/mobile-office/assets.json`。G1 用小型归档验证准备、失败、重试和并发，G4 检查 HAP 全部分层。真实转换须验证 PDF 文件头，不能用资源下载成功或设备不支持代替。
 
 ### 按需版转换边界
 
-- 模型只使用原有 Office 工具和文档参数。安装目录、版本和缓存由应用管理。资源放在当前 carrier 的 `@deepseek-ai/libreoffice-kit-wasm/assets` 下。网络失败后下次请求重试，已通过摘要校验的文件保留。离线复用只指转换资源，云端模型仍需联网。
+- 模型调用上游 `document_convert`。Kit 的 `discoverRuntime` 和 `ConversionError` 沿用上游导出，发现引擎不触发下载。安装目录、版本和缓存由应用管理。资源放在当前 carrier 的 `@deepseek-ai/libreoffice-kit-wasm/assets` 下。网络失败后下次请求重试，已通过摘要校验的文件保留。离线复用只指转换资源，云端模型仍需联网。
 - `OfficeViews` 仅在 self 按需版的普通会话监听应用私有的 `mh-office` 目录。无请求时不创建 Web 实例。每次探测或转换有独立的随机路径和临时回环端口，签发文件原子发布，文件删除、进程断连或渲染退出时释放视图。临时页面使用无痕模式，禁用文件访问，不提供原生 JS 桥。
 - Kit 保留文档检查、文件访问、字体选择、队列、取消和输出校验。构建时核对 Kit 的源文件 SHA-256，提取同一版本的转换与渲染函数。仅独立引擎 Worker 和其子线程允许 Emscripten 生成调用函数。页面和 Worker 限于本次回环来源，服务器只提供固定端点，不接受文件路径。文档数据不发给下载站。
 - 真机门禁 `device-lab-office` 验证实际 PDF、工具参数、WASM 返回值和请求清理。`installed` 代表新安装，`cached` 代表重新校验并复用磁盘文件，`active` 代表复用已打开的转换器。不可把任一项当成其他项的证据。

@@ -186,7 +186,7 @@ def test(emulator, output):
             digest('plugin-snapshot/package.json') == result['manifestBeforeSha256']
         )
         assert result['normalSnapshotPreservedInSafeMode']
-        ui = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import-ui.py')))
+        ui = runpy.run_path(str(Path(__file__).with_name('arkweb-ui.py')))
         rollback = ui['wait_control'](emulator, {'回滚插件配置并正常重开'}, 'Button')
         ui['tap'](emulator, rollback)
         result['rollbackReadyMs'] = emulator.ready('normal')

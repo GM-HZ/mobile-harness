@@ -14,11 +14,11 @@ from urllib.parse import urlencode, urlsplit
 import urllib.request
 import uuid
 
-ui = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import-ui.py')))
+ui = runpy.run_path(str(Path(__file__).with_name('arkweb-ui.py')))
 market = runpy.run_path(str(Path(__file__).with_name('emulator-plugin-market.py')))
-support = ui['support']
+support = market['support']
 PORT = 19770
-CLIENT = {'version': '0.2.2-rc.5', 'locale': 'zh-CN', 'timezoneOffsetSeconds': 28800}
+CLIENT = {'version': '0.3.0-rc.1', 'locale': 'zh-CN', 'timezoneOffsetSeconds': 28800}
 CALLBACK_ORIGIN = 'http://127.0.0.1:19592'
 ACTIVE = ('initializing', 'waiting-browser', 'exchanging', 'committing')
 

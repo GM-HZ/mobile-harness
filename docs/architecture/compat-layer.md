@@ -92,7 +92,7 @@ behind each compat area and reports provider/plugin seam signals; evidence lands
 in `docs/evidence/upstream-seams/<version>.json` and is attached to the matching
 `adaptation/compat.json` rows (`seamEvidence`).
 
-Latest watch (0.2.2-rc.5): forge (provider seams in `dsh-experimental-forge*`),
+Latest watch (0.3.0-rc.1): forge (provider seams in `dsh-experimental-forge*`),
 liveshare (`dsh-experimental-liveshare{,-protocol}`), speech
 (`dsh-experimental-speech-to-text-sensevoice`) show real provider seams and remain
 `upstream-seam-candidate`; office-kit is already the upstream provider (our worker

@@ -9,7 +9,20 @@ root = Path(__file__).resolve().parents[2]
 build = runpy.run_path(str(root / "scripts/build/harmonyos_dsh.py"))
 lock = json.loads((root / "runtime/harmonyos/dsh/package-lock.json").read_text())["packages"]
 owners = build["scoped_zod_owners"](lock)
-assert len(owners) == 67 and "dsh-experimental-cua-macos" not in owners
+assert owners == [] and lock["node_modules/zod"]["version"] == "4.6.6"
+users = [name for name, package in lock.items()
+         if name.startswith("node_modules/@deepseek-ai/dsh-") and package.get("dependencies", {}).get("zod")]
+assert users and all(lock[name]["dependencies"]["zod"] == "4.6.6" for name in users)
+for key, value in (("version", "4.6.7"), ("integrity", "")):
+    try:
+        build["scoped_zod_owners"]({**lock, "node_modules/zod": {**lock["node_modules/zod"], key: value}})
+    except ValueError:
+        continue
+    raise AssertionError("invalid root Zod must fail packaging")
+# Keep the old layout as a fixture for upgrades from a scoped installation.
+lock = {**lock, **{name + "/node_modules/zod": lock["node_modules/zod"] for name in users}}
+owners = build["scoped_zod_owners"](lock)
+assert len(owners) > 1 and "dsh-experimental-cua-macos" not in owners
 sample = "node_modules/@deepseek-ai/" + owners[0] + "/node_modules/zod"
 for key in ("version", "integrity"):
     changed = {**lock, sample: {**lock[sample], key: "different"}}

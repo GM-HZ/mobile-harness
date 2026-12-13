@@ -18,10 +18,10 @@ from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener, getproxies
 import uuid
 
-flow = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import.py')))
+flow = runpy.run_path(str(Path(__file__).with_name('session-fixture.py')))
 market = runpy.run_path(str(Path(__file__).with_name('emulator-plugin-market.py')))
 inspector = runpy.run_path(str(Path(__file__).with_name('emulator-inspector.py')))
-ui = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import-ui.py')))
+ui = runpy.run_path(str(Path(__file__).with_name('arkweb-ui.py')))
 support, agent, lsp = (flow[key] for key in ['support', 'agent', 'lsp'])
 approval = inspector['approval']
 PROFILE = flow['PROFILE']
@@ -372,7 +372,7 @@ def run(emulator, output, live, arkweb_live=False):
         catalog = market['catalog'](emulator, NAME)
         assert catalog and catalog['optional'] and catalog['official'] and not catalog['enabled'], catalog
         evidence['defaultCatalog'] = {key:catalog[key] for key in ['enabled','version','availability']}
-        for name in [flow['BUNDLE'],inspector['NAME'], NAME]:
+        for name in [inspector['NAME'], NAME]:
             assert not market['catalog'](emulator,name)['enabled']
             switch(emulator,name,True)
         if not live or live in {'public-proxy', 'profile-proxy'}:

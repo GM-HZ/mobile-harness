@@ -69,4 +69,4 @@ def stage_http(root, raw):
         raise ValueError("Unexpected portable llhttp output")
     shutil.copy2(target, raw / ASSET)
     (raw / "LICENSE.undici.txt").write_bytes(license_text)
-    shutil.copy2(root / "vendor/repos/node/deps/llhttp/LICENSE-MIT", raw / "LICENSE.llhttp.txt")
+    shutil.copy2(root / "vendor/repos/node/deps/llhttp/LICENSE", raw / "LICENSE.llhttp.txt")

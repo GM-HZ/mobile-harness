@@ -8,7 +8,7 @@ never modifies the working tree; the point is to know before bumping whether a
 new DSH release breaks our runtime hooks.
 
     python3 scripts/adaptation/bump.py               # latest available vs pinned
-    python3 scripts/adaptation/bump.py --to 0.2.3-rc.1
+    python3 scripts/adaptation/bump.py --to 0.3.0-rc.1 --from-lock prior-package-lock.json
     python3 scripts/adaptation/bump.py --no-download # metadata only
 
 Exit: 0 all anchors intact, 1 anchor drift, 2 registry unavailable.
@@ -72,21 +72,15 @@ def package_versions(package):
 
 
 def layer_to_tarball(path):
-    """dsh/node_modules/@deepseek-ai/<pkg>/<rest> -> (<pkg>, package/<rest>)."""
-    prefix = "dsh/node_modules/"
-    if not path.startswith(prefix):
+    """Use the exact package and member, including non-DSH binaries such as ripgrep."""
+    if not path.startswith("dsh/node_modules/"):
         return None
-    rest = path[len(prefix):]
-    if rest.startswith("@deepseek-ai/"):
-        parts = rest.split("/", 2)
-        if len(parts) < 3:
-            return None
-        return "@deepseek-ai/" + parts[1], "package/" + parts[2]
-    return None
+    parsed = parse_layer_module(path)
+    return (parsed[0], "package/" + parsed[1]) if parsed else None
 
 
-def package_locks():
-    lock = json.loads(LOCK.read_text())
+def package_locks(path=LOCK):
+    lock = json.loads(path.read_text())
     versions = {}
     for key, value in lock.get("packages", {}).items():
         if key.startswith("node_modules/") and value.get("version") and value.get("version") != "file:":
@@ -173,11 +167,12 @@ def check_full_anchors(report, target, locks):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-lock", type=Path, default=LOCK, help="prior npm lock for the baseline DSH version")
     parser.add_argument("--to", help="target DSH release (default: latest npm dist-tag)")
     parser.add_argument("--no-download", action="store_true", help="only inspect registry metadata")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
-    pinned = package_locks().get("@deepseek-ai/dsh")
+    pinned = package_locks(args.from_lock)["@deepseek-ai/dsh"]
     try:
         dsh = metadata("@deepseek-ai/dsh")
     except (urllib.error.URLError, OSError) as error:
@@ -227,7 +222,7 @@ def main():
         for package in existence_packages:
             locked = locks.get(package)
             versions = package_versions(package)
-            version = locked if locked in versions else (sorted(versions)[-1] if versions else None)
+            version = locked if locked in versions else None
             report["packages"][package] = {"locked": locked, "version": version}
             if version:
                 try:
@@ -238,7 +233,7 @@ def main():
         for anchor in anchors:
             mapping = layer_to_tarball(anchor["file"])
             if not mapping:
-                report["anchors"].append({"id": anchor["id"], "skipped": "not an @deepseek-ai package file"})
+                report["anchors"].append({"id": anchor["id"], "skipped": "not a package member"})
                 continue
             package, member = mapping
             info = report["packages"].get(package) or {}

@@ -12,7 +12,6 @@ import uuid
 flow = runpy.run_path(str(Path(__file__).with_name('emulator-cot-translation.py')))
 support, agent, lsp, market = (flow[key] for key in ['support', 'agent', 'lsp', 'market'])
 PROFILE = flow['PROFILE']
-NAME = '@deepseek-ai/dsh-personalized-recommendations'
 INSPECTOR = flow['inspector']['NAME']
 BADGE = '@deepseek-ai/dsh-experimental-badge-skill-bundle'
 MODEL = flow['flow']['MODEL']
@@ -25,7 +24,7 @@ DECISION = 'plugin:action-cards/decision'
 def has_bundle(emulator, name, enabled):
     row = market['catalog'](emulator, name)
     assert row and row['availability'] == 'installation' and row['official'] and row['optional'], row
-    assert row['enabled'] == enabled and row['version'] == '0.2.2-rc.5' and not row.get('error'), row
+    assert row['enabled'] == enabled and row['version'] == '0.3.0-rc.1' and not row.get('error'), row
     return {key: row[key] for key in ['name', 'enabled', 'version', 'availability']}
 
 
@@ -254,6 +253,18 @@ def verify_page(emulator,workspace,name,sessions,evidence,create):
         print('Verified page location choice, dismissal and reopen without installation',flush=True)
 
 
+def recommendations(emulator):
+    rows = emulator.rpc('settings/describe', {})['namespaces']
+    return next(row for row in rows if row['ns'] == 'action-cards')
+
+
+def set_recommendations(emulator, section):
+    row = recommendations(emulator)
+    emulator.rpc('settings/replace', {'ns': row['ns'], 'section': section,
+                                      'expectedRevision': row['revision']})
+    assert recommendations(emulator).get('user', {}) == section
+
+
 def run(emulator,output,create):
     name='mh-recommend-'+uuid.uuid4().hex[:10]
     folder='alpine/workspace-native/'+name
@@ -262,17 +273,18 @@ def run(emulator,output,create):
     originals, evidence, sessions = {}, {}, []
     workspace=None
     owned_bundles=set()
+    original_cards = None
     try:
         emulator.ready('normal')
         originals={file:agent['read_bytes'](emulator,file) for file in [
             PROFILE+'/package.json',PROFILE+'/pnpm-lock.yaml',PROFILE+'/cordis.patch.yml','mobile-harness-boot.json',
         ]}
-        evidence['defaultCatalog']=has_bundle(emulator,NAME,False)
+        original_cards = recommendations(emulator).get('user', {})
         assert not market['catalog'](emulator,INSPECTOR)['enabled']
-        for bundle in [NAME,INSPECTOR]:
-            flow['switch'](emulator,bundle,True)
+        set_recommendations(emulator, {**original_cards, 'enabled': True})
+        flow['switch'](emulator,INSPECTOR,True)
         flow['restart'](emulator)
-        has_bundle(emulator,NAME,True)
+        assert recommendations(emulator)['user']['enabled'] is True
         rows={row['patchId']:row['fiberPhase'] for row in emulator.rpc('pluginManager/listPlugins',{})
               if row.get('patchId') in ROWS}
         assert rows==dict.fromkeys(ROWS,'active'),rows
@@ -285,7 +297,7 @@ def run(emulator,output,create):
             if not create:
                 verify_official(emulator,workspace,name,sessions,evidence)
             verify_page(emulator,workspace,name,sessions,evidence,create)
-            flow['switch'](emulator,NAME,False)
+            set_recommendations(emulator, {**original_cards, 'enabled': False})
             new=session(emulator,workspace,'After disabling '+name,sessions)
             names={row['name'] for row in emulator.rpc('skills/list',{'request':{'sessionId':new}})['skills']}
             assert not names & SKILLS,names & SKILLS
@@ -293,8 +305,8 @@ def run(emulator,output,create):
     finally:
         try:
             if originals:
-                if create and market['catalog'](emulator,NAME)['enabled']:
-                    flow['switch'](emulator,NAME,False)
+                if original_cards is not None:
+                    set_recommendations(emulator, original_cards)
                 for sid in sessions:
                     for event in support['events'](emulator,sid):
                         if event['type']==DECISION and event['data']['action']=='create_personalized_page':
@@ -321,6 +333,8 @@ def run(emulator,output,create):
                         lsp['restore_bytes'](emulator,file,body,remote+str(index))
                     emulator.start()
                     evidence['restoredReadyMs']=emulator.ready('normal')
+                    if original_cards is not None:
+                        assert recommendations(emulator).get('user', {}) == original_cards
                     assert all(agent['read_bytes'](emulator,file)==body for file,body in originals.items())
                     evidence['restoredHashes']={file:hashlib.sha256(body).hexdigest() for file,body in originals.items()}
             finally:

@@ -28,7 +28,7 @@ def wait_optional_payload(emulator):
     for _ in range(120):
         # Emulator.app already starts in the application's files directory.
         identity = emulator.app(
-            "cd alpine/.dsh-0.2.2-rc.5 && "
+            "cd alpine/.dsh-0.3.0-rc.1 && "
             "test -s toolchains/lsp/node_modules/typescript/lib/tsserver.js && "
             "test -s dsh/node_modules/pyright/langserver.index.js && "
             "cat .validated-unpack-v2-dsh-layer-optional.zip 2>/dev/null")

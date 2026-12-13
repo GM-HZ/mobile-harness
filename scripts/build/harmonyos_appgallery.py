@@ -36,8 +36,8 @@ DOCUMENT_PREVIEW = DEEPSEEK_PACKAGES + "dsh-client-ui-sidebar-documentpreview/li
 PRESETS = DEEPSEEK_PACKAGES + "dsh-web-app/presets/"
 RESTRICTED_TOOLS = {
     "persistent-shell", "tool-bash", "tool-pwsh", "tool-jobs", "tool-plugin-manager",
-    "tool-plugin-market", "tool-executor-ptc", "tool-cordis", "skill-filesystem", "tool-skill",
-    "workflow-ptc", "tool-workflow",
+    "tool-plugin-market", "tool-registry-ptc", "tool-cordis", "skill-filesystem", "tool-skill",
+    "workflow-ptc", "tool-workflow", "tool-document",
 }
 PRESET_ROW = re.compile(r"^( +)- id: ([\w-]+)[ \t]*$", re.MULTILINE)
 EXCLUDED_PREFIXES = (
@@ -98,7 +98,7 @@ def appgallery_chat(source):
 
 def appgallery_models(source):
     notice = (
-        'if(!(`dshDesktop`in globalThis))ctx.slots.inject(`settings.onboarding`,()=>ctx.slots.register('
+        'if(!nativeShell)ctx.slots.inject(`settings.onboarding`,()=>ctx.slots.register('
         '{name:`settings.onboarding`,id:`welcome-notice`,order:-100,inject:welcomeInjected},WelcomeNotice));'
     )
     return replace_one(source, notice, "")
@@ -129,7 +129,7 @@ def stage_layer(root, source, raw):
         SETTINGS: lambda text: appgallery_settings(text, overlay),
         CHAT: appgallery_chat,
         MODELS: appgallery_models,
-        DOCUMENT_PREVIEW: lambda text: replace_one(text, "apply$2(ctx,config.office);", ""),
+        DOCUMENT_PREVIEW: lambda text: replace_one(text, "apply$2(ctx,config.office.get()??OFFICE_DEFAULTS);", ""),
         **{PRESETS + preset + ".patch.yml": appgallery_preset
            for preset in ("cordis", "minimal", "ptc", "standard")},
     }

@@ -28,6 +28,7 @@ from openpyxl import load_workbook
 import pandas as pd
 from PIL import Image
 from pptx import Presentation
+from pypdf import PdfReader, PdfWriter
 import xlsxwriter
 
 expected = json.loads(sys.argv[1])
@@ -45,6 +46,10 @@ with xlsxwriter.Workbook("test.xlsx") as book:
     sheet.write(1, 0, 42)
 assert load_workbook("test.xlsx").active["A2"].value == 42
 assert int(pd.read_excel("test.xlsx")["amount"].sum()) == 42
+pdf = PdfWriter()
+pdf.add_blank_page(width=72, height=72)
+pdf.write("test.pdf")
+assert len(PdfReader("test.pdf").pages) == 1
 document = Document()
 document.add_paragraph("mobile-office")
 document.save("test.docx")

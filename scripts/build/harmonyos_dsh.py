@@ -31,6 +31,9 @@ PRUNE_PATTERNS = (
     re.compile(r"\.d\.ts$"),
     re.compile(r"/(?:test|tests|__tests__|spec)/"),
     re.compile(r"node_modules/node-pty/prebuilds/"),
+    # The Kit publishes a glibc-only Linux package without a libc constraint.
+    # It cannot be loaded by the OHOS host or the musl workspace.
+    re.compile(r"node_modules/@deepseek-ai/libreoffice-kit-linux-[^/]+-glibc/"),
 )
 # Heavy payloads that are only imported when their feature is used. They stay
 # in the HAP but are extracted as a second archive in parallel with the core
@@ -64,6 +67,7 @@ def scoped_zod_owners(pinned):
     """Hoist only identical, locked DSH copies. Keep the root SDK version separate."""
     owners = []
     integrity = set()
+    root = pinned.get("node_modules/zod", {})
     for path, package in pinned.items():
         match = re.fullmatch(r"node_modules/@deepseek-ai/(dsh-[a-z0-9-]+)", path)
         if not match:
@@ -72,13 +76,16 @@ def scoped_zod_owners(pinned):
         nested = pinned.get(path + "/node_modules/zod")
         if not requested and not nested:
             continue
-        if (not nested or nested.get("version") != "4.6.6" or requested != nested["version"]
-                or not nested.get("integrity") or nested.get("dependencies")):
+        resolved = nested if nested is not None else root
+        if (resolved.get("version") != "4.6.6" or requested != resolved["version"]
+                or not resolved.get("integrity") or resolved.get("dependencies")):
             raise ValueError(f"Review scoped Zod resolution for {path}")
-        integrity.add(nested["integrity"])
+        integrity.add(resolved["integrity"])
+        if nested is None:
+            continue
         if "os" not in package or "linux" in package["os"]:
             owners.append(match[1])
-    if len(integrity) != 1 or not owners:
+    if len(integrity) != 1:
         raise ValueError("Expected a single locked DSH Zod payload")
     return sorted(owners)
 
@@ -109,7 +116,6 @@ def chunk_index(name: str) -> int:
 # remains in the user's profile; an installation dependency only makes a
 # bundle available to PluginManager without downloading another copy.
 OPTIONAL_BUNDLES = (
-    "@deepseek-ai/dsh-deepseek-chat-import",
     "@deepseek-ai/dsh-experimental-auto-review",
     "@deepseek-ai/dsh-experimental-badge-skill-bundle",
     "@deepseek-ai/dsh-experimental-cot-translation-bundle",
@@ -122,7 +128,6 @@ OPTIONAL_BUNDLES = (
     "@deepseek-ai/dsh-experimental-session-titles-bundle",
     "@deepseek-ai/dsh-experimental-tool-worktree",
     "@deepseek-ai/dsh-experimental-voice-input-bundle",
-    "@deepseek-ai/dsh-personalized-recommendations",
 )
 
 
@@ -240,7 +245,10 @@ def office_assets(modules, pinned, lock):
     return omit
 
 
-def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
+def stage_dsh(root, raw, inputs, *, on_demand=False, office_on_demand=False):
+    entry_root = inputs / "entry"
+    baseline = entry_root / "src/main/resources/rawfile/dsh-layer.zip"
+    binding = entry_root / "libs/arm64-v8a/libguest_require_builtin.so"
     manifest = root / "runtime/harmonyos/dsh"
     lock = manifest / "package-lock.json"
     # This layer also carries our application manifest. Cache the complete
@@ -267,7 +275,7 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
     if office_on_demand:
         bundle_files.extend(office / name for name in ("assets.json", "prepare.cjs", "arkweb.cjs", "browser.js"))
         application["mobileOffice"] = json.loads((office / "assets.json").read_text())
-    key = hashlib.sha256(bytes([on_demand, office_on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
+    key = hashlib.sha256(binding.read_bytes() + bytes([on_demand, office_on_demand]) + (patch_dir / "series.json").read_bytes() + indexer.read_bytes() + lock.read_bytes() + (manifest / "package.json").read_bytes() + Path(__file__).read_bytes() + b''.join(file.read_bytes() for file in bundle_files) + patch_bytes).hexdigest()
     pinned = json.loads(lock.read_text())["packages"]
     owners = scoped_zod_owners(pinned)
     for package, source in json.loads((manifest / "lsp-sources.json").read_text()).items():
@@ -309,7 +317,13 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
             application["dependencies"][name] = version
         with ZipFile(baseline) as prior:
             for name in NATIVE_MODULES:
-                if (modules / name).read_bytes() != prior.read("dsh/node_modules/" + name):
+                payload = (modules / name).read_bytes()
+                if name.startswith("node-addon-require-builtin-linux-arm64-musl/"):
+                    # The new signed input is pinned separately from the legacy layer.
+                    expected_binding = binding.read_bytes()
+                else:
+                    expected_binding = prior.read("dsh/node_modules/" + name)
+                if payload != expected_binding:
                     raise ValueError(f"DSH native input changed and needs a new HAP binding: {name}")
         # patches/series.json replaces fragile boot-time string surgery where a
         # package-level fix is enough (see patches/README.md).
@@ -331,7 +345,8 @@ def stage_dsh(root, raw, baseline, *, on_demand=False, office_on_demand=False):
                 if entry["marker"] not in target.read_text():
                     raise ValueError(f"patch marker missing after apply: {entry['file']}")
 
-        if not (modules / "@deepseek-ai" / owners[0] / "node_modules/zod/package.json").is_file():
+        canonical = modules / "@deepseek-ai" / owners[0] / "node_modules" if owners else modules
+        if not (canonical / "zod/package.json").is_file():
             raise ValueError("Missing canonical DSH Zod input")
         chunk_paths = [cache / f"dsh-layer-{index}.zip" for index in range(CHUNKS)]
         chunk_pending = [path.with_suffix(".tmp") for path in chunk_paths]

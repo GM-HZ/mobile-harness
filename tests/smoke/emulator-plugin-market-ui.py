@@ -11,7 +11,7 @@ import threading
 import uuid
 
 market = runpy.run_path(str(Path(__file__).with_name('emulator-plugin-market.py')))
-ui = runpy.run_path(str(Path(__file__).with_name('emulator-chat-import-ui.py')))
+ui = runpy.run_path(str(Path(__file__).with_name('arkweb-ui.py')))
 support, agent, lsp = (market[key] for key in ['support', 'agent', 'lsp'])
 TITLE = 'Harmony market fixture'
 

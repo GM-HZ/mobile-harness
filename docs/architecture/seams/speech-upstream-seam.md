@@ -1,6 +1,6 @@
 # Seam: speech (SenseVoice) upstream provider vs our speech compat
 
-Status: **keep-compat** (no worker-launch injection point as of 0.2.2-rc.5).
+Status: **keep-compat** (no worker-launch injection point as of 0.3.0-rc.1).
 
 ## Upstream structure
 
@@ -14,6 +14,8 @@ Status: **keep-compat** (no worker-launch injection point as of 0.2.2-rc.5).
   a proot guest process.
 
 ## Our current adaptation
+
+The upstream voice bundle now defaults to automatic selection. The mobile package patch keeps SenseVoice as the default to avoid sending recordings to a remote provider on upgrade. Explicit user selection retains precedence.
 
 `packages/dsh-host/dsh-native-web.cjs` rewrites the upstream module at load time:
 

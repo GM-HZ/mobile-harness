@@ -1,12 +1,26 @@
 --- a/@deepseek-ai/dsh-app-boot/lib/index.js
 +++ b/@deepseek-ai/dsh-app-boot/lib/index.js
-@@ -1499,4 +1499,24 @@
--/** Resolve the installation packages that the runtime resolver supplies to every profile. */
--function collectInstallationScopePackages(installAnchor, skippedBundles) {
--	const canonicalAnchor = join(realModuleDirectory(dirname(installAnchor)), basename(installAnchor));
--	const appManifest = readPackageManifest(canonicalAnchor);
-+/** Resolve the installation packages that the runtime resolver supplies to every profile. */
-+function collectInstallationScopePackages(installAnchor, skippedBundles) {
+@@ -8231 +8231 @@
+-		return realpathSync(path);
++		return isPackagedExecutable() ? realpathSync(path) : realpathSync.native(path);
+@@ -8236 +8236 @@
+-function prefixes(path) {
++function prefixes(path, real = canonicalPath(path)) {
+@@ -8238 +8238 @@
+-	const canonical = canonicalPath(path) + sep;
++	const canonical = real + sep;
+@@ -8241,0 +8242 @@
++	const resolved = resolution.entries.map((entry) => ({ ...entry, realDir: canonicalPath(entry.packageDir) }));
+@@ -8243,4 +8244 @@
+-		entries: new Map(resolution.entries.map((entry) => [entry.name, {
+-			...entry,
+-			realDir: canonicalPath(entry.packageDir)
+-		}])),
++		entries: new Map(resolved.map((entry) => [entry.name, entry])),
+@@ -8252 +8250 @@
+-		installationPaths: [...new Set(resolution.entries.filter((entry) => entry.scope === "installation").flatMap((entry) => prefixes(entry.packageDir)))],
++		installationPaths: [...new Set(resolved.filter((entry) => entry.scope === "installation").flatMap((entry) => prefixes(entry.packageDir, entry.realDir)))],
+@@ -9234,0 +9233,20 @@
 +	// The mobile installation is immutable. Profiles and linked packages are always live.
 +	if (!skippedBundles.size && installAnchor === fileURLToPath(new URL("../../../../package.json", import.meta.url))) {
 +		const root = dirname(installAnchor);
@@ -27,54 +41,3 @@
 +	return scanInstallation(installAnchor, skippedBundles);
 +}
 +function scanInstallation(installAnchor, skippedBundles) {
-+	const canonicalAnchor = join(realModuleDirectory(dirname(installAnchor)), basename(installAnchor));
-+	const appManifest = readPackageManifest(canonicalAnchor);
-@@ -2084,25 +2104,23 @@
--function canonicalPath(path) {
--	try {
--		return realpathSync(path);
--	} catch {
--		return resolve(path);
--	}
--}
--function prefixes(path) {
--	const configured = resolve(path) + sep;
--	const canonical = canonicalPath(path) + sep;
--	return canonical === configured ? [configured] : [configured, canonical];
--}
--function compileResolution(resolution) {
--	return {
--		entries: new Map(resolution.entries.map((entry) => [entry.name, {
--			...entry,
--			realDir: canonicalPath(entry.packageDir)
--		}])),
--		profilesDir: resolution.profilesDir,
--		profileDir: resolution.profileDir,
--		profilePaths: prefixes(resolution.profilesDir),
--		profile: resolution.profileDir === void 0 ? [] : prefixes(resolution.profileDir),
--		installationPaths: [...new Set(resolution.entries.filter((entry) => entry.scope === "installation").flatMap((entry) => prefixes(entry.packageDir)))],
--		linkedPaths: resolution.linkedRoots.flatMap((root) => prefixes(root.realPath)),
--		localPackageNames: new Set(resolution.localPackageNames),
-+function canonicalPath(path) {
-+	try {
-+		return isPackagedExecutable() ? realpathSync(path) : realpathSync.native(path);
-+	} catch {
-+		return resolve(path);
-+	}
-+}
-+function prefixes(path, real = canonicalPath(path)) {
-+	const configured = resolve(path) + sep;
-+	const canonical = real + sep;
-+	return canonical === configured ? [configured] : [configured, canonical];
-+}
-+function compileResolution(resolution) {
-+	const resolved = resolution.entries.map((entry) => ({ ...entry, realDir: canonicalPath(entry.packageDir) }));
-+	return {
-+		entries: new Map(resolved.map((entry) => [entry.name, entry])),
-+		profilesDir: resolution.profilesDir,
-+		profileDir: resolution.profileDir,
-+		profilePaths: prefixes(resolution.profilesDir),
-+		profile: resolution.profileDir === void 0 ? [] : prefixes(resolution.profileDir),
-+		installationPaths: [...new Set(resolved.filter((entry) => entry.scope === "installation").flatMap((entry) => prefixes(entry.packageDir, entry.realDir)))],
-+		linkedPaths: resolution.linkedRoots.flatMap((root) => prefixes(root.realPath)),
-+		localPackageNames: new Set(resolution.localPackageNames),

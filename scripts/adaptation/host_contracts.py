@@ -56,6 +56,13 @@ def main():
     checked = []
     with open_layer(layer) as members:
         settings = members[SETTINGS].read(SETTINGS).decode()
+        voice = "dsh/node_modules/@deepseek-ai/dsh-experimental-voice-input-bundle/cordis.patch.yml"
+        voice_config = members[voice].read(voice).decode()
+        local = (voice_config.count("defaultProvider: sensevoice-local") == 1 and
+                 "defaultProvider: auto" not in voice_config)
+        checked.append({"id": "voice-local-default", "ok": local})
+        if not local:
+            failures.append("Voice input must retain local recognition until a user chooses another provider")
         marker = "registerMobileHarnessRecovery(ctx);"
         stage = (ROOT / "scripts/build/stage-harmonyos.py").read_text()
         engine = (ROOT / "apps/harmonyos/entry/src/main/ets/runtime/DshEngine.ets").read_text()
@@ -75,7 +82,11 @@ def main():
         boot_no_replacement = ANCHOR not in (ROOT / "packages/dsh-host/dsh-client.cjs").read_text()
         for module in BASH_MODULES:
             source = members[module].read(module).decode()
-            patched = '"/bin/bash",\n\t\t\t"-c",' in source
+            if module.endswith("/dsh-bash-local/lib/index.js"):
+                patched = ('executable: "/bin/bash"' in source and
+                           'this.program.executable,\n\t\t\t"-c",' in source and 'executable: "bash"' not in source)
+            else:
+                patched = '"/bin/bash",\n\t\t\t"-c",' in source
             syntax = node_check(source)
             ok = patched and boot_no_replacement and syntax.returncode == 0
             if module.endswith("/dsh-bash-sandbox/lib/index.js"):
@@ -127,7 +138,10 @@ def main():
         mobile_bundles = ROOT / "packages/bundles/mobile"
         appgallery_patch = (mobile_bundles / "dsh-client.patch.yml").read_text() + (mobile_bundles / "appgallery.patch.yml").read_text()
         restricted = all(f"- id: {name}\n  disabled: true" in appgallery_patch for name in (
-            "plugin-manager", "mcp-manager", "terminal-controller", "tool-bash", "tool-pwsh", "workflow-ptc"))
+            "plugin-manager", "mcp-manager", "terminal-controller", "tool-bash", "tool-pwsh", "workflow-ptc",
+            "ptc-runtime", "tool-registry-ptc", "office-kit", "mcp-account", "action-cards", "client-ui-action-cards",
+            "creation-recommendations", "client-ui-creation-recommendations",
+            "plugin-recommendations", "client-ui-plugin-recommendations"))
         boot_isolated = all(point in host for point in (
             "const launchGuest = appGallery ? undefined : installProotSpawn(workspace);",
             "if (appGallery) patchFiles.push(appGalleryPatch);",
