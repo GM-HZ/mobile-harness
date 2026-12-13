@@ -24,7 +24,7 @@
 | sessions | 会话持久化 | ✅ | 普通包 | 升级后旧会话可打开，续聊上下文正确，重启后仍可读。持久化失败不得覆盖已有会话。 | device-lab-daily host-contracts 人工 |
 | context | 长对话 | 🔶 | 普通包 | 摘要和溢出恢复保留当前输入，重启可续聊。 | emulator-compaction emulator-compaction-overflow |
 | history | DeepSeek 官网历史 | 🔶 | 普通包 | 上游设置入口及导入规则。无手机专属引导、重导去重和后台同步承诺。保留已导入会话。 | 人工 |
-| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。曾验证 35 分钟后台和锁屏，通知停止按钮待验。常驻关闭时仅活跃轮次请求短时执行，分开记录后台完成与返回后完成。 | host-regressions device-lab-daily emulator-background-schedule 人工 |
+| background | 前后台与长时任务 | ✅ | 普通包 | 常驻默认关闭，开启时需通知权限。历史验证桌面 35 分钟心跳与 60 秒锁屏，通知停止按钮待验。后台延迟清理 ArkWeb 缓存。常驻关闭时仅活跃轮次请求短时执行，分开记录后台完成与返回后完成。 | host-regressions device-lab-daily emulator-background-schedule 人工 |
 | drawer | 侧栏和窄屏操作 | 🔶 | 普通包 | 抽屉遮罩、收起后点击和减少动效可用，系统返回按弹层、侧栏、右面板、聊天根页逐层处理。 | host-regressions host-contracts extensions-discover 人工 |
 | home | 用户目录与项目隔离 | ✅ | 普通包 | [桌面路径](seams/mobile-files.md)与既有用户目录一致，项目 .dsh 隔离，Host、Bash 和 MCP 能读取各自授权的文件。 | mobile-files mobile-files-session extensions-session |
 | attachments | 对话文件与草稿 | 🔶 | 普通包 | 原件有回执且存在才交给工具，本地未发送附件按会话隔离，重启、撤销和缺失文件均可处理。 | mobile-files mobile-files-session 人工 |
@@ -44,7 +44,7 @@
 | plugin-list | 插件列表与自动化 | ✅ | 普通包 | [安装元数据与响应](seams/extensions.md)匹配实时状态，保留受保护项，核对并发查询预算。 | installation-meta entry-performance |
 | mcp | MCP | 🔶 | 普通包 | Node、Python 3 stdio、本地已安装包的 npx 入口与 Streamable HTTP。验证注册、调用和撤回，无通用 npx 下载或 uvx。 | extensions-session nightly-mcp-stdio |
 | lsp | 代码导航 | 🔶 | 普通包 | [LSP](seams/host-startup-lsp.md) 默认关闭。self 首次启用下载锁定包并可复用，Store、lab 随包。验证 TS 和 Python 跳转及启用状态恢复。 | device-lab-lsp nightly-lsp-bundle |
-| office | 文档转换 | 🔶 | 普通包 | [Office](seams/host-startup-lsp.md#office) 在 self 按需，Store、lab 随包。Mate 60 self 已验证实际 DOCX 转 PDF 和清理，其他格式及随包版单验。 | device-lab-office emulator-office |
+| office | 文档转换 | 🔶 | 普通包 | [Office](seams/host-startup-lsp.md#office) 在 self 按需，Store、lab 随包。转换进程空闲 15 秒后释放，下次使用重开。Mate 60 self 核对 DOCX 转 PDF 和进程退出，其他格式及随包版单验。 | host-regressions device-lab-office emulator-office |
 | forge | GitHub 与 Forge | ✅ | 普通包 | [账号及命令桥](seams/forge-upstream-seam.md)沿用随包启动器。曾通过真实私有 PR 验收，凭据与公网操作按授权另验。 | emulator-forge-account emulator-forge-github 人工 |
 | liveshare | LiveShare | 🔶 | 普通包 | [共享会话](seams/liveshare-upstream-seam.md)保持权限隔离。本地和中继夹具通过，真机与公网 Relay 待验。 | emulator-liveshare-browser emulator-liveshare-relay host-modules |
 | voice | 语音输入 | 🔶 | 普通包 | [SenseVoice](seams/speech-upstream-seam.md) 保留设备识别默认值，尊重显式选择，复验录音和回填。 | emulator-voice-input 人工 |

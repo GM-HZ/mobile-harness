@@ -7,6 +7,7 @@ import re
 import runpy
 import subprocess
 import tempfile
+import time
 import uuid
 
 here = Path(__file__).parent
@@ -72,6 +73,17 @@ def convert(device, default, evidence):
         assert device.app('ls mh-office | wc -l').strip() == '0'
         evidence.update(engine='arkweb', probeValue=42, delivery=assets[0] if assets else 'active',
                         conversionMs=ended[0]['elapsedMs'], ticketsReleased=True)
+        evidence['stage'] = 'worker-idle'
+        worker = ended[0]['id']
+        started = time.monotonic()
+        while True:
+            reaped = [e for e in timeline(device) if e['event'] == 'office-worker-reaped' and e['id'] == worker]
+            if reaped:
+                assert len(reaped) == 1 and not reaped[0].get('signal')
+                break
+            assert time.monotonic() - started < 35, 'idle worker still resident'
+            time.sleep(1)
+        evidence.update(workerReaped=True, idleReapMs=reaped[0]['ms'] - ended[0]['ms'])
     finally:
         if session:
             archived = device.rpc('workspace/archiveSession', {'request': {'sessionId': session, 'stopActivity': True}})

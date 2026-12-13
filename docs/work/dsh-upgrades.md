@@ -50,3 +50,16 @@
 | 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp office forge liveshare voice remote | 保留工作区、授权、扩展和按需资源边界。 | G2、G3 按既有套件验收，未覆盖项单列。 |
 | 保留 | variants appgallery terminal desktop jit device-lab ci | 变体与交付边界不变。 | 本地构建演练，未做商店上传。 |
 | 冻结 | local-inference | 延续本地推理冻结。 | 不运行包含该路径的组合套件。 |
+
+## 0.5.11 · DSH 0.3.0-rc.1
+
+保留既有锁定输入。仅在普通包调整[后台缓存与空闲进程](../architecture/seams/host-startup-lsp.md#普通包的内存回收)。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 调整 | background | 延迟请求 ArkWeb 回收，快速切回取消，保持短时与常驻权限不变。 | 核对缓存请求、分进程 PSS、后台写入与恢复。 |
+| 调整 | office | 已完成的转换不应长期占用进程。空闲释放，后续请求共享重连。 | G1 并发及释放、G3 实际 PDF 和子进程退出。 |
+| 保留 | host node-build startup recovery settings account http sessions context history drawer home attachments images transfer | 保持运行时、账号、导入与文件兼容。 | G1、G2、G3，未涉及的 UI 专项沿用上版。 |
+| 保留 | exec exec-copy guest-tools libraries native-extensions unsigned-libs approval ptc inspector skill plugins plugin-list mcp lsp forge liveshare voice remote | 保留命令、插件、授权与隔离。 | G2、G3 按既有套件验收。 |
+| 保留 | variants appgallery terminal desktop jit device-lab ci | 保留发行范围与无 JIT 边界。 | 本地 G4，不上传。 |
+| 冻结 | local-inference | 继续冻结。 | 不运行包含本地推理的组合套件。 |

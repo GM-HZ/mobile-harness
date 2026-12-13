@@ -4,6 +4,7 @@ const { randomUUID } = require('node:crypto');
 
 const FRAME = 'MH_OFFICE_RPC ';
 const MAX_FRAME = 128 * 1024;
+const WORKER_IDLE_MS = 15000;
 
 function createOfficeFactory(root, spawn, mark, kitModule, prepare) {
   const physicalRoot = path.resolve(root);
@@ -145,7 +146,7 @@ function createOfficeFactory(root, spawn, mark, kitModule, prepare) {
       }
       return {
         backend: 'wasm',
-        get unavailable() { return terminal; },
+        get unavailable() { return closed || terminal; },
         render: (request, signal) => operation('render', request, signal),
         convert: (request, signal) => operation('convert', request, signal),
         recalculate: (request, signal) => operation('recalculate', request, signal),
@@ -169,6 +170,19 @@ function createOfficeFactory(root, spawn, mark, kitModule, prepare) {
     async createConverter(options) {
       let current = await connect(options);
       let opening, disposed, closed = false;
+      let idleTimer, users = 0;
+      // Count callers before awaiting acquire(), including those queued behind
+      // a restart. The converter stays valid while its idle process is retired.
+      function armIdle() {
+        if (closed || users || current.unavailable) return;
+        idleTimer = setTimeout(() => {
+          if (closed || users || current.unavailable) return;
+          mark('office-worker-idle');
+          void current.dispose().catch(() => mark('office-worker-idle-dispose-failed'));
+        }, WORKER_IDLE_MS);
+        idleTimer.unref();
+      }
+      armIdle();
       const unavailable = () => Object.assign(new Error('Office converter is disposed'), { code: 'unavailable' });
       async function acquire() {
         if (closed) throw unavailable();
@@ -176,7 +190,9 @@ function createOfficeFactory(root, spawn, mark, kitModule, prepare) {
           if (!opening) {
             const previous = current;
             opening = (async () => {
-              await previous.dispose();
+              // dispose waits for process close even if the shutdown RPC failed.
+              await previous.dispose().catch(() => {});
+              if (closed) throw unavailable();
               current = await connect(options);
             })();
           }
@@ -186,15 +202,29 @@ function createOfficeFactory(root, spawn, mark, kitModule, prepare) {
         if (closed) throw unavailable();
         return current;
       }
+      const run = method => async (request, signal) => {
+        if (closed) throw unavailable();
+        signal?.throwIfAborted();
+        clearTimeout(idleTimer);
+        users++;
+        try {
+          const worker = await acquire();
+          return await worker[method](request, signal);
+        } finally {
+          users--;
+          armIdle();
+        }
+      };
       return {
         backend: 'wasm',
-        render: async (request, signal) => (await acquire()).render(request, signal),
-        convert: async (request, signal) => (await acquire()).convert(request, signal),
-        recalculate: async (request, signal) => (await acquire()).recalculate(request, signal),
-        renderImages: async (request, signal) => (await acquire()).renderImages(request, signal),
+        render: run('render'),
+        convert: run('convert'),
+        recalculate: run('recalculate'),
+        renderImages: run('renderImages'),
         dispose() {
           if (!disposed) {
             closed = true;
+            clearTimeout(idleTimer);
             disposed = (async () => {
               try { await opening; } finally { await current.dispose(); }
             })();

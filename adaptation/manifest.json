@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedFrom": "1c11699caccc119f2dcc6969bde011ea51cdf45d",
+  "generatedFrom": "fa89ea6daab42e344d50d38c19b19c05fce37d15",
   "layers": [
     "host",
     "web",
@@ -21,8 +21,8 @@
       "kind": "file",
       "source": "packages/dsh-host/AGENTS.md",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "603fc2778279cbdd86f6f5c754610bc0f56de8033e687b830090351f86edd65f",
-      "bytes": 2742,
+      "sha256": "4f36a99838cdd71ad70d058800c4dd239f80610d265dfbedaf5ed95d8f123008",
+      "bytes": 2947,
       "fragility": "high",
       "upstreamTouchpoints": [],
       "gates": [
@@ -147,8 +147,8 @@
       "kind": "file",
       "source": "packages/dsh-host/dsh-harmony-office.cjs",
       "role": "runtime overlay copied into the guest root",
-      "sha256": "4b31bd90773111f6c10a7f4c227a99c57d07c871e0b70da496ac7aabffd935d6",
-      "bytes": 10078,
+      "sha256": "fbfb18a31e03cf12752f686b760f2d6bba152fa8e2898b23226bfad0d8812330",
+      "bytes": 11041,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [
@@ -1721,8 +1721,8 @@
       "kind": "tree",
       "source": "apps/harmonyos",
       "role": "HarmonyOS app host (ArkTS + native)",
-      "sha256": "0582a5b393e00b01c96473df189e48f85ccb9568e920c971d25e401cc0fa7853",
-      "files": 36,
+      "sha256": "20b5bf1198036f34c9409ef47595be53f0d41ec5e6bd39c52b2c902782f2d3d9",
+      "files": 37,
       "fragility": "medium",
       "upstreamTouchpoints": [],
       "gates": [

@@ -19,3 +19,4 @@
 - G1 `guidance-docs` 离线核对[特性清单和逐版记录](../docs/architecture/upstream-upgrade.md)。升级时另用 `upgrade_check.py --base` 核对实际增删，改校验规则后跑 `python3 tests/bench/agent-context.py`。
 - 上游升级先暂存子模块指针，清单和 G0 按 Git 索引核验。对候选解包目录单跑 G1 `host-modules`，模块装载与真机启动分别留证。
 - G1 `host-regressions` 的 `mobile-stability` 合同覆盖系统返回、短时后台释放与空闲回收。G3 日常场景分报回前台之前的结果和最终结果，不把后者当作后台完成。
+- G1 `host-regressions` 验证 ArkWeb 清理时机和转换进程并发、回收、重开。内存验收应报告各阶段进程 PSS，并用进程退出证据区分回收与系统换页。

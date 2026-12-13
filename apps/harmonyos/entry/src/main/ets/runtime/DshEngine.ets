@@ -45,6 +45,11 @@ class DshEngine {
   private running: boolean = false;
   private nativePoll: number = -1;
 
+  canTrimWeb(context: common.UIAbilityContext): boolean {
+    return this.session !== undefined && !this.session.safe && !this.failed &&
+      this.listeners.size > 0 && !isAppGalleryBuild(context);
+  }
+
   needsTurnDelay(context: common.UIAbilityContext): boolean {
     if (!this.session || this.session.safe || this.failed || this.backgroundPreference) return false;
     try {

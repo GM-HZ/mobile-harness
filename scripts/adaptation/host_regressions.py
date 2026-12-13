@@ -217,10 +217,11 @@ def main():
                              capture_output=True, text=True, timeout=30)
     if browser.returncode:
         failures.append("Office ArkWeb probe: " + browser.stderr.strip())
-    office = subprocess.run(["node", str(ROOT / "tests/contract/office-delivery.cjs")],
-                            capture_output=True, text=True, timeout=30)
-    if office.returncode:
-        failures.append("self Office delivery: " + office.stderr.strip())
+    for case in ("office-delivery", "office-idle"):
+        office = subprocess.run(["node", str(ROOT / f"tests/contract/{case}.cjs")],
+                                capture_output=True, text=True, timeout=30)
+        if office.returncode:
+            failures.append(f"{case} contract: " + office.stderr.strip())
     engine = engine_path.read_text()
     index = (ROOT / "apps/harmonyos/entry/src/main/ets/pages/Index.ets").read_text()
     if "plugin-snapshot" not in engine or "restartWithPluginRollback" not in engine:
@@ -228,6 +229,7 @@ def main():
     for name, source in (("archive-unpack-cache", engine_path), ("late-host", engine_path),
                          ("zod-upgrade", engine_path),
                          ("background-keeper", engine_path.parent / "BackgroundKeeper.ets"),
+                         ("web-memory", engine_path.parent / "WebMemory.ets"),
                          ("mobile-stability", engine_path.parent.parent / "pages/Index.ets"),
                          ("page-reconnect", engine_path.parent.parent / "pages/Index.ets")):
         contract = subprocess.run(["node", str(ROOT / f"tests/contract/{name}.cjs"), str(source)],

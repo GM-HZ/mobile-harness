@@ -33,15 +33,16 @@ def memory(device, evidence, stage):
     require(any(r["role"] == "host" for r in samples), "missing-host-pss")
 
 
-def delay_signals(device, pid):
+def lifecycle_signals(device, pid):
     # Never persist raw logs, wall clock timestamps or process identifiers.
-    messages = ("granted", "released", "already expired", "unavailable")
+    messages = {key: "turn delay " + key for key in ("granted", "released", "already expired", "unavailable")}
+    messages.update(webTrim="web cache trim requested", webTrimFailed="web cache trim unavailable")
     counts = {key: 0 for key in messages}
     for line in device.hdc("shell", "hilog -x -T DSHClient").splitlines():
         parts = line.split()
         if len(parts) > 3 and parts[2] == pid:
-            for key in messages:
-                if "turn delay " + key in line:
+            for key, marker in messages.items():
+                if marker in line:
                     counts[key] += 1
     return counts
 
@@ -92,7 +93,7 @@ def exercise(device, folder, sid, evidence):
             return
         require(not any(r["type"] == "turn/end" for r in rows), "turn-already-completed")
         coding["wait_page"](device, "FOREGROUND")
-        signals = delay_signals(device, initial)
+        signals = lifecycle_signals(device, initial)
         device.hdc("shell", "uitest", "uiInput", "keyEvent", "Home")
         try:
             coding["wait_page"](device, "BACKGROUND")
@@ -118,8 +119,10 @@ def exercise(device, folder, sid, evidence):
         evidence["resumeWithBridgeMs"] = round((time.monotonic() - start) * 1000)
         require(device.ready() and host(device) == initial, "host-not-retained")
         evidence["hostRetained"] = True
-        observed = delay_signals(device, initial)
-        evidence["turnDelay"] = {k: max(0, observed[k] - n) for k, n in signals.items()}
+        observed = lifecycle_signals(device, initial)
+        counts = {k: max(0, observed[k] - n) for k, n in signals.items()}
+        evidence["webTrim"] = {"requested": counts.pop("webTrim"), "failed": counts.pop("webTrimFailed")}
+        evidence["turnDelay"] = counts
 
     evidence["stage"] = "edit"
     calls, results, rows = probe["prompt"](device, sid,
