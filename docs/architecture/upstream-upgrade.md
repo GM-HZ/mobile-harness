@@ -26,6 +26,7 @@ python3 scripts/adaptation/bump.py --from-lock .build/upgrade/previous.lock --to
 1. 使用上游扩展点、[包级补丁](../../patches/AGENTS.md)、[运行时适配](../../packages/dsh-host/AGENTS.md)的既定顺序。优先检查上游是否已原生支持。替换旧实现时分开核对入口、默认值、数据兼容、授权和错误处理。对上游已接管的行为保留验收路径，撤销仅属于旧实现的代码、开关、锚点和用例。
 2. 更新 npm 声明和锁、源码 gitlink、构建输入及受影响合同。新增文件和 gitlink 先入索引。依次按需重建补丁索引、门禁注册表，再运行 `python3 scripts/adaptation/inventory.py` 生成清单和版本锁。检查差异中的未预期文件及变体开关。
 3. 重新装配，按[上游装配合同](../../gates/README.md#上游装配合同)设置 `MH_DSH_LAYER` 和 `MH_DSH_ROOT`，运行 `python3 scripts/adaptation/anchor_scan.py --map`。针对最终锁和映射重跑上面的 bump。确认旧版和目标版本正确，逐项处理漂移、歧义、缺失和跳过。仅查元数据不足以通过。
+   DSH 系列包的文本锚点跟随目标版本。独立依赖（如 `undici`）及原生文件存在性检查使用当前 npm 锁中的版本，`--from-lock` 只提供升级前基线。
 4. 更新当前矩阵和记录，再运行下面的检查。`--base` 使用本轮开始时的提交，避免基线随主线移动。
 
 ```sh

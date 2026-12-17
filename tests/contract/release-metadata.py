@@ -8,12 +8,18 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/adaptation"))
+from bump import anchor_version
 import release_evidence as release
 import release_gate as gate
 from distribution_check import check_profile, check_signed_self
 
 
 def test():
+    locks = {"undici": "8.12.4", "@deepseek-ai/node-addon-system-linux-arm64": "0.1.2"}
+    assert anchor_version("undici", "0.3.0-rc.1", locks) == "8.12.4"
+    assert anchor_version("@deepseek-ai/dsh-plugin-manager", "next", locks) == "next"
+    assert anchor_version("@deepseek-ai/node-addon-system-linux-arm64", "next", locks, exists=True) == "0.1.2"
+    assert anchor_version("missing", "next", locks) is None
     app = json.loads((release.ROOT / "apps/harmonyos/AppScope/app.json5").read_text())["app"]
     version = app["versionName"]
     with TemporaryDirectory() as tmp:

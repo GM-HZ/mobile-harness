@@ -64,19 +64,19 @@ def acquire(package, version):
     return target
 
 
-def package_versions(package):
-    try:
-        return set(metadata(package).get("versions", {}))
-    except Exception:
-        return set()
-
-
 def layer_to_tarball(path):
     """Use the exact package and member, including non-DSH binaries such as ripgrep."""
     if not path.startswith("dsh/node_modules/"):
         return None
     parsed = parse_layer_module(path)
     return (parsed[0], "package/" + parsed[1]) if parsed else None
+
+
+def anchor_version(package, target, locks, *, exists=False):
+    """Only DSH release packages follow the requested DSH version."""
+    if not exists and (package == "@deepseek-ai/dsh" or package.startswith("@deepseek-ai/dsh-")):
+        return target
+    return locks.get(package)
 
 
 def package_locks(path=LOCK):
@@ -123,16 +123,7 @@ def check_full_anchors(report, target, locks):
         passed = False
         detail = []
         for module, (package, member) in parsed:
-            locked = locks.get(package)
-            version = None
-            try:
-                versions = package_versions(package)
-            except Exception:
-                versions = set()
-            if target in versions:
-                version = target
-            elif locked in versions:
-                version = locked
+            version = anchor_version(package, target, locks)
             if not version:
                 detail.append(f"{package}: no target/locked version")
                 continue
@@ -199,47 +190,24 @@ def main():
             except Exception as error:
                 report["packages"][package] = {"error": str(error)[:120]}
     else:
-        # Pattern anchors follow the DSH release line; existence anchors (native
-        # platform addons) follow their own locked version.
-        pattern_packages = sorted({layer_to_tarball(anchor["file"])[0]
-                                   for anchor in anchors
-                                   if not anchor.get("exists") and layer_to_tarball(anchor["file"])})
-        existence_packages = sorted({layer_to_tarball(anchor["file"])[0]
-                                     for anchor in anchors
-                                     if anchor.get("exists") and layer_to_tarball(anchor["file"])})
-        for package in pattern_packages:
-            versions = package_versions(package)
-            if target not in versions:
-                report["packages"][package] = {"locked": locks.get(package), "targetAvailable": False,
-                                               "availableTail": sorted(versions)[-4:]}
-                continue
-            try:
-                path = acquire(package, target)
-                report["packages"][package] = {"locked": locks.get(package), "version": target,
-                                               "tarball": path.name, "bytes": path.stat().st_size}
-            except Exception as error:
-                report["packages"][package] = {"error": str(error)[:120]}
-        for package in existence_packages:
-            locked = locks.get(package)
-            versions = package_versions(package)
-            version = locked if locked in versions else None
-            report["packages"][package] = {"locked": locked, "version": version}
-            if version:
-                try:
-                    path = acquire(package, version)
-                    report["packages"][package].update({"tarball": path.name, "bytes": path.stat().st_size})
-                except Exception as error:
-                    report["packages"][package]["error"] = str(error)[:120]
+        # A text anchor can also belong to an independently versioned
+        # dependency (e.g. undici). Do not look for a DSH release on that package.
         for anchor in anchors:
             mapping = layer_to_tarball(anchor["file"])
             if not mapping:
                 report["anchors"].append({"id": anchor["id"], "skipped": "not a package member"})
                 continue
             package, member = mapping
-            info = report["packages"].get(package) or {}
-            version = info.get("version") or (locks.get(package) if anchor.get("exists") else target)
+            version = anchor_version(package, target, locks, exists=anchor.get("exists"))
             row = {"id": anchor["id"], "package": package, "member": member, "version": version}
-            path = CACHE / version / (package.replace("/", "__") + ".tgz") if version else None
+            info = report["packages"].setdefault(package, {"locked": locks.get(package), "version": version})
+            path = None
+            if version:
+                try:
+                    path = acquire(package, version)
+                    info.update({"tarball": path.name, "bytes": path.stat().st_size})
+                except Exception as error:
+                    info["error"] = str(error)[:120]
             if not path or not path.is_file():
                 row.update({"ok": False, "error": "package tarball unavailable"})
                 failures += 1
