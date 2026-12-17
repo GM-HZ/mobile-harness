@@ -3,6 +3,11 @@ name: Gate Release
 
 on:
   workflow_dispatch:
+    inputs:
+      community:
+        description: 'Export unsigned self and pinned build inputs as workflow artifacts'
+        type: boolean
+        default: false
   push:
     tags: ['v*']
 
@@ -33,6 +38,19 @@ jobs:
           else
             ./scripts/adaptation/release_dry_run.sh
           fi
+      - name: Export community candidates for review
+        if: github.ref == 'refs/heads/main' && inputs.community == true
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("apps/harmonyos/AppScope/app.json5"))["app"]["versionName"])')
+          python3 scripts/adaptation/community_export.py --artifacts-dir ".build/release-check/$version" \
+            --inputs-dir "$HARMONY_INPUTS_DIR" --output "$RUNNER_TEMP/community-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && inputs.community == true
+        with:
+          name: community-candidate
+          path: ${{ runner.temp }}/community-${{ github.run_id }}-${{ github.run_attempt }}/
+          compression-level: 0
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

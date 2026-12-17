@@ -27,3 +27,4 @@
 - Host 回归核对 self 子进程诊断只走标准错误。真机用 glob 和 grep 检查文件名及逐行 JSON，拒绝附加状态行。
 - workspace-tools 的 G1 验证命令优先级、离线布局与编译器校验。G2 workspace-tools-session 检查包加载、Git 克隆与默认 Node 测试，Mate 60 独立记录各结果。
 - G1 host-contracts 验证本机环境上下文的作用域和清单描述，G2 mobile-files-session 核对模型请求，workspace-tools-session 逐项记录 Python 能力。
+- G1 `community-hap` 覆盖未签名包、签名内容一致性、输入白名单及 USB 目标选择。社区归档按[交付手册](../docs/architecture/release-runbook.md#community-self-export)从同提交 G4 实物导出，个人签名副本单独核对并跑 G3。

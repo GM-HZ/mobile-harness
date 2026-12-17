@@ -13,7 +13,7 @@ git submodule update --init --depth=1
 
 ## 准备输入并打包
 
-1. 备齐 [输入清单](build-inputs.sha256) 指定的 0.4.24 原始打包输入，保留清单中的相对路径。已有开发机的输入存放在 `.build/inputs/harmonyos/`，也可通过 `HARMONY_INPUTS_DIR` 指向一份外部输入目录。当前配方使用已校验的 Node 和 PRoot 输入。DSH 源码子模块固定到官方 RC.5 发布标签，运行时用 [npm 锁文件](../runtime/harmonyos/dsh/package-lock.json) 装配上游发布包，并核对随包原生绑定对应的上游字节。首次准备需要访问 npm 和 Alpine 稳定仓库。新增 Alpine 包可预填至 `.build/runtime-package-inputs/` 或通过 `HARMONY_GUEST_APKS_DIR` 提供已经校验的归档。
+1. 备齐 [输入清单](build-inputs.sha256) 指定的当前版本打包输入，保留清单中的相对路径。已有开发机的输入存放在 `.build/inputs/harmonyos/`，也可通过 `HARMONY_INPUTS_DIR` 指向一份外部输入目录。当前配方使用已校验的 Node 和 PRoot 输入。DSH 源码子模块固定到官方 0.3.0-rc.1 发布标签，运行时用 [npm 锁文件](../runtime/harmonyos/dsh/package-lock.json) 装配上游发布包，并核对随包原生绑定对应的上游字节。首次准备需要访问 npm 和 Alpine 稳定仓库。新增 Alpine 包可预填至 `.build/runtime-package-inputs/` 或通过 `HARMONY_GUEST_APKS_DIR` 提供已经校验的归档。
 2. 参考 [DevEco 配置示例](../apps/harmonyos/build-profile.example.json5) 设置本机签名。签名配置从仓库根目录的 `build-profile.json5` 或 `HARMONY_SIGNING_PROFILE` 读取。模拟器用 `HARMONY_UNSIGNED=1`。
 3. 在仓库根目录运行：
 
@@ -30,7 +30,7 @@ HARMONY_UNSIGNED=1 ./build.sh --package
 HARMONY_SIGNING_PROFILE=/absolute/path/to/build-profile.json5 ./build.sh --package
 ```
 
-`--package` 在 `.build/artifacts/harmonyos/` 生成带版本的 ARM64 HAP 及各自的 `.sha256` 文件。未签名包供 Phone 模拟器使用。普通调试签名包适用于签名配置覆盖的真机，可以在同包名、同签名且版本号更高时覆盖安装。
+`--package` 在 `.build/artifacts/harmonyos/` 生成带版本的 ARM64 HAP 及各自的 `.sha256` 文件。未签名包供 Phone 模拟器使用，普通 self 也可按[社区自建说明](community-install.md)由使用者签名后安装。普通调试签名包适用于签名配置覆盖的真机，可以在同包名、同签名且版本号更高时覆盖安装。
 
 自建构建可选开启"内存 ELF 运行器"（`/usr/bin/mh-exec`）：`HARMONY_UNSIGNED=1 HARMONY_SELF_BUILD=1 ./build.sh --package`。它让 guest 可以运行运行时下载的静态 ELF（绕过鸿蒙文件代码签名边界），**只用于自用/自编译构建**；默认构建与上架构建不得开启（默认构建不打包该脚本，且启动时会删除残留副本）。GitHub Actions 的 Build HarmonyOS HAP 通过 workflow dispatch 输入 `self_build_bypass: true` 开启并记录为自建变体。
 

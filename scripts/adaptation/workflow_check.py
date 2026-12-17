@@ -18,7 +18,9 @@ EXPECTED = {
     "gate-device.yml": ["device_lab.py run --suite verify", "device_lab.py status"],
     "gate-release.yml": ["gates/run.py --tier G0", "gates/run.py --tier G1", "./scripts/adaptation/release_dry_run.sh",
                          'if [ "$GITHUB_REF" = refs/tags/v0.5.0 ]; then',
-                         "./scripts/adaptation/release_dry_run.sh --store-only 0.5.0"],
+                         "./scripts/adaptation/release_dry_run.sh --store-only 0.5.0",
+                         "github.ref == 'refs/heads/main' && inputs.community == true",
+                         "python3 scripts/adaptation/community_export.py", "name: community-candidate"],
     "product-website.yml": [
         "branches: [main]",
         "workflow_dispatch:",

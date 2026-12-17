@@ -49,6 +49,7 @@
 | liveshare | LiveShare | 🔶 | 普通包 | [共享会话](seams/liveshare-upstream-seam.md)保持权限隔离。本地和中继夹具通过，真机与公网 Relay 待验。 | emulator-liveshare-browser emulator-liveshare-relay host-modules |
 | voice | 语音输入 | 🔶 | 普通包 | [SenseVoice](seams/speech-upstream-seam.md) 保留设备识别默认值，尊重显式选择，复验录音和回填。 | emulator-voice-input 人工 |
 | remote | 远程主机 | 🔶 | self、lab | HTTPS 同源直连，仅持久化元数据。SSH 隧道、断线续接和真机待验。 | remote-hosts-contract 人工 |
+| community | 社区自用安装 | 🔶 | self | [本地签名与校验](../community-install.md)。G4 核对未签名包。签名、同身份升级和工具运行需分别验收。 | community-hap release-evidence 人工 |
 | variants | 安装包与变体 | ✅ | 构建 | 按[变体定义](../../variants/)验包。Store 排除自建工具和 overlay，self 保留签名工具，lab 独立核对，记录体积和摘要。 | build-store-shape variant-store-check variant-self-check release-evidence |
 | appgallery | AppGallery 原生版 | 🔶 | AppGallery | [独立包名和受限配置](seams/appgallery-native-host.md)，隐私、原生图片和搜索按该变体验证。发布演练只能证明包结构。 | appgallery-images appgallery-search release-dry-run 人工 |
 | local-inference | 本地模型推理 | ⏸ | 冻结 | 不装模型、不运行推理或包含该路线的组合测试。self 和语音识别继续维护。 | — |

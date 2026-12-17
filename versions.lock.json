@@ -17,7 +17,7 @@
   },
   "buildInputs": {
     "path": "docs/build-inputs.sha256",
-    "sha256": "5413ab6136d57fa47a5ec30c4fb93a35f4f19d9e8203442bd26b57f75cb87c92",
+    "sha256": "146b0bf432d6e4e31667afc6d9bbda63be1e90ea432b52b84eab474aaeb25f04",
     "bytes": 16223
   },
   "guestToolsLock": {

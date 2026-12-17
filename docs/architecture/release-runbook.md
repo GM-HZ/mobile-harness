@@ -107,3 +107,20 @@ To recheck the exact files, pass `--artifacts-dir <directory>` to `scripts/adapt
 Ordinary builds default to debug. Run `HARMONY_HAP_BUILD_MODE=release HARMONY_SELF_BUILD=1 ./build.sh --package` for self, or set `HARMONY_SELF_BUILD=0` for Store. Release HAPs go under `.build/artifacts/harmonyos/release/{self,store}/`. Without an explicit `HARMONY_SIGNING_PROFILE` the build is unsigned. A release-mode dry run uses `HARMONY_HAP_BUILD_MODE=release ./scripts/adaptation/release_dry_run.sh` and stays unsigned.
 
 For distribution, use the explicit local release configuration outside version control, stage all three artifacts with distinct filenames and record the **signed** self HAP with `release_evidence.py`. Run `release_gate.py --version <version> --commit <sha> --require-appgallery --artifacts-dir <dir> --require-release-self` on the same set. This opt-in check verifies the recorded hashes, self metadata, HAP and profile using the local DevEco SDK, release type, bundle, validity and device restrictions. It does not check channel approval or replace real-device installation of those signed bytes. Never archive profile contents or identifiers. A green local rehearsal alone cannot authorize distribution.
+
+## Community self export
+
+Use [the installation guide](../community-install.md) for personal debugging. The community archive contains the **unsigned** ordinary self build. Keep the developer's signed copy separate for G3. Do not use the AppGallery variant, a device-bound HAP, or a pre-signed HAP as the download artifact. The existing `--require-release-self` check still applies to a distributor-signed release. Passing either local check gives no permission to publish.
+
+After preparing the matching input directory and Host build Node, run on the implementation commit with a clean tracked tree and a fresh export destination.
+
+```sh
+./scripts/adaptation/release_dry_run.sh
+version=$(python3 -c 'import json; print(json.load(open("apps/harmonyos/AppScope/app.json5"))["app"]["versionName"])')
+python3 scripts/adaptation/community_export.py --artifacts-dir ".build/release-check/$version" \
+  --inputs-dir "$HARMONY_INPUTS_DIR" --output ".build/community/$version"
+```
+
+The export rechecks all three G4 artifacts on disk. It rejects signed candidates and packages only the self HAP, its digest, source identity, instructions and the offline helper. The separate input archive is opt-in and limited to the checked hashes in `docs/build-inputs.sha256`. On main the manual Gate Release workflow has an equivalent `community` option. This creates Actions artifacts without a GitHub Release. Review artifact visibility, redistribution rights, third-party notices, and repository access before using it. Keep private signing inputs and personal HAPs outside either archive.
+
+For real-device acceptance, use an SDK-signed copy of the exact unsigned candidate. Compare its payload using `community_hap.py --signed`, record both hashes, and run G3 on that signed copy. Verify a same-identity upgrade without uninstalling, then check the workspace, accounts, sessions, plugin market and native extensions. Record a fresh-device install separately. A simulator, a successful SDK signature check or another build with the same version is insufficient.

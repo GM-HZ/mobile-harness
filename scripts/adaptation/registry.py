@@ -197,6 +197,8 @@ def main():
                 {"id": "remote-hosts-contract", "command": "node tests/contract/remote-hosts.cjs",
                  "covers": "self/lab gate, HTTPS origin, same-origin token exchange and metadata-only persistence",
                  "timeout": 120},
+                {"id": "community-hap", "command": "python3 tests/contract/community-hap.py",
+                 "covers": "unsigned self export, payload integrity and non-destructive USB installation", "timeout": 60},
                 {"id": "workflow-check", "command": "python3 scripts/adaptation/workflow_check.py",
                  "covers": "gate workflows stay wired to gate scripts and steps", "timeout": 120},
                 {"id": "anchor-coverage", "command": "python3 scripts/adaptation/anchor_scan.py --check",

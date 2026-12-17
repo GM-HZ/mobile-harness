@@ -22,3 +22,4 @@
 - self 的工作区 tsc 清单从锁定的完整 TypeScript 生成，交付前检查标准库与损坏缓存。升级 carrier 路径同步 workspace-tools.bash。
 - self 的锁定 wheel 共享库在构建期生成 guest-python.inc，保留原始轮子路径和许可。Store 切换清理该命名空间，G4 同时检查 self 编译表与 HAP 实物。
 - 锁定 Python 扩展的加载段依赖原始文件布局。不得二次 strip，最终包由 variant_check.py 检查每个加载段的长度及对齐。
+- 社区自建复用普通 self 变体。安装助手仅调用本地 SDK，口令由 SDK 交互读取。禁止把个人签名包或凭据放进社区归档，禁止自动卸载重试。见[自建交付手册](../../../docs/architecture/release-runbook.md#community-self-export)。

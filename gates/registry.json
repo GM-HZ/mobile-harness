@@ -72,6 +72,12 @@
           "timeout": 120
         },
         {
+          "id": "community-hap",
+          "command": "python3 tests/contract/community-hap.py",
+          "covers": "unsigned self export, payload integrity and non-destructive USB installation",
+          "timeout": 60
+        },
+        {
           "id": "workflow-check",
           "command": "python3 scripts/adaptation/workflow_check.py",
           "covers": "gate workflows stay wired to gate scripts and steps",

@@ -198,3 +198,17 @@
 | 保留 | node-build account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugin-list | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 保留 | office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用现有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
 | 冻结 | local-inference | 本地推理继续冻结。 | 未构建或测试。 |
+
+## 0.6.0 · DSH 0.3.0-rc.1
+
+按社区个人调试场景整理已有 self 交付，不增加应用权限。Host Node 固定 24.24.0，重建同一源码以移除本机构建路径。
+
+| 处置 | ID | 依据与行为 | 核验或缺口 |
+| --- | --- | --- | --- |
+| 新增 | community | [个人签名安装](../community-install.md)和按锁定清单导出的构建输入。 | G1 `community-hap`，G4 实物和个人签名副本比对。真机首次安装和保留数据升级分别验收。 |
+| 调整 | ci variants node-build | 独立导出未签名 self。保留原有发布签名检查和版本身份。 | 本地演练与工作流静态检查。未触发远端发布。 |
+| 保留 | plugins http guest-tools exec libraries startup home context lsp | 保留 0.5.22 市场修复和受管工具。 | 真机社区市场和 G3 待测。 |
+| 保留 | mcp approval sessions host images inspector recovery settings | 沿用原有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | account history drawer attachments transfer background exec-copy native-extensions unsigned-libs ptc skill plugin-list | 沿用原有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 保留 | office forge liveshare voice remote appgallery terminal desktop jit device-lab | 沿用原有变体边界及权限。 | 按能力矩阵复验受影响路径。 |
+| 冻结 | local-inference | 本地推理继续冻结。 | 不运行此路径。 |
