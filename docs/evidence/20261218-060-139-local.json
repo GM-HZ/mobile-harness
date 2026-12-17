@@ -1,0 +1,279 @@
+{
+  "version": "0.6.0",
+  "versionCode": 139,
+  "variant": "self",
+  "sourceCommit": "0e6bcf5dc27446b554f04c472cd990017e6597a3",
+  "gateToolCommit": "264d2f16d7bf569c9715cba5aff19663b71113cd",
+  "dsh": "0.3.0-rc.1",
+  "acceptance": "incomplete",
+  "localInference": "frozen",
+  "published": false,
+  "G0G1": {
+    "allPassedFirstAttemptInRecordedRuns": true,
+    "candidate": {
+      "G0": [
+        "adaptation-verify",
+        "manifest-fresh"
+      ],
+      "G1": [
+        "host-syntax",
+        "upstream-anchors",
+        "compat-inventory",
+        "compat-contracts",
+        "guidance-docs",
+        "remote-hosts-contract",
+        "community-hap",
+        "workflow-check",
+        "anchor-coverage",
+        "workspace-tools",
+        "host-regressions",
+        "patch-targets"
+      ],
+      "G1Extra": [
+        "host-modules",
+        "mobile-files",
+        "installation-meta",
+        "patch-rehearsal",
+        "host-contracts"
+      ]
+    },
+    "afterGateToolFix": {
+      "G0": [
+        "adaptation-verify",
+        "manifest-fresh"
+      ],
+      "G1": [
+        "host-syntax",
+        "upstream-anchors",
+        "compat-inventory",
+        "compat-contracts",
+        "guidance-docs",
+        "remote-hosts-contract",
+        "community-hap",
+        "workflow-check",
+        "anchor-coverage",
+        "workspace-tools",
+        "host-regressions",
+        "patch-targets"
+      ],
+      "G1Extra": [
+        "host-modules",
+        "mobile-files",
+        "installation-meta",
+        "patch-rehearsal",
+        "host-contracts"
+      ]
+    }
+  },
+  "G2": {
+    "device": "dedicated loopback emulator",
+    "allPassedFirstAttemptInRecordedRuns": true,
+    "self": [
+      "workspace-tools-session",
+      "mobile-files-session",
+      "extensions-session",
+      "extensions-market",
+      "extensions-discover",
+      "mobile-images",
+      "nightly-native-addon",
+      "startup-warm-budget",
+      "nightly-ptc-link-fixture",
+      "nightly-recovery"
+    ],
+    "store": [
+      "entry-performance",
+      "nightly-plugin-git-update",
+      "nightly-mcp-stdio",
+      "nightly-inspector-availability",
+      "nightly-lsp-bundle",
+      "nightly-inspector"
+    ]
+  },
+  "G3": {
+    "status": "blocked",
+    "reason": "Mate 60 unavailable",
+    "passed": [],
+    "pending": [
+      "verify",
+      "exec",
+      "overlay",
+      "coding",
+      "daily",
+      "lsp",
+      "office"
+    ],
+    "pendingSupplemental": [
+      "self signed USB upgrade",
+      "retained user data",
+      "community market UI, registry and updates"
+    ]
+  },
+  "G4": {
+    "checkedCommit": "0e6bcf5dc27446b554f04c472cd990017e6597a3",
+    "localArtifactCheck": "passed",
+    "evidence": "release/0.6.0-0e6bcf5dc27446b554f04c472cd990017e6597a3.json",
+    "artifacts": {
+      "store": {
+        "file": "store139-unsigned.hap",
+        "sha256": "71dbdc59fb9e3069e9bea8d32b1c1891bf62a150f4eeaa9b158855581325c5e3",
+        "bytes": 560595460,
+        "maxBytes": 790000000
+      },
+      "self": {
+        "file": "self139-unsigned.hap",
+        "sha256": "73589f302d2b9ea613868231c0701a77a04d9885130a42e48ff1018436388f63",
+        "bytes": 571868607,
+        "maxBytes": 800000000
+      },
+      "appgallery": {
+        "file": "appgallery139.app",
+        "sha256": "bf9ceaabaa623df148061242a0c6695520c2c799358040a5c07ac40bc4e1db0c",
+        "bytes": 123391699,
+        "maxBytes": 300000000
+      }
+    },
+    "publicDistributionSignature": false
+  },
+  "localDebugSelf": {
+    "file": "self139-signed.hap",
+    "bytes": 577203349,
+    "sha256": "03e10312090b699de91c169f561f17519c77cfc7133202c4cb073601affe9ec7"
+  },
+  "publicCandidateArchives": [
+    {
+      "file": "dsh-mh-build-inputs-v0.6.0.zip",
+      "bytes": 335755329,
+      "sha256": "f8b0e7c913501a41fe169e811ff62134e1993e1e2a460a28186b96210da8716c"
+    },
+    {
+      "file": "dsh-mh-harmonyos-self-arm64-v0.6.0.zip",
+      "bytes": 571884070,
+      "sha256": "08bac13d8372c800cde47322463f59502ffa969458460049e9f48c8eb6ea24e7"
+    }
+  ],
+  "buildComparisons": {
+    "previous": "0.5.22 build 138",
+    "previousSelfUnsignedBytes": 571808569,
+    "previousSelfDebugSignedBytes": 577132355,
+    "toolchain": "existing macOS arm64 DevEco SDK 26, cached dependencies",
+    "pinnedInputsVerified": 142,
+    "rebuilt": {
+      "file": "dsh-mh-harmonyos-arm64-v0.6.0-unsigned.hap",
+      "bytes": 571868607,
+      "sha256": "ee084251286ca922a2d8d126436d8e53565587a0ed9432670495d56033870abd"
+    },
+    "identicalPayloadFileCount": 357,
+    "changedZipTimestamps": 357,
+    "sharedLibraries": 269,
+    "hostNode": {
+      "version": "24.24.0",
+      "previous": {
+        "file": "libnode.so",
+        "bytes": 115943232,
+        "sha256": "51ba68aa8b814333cebd7ea97be3bbd4a51b3d8304d4b2fbfac814b4dc0a9570",
+        "homePathOccurrences": 156
+      },
+      "current": {
+        "file": "libnode.so",
+        "bytes": 116008768,
+        "sha256": "3cc26975ab05484f9c9a16106818396b3f5c224b29a42ac44d1f66f7a5ce72ab",
+        "homePathOccurrences": 0
+      },
+      "exportsRemoved": 8,
+      "exportsAdded": 5
+    }
+  },
+  "communityChecks": {
+    "unsignedKitEmulatorInstall": true,
+    "sdkDebugSignatureProfileAndPayload": true,
+    "rejected": [
+      "personal",
+      "wrongVariant",
+      "wrongDigest"
+    ],
+    "notTested": [
+      "manual keys interactive signing",
+      "new user Profile issuance",
+      "key rotation",
+      "third-party signer",
+      "clean build host",
+      "remote CI"
+    ]
+  },
+  "market": {
+    "baselineMate60Build137": {
+      "status": {
+        "code": 200,
+        "ms": 142,
+        "networkError": false,
+        "pnpmMissing": false,
+        "version": "1.88.1",
+        "pnpm": false,
+        "desktopHost": false
+      },
+      "registry": {
+        "code": 502,
+        "ms": 5926,
+        "networkError": true,
+        "pnpmMissing": false,
+        "items": 0
+      }
+    },
+    "emulatorSelfBuild139": {
+      "status": {
+        "code": 200,
+        "ms": 17,
+        "networkError": false,
+        "pnpmMissing": false,
+        "version": "1.88.1",
+        "pnpm": true,
+        "desktopHost": true
+      },
+      "registry": {
+        "code": 200,
+        "ms": 3608,
+        "networkError": false,
+        "pnpmMissing": false,
+        "items": 16018,
+        "flags": {}
+      },
+      "updates?force=1": {
+        "code": 200,
+        "ms": 1202,
+        "networkError": false,
+        "pnpmMissing": false
+      }
+    },
+    "emulatorUI": {
+      "discover": true,
+      "themes": true,
+      "visibleControls": 79,
+      "errors": false
+    },
+    "sameDeviceComparison": false,
+    "emulatorTestPluginRemoved": true
+  },
+  "bumpRehearsal": {
+    "target": "0.3.0-rc.1",
+    "anchors": 13,
+    "full": {
+      "checked": 43,
+      "ambiguous": 0,
+      "drift": 0,
+      "skipped": 0,
+      "note": "unambiguous literal anchors verified against target package tarballs; ambiguous anchors are layer-indexed but not drift-verified",
+      "driftRows": []
+    },
+    "undici": {
+      "id": "community-market-http",
+      "package": "undici",
+      "member": "package/index.js",
+      "version": "8.12.4",
+      "ok": true,
+      "expected": 1,
+      "actual": 1
+    },
+    "undiciIntegrityVerified": true,
+    "ok": true
+  }
+}
