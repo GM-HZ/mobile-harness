@@ -25,9 +25,11 @@ LiveShare browser viewing across devices has passed emulator testing. Physical-d
 
 ## 版本与构建变体 / Release status and build variants
 
-社区自用候选为鸿蒙 `0.6.0`。见[个人签名安装和源码打包](docs/community-install.md)。Host 锁定 Node.js 24.24.0，DSH 的 npm 包与源码锁定 `0.3.0-rc.1`。普通包工作区继续使用 Alpine Node.js 24.14.1。构建输入与验收范围见[升级记录](docs/work/2026-12-13-059-dsh-030.md)。
+鸿蒙 `0.6.0` 社区预览版提供未签名 self HAP。下载后可用 [DevEco SDK 或 HapSign 安装](docs/community-install.md)，也可以自行编译。首次真机安装需要个人调试签名和设备授权。第三方工具 [HapSign](https://github.com/guantw/HapSign) 由独立项目维护。
 
-The HarmonyOS `0.6.0` community candidate pins Host Node.js 24.24.0 and DSH `0.3.0-rc.1` for both npm and source. Standard builds retain Alpine Node.js 24.14.1 in the workspace.
+Host 锁定 Node.js 24.24.0，DSH 的 npm 包与源码锁定 `0.3.0-rc.1`。普通包工作区继续使用 Alpine Node.js 24.14.1。构建输入与验收范围见[升级记录](docs/work/2026-12-13-059-dsh-030.md)。
+
+The HarmonyOS `0.6.0` community preview ships an unsigned self HAP. Use your own debug signing credentials and authorized device. See the [installation guide](docs/community-install.md) for the DevEco SDK and optional third-party HapSign workflow. Host Node.js is pinned to 24.24.0, DSH to `0.3.0-rc.1` and Alpine workspace Node.js to 24.14.1.
 
 | 变体 / Variant | 中文 | English |
 | --- | --- | --- |

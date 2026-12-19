@@ -10,7 +10,24 @@
 
 普通 self 的包名是 `org.sayact.nodepoc`。保留工作区命令、文件、插件和 MCP，LSP 与 Office 转换资源按需下载。第三方插件能操作应用可访问的数据，只安装可信来源。没有随包的本地推理模型。请勿将个人签名后的 HAP 或签名目录转发给其他人。
 
-## 电脑端校验和安装
+## 用 HapSign 图形界面安装
+
+[HapSign](https://github.com/guantw/HapSign) 是第三方桌面签名工具，可直接处理上面解压出的 `dsh-mh-harmonyos-self-arm64-v0.6.0-unsigned.hap`。工具负责签名和安装，DSH MH 的编译已完成。无需再下载构建输入包。
+
+1. 在 [HapSign v0.3.0 发布页](https://github.com/guantw/HapSign/releases/tag/v0.3.0) 选用下表的原始归档。若本地合集中已有匹配的归档，直接用发布页的 `SHA256SUMS` 核对后完整解压。HapSign 与 DSH MH 分别核对摘要。
+2. 先保存手机上的工作。开启开发者模式和 USB 调试，仅连接目标手机，解锁并确认调试授权。
+3. 启动 HapSign，拖入解压出的未签名 HAP，点击「查看权限」和「检测设备」。核对包名 `org.sayact.nodepoc`、版本 `0.6.0`、构建号 `139` 和目标设备。
+4. 点击「签名并安装」。首次使用按提示在本人浏览器完成华为开发者账号授权。升级时沿用之前的签名身份。若提示身份冲突、权限不足或需要卸载，停止操作，先保留原应用和数据。
+
+| 电脑平台 | 上游归档 | 启动入口 |
+| --- | --- | --- |
+| macOS Apple 芯片 | [macos-arm64.zip](https://github.com/guantw/HapSign/releases/download/v0.3.0/HapSign-v0.3.0-macos-arm64.zip) | `HapSign.app` |
+| Windows x64 | [windows-x64.zip](https://github.com/guantw/HapSign/releases/download/v0.3.0/HapSign-v0.3.0-windows-x64.zip) | `HapSign/HapSign.exe` |
+| Linux x64 | [linux-x64.tar.gz](https://github.com/guantw/HapSign/releases/download/v0.3.0/HapSign-v0.3.0-linux-x64.tar.gz) | `HapSign/bin/HapSign` |
+
+**使用前请确认信任来源。** 上游说明这些桌面程序未做发布者签名或公证。[该版本的说明](https://github.com/guantw/HapSign/blob/v0.3.0/README.md)记载 Windows 使用当前用户 DPAPI，macOS 和 Linux 以仅当前用户可读写的明文文件保存登录令牌。不要共享缓存或授权目录。若系统阻止运行、需要避免第三方登录或签名失败，可使用下文的 DevEco SDK 路径。此处记录的是上游操作方法，尚未用个人账号验证 HapSign 对本版本的完整签装流程。
+
+## 用 DevEco SDK 校验和安装
 
 使用 Python 3.9 以上。在解压目录运行以下命令。校验本地文件不需要连手机，不会发起网络请求。随包摘要能检查文件损坏，不能独立证明来源。
 
