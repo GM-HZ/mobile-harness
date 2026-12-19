@@ -1,0 +1,1380 @@
+{
+  "version": "0.6.0",
+  "build": 139,
+  "source": "0e6bcf5dc27446b554f04c472cd990017e6597a3",
+  "testedCommit": "4ee904fb11d57b19d88100656d1c9f3fa9fa9b35",
+  "mainRecheck": true,
+  "variant": "self",
+  "device": "Mate 60",
+  "localInference": "frozen",
+  "install": {
+    "signedHapSHA256": "03e10312090b699de91c169f561f17519c77cfc7133202c4cb073601affe9ec7",
+    "updated": "2026-12-19T20:18:48+0800",
+    "variant": "self",
+    "version": "0.6.0",
+    "build": 139,
+    "previousSessions": 484,
+    "allPreserved": true,
+    "unchangedWorkspaceDirectories": 1,
+    "onboardingUnchanged": true,
+    "matchedOverlays": [
+      "dsh-native-web.cjs",
+      "dsh-harmony-workspace.cjs",
+      "dsh-harmony-environment.cjs",
+      "dsh-harmony-package.cjs",
+      "dsh-harmony-office.cjs",
+      "dsh-harmony-activity.cjs",
+      "fetch-shim-boot.cjs",
+      "guest-stdio.cjs",
+      "guest-stdio-worker.cjs"
+    ],
+    "boot": {
+      "mode": "normal",
+      "pending": false
+    },
+    "defaultCloud": "deepseek-flash"
+  },
+  "signing": "device-bound SDK debug, USB install -r via community_hap.py",
+  "baseMain": "e2e08f5cc9fb427958eabf0c0b77bee0bcbae6f2",
+  "G4": {
+    "checkedCommit": "0e6bcf5dc27446b554f04c472cd990017e6597a3",
+    "localArtifactCheck": "passed",
+    "evidence": "release/0.6.0-0e6bcf5dc27446b554f04c472cd990017e6597a3.json",
+    "artifacts": {
+      "store": {
+        "file": "store139-unsigned.hap",
+        "sha256": "71dbdc59fb9e3069e9bea8d32b1c1891bf62a150f4eeaa9b158855581325c5e3",
+        "bytes": 560595460,
+        "maxBytes": 790000000
+      },
+      "self": {
+        "file": "self139-unsigned.hap",
+        "sha256": "73589f302d2b9ea613868231c0701a77a04d9885130a42e48ff1018436388f63",
+        "bytes": 571868607,
+        "maxBytes": 800000000
+      },
+      "appgallery": {
+        "file": "appgallery139.app",
+        "sha256": "bf9ceaabaa623df148061242a0c6695520c2c799358040a5c07ac40bc4e1db0c",
+        "bytes": 123391699,
+        "maxBytes": 300000000
+      }
+    },
+    "publicDistributionSignature": false
+  },
+  "G0G1": [
+    {
+      "id": "adaptation-verify",
+      "tier": "G0",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "manifest-fresh",
+      "tier": "G0",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.3,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-syntax",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "upstream-anchors",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-inventory",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "compat-contracts",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "guidance-docs",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "remote-hosts-contract",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "community-hap",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workflow-check",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "anchor-coverage",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "workspace-tools",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-regressions",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.4,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-targets",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.1,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G1Extra": [
+    {
+      "id": "host-modules",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.6,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "mobile-files",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.2,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "installation-meta",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 1.1,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "patch-rehearsal",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 2.0,
+      "attempts": 1,
+      "flake": false
+    },
+    {
+      "id": "host-contracts",
+      "tier": "G1",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 0.4,
+      "attempts": 1,
+      "flake": false
+    }
+  ],
+  "G2Runs": [
+    {
+      "run": "060-main-self",
+      "passed": [
+        "extensions-session",
+        "extensions-market",
+        "extensions-discover",
+        "mobile-images",
+        "nightly-native-addon",
+        "startup-warm-budget",
+        "nightly-ptc-link-fixture",
+        "nightly-recovery"
+      ],
+      "failed": [
+        "workspace-tools-session",
+        "mobile-files-session"
+      ]
+    },
+    {
+      "run": "060-main-recheck-self",
+      "passed": [
+        "mobile-files-session",
+        "extensions-session",
+        "extensions-market",
+        "extensions-discover",
+        "mobile-images",
+        "nightly-native-addon",
+        "startup-warm-budget",
+        "nightly-ptc-link-fixture",
+        "nightly-recovery"
+      ],
+      "failed": [
+        "workspace-tools-session"
+      ]
+    },
+    {
+      "run": "060-main-repaired-self",
+      "passed": [
+        "workspace-tools-session",
+        "mobile-files-session",
+        "extensions-session"
+      ],
+      "failed": []
+    },
+    {
+      "run": "060-main-repaired-store",
+      "passed": [
+        "nightly-plugin-git-update",
+        "nightly-mcp-stdio",
+        "nightly-inspector-availability",
+        "nightly-lsp-bundle",
+        "nightly-inspector"
+      ],
+      "failed": [
+        "entry-performance"
+      ]
+    },
+    {
+      "run": "060-main-store-perf-a",
+      "passed": [
+        "entry-performance"
+      ],
+      "failed": []
+    },
+    {
+      "run": "060-main-store-perf-b",
+      "passed": [
+        "entry-performance"
+      ],
+      "failed": []
+    }
+  ],
+  "storeEntryPerformance": {
+    "cold": {
+      "ok": false,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 126.0,
+          "bundleMs": 398.2,
+          "entriesMs": 198.6,
+          "pluginMs": 524.2,
+          "scheduleAloneMs": 9.2,
+          "scheduleDuringMs": 332.2
+        },
+        {
+          "inventoryMs": 96.8,
+          "bundleMs": 280.0,
+          "entriesMs": 532.6,
+          "pluginMs": 629.4,
+          "scheduleAloneMs": 10.4,
+          "scheduleDuringMs": 612.4
+        },
+        {
+          "inventoryMs": 177.4,
+          "bundleMs": 245.9,
+          "entriesMs": 126.7,
+          "pluginMs": 423.3,
+          "scheduleAloneMs": 21.3,
+          "scheduleDuringMs": 200.5
+        },
+        {
+          "inventoryMs": 44.7,
+          "bundleMs": 108.1,
+          "entriesMs": 177.2,
+          "pluginMs": 221.9,
+          "scheduleAloneMs": 97.6,
+          "scheduleDuringMs": 93.9
+        },
+        {
+          "inventoryMs": 40.0,
+          "bundleMs": 279.7,
+          "entriesMs": 133.4,
+          "pluginMs": 319.7,
+          "scheduleAloneMs": 7.2,
+          "scheduleDuringMs": 199.2
+        }
+      ],
+      "displaySha256": "1e8c43a385e6a7d07d5d03d6fbf039decc353149061bf38120f80a036d19539c",
+      "medians": {
+        "inventoryMs": 96.8,
+        "bundleMs": 279.7,
+        "entriesMs": 177.2,
+        "pluginMs": 423.3,
+        "scheduleAloneMs": 10.4,
+        "scheduleDuringMs": 200.5
+      },
+      "counts": {
+        "entries": 236,
+        "bundles": 17
+      }
+    },
+    "a": {
+      "ok": true,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 65.6,
+          "bundleMs": 242.3,
+          "entriesMs": 111.1,
+          "pluginMs": 307.9,
+          "scheduleAloneMs": 7.5,
+          "scheduleDuringMs": 205.2
+        },
+        {
+          "inventoryMs": 37.4,
+          "bundleMs": 190.3,
+          "entriesMs": 95.7,
+          "pluginMs": 227.7,
+          "scheduleAloneMs": 4.5,
+          "scheduleDuringMs": 104.7
+        },
+        {
+          "inventoryMs": 39.2,
+          "bundleMs": 185.1,
+          "entriesMs": 93.1,
+          "pluginMs": 224.3,
+          "scheduleAloneMs": 6.0,
+          "scheduleDuringMs": 103.6
+        },
+        {
+          "inventoryMs": 37.4,
+          "bundleMs": 97.9,
+          "entriesMs": 183.7,
+          "pluginMs": 221.1,
+          "scheduleAloneMs": 6.0,
+          "scheduleDuringMs": 123.0
+        },
+        {
+          "inventoryMs": 39.4,
+          "bundleMs": 172.4,
+          "entriesMs": 77.3,
+          "pluginMs": 211.8,
+          "scheduleAloneMs": 7.0,
+          "scheduleDuringMs": 87.9
+        }
+      ],
+      "displaySha256": "1e8c43a385e6a7d07d5d03d6fbf039decc353149061bf38120f80a036d19539c",
+      "medians": {
+        "inventoryMs": 39.2,
+        "bundleMs": 185.1,
+        "entriesMs": 95.7,
+        "pluginMs": 224.3,
+        "scheduleAloneMs": 6.0,
+        "scheduleDuringMs": 104.7
+      },
+      "counts": {
+        "entries": 236,
+        "bundles": 17
+      }
+    },
+    "b": {
+      "ok": true,
+      "budget": {
+        "pluginMs": 300,
+        "scheduleDuringMs": 160
+      },
+      "samples": [
+        {
+          "inventoryMs": 111.5,
+          "bundleMs": 215.2,
+          "entriesMs": 310.1,
+          "pluginMs": 421.6,
+          "scheduleAloneMs": 7.7,
+          "scheduleDuringMs": 232.8
+        },
+        {
+          "inventoryMs": 38.4,
+          "bundleMs": 94.4,
+          "entriesMs": 174.8,
+          "pluginMs": 213.2,
+          "scheduleAloneMs": 22.0,
+          "scheduleDuringMs": 92.3
+        },
+        {
+          "inventoryMs": 33.0,
+          "bundleMs": 91.7,
+          "entriesMs": 160.8,
+          "pluginMs": 193.8,
+          "scheduleAloneMs": 5.0,
+          "scheduleDuringMs": 76.5
+        },
+        {
+          "inventoryMs": 31.7,
+          "bundleMs": 165.8,
+          "entriesMs": 71.0,
+          "pluginMs": 197.5,
+          "scheduleAloneMs": 6.7,
+          "scheduleDuringMs": 131.2
+        },
+        {
+          "inventoryMs": 45.0,
+          "bundleMs": 167.8,
+          "entriesMs": 73.1,
+          "pluginMs": 212.8,
+          "scheduleAloneMs": 37.0,
+          "scheduleDuringMs": 87.1
+        }
+      ],
+      "displaySha256": "1e8c43a385e6a7d07d5d03d6fbf039decc353149061bf38120f80a036d19539c",
+      "medians": {
+        "inventoryMs": 38.4,
+        "bundleMs": 165.8,
+        "entriesMs": 160.8,
+        "pluginMs": 212.8,
+        "scheduleAloneMs": 7.7,
+        "scheduleDuringMs": 92.3
+      },
+      "counts": {
+        "entries": 236,
+        "bundles": 17
+      }
+    }
+  },
+  "G2": {
+    "self": [
+      {
+        "id": "workspace-tools-session",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 66.3,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-files-session",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 10.9,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "extensions-session",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 44.0,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "extensions-market",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 282.8,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "extensions-discover",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 42.0,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "mobile-images",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 1.5,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-native-addon",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 19.9,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "startup-warm-budget",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 11.8,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-ptc-link-fixture",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 1.1,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-recovery",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 41.5,
+        "attempts": 1,
+        "flake": false
+      }
+    ],
+    "store": [
+      {
+        "id": "entry-performance",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 2.0,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-plugin-git-update",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 75.3,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-mcp-stdio",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 6.9,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-inspector-availability",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 20.7,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-lsp-bundle",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 27.2,
+        "attempts": 1,
+        "flake": false
+      },
+      {
+        "id": "nightly-inspector",
+        "tier": "G2",
+        "exit": 0,
+        "passed": true,
+        "skipped": false,
+        "durationSeconds": 13.6,
+        "attempts": 1,
+        "flake": false
+      }
+    ]
+  },
+  "precheck": {
+    "build": 139,
+    "updated": "2026-12-19T20:18:46+08:00",
+    "overlaysMatched": 9,
+    "existingSessions": 491,
+    "workspaceFolders": 1
+  },
+  "export": {
+    "exportCommit": "4ee904fb11d57b19d88100656d1c9f3fa9fa9b35",
+    "binarySourceCommit": "0e6bcf5dc27446b554f04c472cd990017e6597a3",
+    "archiveSha256": {
+      "dsh-mh-build-inputs-v0.6.0.zip": "f8b0e7c913501a41fe169e811ff62134e1993e1e2a460a28186b96210da8716c",
+      "dsh-mh-harmonyos-self-arm64-v0.6.0.zip": "7e39153f9ae4a87fb3482c7efc1c0cdfc4ef1ae39bb00085e47bbc1f0b4e431d"
+    },
+    "onlyChangedZipEntries": [
+      "README.md",
+      "SOURCE.txt"
+    ],
+    "pinnedInputs": 142,
+    "signedCopyPublic": false,
+    "g4Record": "0.6.0-4ee904fb11d57b19d88100656d1c9f3fa9fa9b35.json"
+  },
+  "emulatorCacheRecovery": {
+    "affected": "dedicated emulator",
+    "initialLaunch": "invalid package config undici/package.json, zero bytes on disk",
+    "unexpectedZeroLengthFiles": {
+      "dsh-layer-7.zip": 2240,
+      "dsh-layer-5.zip": 66
+    },
+    "remedy": "saved pending boot state and invalidated the two damaged cache markers on this emulator; re-extracted the same installed self HAP, sync",
+    "undiciPackageMatched": true,
+    "restoredUnexpectedEmptyFiles": true,
+    "normalMs": 5528,
+    "secondRecovery": {
+      "failedGatesBeforeRepair": [
+        "workspace-tools-session",
+        "mobile-files-session"
+      ],
+      "unexpectedZeroLengthFiles": {
+        "shell-extras-v4.zip": 610
+      },
+      "restoredUnexpectedEmptyFiles": true,
+      "matchedAfterReExtraction": [
+        "usr/share/mobile-harness/workspace-tools.bash",
+        "usr/share/mobile-harness/signed-tools.json",
+        "usr/lib/python3.12/subprocess.py"
+      ],
+      "remedy": "saved and invalidated the damaged shell-extras marker on the dedicated emulator; normal startup from same installed HAP, sync",
+      "normalMs": 3814
+    },
+    "pythonRecovery": {
+      "failedGatesBeforeRepair": [
+        "workspace-tools-session"
+      ],
+      "unexpectedZeroLengthFiles": {
+        "workspace-python-v1.zip": 3688
+      },
+      "restoredUnexpectedEmptyFiles": true,
+      "matchedAfterReExtraction": [
+        "opt/tools/office-python/f052ad10b73e67804bd2ab3cc99d21eda7d7cbcd434e6f9e32bc3e6a469f579a/site-packages/xlsxwriter/__init__.py",
+        "opt/tools/office-python/f052ad10b73e67804bd2ab3cc99d21eda7d7cbcd434e6f9e32bc3e6a469f579a/site-packages/xlsxwriter/workbook.py",
+        "opt/tools/office-python/f052ad10b73e67804bd2ab3cc99d21eda7d7cbcd434e6f9e32bc3e6a469f579a/site-packages/PIL/AvifImagePlugin.py"
+      ],
+      "remedy": "saved and invalidated the damaged workspace-python marker on the dedicated emulator; normal startup from same installed HAP, sync",
+      "normalMs": 4675
+    }
+  },
+  "marketRegion": {
+    "before": {
+      "desktopHost": true,
+      "pnpm": true,
+      "region": "global",
+      "regionAuto": true,
+      "version": "1.88.1"
+    },
+    "changed": {
+      "desktopHost": true,
+      "pnpm": true,
+      "region": "china",
+      "regionAuto": false,
+      "version": "1.88.1"
+    },
+    "afterRestart": {
+      "desktopHost": true,
+      "pnpm": true,
+      "region": "china",
+      "regionAuto": false,
+      "version": "1.88.1"
+    },
+    "catalog": {
+      "status": 200,
+      "entries": 16390,
+      "ms": 6145,
+      "bytes": 22315175
+    },
+    "updates": {
+      "status": 200,
+      "ms": 1816
+    }
+  },
+  "G3": {
+    "verify": {
+      "suite": "verify",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 2,
+      "requiresModel": false,
+      "checkedAt": "2026-12-19T20:32:41+0800",
+      "build": {
+        "versionName": "0.6.0",
+        "versionCode": 139,
+        "selfBuild": true,
+        "updated": "2026-12-19T20:18:46+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "readyMs": 136,
+        "state": {
+          "mode": "normal",
+          "pending": false
+        },
+        "web": 200,
+        "dshVersions": []
+      }
+    },
+    "exec": {
+      "suite": "exec",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 23,
+      "requiresModel": true,
+      "checkedAt": "2026-12-19T20:35:02+0800",
+      "build": {
+        "versionName": "0.6.0",
+        "versionCode": 139,
+        "selfBuild": true,
+        "updated": "2026-12-19T20:18:46+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "PROOT_EXEC_PROBE_DONE": true,
+          "EXEC_SH_OK": true,
+          "EXEC_BASH_OK": true,
+          "EXEC_NODE_OK": true,
+          "EXEC_PY_OK": true,
+          "EXEC_SCRIPT_OK": true,
+          "COPY_NODE_OK": true
+        },
+        "exits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "COPY_NODE_EXIT": "0",
+          "FAKE_EXIT": "1"
+        },
+        "expectedExits": {
+          "SH_EXIT": "0",
+          "BASH_EXIT": "0",
+          "NODE_EXIT": "0",
+          "PY_EXIT": "0",
+          "GIT_EXIT": "0",
+          "SCRIPT_EXIT": "0",
+          "COPY_NODE_EXIT": "0",
+          "XXD_EXIT": "126",
+          "COPY_BUSYBOX_EXIT": "127",
+          "FAKE_EXIT": "1"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+        "reasoningEffortProvided": false,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "3dfcae291bb900869524f5dac34f770c878e86be31946abeb2437812c131aad2"
+      }
+    },
+    "overlay": {
+      "suite": "overlay",
+      "exit": 0,
+      "probeOk": true,
+      "passed": true,
+      "durationSeconds": 26,
+      "requiresModel": true,
+      "checkedAt": "2026-12-19T20:35:36+0800",
+      "build": {
+        "versionName": "0.6.0",
+        "versionCode": 139,
+        "selfBuild": true,
+        "updated": "2026-12-19T20:18:46+08:00"
+      },
+      "buildUnchanged": true,
+      "probe": {
+        "ok": true,
+        "selfBuild": true,
+        "bashCallCount": 1,
+        "commandMatched": true,
+        "bashResultOk": true,
+        "bashCompletionErrors": [],
+        "markers": {
+          "NATIVE_OVERLAY_PROBE_DONE": true,
+          "CTYPES_LIBARCHIVE_OK": true,
+          "EXTENSION_ANSWER 42": true,
+          "MH_INSTALL_OK /usr/bin/jq": true,
+          "MH_INSTALL_TOOL /usr/bin/.mh-jq": true,
+          "jq-1.8.2": true,
+          "1": true
+        },
+        "exits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "expectedExits": {
+          "CTYPES_EXIT": "0",
+          "EXT_EXIT": "0",
+          "JQ_INSTALL_EXIT": "0",
+          "JQ_VERSION_EXIT": "0",
+          "JQ_RUN_EXIT": "0"
+        },
+        "fixtureCleanupOk": true,
+        "toolCalls": [
+          {
+            "name": "bash"
+          }
+        ],
+        "resultText": "CTYPES_LIBARCHIVE_OK\nCTYPES_EXIT=0\nEXTENSION_ANSWER 42\nEXT_EXIT=0\nMH_INSTALL_OK /usr/bin/jq\nMH_INSTALL_TOOL /usr/bin/.mh-jq\nJQ_INSTALL_EXIT=0\njq-1.8.2\nJQ_VERSION_EXIT=0\n1\nJQ_RUN_EXIT=0\nNATIVE_OVERLAY_PROBE_DONE",
+        "reasoningEffortProvided": false,
+        "onDeviceProvider": false,
+        "model": "deepseek-flash",
+        "resultTextSha256": "dfb85864aefa0dc724d724ba746f95e050aea8f16f7a070cdd4fa9c4badd4e18"
+      }
+    },
+    "coding": {
+      "id": "device-lab-coding",
+      "tier": "G3",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 34.5,
+      "attempts": 1,
+      "flake": false,
+      "probe": {
+        "ok": true,
+        "stage": "complete",
+        "toolCalls": {
+          "edit": [
+            "read",
+            "edit"
+          ],
+          "default": [
+            "bash"
+          ],
+          "reject": [
+            "bash"
+          ],
+          "approve": [
+            "bash"
+          ],
+          "after": [
+            "bash"
+          ],
+          "undo": [
+            "read",
+            "edit"
+          ]
+        },
+        "tokens": {
+          "inputTokens": 4090,
+          "outputTokens": 1948
+        },
+        "durationMs": {
+          "edit": 4783,
+          "default": 2597,
+          "reject": 2876,
+          "approve": 11894,
+          "after": 2449,
+          "undo": 2747
+        },
+        "commit": "4ee904fb11d57b19d88100656d1c9f3fa9fa9b35",
+        "checkedAt": "2026-12-19T20:36:12+0800",
+        "versionCode": 139,
+        "versionName": "0.6.0",
+        "selfBuild": true,
+        "model": "deepseek-flash",
+        "fixtureCleanupOk": true,
+        "initialPolicy": [
+          [
+            1,
+            "sandbox/mode",
+            "workspace-write"
+          ],
+          [
+            2,
+            "approval/policy",
+            "ask"
+          ]
+        ],
+        "reconnected": true,
+        "rssKiB": {
+          "edit": 562320,
+          "default": 562048,
+          "reject": 555888,
+          "approve": 557184,
+          "after": 557372,
+          "undo": 555940
+        },
+        "diffVerified": true,
+        "defaultVerified": true,
+        "rejectVerified": true,
+        "resultText": "PAGINATION_TEST_OK\nCODING_DONE",
+        "exits": {},
+        "approveVerified": true,
+        "afterVerified": true,
+        "reverseEditVerified": true,
+        "finalPolicy": [
+          [
+            1,
+            "sandbox/mode",
+            "workspace-write"
+          ],
+          [
+            2,
+            "approval/policy",
+            "ask"
+          ]
+        ],
+        "elapsedSec": 33.75
+      },
+      "probeOk": true
+    },
+    "daily": {
+      "id": "device-lab-daily",
+      "tier": "G3",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 72.2,
+      "attempts": 1,
+      "flake": false,
+      "probe": {
+        "ok": true,
+        "stage": "complete",
+        "backgroundSamplesSec": [
+          3.3,
+          10.2,
+          18.3,
+          28.3,
+          30.2
+        ],
+        "memory": {
+          "idle": [
+            {
+              "role": "host",
+              "rssKiB": 530904,
+              "pssKiB": 429202
+            },
+            {
+              "role": "child",
+              "rssKiB": 62496,
+              "pssKiB": 39098
+            },
+            {
+              "role": "render",
+              "rssKiB": 281152,
+              "pssKiB": 239305
+            }
+          ],
+          "chat": [
+            {
+              "role": "host",
+              "rssKiB": 528656,
+              "pssKiB": 426930
+            },
+            {
+              "role": "child",
+              "rssKiB": 62496,
+              "pssKiB": 39098
+            },
+            {
+              "role": "render",
+              "rssKiB": 364488,
+              "pssKiB": 322069
+            }
+          ],
+          "background": [
+            {
+              "role": "host",
+              "rssKiB": 364944,
+              "pssKiB": 404591
+            },
+            {
+              "role": "child",
+              "rssKiB": 39156,
+              "pssKiB": 39188
+            },
+            {
+              "role": "render",
+              "rssKiB": 286096,
+              "pssKiB": 335626
+            }
+          ],
+          "return": [
+            {
+              "role": "host",
+              "rssKiB": 432848,
+              "pssKiB": 447598
+            },
+            {
+              "role": "child",
+              "rssKiB": 39156,
+              "pssKiB": 39208
+            },
+            {
+              "role": "render",
+              "rssKiB": 277876,
+              "pssKiB": 270859
+            }
+          ]
+        },
+        "commit": "4ee904fb11d57b19d88100656d1c9f3fa9fa9b35",
+        "versionCode": 139,
+        "versionName": "0.6.0",
+        "selfBuild": true,
+        "optIn": false,
+        "fixtureCleanupOk": true,
+        "chat": true,
+        "ranBeforeResume": true,
+        "resumeWithBridgeMs": 694,
+        "hostRetained": true,
+        "webTrim": {
+          "requested": 0,
+          "failed": 0
+        },
+        "turnDelay": {
+          "granted": 1,
+          "released": 1,
+          "already expired": 0,
+          "unavailable": 0
+        },
+        "toolCalls": [
+          "read",
+          "edit"
+        ],
+        "turnEnds": 1,
+        "resultText": "DAILY_DONE",
+        "diffVerified": true,
+        "recall": true,
+        "journalRetained": true,
+        "restartRecall": true
+      },
+      "probeOk": true
+    },
+    "lsp": {
+      "id": "device-lab-lsp",
+      "tier": "G3",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 114.4,
+      "attempts": 1,
+      "flake": false,
+      "probe": {
+        "stage": "complete",
+        "ok": true,
+        "definitions": {
+          "py": "shapes.py:1:5",
+          "ts": "shapes.ts:1:17"
+        },
+        "toolCalls": {
+          "py": [
+            "lsp"
+          ],
+          "ts": [
+            "lsp"
+          ]
+        },
+        "commit": "4ee904fb11d57b19d88100656d1c9f3fa9fa9b35",
+        "versionCode": 139,
+        "initialEnabled": false,
+        "initialCache": true,
+        "delivery": "lsp-abb8c8f96952c10c8209",
+        "enableMs": 1441,
+        "versions": {
+          "typescript": "6.0.3",
+          "typescript-language-server": "5.0.0",
+          "pyright": "1.1.414"
+        },
+        "fixtureCleanupOk": true,
+        "reuseMs": 1613,
+        "sameInstallReused": true,
+        "restored": true
+      },
+      "probeOk": true
+    },
+    "office": {
+      "id": "device-lab-office",
+      "tier": "G3",
+      "exit": 0,
+      "passed": true,
+      "skipped": false,
+      "durationSeconds": 32.0,
+      "attempts": 1,
+      "flake": false,
+      "probe": {
+        "stage": "complete",
+        "ok": true,
+        "toolCalls": {
+          "skill": [
+            "skill"
+          ],
+          "document_convert": [
+            "document_convert"
+          ]
+        },
+        "commit": "4ee904fb11d57b19d88100656d1c9f3fa9fa9b35",
+        "versionCode": 139,
+        "pdfBytes": 11797,
+        "pages": 1,
+        "engine": "arkweb",
+        "probeValue": 42,
+        "delivery": "cached",
+        "conversionMs": 5950,
+        "ticketsReleased": true,
+        "workerReaped": true,
+        "idleReapMs": 15086,
+        "fixtureRemoved": true
+      },
+      "probeOk": true
+    }
+  },
+  "retries": [
+    {
+      "suite": "exec",
+      "reason": "The cloud model issued a different command. All markers and exits matched. Kept the original assertion and repeated the probe.",
+      "first": {
+        "suite": "exec",
+        "exit": 1,
+        "probeOk": false,
+        "passed": false,
+        "durationSeconds": 24,
+        "requiresModel": true,
+        "checkedAt": "2026-12-19T20:32:56+0800",
+        "build": {
+          "versionName": "0.6.0",
+          "versionCode": 139,
+          "selfBuild": true,
+          "updated": "2026-12-19T20:18:46+08:00"
+        },
+        "buildUnchanged": true,
+        "probe": {
+          "ok": false,
+          "selfBuild": true,
+          "bashCallCount": 1,
+          "commandMatched": false,
+          "bashResultOk": true,
+          "bashCompletionErrors": [],
+          "markers": {
+            "PROOT_EXEC_PROBE_DONE": true,
+            "EXEC_SH_OK": true,
+            "EXEC_BASH_OK": true,
+            "EXEC_NODE_OK": true,
+            "EXEC_PY_OK": true,
+            "EXEC_SCRIPT_OK": true,
+            "COPY_NODE_OK": true
+          },
+          "exits": {
+            "SH_EXIT": "0",
+            "BASH_EXIT": "0",
+            "NODE_EXIT": "0",
+            "PY_EXIT": "0",
+            "GIT_EXIT": "0",
+            "SCRIPT_EXIT": "0",
+            "XXD_EXIT": "126",
+            "COPY_BUSYBOX_EXIT": "127",
+            "COPY_NODE_EXIT": "0",
+            "FAKE_EXIT": "1"
+          },
+          "expectedExits": {
+            "SH_EXIT": "0",
+            "BASH_EXIT": "0",
+            "NODE_EXIT": "0",
+            "PY_EXIT": "0",
+            "GIT_EXIT": "0",
+            "SCRIPT_EXIT": "0",
+            "COPY_NODE_EXIT": "0",
+            "XXD_EXIT": "126",
+            "COPY_BUSYBOX_EXIT": "127",
+            "FAKE_EXIT": "1"
+          },
+          "fixtureCleanupOk": true,
+          "toolCalls": [
+            {
+              "name": "bash"
+            }
+          ],
+          "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+          "reasoningEffortProvided": false,
+          "onDeviceProvider": false,
+          "model": "deepseek-flash",
+          "resultTextSha256": "22123e598497ed3344a430c7d37bf6e6c2421bc643782a3eda19ef0def004a39"
+        },
+        "errorClasses": []
+      },
+      "second": {
+        "suite": "exec",
+        "exit": 1,
+        "probeOk": false,
+        "passed": false,
+        "durationSeconds": 24,
+        "requiresModel": true,
+        "checkedAt": "2026-12-19T20:34:05+0800",
+        "build": {
+          "versionName": "0.6.0",
+          "versionCode": 139,
+          "selfBuild": true,
+          "updated": "2026-12-19T20:18:46+08:00"
+        },
+        "buildUnchanged": true,
+        "probe": {
+          "ok": false,
+          "selfBuild": true,
+          "bashCallCount": 1,
+          "commandMatched": false,
+          "bashResultOk": true,
+          "bashCompletionErrors": [],
+          "markers": {
+            "PROOT_EXEC_PROBE_DONE": true,
+            "EXEC_SH_OK": true,
+            "EXEC_BASH_OK": true,
+            "EXEC_NODE_OK": true,
+            "EXEC_PY_OK": true,
+            "EXEC_SCRIPT_OK": true,
+            "COPY_NODE_OK": true
+          },
+          "exits": {
+            "SH_EXIT": "0",
+            "BASH_EXIT": "0",
+            "NODE_EXIT": "0",
+            "PY_EXIT": "0",
+            "GIT_EXIT": "0",
+            "SCRIPT_EXIT": "0",
+            "XXD_EXIT": "126",
+            "COPY_BUSYBOX_EXIT": "127",
+            "COPY_NODE_EXIT": "0",
+            "FAKE_EXIT": "1"
+          },
+          "expectedExits": {
+            "SH_EXIT": "0",
+            "BASH_EXIT": "0",
+            "NODE_EXIT": "0",
+            "PY_EXIT": "0",
+            "GIT_EXIT": "0",
+            "SCRIPT_EXIT": "0",
+            "COPY_NODE_EXIT": "0",
+            "XXD_EXIT": "126",
+            "COPY_BUSYBOX_EXIT": "127",
+            "FAKE_EXIT": "1"
+          },
+          "fixtureCleanupOk": true,
+          "toolCalls": [
+            {
+              "name": "bash"
+            }
+          ],
+          "resultText": "EXEC_SH_OK\nSH_EXIT=0\nEXEC_BASH_OK\nBASH_EXIT=0\nEXEC_NODE_OK\nNODE_EXIT=0\nEXEC_PY_OK\nPY_EXIT=0\nGIT_EXIT=0\nEXEC_SCRIPT_OK\nSCRIPT_EXIT=0\nXXD_EXIT=126\nCOPY_BUSYBOX_EXIT=127\nCOPY_NODE_OK\nCOPY_NODE_EXIT=0\nFAKE_EXIT=1\nPROOT_EXEC_PROBE_DONE",
+          "reasoningEffortProvided": false,
+          "onDeviceProvider": false,
+          "model": "deepseek-flash",
+          "resultTextSha256": "d385d5a52f9cc87681d209b2fa4a2b0f60c22efbe63d73013bc7237dcd6ac9e0"
+        },
+        "errorClasses": []
+      }
+    }
+  ]
+}
