@@ -1,5 +1,13 @@
 # 版本记录
 
+## [0.6.0 · 鸿蒙社区预览版](https://github.com/GM-HZ/mobile-harness/releases/tag/v0.6.0)（构建号 139）
+
+DSH MH 面向 HarmonyOS ARM64 手机，最低 API 26。下载[免编译安装包](https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/dsh-mh-harmonyos-self-arm64-v0.6.0.zip)，按[安装指南](community-install.md)核对摘要，为自己的设备签名后通过 USB 安装。只有从源码编译才需要单独的构建输入包。本次提供 self 变体，AppGallery 版尚未上架。
+
+- **工具与扩展**　集成 DeepSeek Harness 0.3.0-rc.1，修复 dshmarket 的包管理器识别、插件目录加载和更新检查。LSP 和 Office 转换组件按需下载。未启用本地推理。
+- **真机升级**　Mate 60 使用 DevEco SDK 调试签名和安装助手从 build 137 升级，保留 484 个会话、工作区、账号和引导状态。七项真机回归均通过，含重试。HapSign 作为可选工具单独提供，首次签装流程尚未实测。
+- **验收范围**　[版本报告](work/2026-12-18-060-community-distribution.md)和[主线复测](evidence/device-lab/20261219-060-main-recheck.json)记录了云端命令不匹配、模拟器缓存恢复及插件页首次性能检查超时的复测结果。
+
 ## 0.5.0 · 鸿蒙可用预览版（构建号 78）
 
 普通鸿蒙版支持续接会话、访问工作区和运行随包的常用命令。启动页和运行时恢复页统一为白底鲸鱼设计。启动异常时可进入安全模式，并通过恢复页回滚插件配置或正常重开。
@@ -7,6 +15,8 @@
 GitHub 预览版的未签名 ARM64 HAP 适用于 DevEco Studio 的 HarmonyOS Phone 模拟器。真机安装需要适用的签名及设备授权。[发布手册](architecture/release-runbook.md#harmonyos-05-preview)
 
 ## 1.0.0 候选（构建号 77）
+
+这是早于 0.5.0 的历史候选编号，未作为正式版发布。
 
 鸿蒙普通包、自建包和 AppGallery 发行包使用同一源码基线。候选修复了 Mate 60 覆盖升级后的 Host 启动崩溃、Workflow 子进程失效和普通包升级后残留的自建工具占位文件。普通包和 AppGallery 版使用各自的包名和应用数据。 [变体与构建手册](architecture/release-runbook.md)
 

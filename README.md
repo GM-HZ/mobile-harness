@@ -1,35 +1,52 @@
-# Mobile Harness
+# Mobile Harness · DSH MH
 
-*面向 Mobile AGI 的执行底座 · The execution harness for Mobile AGI.*
+**HarmonyOS 0.6.0 社区预览版 / Community preview** · build 139 · ARM64 · API 26+
 
-[官方网站 / Official website](https://gm-hz.github.io/mobile-harness/) · [官网源码 / Website source](site/) · [能力矩阵 / Capability matrix](docs/architecture/feature-roadmap.md) · [构建与验证 / Build and validate](docs/development.md)
+[**下载免编译包 / Download ZIP**](https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/dsh-mh-harmonyos-self-arm64-v0.6.0.zip) · [安装指南 / Install](docs/community-install.md) · [发布说明 / Release notes](https://github.com/GM-HZ/mobile-harness/releases/tag/v0.6.0) · [官网 / Website](https://gm-hz.github.io/mobile-harness/)
 
-Mobile Harness 把 DeepSeek Harness（DSH）带到鸿蒙手机。你可以在手机上交代任务，由本机 Agent 宿主调度工具、管理权限、保存会话和任务结果。云端执行、跨设备接力和 Android 适配是后续方向。
+DSH MH 把 DeepSeek Harness 带到鸿蒙手机。你可以让它整理附件、编辑工作区文件、运行脚本或检查 Git 改动。会话和工作区保存在手机上，模型服务由你在应用内配置。
 
-Mobile Harness brings DeepSeek Harness (DSH) to HarmonyOS phones. Give it a task on your phone, and the on-device agent host runs tools, manages permissions, and saves sessions and results. Cloud execution, cross-device handoff, and Android support are planned.
+DSH MH runs DeepSeek Harness on HarmonyOS phones. Organize attachments, edit files, run scripts and review Git changes. Sessions and workspaces stay on the phone. Choose a model provider in the app.
+
+## 安装到手机 / Install on your phone
+
+**真机安装前，请为 ZIP 里的 HAP 签名。** 准备电脑、USB 数据线和已开启调试的鸿蒙手机。首次办理调试签名需要华为开发者账号。
+
+1. 下载上方 545.4 MiB 的社区版 ZIP，核对 [SHA-256](https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/SHA256SUMS) 后解压。
+2. 按[安装指南](docs/community-install.md)使用 DevEco SDK 和随包助手，或单独下载第三方 [HapSign](https://github.com/guantw/HapSign/releases/tag/v0.3.0)，为本人设备签名并通过 USB 安装。
+3. 打开 DSH MH，连接 DeepSeek 账号或配置 API Key，选择模型后开始对话。
+
+升级时沿用原签名身份，若提示签名冲突，请保留原应用，避免丢失数据。本版不含本地推理模型。在线模型服务可能接收任务涉及的提示词、附件和工具结果。只安装可信插件。
+
+**Sign the HAP for your phone before installing it.** You need a computer, a USB cable and a phone with debugging enabled. Obtaining your first debug profile requires a Huawei developer account.
+
+1. Download the 545.4 MiB ZIP above, verify its [SHA-256](https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/SHA256SUMS) and extract it.
+2. Use the DevEco SDK and included helper or the optional third-party [HapSign](https://github.com/guantw/HapSign/releases/tag/v0.3.0) tool to sign the HAP and install over USB.
+3. Open DSH MH, connect a DeepSeek account or configure an API key, then select a model.
+
+Keep your signing identity for upgrades. Uninstalling to resolve a conflict can erase your data. This build includes no local inference model. Online providers may receive prompts, attachments and tool results. Install only plugins you trust.
 
 ## 产品能力 / Capabilities
 
 | 能力 / Capability | 中文 | English |
 | --- | --- | --- |
 | 会话与工作区 / Sessions and workspaces | 在应用内继续已有会话，读取、搜索和编辑工作区文件。工具调用沿用 DSH 的权限和审批流程。 | Resume a session in the app and read, search, or edit workspace files. Tool calls follow DSH permissions and approvals. |
-| 命令与代码 / Commands and code | 普通包按需通过 Alpine / PRoot 调用随包 Bash、Git、Python 等命令行工具，默认包含通用 PTC（程序化工具调用）。 | The standard build runs bundled command-line tools such as Bash, Git, and Python through Alpine / PRoot on demand. It includes general-purpose PTC (programmatic tool calling) by default. |
-| 模型、工具与集成 / Models, tools, and integrations | 沿用 DSH 模型配置、Skills 和 Workflow。Forge 已用真实 GitHub 账号验证 PR 读取和授权后的写操作。 | Uses DSH model settings, Skills, and Workflow. Forge has been tested with a real GitHub account for PR reads and authorized writes. |
-| 恢复与后台 / Recovery and background tasks | 启动故障可进入安全模式，并从恢复页回滚插件配置。鸿蒙长时任务可选开启，已在真机验证后台运行和锁屏。 | Startup failures can trigger safe mode with plugin configuration rollback from the recovery screen. Optional HarmonyOS long-running tasks have been tested in the background and with the screen locked on a physical device. |
+| 命令与代码 / Commands and code | 社区版通过 Alpine / PRoot 运行 Bash、Git、Python、Node.js 和 pnpm，支持程序化工具调用（PTC）。 | The community build runs Bash, Git, Python, Node.js and pnpm through Alpine / PRoot and supports programmatic tool calling (PTC). |
+| 扩展与协作 / Extensions | 使用 Skills、Workflow、插件和 MCP。0.6.0 修复了 dshmarket 识别包管理器、加载目录和检查更新的问题。Forge 支持授权后的 GitHub 操作。 | Use Skills, Workflow, plugins and MCP. Version 0.6.0 fixes package manager detection, catalog loading and update checks in dshmarket. Forge supports authorized GitHub actions. |
+| 代码导航与文档 / Code navigation and documents | self 按需下载 LSP 和 Office 转换组件。Mate 60 已验证 Python、TypeScript 定义跳转和 DOCX 转 PDF。 | The self build downloads LSP and Office components on demand. Python and TypeScript definition lookup and DOCX-to-PDF conversion were tested on a Mate 60. |
+| 恢复与后台 / Recovery and background tasks | 启动故障可进入安全模式并回滚插件配置。后台长时任务默认关闭，开启后仍受系统调度限制。 | Safe mode lets you roll back plugin settings. Background tasks are opt-in and remain subject to HarmonyOS scheduling. |
 
-LiveShare 已完成模拟器跨设备浏览验证，真机和官方公网中继仍待验证。语音输入、Office 预览与转换、LSP 和插件包管理各有不同的验证范围。远程 HTTPS 直连是自建和实验构建的实验入口。终端（PTY）已延期。
+LiveShare 已完成模拟器跨设备浏览验证，真机和官方公网中继仍待验证。远程 HTTPS 直连仅在 self 和 lab 中试验。暂不支持交互式终端（PTY）。
 
-LiveShare browser viewing across devices has passed emulator testing. Physical-device testing and the official public relay are still pending. Voice input, Office preview and conversion, LSP, and plugin package management have different validation scopes. Direct HTTPS connections are experimental in self and lab builds. PTY terminal support is deferred.
+LiveShare browser viewing across devices passed emulator testing. Physical-device testing and the official public relay are pending. Direct HTTPS connections are experimental in self and lab builds. Interactive PTYs are unsupported.
 
 [查看逐项状态与证据 / See capability status and evidence](docs/architecture/feature-roadmap.md)
 
 ## 版本与构建变体 / Release status and build variants
 
-鸿蒙 `0.6.0` 社区预览版提供未签名 self HAP。下载后可用 [DevEco SDK 或 HapSign 安装](docs/community-install.md)，也可以自行编译。首次真机安装需要个人调试签名和设备授权。第三方工具 [HapSign](https://github.com/guantw/HapSign) 由独立项目维护。
+本次 GitHub 发布提供未签名的 **self** HAP。AppGallery 版尚未上架。
 
-Host 锁定 Node.js 24.24.0，DSH 的 npm 包与源码锁定 `0.3.0-rc.1`。普通包工作区继续使用 Alpine Node.js 24.14.1。构建输入与验收范围见[升级记录](docs/work/2026-12-13-059-dsh-030.md)。
-
-The HarmonyOS `0.6.0` community preview ships an unsigned self HAP. Use your own debug signing credentials and authorized device. See the [installation guide](docs/community-install.md) for the DevEco SDK and optional third-party HapSign workflow. Host Node.js is pinned to 24.24.0, DSH to `0.3.0-rc.1` and Alpine workspace Node.js to 24.14.1.
+This release ships an unsigned **self** HAP. The AppGallery build is still under development.
 
 | 变体 / Variant | 中文 | English |
 | --- | --- | --- |
@@ -42,15 +59,11 @@ The HarmonyOS `0.6.0` community preview ships an unsigned self HAP. Use your own
 
 ## 本地构建 / Build locally
 
-在 DevEco Studio SDK 26 环境中检出仓库、初始化子模块并准备校验过的构建输入，再为 ARM64 Phone 模拟器打包。输入清单、签名和设备安装步骤见构建指南。
+仅自行编译时需要[构建输入包 / Build inputs](https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/dsh-mh-build-inputs-v0.6.0.zip)（320.2 MiB）。按[源码构建步骤](docs/community-install.md#从源码构建)检出 `v0.6.0`、初始化子模块并校验 142 项输入。已验证环境为 Apple 芯片 Mac、DevEco SDK 26 和 Node.js 24.24.0。
 
-Check out the repository with DevEco Studio SDK 26 available, initialize its submodules, and prepare the verified inputs before packaging for the ARM64 Phone emulator. The build guide covers input preparation, signing, and device installation.
+For a source build, check out `v0.6.0` and follow the [build instructions](docs/community-install.md#从源码构建) to initialize submodules and verify the 142 inputs. The tested environment was Apple silicon macOS with DevEco SDK 26 and Node.js 24.24.0.
 
-```sh
-git submodule update --init --depth=1
-./scripts/vendor/verify.sh
-HARMONY_UNSIGNED=1 ./build.sh --package
-```
+[运行时版本 / Runtime versions](versions.lock.json) · DeepSeek Harness `0.3.0-rc.1` · Host Node.js `24.24.0` · Alpine Node.js `24.14.1`
 
 DevEco 源工程位于 `apps/harmonyos/`，构建在 `.build/stage/` 生成可打开的 DevEco 工程。`packages/dsh-host/` 和 `packages/bundles/` 持有 DSH 装配，`runtime/harmonyos/` 持有平台代码，`vendor/repos/` 记录上游子模块。
 
@@ -60,11 +73,11 @@ The DevEco source project lives in `apps/harmonyos/`. The build generates a DevE
 
 ## 交付与证据 / Delivery and evidence
 
-`0.4.69` 交付了 PTC 单链接读取与并发父目录边界加固、LiveShare 自建中继的双模拟器浏览验证、本机 Ollama 模型端点接入、原生 addon 加载测试，以及 Forge 公开读取和全新安装后的账号入口复验。Forge 写操作在临时私有 GitHub 仓库完成，验证后该仓库已删除。真机麦克风、官方公网 LiveShare Relay 和真实身份提供方的验证仍在跟踪。
+Mate 60 使用 DevEco SDK 调试签名和随包助手，从 build 137 覆盖升级到 139，保留了 484 个原有会话和工作区。七项真机回归均通过，含重试。HapSign 的首次授权与签装流程尚未实测。
 
-`0.4.69` hardened PTC single-link reads and workspace boundaries during concurrent parent directory moves. It tested LiveShare browser viewing through a self-hosted relay on two emulators, a local Ollama model endpoint, native addon loading, public Forge reads, and account entry after a fresh install. Forge writes were tested in a temporary private GitHub repository that was removed afterward. Physical-device microphone testing, the official public LiveShare relay, and a real identity provider remain open validation items.
+A Mate 60 upgraded from build 137 to 139 using a DevEco SDK debug signature and the included helper. All 484 existing sessions and the workspace were preserved. All seven device checks passed with retries. First-time authorization and installation via HapSign remain unverified.
 
-[交付清单与证据索引 / Delivery summary and evidence](docs/work/2026-11-20-final-delivery.md) · [能力回归闸门 / Capability parity gate](docs/work/2026-11-20-capability-parity-gate.md)
+[0.6.0 验收报告 / Validation report](docs/work/2026-12-18-060-community-distribution.md) · [主线复测与重试 / Checks and retries](docs/evidence/device-lab/20261219-060-main-recheck.json) · [构建校验 / Build checks](docs/evidence/release/0.6.0-4ee904fb11d57b19d88100656d1c9f3fa9fa9b35.json)
 
 ## 文档 / Documentation
 
@@ -75,7 +88,7 @@ The DevEco source project lives in `apps/harmonyos/`. The build generates a DevE
 | 当前运行方式与跨设备设计 / Runtime and cross-device design | [架构 / Architecture](docs/architecture.md) |
 | 鸿蒙调研与历史原件 / HarmonyOS research and historical material | [研究索引 / Research index](docs/research/harmonyos-runtime.md) |
 | 签名包、实测范围及失败记录 / Signed packages, test coverage, and failures | [版本记录 / Release history](docs/releases.md) · [回归矩阵 / Validation matrix](docs/workspace-validation.md) · [证据目录 / Evidence](docs/evidence/) |
-| GitHub Pages 静态官网 / Static GitHub Pages site | [官网开发与发布 / Website development and publishing](docs/product-website.md) |
+| GitHub Pages 静态官网 / Static GitHub Pages site | [官网源码 / Website source](site/) · [官网开发与发布 / Website development and publishing](docs/product-website.md) |
 
 ## 开发规则 / Contributor guidelines
 

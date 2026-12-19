@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Use models, files and tools on your HarmonyOS phone. Explore Mobile Harness capabilities, build variants, and the developer preview.">
+  <meta name="description" content="Download DSH MH 0.6.0 for HarmonyOS. Run DeepSeek Harness with on-device files, code tools, plugins and MCP. The prebuilt community preview requires personal signing.">
   <meta name="theme-color" content="#080d1b">
-  <title>Mobile Harness | A native agent for HarmonyOS</title>
+  <title>DSH MH 0.6.0 Community Preview | Mobile Harness</title>
   <link rel="alternate" hreflang="zh-CN" href="./">
   <link rel="icon" href="./assets/whale.webp" type="image/webp">
   <link rel="stylesheet" href="./style.css">
@@ -17,8 +17,8 @@
       <a class="brand" href="./en.html"><img src="./assets/whale.webp" width="32" height="32" alt=""><span>Mobile Harness</span></a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#capabilities">Capabilities</a>
-        <a href="#builds">Builds</a>
-        <a href="#start">Get started</a>
+        <a href="#builds">Downloads</a>
+        <a href="#start">Installation</a>
       </nav>
       <a class="locale" href="./" hreflang="zh-CN" lang="zh-CN">简体中文</a>
     </div>
@@ -29,14 +29,14 @@
       <img class="hero-image" src="./assets/hero.webp" alt="" fetchpriority="high">
       <div class="wrap hero-inner">
         <div class="hero-content">
-          <p class="kicker hero-kicker">A native agent for HarmonyOS</p>
-          <h1 id="hero-title">Give your phone<br>a task.</h1>
-          <p class="hero-intro">Run DeepSeek Harness on HarmonyOS. Talk to a model, work with files and tools, and pick up where you left off in the same session.</p>
+          <p class="kicker hero-kicker">DSH MH 0.6.0 · Community preview</p>
+          <h1 id="hero-title">Work from<br>your phone.</h1>
+          <p class="hero-intro">Use DeepSeek Harness on HarmonyOS to organize files, run scripts and review code. Reopen the same session to continue.</p>
           <div class="actions">
-            <a class="button button-primary" href="#start">Get started</a>
-            <a class="button button-outline" href="#capabilities">Explore capabilities</a>
+            <a class="button button-primary" href="https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/dsh-mh-harmonyos-self-arm64-v0.6.0.zip">Download ZIP</a>
+            <a class="button button-outline" href="#start">How to install</a>
           </div>
-          <p class="candidate"><span></span>HarmonyOS 1.0.0 candidate</p>
+          <p class="candidate"><span></span>ARM64 · API 26+ · Personal signing required</p>
         </div>
       </div>
     </section>
@@ -67,12 +67,20 @@
             <p>Sessions and workspaces live in app storage on the device. Read and edit files with workspace tools, open generated files, and resume work in a saved session.</p>
           </article>
           <article class="feature">
-            <div><h3>Local tools</h3><p class="feature-meta">Bash · Git · Python · JavaScript / TypeScript</p></div>
-            <p>The standard developer build bundles Alpine tools and runs commands on demand through PRoot. Summarize a CSV, inspect logs or check local Git changes. Programmatic tool calling (PTC) can run scripts and compose tool calls within the authorized scope.</p>
+            <div><h3>Local tools</h3><p class="feature-meta">BashBash · Git · Python · Node.js · pnpm</p></div>
+            <p>The community build runs bundled tools on your phone. Summarize a CSV, check local Git changes or combine steps with programmatic tool calling (PTC). Review approval prompts before running commands.</p>
           </article>
           <article class="feature">
-            <div><h3>Model connections</h3><p class="feature-meta">DeepSeek · compatible endpoints</p></div>
-            <p>Connect an account or configure an API key in the app. Online model providers may receive the prompts, attachments or tool results needed for the task. An OpenAI-compatible endpoint was tested with Ollama in the emulator. Tool use depends on the selected model.</p>
+            <div><h3>Model connections</h3><p class="feature-meta">DeepSeekDeepSeek · compatible endpoints</p></div>
+            <p>Connect a DeepSeek account or configure an API key. This build includes no local inference model. Online providers may receive prompts, attachments and tool results needed for the task.</p>
+          </article>
+          <article class="feature">
+            <div><h3>Extensions</h3><p class="feature-meta">Skills · Workflow · MCP · dshmarket</p></div>
+            <p>Reuse steps with Skills and connect tools through MCP. Version 0.6.0 fixes package manager detection, catalog loading and update checks in dshmarket. Install only plugins you trust, as they can read data available to the app.</p>
+          </article>
+          <article class="feature">
+            <div><h3>Code and documents</h3><p class="feature-meta">LSP · Office</p></div>
+            <p>The community build downloads and caches components when you first enable code navigation or convert a document. Python and TypeScript definition lookup and DOCX-to-PDF conversion were tested on a Mate 60.</p>
           </article>
           <article class="feature">
             <div><h3>GitHub workflows</h3><p class="feature-meta">Forge · GitHub</p></div>
@@ -87,36 +95,38 @@
     </section>
 
     <section id="builds" class="wrap section" aria-labelledby="builds-title">
-      <p class="kicker">Builds</p>
-      <h2 id="builds-title">Choose a build</h2>
+      <p class="kicker">HarmonyOS 0.6.0 · build 139</p>
+      <h2 id="builds-title">Which download do I need?</h2>
       <div class="builds">
-        <article><h3>Standard developer build</h3><p>Local sessions, a workspace and command-line tools. Use it for development and testing with Bash, Git, Python and PTC.</p></article>
-        <article><h3>AppGallery candidate</h3><p>A separate native distribution variant with privacy consent, image attachments and workspace search. General shell access, third-party plugin installation and remote connections are disabled in this variant.</p></article>
-        <article><h3>Self / lab builds</h3><p>Built from source for personal and lab testing, with optional native extensions signed at build time. Experimental remote access connects directly to a DSH host over HTTPS.</p></article>
+        <article><h3>Use it on your phone</h3><p>Get the <a href="https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/dsh-mh-harmonyos-self-arm64-v0.6.0.zip">prebuilt ZIP (545.4 MiB)</a> with the unsigned self HAP, installer and instructions. Bring a computer, a USB cable and your own debug signing credentials.</p></article>
+        <article><h3>Build from source</h3><p>Check out v0.6.0 and its submodules. Get the <a href="https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/dsh-mh-build-inputs-v0.6.0.zip">build inputs (320.2 MiB)</a> and follow the <a href="https://github.com/GM-HZ/mobile-harness/blob/main/docs/community-install.md#从源码构建">guide</a> to verify all 142 inputs. Tested on Apple silicon with DevEco SDK 26.</p></article>
+        <article><h3>Check device results</h3><p>A Mate 60 retained its workspace and 484 sessions when upgrading from build 137 to 139. All seven device checks passed with retries. Read the <a href="https://github.com/GM-HZ/mobile-harness/blob/main/docs/work/2026-12-18-060-community-distribution.md">test report</a>.</p></article>
       </div>
       <div class="scope">
-        <h3>Experimental features & platform limits</h3>
+        <h3>Common questions</h3>
         <div>
-          <details><summary>How far along are sharing, voice and document features?</summary><p>LiveShare has been verified using a self-hosted relay and a browser across two emulators. Device testing and the official public relay are pending. Voice, Office preview, optional LSP and pure JavaScript plugins have scoped tests. Support varies by build and device.</p></details>
+          <details><summary>Can I tap the HAP to install it?</summary><p>First sign the HAP for your own phone. Obtaining a debug profile requires a Huawei developer account. Keep the same signing identity for upgrades. Uninstalling to resolve a conflict can erase your sessions and files.</p></details>
+          <details><summary>Is it on AppGallery?</summary><p>GitHub offers the self community preview. The native AppGallery build remains unpublished. Store and lab are separate builds for development and testing.</p></details>
+          <details><summary>Can I share sessions across devices?</summary><p>LiveShare browser access passed testing with a self-hosted relay and two emulators. Physical devices and the official public relay still need verification.</p></details>
           <details><summary>What are the limits of local commands and remote hosts?</summary><p>Workspace file tools follow Harness permissions. OS-enforced workspace isolation and arbitrary downloaded native programs face platform limits. Native extensions must be signed at build time. Interactive PTYs, containers and GUI automation are outside the current scope. Experimental remote access uses direct HTTPS. Users initiate connections and reconnect manually.</p></details>
-          <details><summary>What about Android and cloud execution?</summary><p>The current candidate targets HarmonyOS. Android, cloud execution and broader cross-device continuity are on the roadmap.</p></details>
+          <details><summary>What about Android and cloud execution?</summary><p>This preview targets HarmonyOS. Android, cloud execution and broader cross-device continuity are on the roadmap.</p></details>
         </div>
       </div>
     </section>
 
     <section id="start" class="start section" aria-labelledby="start-title">
       <div class="wrap">
-        <p class="kicker">Get started</p>
-        <h2 id="start-title">Try the HarmonyOS candidate</h2>
-        <p class="lede">On-device startup and tooling were verified on a Mate 60 with 0.4.69. Try 1.0.0 as a developer build while the AppGallery release is in validation.</p>
+        <p class="kicker">Installation</p>
+        <h2 id="start-title">Install DSH MH on your phone</h2>
+        <p class="lede">Use a computer and an ARM64 HarmonyOS phone running API 26 or later. Enable developer mode and USB debugging, connect the phone and authorize the computer.</p>
         <ol class="start-steps">
-          <li><h3>Prepare a package</h3><p>Use DevEco Studio 26, the pinned build inputs and the matching signing configuration. The ARM64 Phone emulator accepts an unsigned HAP. Physical devices require a suitable signed package.</p></li>
-          <li><h3>Connect a model</h3><p>Launch Mobile Harness and connect your DeepSeek account or configure a model API key in the app.</p></li>
-          <li><h3>Try a small task</h3><p>Add a file to the workspace, then ask the agent to find it, write a summary and save it. Open the session again to continue.</p></li>
+          <li><h3>Verify the download</h3><p>Download the prebuilt ZIP, check its hash against <a href="https://github.com/GM-HZ/mobile-harness/releases/download/v0.6.0/SHA256SUMS">SHA256SUMS</a> and extract the unsigned HAP.</p></li>
+          <li><h3>Sign and install</h3><p>Use the DevEco SDK and included helper tested on a Mate 60. For an optional third-party GUI, see <a href="https://github.com/guantw/HapSign/releases/tag/v0.3.0">HapSign</a>. Review its credential storage in the guide first.</p></li>
+          <li><h3>Start a conversation</h3><p>Open DSH MH, connect a DeepSeek account or configure an API key and select a model. Add a file and ask the agent to save a summary in your workspace.</p></li>
         </ol>
         <div class="actions">
-          <a class="button button-primary" href="https://github.com/GM-HZ/mobile-harness/blob/main/docs/development.md">Build and validation guide</a>
-          <a class="button button-outline" href="https://github.com/GM-HZ/mobile-harness">GitHub repository</a>
+          <a class="button button-primary" href="https://github.com/GM-HZ/mobile-harness/blob/main/docs/community-install.md">Installation guide</a>
+          <a class="button button-outline" href="https://github.com/GM-HZ/mobile-harness/releases/tag/v0.6.0">GitHub release</a>
         </div>
       </div>
     </section>
@@ -124,7 +134,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Mobile Harness · HarmonyOS</span>
+      <a href="https://github.com/GM-HZ/mobile-harness">Mobile Harness · GitHub</a>
       <a href="./" hreflang="zh-CN" lang="zh-CN">简体中文</a>
     </div>
   </footer>
